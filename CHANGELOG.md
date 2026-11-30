@@ -37,7 +37,14 @@
     minio (bitnamilegacy/minio, 9040/9041 — KI-009), api (8040), worker (arq),
     web (3210), migrate/seed (run-профиль tools); контейнеры `ruschool-*`,
     сеть `ruschool-net`, volumes `ruschool_pgdata/ruschool_redisdata/ruschool_miniodata`,
-    healthcheck'и; порты строго ADR-008.
+    healthcheck'и; порты строго ADR-008; MinIO dev-образ запиннен по digest,
+    web-контейнер использует `npm ci` (package-lock неизменен);
+  - `scripts/ci.ps1` (backend-контур в контейнере: compose config → alembic → seeds →
+    ruff → mypy → pytest), `scripts/doc_lint.py` (Python 3.11+: относительные ссылки,
+    единая версия, счётчики тестов/миграций, CHANGELOG [Unreleased]);
+  - `.github/workflows/ci.yml` (backend c pg+redis-сервисами, frontend Vitest/tsc/build,
+    gitleaks, docker build) и `e2e.yml` (каркас-заглушка до S-07);
+  - README: быстрый старт (dev), счётчики гейтов для doc-lint (RULES § 3.9).
 - **Sprint S-00 (bootstrap):** инициализирован git-репозиторий; создан полный
   комплект документации по аналогии с IIChatTools с инженерным процессом
   ai_chessclass:
