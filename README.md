@@ -109,13 +109,13 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 
 | Показатель | Значение |
 | :--- | :--- |
-| Тесты backend | **47 passed** |
+| Тесты backend | **48 passed** |
 | Тесты frontend | **2 passed** |
 | Alembic head | **s02_lesson_content** (2) |
 | Покрытие engine | **97,66 %** (гейт ≥ 90 %) |
 
-> Счётчик doc-lint считает `def test_*` (47); pytest с параметризацией выполняет
-> 58 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
+> Счётчик doc-lint считает `def test_*` (48); pytest с параметризацией выполняет
+> 59 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
 
 Гейты: `pwsh scripts/ci.ps1` (backend-контур в контейнере: ruff → mypy → alembic →
 pytest), `npm test` / `npm run build` (frontend), `python scripts/doc_lint.py

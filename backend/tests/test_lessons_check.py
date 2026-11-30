@@ -129,6 +129,16 @@ async def test_check_unknown_lesson_and_exercise_404(
     assert missing_exercise.json()["success"] is False
 
 
+async def test_invalid_request_is_enveloped(client: AsyncClient) -> None:
+    """Ошибка валидации тела (422) приходит в едином конверте."""
+    response = await client.post(_url("math-g1-u1-l01"), json={})
+    assert response.status_code == 422
+    body = response.json()
+    assert body["success"] is False
+    assert body["data"] is None
+    assert body["message"]
+
+
 async def test_unpublished_lesson_is_not_available(client: AsyncClient) -> None:
     """Урок в статусе draft не отдаётся для проверки."""
     await engine.dispose()
