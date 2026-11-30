@@ -34,7 +34,12 @@
     content/`: обход уроков, schema+pydantic, метод-линты (уникальность id,
     hints для medium/hard, points > 0, ответ не раскрыт в prompt/options);
     `backend/tests/test_content_validation.py` — гейт «весь content/ валиден»
-    и негативные кейсы (14 passed).
+    и негативные кейсы (14 passed);
+  - миграция `s02_lesson_content` (таблица `lessons`: id UUID, unit_id/slug,
+    title, content_json JSONB, schema_version INT, status с CHECK
+    draft/review/published) и CLI `python -m domains.content.import_lessons
+    content/ --status published` — upsert по id урока; интеграционный тест
+    импорта (всего 32 backend-теста зелёные).
 - **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
   статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
 - **Sprint S-01 (каркас монорепо, Infra):**
