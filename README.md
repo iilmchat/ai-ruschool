@@ -105,22 +105,25 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 > Порты ai-ruschool выделены отдельным ADR: pg **5441**, redis **6388**, api **8040**,
 > web **3210**, minio **9040/9041**. Чужие контейнеры не трогать (RULES § 5).
 
-## Состояние каркаса (S-01)
+## Состояние каркаса (S-03)
 
 | Показатель | Значение |
 | :--- | :--- |
-| Тесты backend | **21 passed** |
+| Тесты backend | **47 passed** |
 | Тесты frontend | **2 passed** |
 | Alembic head | **s02_lesson_content** (2) |
+| Покрытие engine | **97,66 %** (гейт ≥ 90 %) |
 
-> Счётчик doc-lint считает `def test_*` (21); pytest с параметризацией S-02
-> выполняет 32 тест-кейса.
+> Счётчик doc-lint считает `def test_*` (47); pytest с параметризацией выполняет
+> 58 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
 
 Гейты: `pwsh scripts/ci.ps1` (backend-контур в контейнере: ruff → mypy → alembic →
 pytest), `npm test` / `npm run build` (frontend), `python scripts/doc_lint.py
 --tests-count auto` (документация). Счётчики синхронизируются doc-lint (RULES § 3.9).
 Контент (S-02): `python -m domains.content.validate content/` из корня репозитория;
 импорт — `python -m domains.content.import_lessons content/ --status published`.
+Проверка ответа (S-03): `POST /api/v1/lessons/{id}/check` с телом
+`{"exerciseId":"ex-02","type":"numeric_input","value":"5"}`; урок берётся из БД.
 
 ---
 

@@ -34,7 +34,10 @@
     конверте `{success,data,message}`, ошибки 404/422 в том же конверте;
   - golden-тесты SPEC § 3.1 + расширения (мусор/пустота, отрицательные и
     большие числа, Unicode-пробелы, детерминизм 100 прогонов), API-тесты на
-    примере урока; `pytest-cov` в dev-зависимостях, гейт покрытия engine ≥ 90 %.
+    примере урока; `pytest-cov` в dev-зависимостях, гейт покрытия engine ≥ 90 %
+    (факт 97,66 %, 58 passed);
+  - отчёт `docs/sprint-reports/S-03-2026-11-30.md`, TASK-S-03 закрыта (✅),
+    заведён KI-013 (slug vs lesson.id).
 - **Sprint S-02 (контент-схема lesson.v1, BackEnd):**
   - `backend/domains/content/models.py` — pydantic-модели `Lesson`, `Block`,
     `Exercise`, `CheckSpec`, `TextbookRef`, `Pair`: все поля, enum'ы и
