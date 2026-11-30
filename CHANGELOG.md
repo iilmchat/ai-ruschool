@@ -19,6 +19,8 @@
 ## [Unreleased]
 
 ### Added
+- **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
+  статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
 - **Sprint S-01 (каркас монорепо, Infra):**
   - `backend/`: FastAPI-приложение (Python 3.12) — `app/` (main, config, schemas,
     routers/health, worker-заглушка arq), `domains/` и `engine/` (заглушки),
@@ -74,3 +76,11 @@
   структура документации — от `IIChatTools`.
 - **KI-001…KI-008:** стартовые риски и ограничения зафиксированы в реестре
   (кодовый каркас, лицензии учебников, OCR, remote/CI, CAS, приватность детей).
+- **KI-009:** официальные образы MinIO удалены с Docker Hub; dev — frozen
+  bitnamilegacy (pinned digest); prod-решение Lead до S-06 (ADR-006 обновлён).
+- **KI-010:** инцидент параллельной работы двух агентов в одном worktree
+  (S-01/S-02); refs восстановлены, работа S-02 сохранена, утечек нет;
+  профилактика — RULES § 5.9 (один worktree = один активный агент).
+- **Видимость репо:** `iilmchat/ai-ruschool` — public (решение пользователя);
+  secret scanning + push protection + dependabot включены; биллинг-блокер
+  Actions на private снят.
