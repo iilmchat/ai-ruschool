@@ -71,7 +71,10 @@ docker-окружения, CI/CD, скрипты сборки/тестов/бэ�
 - **S-11:** security headers/CSP/rate-limit на edge, логи без ПДн, перф p95.
 - **S-25:** observability prod (OTel Collector → Prometheus/Grafana/Tempo, алерты
   Telegram), backup offsite S3 (aes-256) + restore-smoke.
-- **S-26:** нагрузочное тестирование, staging-приёмка, релиз v1.0.0.
+- **S-26:** нагрузочное тестирование, staging-приёмка.
+- **S-27:** инфра LLM-шлюза: локальные LM Studio/Ollama, ключи/секреты, квоты,
+  observability LLM-вызовов.
+- **S-31:** релиз v1.0.0.
 - Операционка: backup/restore, ротация сертификатов, retention, runbooks.
 
 # DoD ЗАДАЧИ
