@@ -44,7 +44,13 @@
     единая версия, счётчики тестов/миграций, CHANGELOG [Unreleased]);
   - `.github/workflows/ci.yml` (backend c pg+redis-сервисами, frontend Vitest/tsc/build,
     gitleaks, docker build) и `e2e.yml` (каркас-заглушка до S-07);
-  - README: быстрый старт (dev), счётчики гейтов для doc-lint (RULES § 3.9).
+  - README: быстрый старт (dev), счётчики гейтов для doc-lint (RULES § 3.9),
+    активные CI-бейджи (ci/e2e);
+  - remote `iilmchat/ai-ruschool` (public — решение пользователя через Lead),
+    push ветки feat/s-01, PR #1; secret scanning + push protection + dependabot
+    security updates включены; gitleaks-скан истории чистый (11 commits);
+  - отчёт `docs/sprint-reports/S-01-2026-11-30.md`; TASK-S-01 закрыт (✅);
+    CI на PR #1 зелёный (backend/frontend/secrets/images, e2e-каркас).
 - **Sprint S-00 (bootstrap):** инициализирован git-репозиторий; создан полный
   комплект документации по аналогии с IIChatTools с инженерным процессом
   ai_chessclass:

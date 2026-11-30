@@ -7,6 +7,9 @@
 **Версия:** v0.0.0 — Sprint S-01 (каркас монорепо, dev-стек, CI-гейты)
 · **© 2026 RuChating (iilmchat) · ai-ruschool**
 
+[![ci](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml)
+[![e2e](https://github.com/iilmchat/ai-ruschool/actions/workflows/e2e.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/e2e.yml)
+
 > **Статус:** кодовый каркас создан (S-01): backend (FastAPI), frontend (React 19),
 > docker-compose dev-стек, CI-гейты. Домены, engine и UI наполняются по спринтам
 > S-02…S-12. План — [docs/TODO_DESIGN_SPRINTS.md](docs/TODO_DESIGN_SPRINTS.md).

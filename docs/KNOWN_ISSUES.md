@@ -13,13 +13,17 @@
 ## S-00 — Bootstrap
 
 ### KI-001 — Кодовый каркас монорепозитория ещё не создан
-- **Приоритет:** 🟠 High | **Статус:** Open
+- **Приоритет:** 🟠 High | **Статус:** Fixed
 - **Обнаружено:** 2026-11-30 (S-00)
 - **Описание:** репозиторий содержит только документацию, контент-схему и пример
   урока; backend/frontend/compose/CI отсутствуют.
 - **Затронуты:** `backend/`, `frontend/`, `docker-compose.dev.yml`, `.github/`, `scripts/`.
 - **Решение:** спринт S-01 (Infra) — каркас по паттерну ai_chessclass; гейты CI.
-- **План:** S-01.
+- **Фикс S-01 (2026-11-30):** каркас backend/frontend/compose/scripts/workflows создан;
+  локальные гейты зелёные (ruff/mypy strict 0, pytest 4 passed, Vitest 2 passed,
+  tsc/build, doc-lint 4/0, gitleaks чисто). Отчёт
+  [sprint-reports/S-01-2026-11-30.md](sprint-reports/S-01-2026-11-30.md).
+- **План:** S-01 (выполнено).
 
 ### KI-002 — Лицензии на контент учебников не урегулированы
 - **Приоритет:** 🟠 High | **Статус:** Open
@@ -41,13 +45,21 @@
 - **План:** бэклог (после S-16).
 
 ### KI-004 — Нет remote-репозитория и CI
-- **Приоритет:** 🟡 Medium | **Статус:** Open
+- **Приоритет:** 🟡 Medium | **Статус:** Fixed
 - **Обнаружено:** 2026-11-30 (S-00)
 - **Описание:** git инициализирован локально; GitHub-репозиторий, Actions,
   Secret Scanning/Push Protection не созданы. CI-бейджи в README неактивны.
 - **Решение:** S-01 (Infra) — создать remote, настроить ci.yml/e2e.yml, gitleaks,
   включить защиту от утечек.
-- **План:** S-01.
+- **Факт S-01 (2026-11-30):** remote `iilmchat/ai-ruschool` существует (создан внешним
+  S-02 агентом — инцидент, KI-010 у Lead). Видимость: PUBLIC (решение пользователя через
+  Lead, 2026-11-30; секретов/ПДн нет, gitleaks чисто). Secret scanning + push protection +
+  dependabot security updates **включены** (подтверждено gh api). Ветка feat/s-01 запушена,
+  PR #1; workflows ci.yml/e2e.yml готовы; gitleaks-гейт в CI и локальный скан чистый.
+  Биллинг-блокер Actions (jobs не стартовали на private) снят переводом в public
+  (бесплатные минуты); CI на PR #1 зелёный (run 46437372052: backend/frontend/secrets/
+  images ✓; e2e-каркас ✓).
+- **План:** S-01 (выполнено).
 
 ### KI-005 — Символическая эквивалентность выражений (CAS) отсутствует
 - **Приоритет:** 🟡 Medium | **Статус:** Deferred
@@ -104,10 +116,10 @@
 
 | KI | Приоритет | Статус | План |
 | :--- | :--- | :--- | :--- |
-| KI-001 | 🟠 High | Open | S-01 |
+| KI-001 | 🟠 High | Fixed | S-01 (выполнено) |
 | KI-002 | 🟠 High | Open | S-10 + юр |
 | KI-003 | 🟡 Medium | Deferred | после S-16 |
-| KI-004 | 🟡 Medium | Open | S-01 |
+| KI-004 | 🟡 Medium | Fixed | S-01 (выполнено) |
 | KI-005 | 🟡 Medium | Deferred | S-15 |
 | KI-006 | 🟢 Low | Documented | S-12 |
 | KI-007 | 🟠 High | Open | S-04 + юр |
