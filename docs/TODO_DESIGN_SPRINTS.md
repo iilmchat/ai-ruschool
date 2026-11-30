@@ -9,6 +9,9 @@
 `docs/sprint-reports/S-XX-YYYY-MM-DD.md`, коммит со ссылками на KI, вливание в `main`.
 Статусы: ⬜ не начат · 🔶 в работе · ✅ завершён.
 
+**Задачи агентам (копируемые промпты):** [tasks/](tasks/README.md) — `TASK-S-XX.md`
+со статусом и ссылкой на отчёт; конвенция — `docs/tasks/README.md`, RULES § 7.4.
+
 > S-00 (bootstrap: документация, архитектура, промпты) — ✅ выполнен 2026-11-30,
 > отчёт [sprint-reports/S-00-2026-11-30.md](sprint-reports/S-00-2026-11-30.md).
 
