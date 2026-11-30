@@ -82,13 +82,29 @@
 
 // Verdict — ответ engine
 {
-  "verdict": "correct" | "incorrect" | "partial",
+  "verdict": "correct" | "incorrect" | "partial" | "manual_review",
   "score": 1.0,            // 0..points, с учётом hints_used
   "maxScore": 1,
   "feedback": "Верно!",    // RU, без раскрытия правильного ответа при incorrect
-  "correctAnswer": null     // раскрывается только после finish/по политике урока
+  "correctAnswer": null     // в /check ВСЕГДА null; раскрытие — только в результате
+                            // попытки после finish (политика S-05)
 }
 ```
+
+## § 3.2. Политики оценивания и чекеров (зафиксировано S-03)
+
+- **Балл:** `score = points × доля_верных − 25% × hints_used`, не ниже 0.
+- **choice_set:** дубликаты индексов дедуплицируются; частичный балл =
+  (верные выбранные − ошибочные выбранные) / всего верных, не ниже 0.
+- **ordering / matching:** частичный балл пропорционален верным позициям / парам.
+- **text:** нормализация `lower_trim` + схлопывание Unicode-пробелов;
+  ё/е эквивалентны для предмета `russian` (политика предмета).
+- **manual_review:** вердикт `manual_review`, без автооценки; решение за учителем
+  (загрузка решения, ADR-006).
+- **expression (CAS):** до S-15 engine возвращает `UnsupportedCheckKindError`
+  (явная ошибка конфигурации, не тихий incorrect) — KI-005.
+- **Ошибки конфигурации задания** (`InvalidExerciseError`, `UnsupportedCheckKindError`)
+  отличаются от ошибок ответа ученика: мусор/пустота → `incorrect`, не exception.
 
 ## § 3.1. Golden-кейсы engine (обязательный минимум для S-03)
 
@@ -174,7 +190,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | :--- | :--- | :--- |
 | 2026-11-30 | S-00 | создан эскиз контрактов MVP |
 | 2026-11-30 | S-02 | pydantic-модели lesson.v1 синхронизированы с JSON Schema: тест контрактов, пример и негативные кейсы прогоняются обоими валидаторами (KI-008 Fixed) |
-| 2026-11-30 | S-03 | engine `check(exercise, answer, hints_used) -> Verdict`; `POST /lessons/{id}/check`; вердикт `manual_review` для типа manual (автооценки нет); политики choice_set/text зафиксированы в отчёте |
+| 2026-11-30 | S-03 | engine `check(exercise, answer, hints_used) -> Verdict`; `POST /lessons/{id}/check`; вердикт `manual_review` для типа manual (автооценки нет); политики оценивания и чекеров закреплены в § 3.2 (Lead) |
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
