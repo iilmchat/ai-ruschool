@@ -1,9 +1,9 @@
 # TASK S-02 — Контент-схема lesson.v1 + валидатор + импорт
 
-**Статус:** 🔶 В работе (возобновлена после интеграции S-01)
+**Статус:** ✅ Выполнена (2026-11-30; возобновлена после интеграции S-01)
 **Владелец:** BackEnd · **Зависимости:** S-01 ✅ (влит в main, коммит 938efa8)
-**Отчёт:** —
-**Коммит/ветка:** feat/s-02-content-schema (rebased на main; коммит моделей применён)
+**Отчёт:** [S-02-2026-11-30.md](../sprint-reports/S-02-2026-11-30.md)
+**Коммит/ветка:** `feat/s-02-content-schema` (rebased на main; 5 коммитов S-02)
 **Примечание (Lead, 2026-11-30):** инцидент worktree (KI-010) урегулирован.
 Ветка rebased на main (938efa8); припаркованные файлы возвращены в worktree
 (untracked): `backend/domains/content/schema.py`, `backend/tests/test_schema_pydantic_sync.py`.

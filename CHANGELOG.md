@@ -39,7 +39,9 @@
     title, content_json JSONB, schema_version INT, status с CHECK
     draft/review/published) и CLI `python -m domains.content.import_lessons
     content/ --status published` — upsert по id урока; интеграционный тест
-    импорта (всего 32 backend-теста зелёные).
+    импорта (всего 32 backend-теста зелёные);
+  - отчёт `docs/sprint-reports/S-02-2026-11-30.md`, TASK-S-02 закрыта (✅);
+    заведён **KI-011** (локальный CI не видит `content/` — предложение Infra).
 - **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
   статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
 - **Sprint S-01 (каркас монорепо, Infra):**

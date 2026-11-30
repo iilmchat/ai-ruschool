@@ -132,6 +132,20 @@
   либо отдельный clone/worktree. Зависимости и статусы — в docs/tasks/.
 - **План:** процесс внедрён при интеграции S-01; S-02 возобновляется после merge.
 
+### KI-011 — Локальный CI-контур не видит `content/`
+- **Приоритет:** 🟡 Medium | **Статус:** Open
+- **Обнаружено:** 2026-11-30 (S-02)
+- **Описание:** `docker-compose.dev.yml` монтирует в `api` только `./backend`;
+  `scripts/ci.ps1` запускает pytest внутри контейнера, где нет `/srv/content`.
+  Тесты контент-валидатора и синхронизации падают с `FileNotFoundError` —
+  `pwsh scripts/ci.ps1` локально красный, хотя тот же прогон с `-v
+  <repo>/content:/srv/content:ro -e RUSCHOOL_CONTENT_ROOT=/srv/content`
+  зелёный (32 passed). В GitHub CI проверка проходит: там доступен весь checkout.
+- **Решение (предложение Infra):** добавить в `api`/`migrate`/`seed` services
+  volume `./content:/srv/content:ro` и `RUSCHOOL_CONTENT_ROOT: /srv/content`
+  в `environment`; либо передать `-v` в `scripts/ci.ps1`.
+- **План:** Infra после S-02 (файлы compose/scripts — зона Infra, BackEnd не трогал).
+
 ---
 
 ## Реестр (сводка)
@@ -148,3 +162,4 @@
 | KI-008 | 🟢 Low | Fixed | S-02 |
 | KI-009 | 🟡 Medium | Documented | S-06 (решение Lead) |
 | KI-010 | 🟠 High | Fixed | S-01 (интеграция) |
+| KI-011 | 🟡 Medium | Open | Infra после S-02 |
