@@ -29,6 +29,8 @@
     Swagger `/docs`;
   - hash-lock `backend/requirements.lock` (`pip-compile --generate-hashes --extra dev`
     в контейнере, RULES § 5.7), `backend/Dockerfile` (python:3.12-slim, non-root);
+  - backend-гейты в контейнере: ruff + mypy strict (0 замечаний) + pytest (4 passed);
+    конверт `Envelope` на PEP 695, `path_separator=os` в Alembic;
   - `frontend/`: React 19 + TypeScript (strict) + Vite 7, оболочка-заглушка «ai-ruschool»
     (RU), Vitest (2 теста), `package-lock.json`; dev-порт 3210, прокси `/api` → api;
   - `docker-compose.dev.yml`: db (postgres:17, 5441), redis (redis:7-alpine, 6388),

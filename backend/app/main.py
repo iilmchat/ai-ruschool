@@ -16,7 +16,10 @@ from db.session import engine
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Поднять клиент Redis на старте и закрыть ресурсы на останове."""
-    app.state.redis = aioredis.from_url(settings.redis_url, decode_responses=True)
+    # redis.asyncio.from_url не покрыт стабами redis — точечное послабление strict.
+    app.state.redis = aioredis.from_url(  # type: ignore[no-untyped-call]
+        settings.redis_url, decode_responses=True
+    )
     try:
         yield
     finally:
