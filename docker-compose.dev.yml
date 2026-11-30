@@ -42,8 +42,9 @@ services:
   minio:
     # MinIO прекратил публикацию официальных контейнерных образов (репозиторий
     # minio/minio на Docker Hub удалён, quay-тегов нет). Dev — замороженный пакет
-    # Bitnami Legacy (тот же MinIO, KI-009); prod-решение — за Lead (S-06+).
-    image: bitnamilegacy/minio:2025.7.23-debian-12-r5
+    # Bitnami Legacy (тот же MinIO, KI-009, утверждено Lead 2026-11-30);
+    # pinned digest — воспроизводимость. Prod-решение — мини-ADR Lead до S-06.
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r5@sha256:6dabb4a2088c9a79908de3bc05f4586c23ad2182c8908e7e3acbf61c1467fb20
     container_name: ruschool-minio
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
@@ -149,7 +150,8 @@ services:
     container_name: ruschool-web
     working_dir: /srv/frontend
     # node_modules — анонимный volume: linux-бинарники не затирают host-овые.
-    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 3210"
+    # npm ci (не install): не перезаписывает package-lock.json другим npm.
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 3210"
     volumes:
       - ./frontend:/srv/frontend
       - /srv/frontend/node_modules
