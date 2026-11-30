@@ -90,6 +90,58 @@
 }
 ```
 
+## § 3.1. Golden-кейсы engine (обязательный минимум для S-03)
+
+Каждый чекер покрывается таблицей «вход → вердикт». Ниже — эталонные кейсы;
+BackEnd расширяет, но не удаляет. Engine — чистая функция (ADR-003).
+
+**numeric** (`{kind:"numeric", value, tolerance?}`):
+| Ответ ученика | Ожидание |
+| :--- | :--- |
+| `"5"` при value=5 | correct |
+| `"5,0"` / `"5.0"` при value=5 | correct (нормализация запятой/точки) |
+| `" 5 "` при value=5 | correct (trim) |
+| `"6"` при value=5 | incorrect |
+| `"5.01"` при value=5, tolerance=0.01 | correct |
+| `"abc"`, `""`, `"1/2"` | incorrect (не exception) |
+| `"-3"` при value=-3 | correct |
+
+**fraction** (`{kind:"fraction", numerator, denominator, requireSimplified?}`):
+| Ответ | Ожидание |
+| :--- | :--- |
+| 2/4 при 1/2, requireSimplified=false | correct (эквивалентность) |
+| 2/4 при 1/2, requireSimplified=true | incorrect |
+| 1/2 при 1/2 | correct |
+| знаменатель 0 | incorrect (невалидный ответ, не exception) |
+
+**choice / choice_set**:
+| Ответ | Ожидание |
+| :--- | :--- |
+| selectedIndex = correctIndex | correct |
+| selectedIndex ≠ correctIndex | incorrect |
+| choice_set: все верные индексы | correct |
+| choice_set: часть верных | partial (балл пропорционален) |
+| choice_set: дубликаты индексов | incorrect / нормализация (зафиксировать политику) |
+
+**ordering / matching**:
+| Ответ | Ожидание |
+| :--- | :--- |
+| полный верный порядок / все пары | correct |
+| часть верных позиций / пар | partial (пропорционально) |
+| пустой ответ | incorrect |
+
+**text** (`{kind:"text", accepted[], normalize}`):
+| Ответ | Ожидание |
+| :--- | :--- |
+| точное совпадение с accepted | correct |
+| иной регистр / лишние пробелы (lower_trim) | correct |
+| ё/е — по политике предмета (зафиксировать) | согласно политике |
+| не из accepted | incorrect |
+
+**Общие правила:** не-число/мусор → `incorrect`, никогда exception; случайность
+запрещена; `hints_used` снижает балл (−25% за подсказку, не ниже 0); вердикт
+`partial` только для choice_set/ordering/matching.
+
 ## § 4. Схема контента lesson.v1
 
 Источник: [`content/schema/lesson.v1.schema.json`](../../content/schema/lesson.v1.schema.json)
