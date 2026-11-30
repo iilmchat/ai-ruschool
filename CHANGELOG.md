@@ -19,6 +19,16 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-01 (каркас монорепо, Infra):**
+  - `backend/`: FastAPI-приложение (Python 3.12) — `app/` (main, config, schemas,
+    routers/health, worker-заглушка arq), `domains/` и `engine/` (заглушки),
+    `db/` (SQLAlchemy async, seeds-заглушка), `migrations/` (Alembic, baseline
+    `s01_baseline`), `tests/` (healthz/readyz + smoke, 4 теста);
+  - эндпоинты `GET /healthz` → `{status, db, redis}`, `GET /api/v1/readyz` →
+    конверт `{success, data, message}` с `{status, migrationsUpToDate}` (SPEC § 1),
+    Swagger `/docs`;
+  - hash-lock `backend/requirements.lock` (`pip-compile --generate-hashes --extra dev`
+    в контейнере, RULES § 5.7), `backend/Dockerfile` (python:3.12-slim, non-root).
 - **Sprint S-00 (bootstrap):** инициализирован git-репозиторий; создан полный
   комплект документации по аналогии с IIChatTools с инженерным процессом
   ai_chessclass:
