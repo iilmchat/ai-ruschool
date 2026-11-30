@@ -30,9 +30,11 @@
     пары), text (`lower_trim`, ё/е для `russian`), manual (`manual_review`);
   - баллы: `points` × доля верных элементов, −25 % за подсказку, не ниже 0;
     `correctAnswer` скрыт по умолчанию и раскрывается только по политике;
+  - `POST /api/v1/lessons/{id}/check` — урок из `lessons` (S-02), ответ в
+    конверте `{success,data,message}`, ошибки 404/422 в том же конверте;
   - golden-тесты SPEC § 3.1 + расширения (мусор/пустота, отрицательные и
-    большие числа, Unicode-пробелы, детерминизм 100 прогонов);
-    `pytest-cov` в dev-зависимостях, гейт покрытия engine ≥ 90 %.
+    большие числа, Unicode-пробелы, детерминизм 100 прогонов), API-тесты на
+    примере урока; `pytest-cov` в dev-зависимостях, гейт покрытия engine ≥ 90 %.
 - **Sprint S-02 (контент-схема lesson.v1, BackEnd):**
   - `backend/domains/content/models.py` — pydantic-модели `Lesson`, `Block`,
     `Exercise`, `CheckSpec`, `TextbookRef`, `Pair`: все поля, enum'ы и
