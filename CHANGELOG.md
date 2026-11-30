@@ -19,6 +19,20 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-03 (engine проверки заданий, BackEnd):**
+  - `backend/engine/` — чистый детерминированный engine (ADR-003):
+    `models.py` (`Answer`, `Verdict`), `errors.py`, `service.py`
+    (`check(exercise, answer, hints_used=0, *, subject, reveal_answer)`);
+  - `backend/engine/checkers/` — numeric (Decimal, запятая/точка/Unicode-пробелы,
+    tolerance), fraction (эквивалентность, `requireSimplified`, знаменатель 0 →
+    incorrect), choice, choice_set (дедупликация индексов, пропорциональный балл
+    с вычетом ошибочных выборов), ordering (балл за позиции), matching (балл за
+    пары), text (`lower_trim`, ё/е для `russian`), manual (`manual_review`);
+  - баллы: `points` × доля верных элементов, −25 % за подсказку, не ниже 0;
+    `correctAnswer` скрыт по умолчанию и раскрывается только по политике;
+  - golden-тесты SPEC § 3.1 + расширения (мусор/пустота, отрицательные и
+    большие числа, Unicode-пробелы, детерминизм 100 прогонов);
+    `pytest-cov` в dev-зависимостях, гейт покрытия engine ≥ 90 %.
 - **Sprint S-02 (контент-схема lesson.v1, BackEnd):**
   - `backend/domains/content/models.py` — pydantic-модели `Lesson`, `Block`,
     `Exercise`, `CheckSpec`, `TextbookRef`, `Pair`: все поля, enum'ы и
