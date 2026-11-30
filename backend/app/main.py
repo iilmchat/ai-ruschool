@@ -1,15 +1,18 @@
-"""Точка входа FastAPI-приложения ai-ruschool (каркас S-01)."""
+"""Точка входа FastAPI-приложения ai-ruschool (каркас S-01, engine S-03)."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 import redis.asyncio as aioredis
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app import __version__
 from app.config import settings
 from app.routers.health import api_router
 from app.routers.health import router as health_router
+from app.routers.lessons import router as lessons_router
 from db.session import engine
 
 
@@ -35,3 +38,28 @@ app = FastAPI(
 )
 app.include_router(health_router)
 app.include_router(api_router)
+app.include_router(lessons_router)
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
+    """Вернуть ошибку в едином конверте {success, data, message} (SPEC § 1)."""
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"success": False, "data": None, "message": str(exc.detail)},
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    """Вернуть 422 валидации тела в том же конверте, без деталей внутренностей."""
+    return JSONResponse(
+        status_code=422,
+        content={
+            "success": False,
+            "data": None,
+            "message": "Некорректный формат запроса",
+        },
+    )

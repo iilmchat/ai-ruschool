@@ -39,3 +39,6 @@ async def test_import_lesson_is_upserted_by_id() -> None:
     finally:
         async with engine.begin() as connection:
             await connection.execute(delete(lessons).where(lessons.c.id == _LESSON_ID))
+        # Пул соединений привязан к event loop теста: закрываем его, чтобы
+        # следующие тесты не получили «Future attached to a different loop».
+        await engine.dispose()

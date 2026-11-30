@@ -1,9 +1,9 @@
 # TASK S-03 — Engine проверки заданий MVP + golden-тесты
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена (2026-11-30)
 **Владелец:** BackEnd · **Зависимости:** S-02 ✅ (влит в main, коммит 75232e1)
-**Отчёт:** —
-**Коммит/ветка:** feat/s-03-engine (создать при старте от main)
+**Отчёт:** [S-03-2026-11-30.md](../sprint-reports/S-03-2026-11-30.md)
+**Коммит/ветка:** `feat/s-03-engine` (от main `0ac1c88`; 4 коммита S-03)
 **Примечание (Lead):** S-02 влит; pydantic-модели Exercise/CheckSpec в
 `backend/domains/content/models.py`; объект `check` схемы теперь
 `additionalProperties: false` (пробелы закрыты). Engine использует эти модели.

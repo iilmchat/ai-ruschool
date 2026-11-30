@@ -158,6 +158,18 @@
   в `environment`; либо передать `-v` в `scripts/ci.ps1`.
 - **План:** выполнено — `./content:/srv/content:ro` + `RUSCHOOL_CONTENT_ROOT` добавлены в api/worker/migrate/seed; `scripts/ci.ps1` зелёный (32 passed).
 
+### KI-013 — `lessons.slug` не совпадает со стабильным id урока
+- **Приоритет:** 🟢 Low | **Статус:** Open
+- **Обнаружено:** 2026-11-30 (S-03)
+- **Описание:** CLI импорта S-02 пишет в `lessons.slug` имя файла (`lesson-01`),
+  а стабильный id урока в контенте — `math-g1-u1-l01` (CONTENT_MODEL § 5).
+  `POST /lessons/{id}/check` ищет урок по UUID, slug и `content_json->>'id'`,
+  поэтому работает, но семантика поля `slug` в DDL/API неоднозначна.
+- **Решение:** в S-05 (courses/units) зафиксировать семантику slug; вариант —
+  писать в `slug` стабильный `lesson.id`, а имя файла не хранить или хранить
+  отдельным полем; переимпорт/миграция при необходимости.
+- **План:** S-05.
+
 ---
 
 ## Реестр (сводка)
@@ -176,3 +188,4 @@
 | KI-010 | 🟠 High | Fixed | S-01 (интеграция) |
 | KI-011 | 🟠 High | Open | S-27 + юр |
 | KI-012 | 🟡 Medium | Fixed | S-02 (интеграция Lead) |
+| KI-013 | 🟢 Low | Open | S-05 |

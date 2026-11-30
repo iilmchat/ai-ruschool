@@ -20,6 +20,7 @@ dependencies = [
 dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
     "asgi-lifespan>=0.1",
     "ruff>=0.8",
     "mypy>=1.13",
@@ -53,3 +54,12 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["."]
+# ADR-003: покрытие engine — обязательный гейт (≥ 90 %).
+addopts = "--cov=engine --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+source = ["engine"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

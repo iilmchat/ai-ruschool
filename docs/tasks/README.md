@@ -41,4 +41,4 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [TASK-S-01](TASK-S-01.md) | Каркас монорепо + CI | Infra | 🔶 В работе | — |
 | [TASK-S-02](TASK-S-02.md) | Контент-схема + валидатор | BackEnd | ✅ Выполнена | [S-02-2026-11-30.md](../sprint-reports/S-02-2026-11-30.md) |
-| [TASK-S-03](TASK-S-03.md) | Engine проверки MVP | BackEnd | ⬜ Готова к старту | — |
+| [TASK-S-03](TASK-S-03.md) | Engine проверки MVP | BackEnd | ✅ Выполнена | [S-03-2026-11-30.md](../sprint-reports/S-03-2026-11-30.md) |
