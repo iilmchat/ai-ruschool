@@ -19,6 +19,12 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-02 (контент-схема lesson.v1, BackEnd):**
+  - `backend/domains/content/models.py` — pydantic-модели `Lesson`, `Block`,
+    `Exercise`, `CheckSpec`, `TextbookRef`, `Pair`: все поля, enum'ы и
+    ограничения `lesson.v1.schema.json`; лишние поля запрещены;
+  - `jsonschema` добавлен в dev-зависимости, hash-lock пересобран
+    (`pip-compile --generate-hashes --extra dev`, RULES § 5.7).
 - **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
   статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
 - **Sprint S-01 (каркас монорепо, Infra):**
