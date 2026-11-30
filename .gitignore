@@ -1,0 +1,57 @@
+# === Python (backend) ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+backend/.venv/
+
+# === Node (frontend) ===
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# === Env & secrets (RULES § 5) ===
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.pfx
+*.key
+
+# === Logs ===
+logs/
+*.log
+
+# === Tests & coverage ===
+coverage/
+playwright-report/
+test-results/
+.vitest/
+
+# === Local data (uploads, DB volumes) ===
+uploads/
+data/
+infra/volumes/
+backups/
+
+# === IDE / OS ===
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# === Temp (RULES § 3 — удалять после задач) ===
+tmp/
+temp/
+*.tmp
+fix-*.ps1

@@ -1,0 +1,16 @@
+# Единый LF во всём репозитории (RULES § 6.2)
+* text=auto eol=lf
+
+# Бинарные файлы
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
+*.mp3  binary
+*.mp4  binary
+*.zip  binary

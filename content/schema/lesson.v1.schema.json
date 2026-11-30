@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-ruschool.local/schemas/lesson.v1.json",
+  "title": "Lesson v1 — интерактивный урок ai-ruschool",
+  "description": "Контент-модель урока. Источник истины: docs/CONTENT_MODEL.md. Pydantic-модели backend обязаны соответствовать схеме (тест-синхронизация, S-02).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "subject", "grade", "unit", "title", "blocks", "exercises"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "subject": {
+      "enum": ["math", "russian", "literature", "geography", "informatics", "physics", "english", "spanish", "chinese", "french", "german"]
+    },
+    "grade": { "type": "integer", "minimum": 1, "maximum": 11 },
+    "unit": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "objectives": { "type": "array", "items": { "type": "string" } },
+    "textbookRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title"],
+        "properties": {
+          "title": { "type": "string" },
+          "authors": { "type": "string" },
+          "publisher": { "type": "string" },
+          "year": { "type": "integer" },
+          "pages": { "type": "string" }
+        }
+      }
+    },
+    "estimatedMinutes": { "type": "integer", "minimum": 1 },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "content"],
+        "properties": {
+          "type": { "enum": ["theory", "example", "note", "media"] },
+          "content": { "type": "string" },
+          "mediaUrl": { "type": "string" }
+        }
+      }
+    },
+    "exercises": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/exercise" } },
+    "homework": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
+  },
+  "$defs": {
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "prompt", "check"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(ex|hw)-[0-9]{2,}$" },
+        "type": { "enum": ["single_choice", "multi_choice", "numeric_input", "fraction", "ordering", "matching", "text_input", "expression", "manual_review"] },
+        "prompt": { "type": "string", "minLength": 1 },
+        "points": { "type": "integer", "minimum": 1, "default": 1 },
+        "difficulty": { "enum": ["easy", "medium", "hard"], "default": "easy" },
+        "hints": { "type": "array", "items": { "type": "string" } },
+        "solutionSteps": { "type": "array", "items": { "type": "string" } },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["left", "right"],
+            "properties": { "left": { "type": "string" }, "right": { "type": "string" } }
+          }
+        },
+        "check": {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "enum": ["choice", "choice_set", "numeric", "fraction", "order", "matching", "text", "expression", "manual"] },
+            "correctIndex": { "type": "integer", "minimum": 0 },
+            "correctIndexes": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "value": { "type": ["number", "string"] },
+            "tolerance": { "type": "number", "minimum": 0 },
+            "numerator": { "type": "integer" },
+            "denominator": { "type": "integer", "minimum": 1 },
+            "requireSimplified": { "type": "boolean" },
+            "correctOrder": { "type": "array", "items": { "type": "string" } },
+            "correctPairs": { "type": "array", "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 } },
+            "accepted": { "type": "array", "items": { "type": "string" } },
+            "normalize": { "type": "string" },
+            "equivalentTo": { "type": "string" },
+            "variables": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+# CONTENT_MODEL — учебник → интерактивный урок
+
+**Обновлено:** 2026-11-30 (S-00)
+**Статус:** источник истины по контент-модели (RULES § 1).
+**Схема:** [`content/schema/lesson.v1.schema.json`](../content/schema/lesson.v1.schema.json)
+**Пример:** [`content/math/grade-01/unit-01/lesson-01.json`](../content/math/grade-01/unit-01/lesson-01.json)
+**Связанные документы:** [development/ARCHITECTURE.md](development/ARCHITECTURE.md) (ADR-002/003) · [development/SPEC.md](development/SPEC.md) § 4
+
+---
+
+## § 1. Конвейер
+
+```text
+1. АНАЛИЗ (Lead/аналитик)
+   Учебник + ФГОС/примерная программа → карта тем класса → юниты → уроки.
+   Учебник — источник ТЕМ и ПОРЯДКА, не текст (KI-002: лицензии).
+
+2. АВТОРСТВО (методист / контент-агент)
+   Урок = theory-блоки + примеры + exercises (классные) + homework (домашние).
+   Формулировки задач — собственные. Библиография — textbookRefs.
+
+3. ВАЛИДАЦИЯ (CI, S-02)
+   JSON Schema lesson.v1 + pydantic + метод-линты:
+   - каждый exercise имеет check-спецификацию и points;
+   - правильный ответ не раскрыт в prompt/options;
+   - hints — лестница (не меньше 1 для medium/hard);
+   - estimatedMinutes реалистичен; id уникальны в уроке.
+
+4. РЕВЬЮ (методист, статус review)
+   Педагогическая корректность, возрастная адекватность, отсутствие ошибок.
+
+5. ПУБЛИКАЦИЯ (статус published)
+   Импорт в БД (CLI/seed) → раздача классам через assignments.
+
+6. ВЕРСИОНИРОВАНИЕ
+   Контент в git; schemaVersion в файле; изменения — через PR + ревью.
+```
+
+## § 2. Структура урока (lesson.v1)
+
+| Поле | Тип | Назначение |
+| :--- | :--- | :--- |
+| `schemaVersion` | const 1 | версия схемы |
+| `id` | string (kebab-case) | стабильный id урока (`math-g1-u1-l01`) |
+| `subject` | enum | math/russian/literature/geography/informatics/physics/english/spanish/chinese/french/german |
+| `grade` | int 1..11 | класс |
+| `unit` | string | slug юнита |
+| `title` | string | тема урока (RU) |
+| `objectives` | string[] | цели («ученик научится…») |
+| `textbookRefs` | object[] | библиография: title, authors?, publisher?, year?, pages? |
+| `estimatedMinutes` | int | ориентировочная длительность |
+| `blocks` | block[] | теория/примеры/заметки/медиа (порядок = порядок показа) |
+| `exercises` | exercise[] | классные задания (в плеере) |
+| `homework` | exercise[] | домашние задания (отдельная выдача) |
+
+**block:** `{ type: theory|example|note|media, content: string (Markdown), mediaUrl? }`.
+
+## § 3. Типы заданий и check-спецификации
+
+| type | Ответ ученика | check | Пример |
+| :--- | :--- | :--- | :--- |
+| `single_choice` | selectedIndex | `{kind:"choice", correctIndex}` | «Сколько будет 3+4?» |
+| `multi_choice` | selectedIndexes[] | `{kind:"choice_set", correctIndexes[]}` | «Выбери все примеры с ответом 6» |
+| `numeric_input` | value (строка/число) | `{kind:"numeric", value, tolerance?}` | «7−2=?» |
+| `fraction` | numerator/denominator | `{kind:"fraction", numerator, denominator, requireSimplified?}` | дроби со 2 класса |
+| `ordering` | order[] | `{kind:"order", correctOrder[]}` | «Расставь числа по порядку» |
+| `matching` | pairs[][] | `{kind:"matching", correctPairs[][]}` | «Соедини пример и ответ» |
+| `text_input` | text | `{kind:"text", accepted[], normalize:"lower_trim"}` | русский язык (S-17) |
+| `expression` | expr | `{kind:"expression", equivalentTo, variables?}` | алгебра 7+ (CAS, S-15, KI-005) |
+| `manual_review` | загрузка файла | `{kind:"manual"}` | рукописная работа → ревью учителя (ADR-006) |
+
+**Общие поля exercise:** `id`, `type`, `prompt`, `points` (default 1),
+`difficulty` (easy/medium/hard), `hints[]` (лестница), `solutionSteps[]`
+(раскрываются после finish), плюс поля типа (`options`, `items`, `pairs`).
+
+**Правила engine (ADR-003):**
+- numeric — `decimal.Decimal`, tolerance по умолчанию 0; запятая/точка нормализуются;
+- fraction — `fractions.Fraction`, эквивалентность 1/2 = 2/4 (если requireSimplified=false);
+- choice_set — порядок не важен, частичный балл пропорционален;
+- matching/ordering — частичный балл за верные позиции;
+- текст — нормализация регистра/пробелов/ё-е по политике предмета;
+- **никакого eval** пользовательского ввода; sympy — с лимитами длины/глубины/таймаута.
+
+## § 4. Баллы, подсказки, вердикты
+
+- `points` — максимум за задание; вердикт `correct|incorrect|partial`.
+- Лестница подсказок: каждая использованная подсказка снижает балл
+  (политика: −25% за подсказку, не ниже 0; фиксируется в `hints_used`).
+- `solutionSteps` — показ только после завершения попытки (политика урока).
+- Домашние задания: те же типы, но выдача через assignment с `due_at`;
+  загрузка рукописного решения — альтернатива автопроверяемым типам.
+
+## § 5. Именование и размещение
+
+```text
+content/
+├── schema/lesson.v1.schema.json
+└── <subject>/grade-<NN>/unit-<NN>/lesson-<NN>.json
+    пример: content/math/grade-01/unit-01/lesson-01.json
+```
+
+- `id` урока: `<subject>-g<grade>-u<unit>-l<NN>` (math-g1-u1-l01).
+- `id` задания: `ex-<NN>` (уникален в уроке); в homework — `hw-<NN>`.
+- Slug юнита — латиница kebab-case; title — русский.
+- Медиафайлы — `content/<subject>/grade-NN/assets/` (или CDN позже); в уроке — относительная ссылка.
+
+## § 6. Расширение на новые предметы
+
+1. Новый тип задания → новый чекер в engine + расширение схемы (новая версия
+   схемы или backward-compatible поля) + golden-тесты.
+2. Предметная специфика — [ROADMAP.md](ROADMAP.md) § 3.
+3. Открытые ответы (сочинения/эссе) — `manual_review`-тип: вердикт выносит
+   учитель (или LLM-ассистент позже), никогда детерминированный автовердикт.

@@ -1,0 +1,44 @@
+# Changelog
+
+Все значимые изменения проекта ai-ruschool документируются в этом файле.
+
+Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
+Проект придерживается [Semantic Versioning](https://semver.org/lang/ru/).
+
+Типы изменений:
+- **Added** — новая функциональность
+- **Changed** — изменения в существующей функциональности
+- **Deprecated** — функции, помеченные как устаревшие
+- **Removed** — удалённая функциональность
+- **Fixed** — исправления
+- **Security** — исправления уязвимостей и утечек
+- **Documented** — задокументированные ограничения и решения
+
+---
+
+## [Unreleased]
+
+### Added
+- **Sprint S-00 (bootstrap):** инициализирован git-репозиторий; создан полный
+  комплект документации по аналогии с IIChatTools с инженерным процессом
+  ai_chessclass:
+  - `README.md`, хаб `docs/README.md`, `docs/ROADMAP.md` (классы × предметы);
+  - `docs/development/ARCHITECTURE.md` (стек, слои, модель данных, потоки,
+    ADR-001…ADR-009), `RULES.md`, `SPEC.md` (контракты API/DTO/DDL-эскиз),
+    `RELEASES.md`, `adr/README.md`, `v0.1/DESIGN.md` (MVP «Математика, 1 класс»);
+  - `docs/KNOWN_ISSUES.md` (KI-001…KI-008), `docs/TODO_KI.md`,
+    `docs/TODO_DESIGN_SPRINTS.md` (S-01…S-26, 6 этапов);
+  - `docs/CONTENT_MODEL.md` + `content/schema/lesson.v1.schema.json` +
+    пример урока `content/math/grade-01/unit-01/lesson-01.json`;
+  - `docs/qa/MANUAL_TESTING_GUIDE.md`, `docs/qa/TESTING_STRATEGY.md`;
+  - `docs/user_guide/USER_GUIDE.md` (черновик);
+  - промпты команды: `docs/agents/` (Lead, Infra/DevOps, UI, BackEnd, TechWriter);
+  - отчёт `docs/sprint-reports/S-00-2026-11-30.md`;
+  - `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`.
+
+### Documented
+- **ADR-001:** стек наследуется от production-проекта `ai_chessclass`
+  (Python 3.12 + FastAPI, React 19 + Vite, PostgreSQL 17, Redis + arq);
+  структура документации — от `IIChatTools`.
+- **KI-001…KI-008:** стартовые риски и ограничения зафиксированы в реестре
+  (кодовый каркас, лицензии учебников, OCR, remote/CI, CAS, приватность детей).
