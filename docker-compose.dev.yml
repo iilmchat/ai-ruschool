@@ -1,0 +1,174 @@
+# ai-ruschool — dev-стек. Порты и изоляция: ADR-008 (pg 5441, redis 6388,
+# api 8040, web 3210, minio 9040/9041). Контейнеры ruschool-*, сеть ruschool-net.
+# Запуск: docker compose -f docker-compose.dev.yml up -d --build
+# RULES § 5: перед любым docker-действием — docker ps; соседние проекты не трогать.
+
+name: ruschool
+
+services:
+  db:
+    image: postgres:17
+    container_name: ruschool-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ruschool}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ruschool}
+      POSTGRES_DB: ${POSTGRES_DB:-ruschool}
+    ports:
+      - "5441:5432"
+    volumes:
+      - ruschool_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ruschool} -d ${POSTGRES_DB:-ruschool}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [ruschool-net]
+
+  redis:
+    image: redis:7-alpine
+    container_name: ruschool-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6388:6379"
+    volumes:
+      - ruschool_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [ruschool-net]
+
+  minio:
+    # MinIO прекратил публикацию официальных контейнерных образов (репозиторий
+    # minio/minio на Docker Hub удалён, quay-тегов нет). Dev — замороженный пакет
+    # Bitnami Legacy (тот же MinIO, KI-009); prod-решение — за Lead (S-06+).
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r5
+    container_name: ruschool-minio
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minioadmin}
+    ports:
+      - "9040:9000"
+      - "9041:9001"
+    volumes:
+      - ruschool_miniodata:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [ruschool-net]
+
+  api:
+    build:
+      context: ./backend
+    image: ruschool/backend:dev
+    container_name: ruschool-api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8040 --reload
+    volumes:
+      - ./backend:/srv/backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ENV: development
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ruschool}:${POSTGRES_PASSWORD:-ruschool}@db:5432/${POSTGRES_DB:-ruschool}
+      REDIS_URL: redis://redis:6379/0
+      S3_ENDPOINT: http://minio:9000
+    ports:
+      - "8040:8040"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [ruschool-net]
+
+  worker:
+    build:
+      context: ./backend
+    image: ruschool/backend:dev
+    container_name: ruschool-worker
+    command: arq app.worker.WorkerSettings
+    volumes:
+      - ./backend:/srv/backend
+    env_file:
+      - path: .env
+        required: false
+    environment: &backend_env
+      ENV: development
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ruschool}:${POSTGRES_PASSWORD:-ruschool}@db:5432/${POSTGRES_DB:-ruschool}
+      REDIS_URL: redis://redis:6379/0
+      S3_ENDPOINT: http://minio:9000
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [ruschool-net]
+
+  migrate:
+    build:
+      context: ./backend
+    image: ruschool/backend:dev
+    container_name: ruschool-migrate
+    profiles: ["tools"]
+    command: alembic upgrade head
+    volumes:
+      - ./backend:/srv/backend
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend_env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [ruschool-net]
+
+  seed:
+    build:
+      context: ./backend
+    image: ruschool/backend:dev
+    container_name: ruschool-seed
+    profiles: ["tools"]
+    command: python -m db.seeds
+    volumes:
+      - ./backend:/srv/backend
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend_env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [ruschool-net]
+
+  web:
+    image: node:22-alpine
+    container_name: ruschool-web
+    working_dir: /srv/frontend
+    # node_modules — анонимный volume: linux-бинарники не затирают host-овые.
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 3210"
+    volumes:
+      - ./frontend:/srv/frontend
+      - /srv/frontend/node_modules
+    environment:
+      API_PROXY: http://api:8040
+    ports:
+      - "3210:3210"
+    depends_on:
+      - api
+    networks: [ruschool-net]
+
+volumes:
+  ruschool_pgdata:
+    name: ruschool_pgdata
+  ruschool_redisdata:
+    name: ruschool_redisdata
+  ruschool_miniodata:
+    name: ruschool_miniodata
+
+networks:
+  ruschool-net:
+    name: ruschool-net

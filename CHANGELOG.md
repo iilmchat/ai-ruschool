@@ -28,7 +28,14 @@
     конверт `{success, data, message}` с `{status, migrationsUpToDate}` (SPEC § 1),
     Swagger `/docs`;
   - hash-lock `backend/requirements.lock` (`pip-compile --generate-hashes --extra dev`
-    в контейнере, RULES § 5.7), `backend/Dockerfile` (python:3.12-slim, non-root).
+    в контейнере, RULES § 5.7), `backend/Dockerfile` (python:3.12-slim, non-root);
+  - `frontend/`: React 19 + TypeScript (strict) + Vite 7, оболочка-заглушка «ai-ruschool»
+    (RU), Vitest (2 теста), `package-lock.json`; dev-порт 3210, прокси `/api` → api;
+  - `docker-compose.dev.yml`: db (postgres:17, 5441), redis (redis:7-alpine, 6388),
+    minio (bitnamilegacy/minio, 9040/9041 — KI-009), api (8040), worker (arq),
+    web (3210), migrate/seed (run-профиль tools); контейнеры `ruschool-*`,
+    сеть `ruschool-net`, volumes `ruschool_pgdata/ruschool_redisdata/ruschool_miniodata`,
+    healthcheck'и; порты строго ADR-008.
 - **Sprint S-00 (bootstrap):** инициализирован git-репозиторий; создан полный
   комплект документации по аналогии с IIChatTools с инженерным процессом
   ai_chessclass:
