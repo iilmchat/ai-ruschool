@@ -1,0 +1,17 @@
+/* Минимальные стили каркаса (S-01); ui-kit появится в S-07. */
+:root {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1a1a2e;
+  background-color: #f7f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
