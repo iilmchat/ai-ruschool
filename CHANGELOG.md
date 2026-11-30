@@ -29,7 +29,12 @@
     и негативные кейсы проверяются JSON Schema + pydantic; контракты схемы и
     моделей сравниваются, искусственное расхождение падает тест (13 passed);
   - `backend/domains/content/schema.py` — загрузчик эталонной схемы и
-    `RUSCHOOL_CONTENT_ROOT` для контейнера, где смонтирован только `backend/`.
+    `RUSCHOOL_CONTENT_ROOT` для контейнера, где смонтирован только `backend/`;
+  - `backend/domains/content/validate.py` — CLI `python -m domains.content.validate
+    content/`: обход уроков, schema+pydantic, метод-линты (уникальность id,
+    hints для medium/hard, points > 0, ответ не раскрыт в prompt/options);
+    `backend/tests/test_content_validation.py` — гейт «весь content/ валиден»
+    и негативные кейсы (14 passed).
 - **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
   статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
 - **Sprint S-01 (каркас монорепо, Infra):**
