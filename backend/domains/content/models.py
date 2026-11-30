@@ -1,0 +1,134 @@
+"""Pydantic-модели контент-схемы lesson.v1 (ADR-002, SPEC § 4).
+
+Источник истины — ``content/schema/lesson.v1.schema.json``. Модели повторяют
+все поля, перечисления и ограничения схемы; лишние поля запрещены.
+Тест-синхронизация (``tests/test_schema_pydantic_sync.py``) сравнивает контракты
+этого модуля с JSON Schema и падает при расхождении (KI-008).
+"""
+
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")]
+ExerciseId = Annotated[str, StringConstraints(pattern=r"^(ex|hw)-[0-9]{2,}$")]
+Subject = Literal[
+    "math",
+    "russian",
+    "literature",
+    "geography",
+    "informatics",
+    "physics",
+    "english",
+    "spanish",
+    "chinese",
+    "french",
+    "german",
+]
+BlockType = Literal["theory", "example", "note", "media"]
+Difficulty = Literal["easy", "medium", "hard"]
+ExerciseType = Literal[
+    "single_choice",
+    "multi_choice",
+    "numeric_input",
+    "fraction",
+    "ordering",
+    "matching",
+    "text_input",
+    "expression",
+    "manual_review",
+]
+CheckKind = Literal[
+    "choice",
+    "choice_set",
+    "numeric",
+    "fraction",
+    "order",
+    "matching",
+    "text",
+    "expression",
+    "manual",
+]
+
+
+class _StrictModel(BaseModel):
+    """Базовая модель: лишние поля запрещены (additionalProperties=false)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class TextbookRef(_StrictModel):
+    """Библиографическая ссылка на учебник (источник тем, не текст — KI-002)."""
+
+    title: str
+    authors: str | None = None
+    publisher: str | None = None
+    year: int | None = None
+    pages: str | None = None
+
+
+class Block(_StrictModel):
+    """Блок теории, примера, заметки или медиа в теле урока."""
+
+    type: BlockType
+    content: str
+    mediaUrl: str | None = None
+
+
+class Pair(_StrictModel):
+    """Пара задания на сопоставление: левая и правая части."""
+
+    left: str
+    right: str
+
+
+class CheckSpec(_StrictModel):
+    """Спецификация проверки задания для детерминированного engine (ADR-003)."""
+
+    kind: CheckKind
+    correctIndex: int | None = Field(default=None, ge=0)
+    correctIndexes: list[Annotated[int, Field(ge=0)]] | None = None
+    value: float | str | None = None
+    tolerance: float | None = Field(default=None, ge=0)
+    numerator: int | None = None
+    denominator: int | None = Field(default=None, ge=1)
+    requireSimplified: bool | None = None
+    correctOrder: list[str] | None = None
+    correctPairs: list[Annotated[list[str], Field(min_length=2, max_length=2)]] | None = None
+    accepted: list[str] | None = None
+    normalize: str | None = None
+    equivalentTo: str | None = None
+    variables: list[str] | None = None
+
+
+class Exercise(_StrictModel):
+    """Задание урока или домашней работы с чек-спецификацией."""
+
+    id: ExerciseId
+    type: ExerciseType
+    prompt: Annotated[str, StringConstraints(min_length=1)]
+    check: CheckSpec
+    points: int = Field(default=1, ge=1)
+    difficulty: Difficulty = "easy"
+    hints: list[str] = Field(default_factory=list)
+    solutionSteps: list[str] = Field(default_factory=list)
+    options: list[str] | None = None
+    items: list[str] | None = None
+    pairs: list[Pair] | None = None
+
+
+class Lesson(_StrictModel):
+    """Урок lesson.v1: метаданные, блоки, классные и домашние задания."""
+
+    schemaVersion: Literal[1]
+    id: Slug
+    subject: Subject
+    grade: Annotated[int, Field(ge=1, le=11)]
+    unit: Slug
+    title: Annotated[str, StringConstraints(min_length=1)]
+    blocks: list[Block]
+    exercises: list[Exercise] = Field(min_length=1)
+    objectives: list[str] = Field(default_factory=list)
+    textbookRefs: list[TextbookRef] = Field(default_factory=list)
+    estimatedMinutes: int | None = Field(default=None, ge=1)
+    homework: list[Exercise] = Field(default_factory=list)

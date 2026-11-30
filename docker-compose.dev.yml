@@ -69,6 +69,7 @@ services:
     command: uvicorn app.main:app --host 0.0.0.0 --port 8040 --reload
     volumes:
       - ./backend:/srv/backend
+      - ./content:/srv/content:ro
     env_file:
       - path: .env
         required: false
@@ -77,6 +78,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ruschool}:${POSTGRES_PASSWORD:-ruschool}@db:5432/${POSTGRES_DB:-ruschool}
       REDIS_URL: redis://redis:6379/0
       S3_ENDPOINT: http://minio:9000
+      RUSCHOOL_CONTENT_ROOT: /srv/content
     ports:
       - "8040:8040"
     depends_on:
@@ -94,6 +96,7 @@ services:
     command: arq app.worker.WorkerSettings
     volumes:
       - ./backend:/srv/backend
+      - ./content:/srv/content:ro
     env_file:
       - path: .env
         required: false
@@ -102,6 +105,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ruschool}:${POSTGRES_PASSWORD:-ruschool}@db:5432/${POSTGRES_DB:-ruschool}
       REDIS_URL: redis://redis:6379/0
       S3_ENDPOINT: http://minio:9000
+      RUSCHOOL_CONTENT_ROOT: /srv/content
     depends_on:
       db:
         condition: service_healthy
@@ -118,6 +122,7 @@ services:
     command: alembic upgrade head
     volumes:
       - ./backend:/srv/backend
+      - ./content:/srv/content:ro
     env_file:
       - path: .env
         required: false
@@ -136,6 +141,7 @@ services:
     command: python -m db.seeds
     volumes:
       - ./backend:/srv/backend
+      - ./content:/srv/content:ro
     env_file:
       - path: .env
         required: false

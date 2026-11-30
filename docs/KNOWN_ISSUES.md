@@ -90,13 +90,18 @@
 - **План:** S-04 (техника), юр-ревью — до v0.1.0 release.
 
 ### KI-008 — Рассинхрон schema ↔ pydantic возможен
-- **Приоритет:** 🟢 Low | **Статус:** Open
+- **Приоритет:** 🟢 Low | **Статус:** Fixed
 - **Обнаружено:** 2026-11-30 (S-00)
+- **Исправлено:** 2026-11-30 (S-02)
 - **Описание:** контент-схема JSON и pydantic-модели backend могут разойтись
   при эволюции lesson.v1.
-- **Решение:** тест-синхронизация schema ↔ pydantic в CI (S-02); версионирование
-  schemaVersion; миграции контента.
-- **План:** S-02.
+- **Решение:** тест-синхронизация `backend/tests/test_schema_pydantic_sync.py`
+  сравнивает контракты JSON Schema и `Lesson.model_json_schema()`, прогоняет
+  пример и негативные кейсы через оба валидатора; искусственное расхождение
+  вызывает падение теста. Известный пробел эталонной схемы (отсутствие
+  `additionalProperties: false` у объекта `check`) задокументирован в тесте
+  и предложен Lead на правку.
+- **План:** S-02 ✅.
 
 ### KI-009 — MinIO прекратил публикацию официальных контейнерных образов
 - **Приоритет:** 🟡 Medium | **Статус:** Documented
@@ -139,6 +144,20 @@
   аудит LLM-вызовов (ADR-010); юр-ревью до включения ИИ-функций в prod.
 - **План:** S-27 (техника) + юр-ревью до v1.0.0.
 
+### KI-012 — Локальный CI-контур не видит `content/`
+- **Приоритет:** 🟡 Medium | **Статус:** Fixed | **Исправлено в:** S-02 (интеграция Lead)
+- **Обнаружено:** 2026-11-30 (S-02)
+- **Описание:** `docker-compose.dev.yml` монтирует в `api` только `./backend`;
+  `scripts/ci.ps1` запускает pytest внутри контейнера, где нет `/srv/content`.
+  Тесты контент-валидатора и синхронизации падают с `FileNotFoundError` —
+  `pwsh scripts/ci.ps1` локально красный, хотя тот же прогон с `-v
+  <repo>/content:/srv/content:ro -e RUSCHOOL_CONTENT_ROOT=/srv/content`
+  зелёный (32 passed). В GitHub CI проверка проходит: там доступен весь checkout.
+- **Решение (предложение Infra):** добавить в `api`/`migrate`/`seed` services
+  volume `./content:/srv/content:ro` и `RUSCHOOL_CONTENT_ROOT: /srv/content`
+  в `environment`; либо передать `-v` в `scripts/ci.ps1`.
+- **План:** выполнено — `./content:/srv/content:ro` + `RUSCHOOL_CONTENT_ROOT` добавлены в api/worker/migrate/seed; `scripts/ci.ps1` зелёный (32 passed).
+
 ---
 
 ## Реестр (сводка)
@@ -152,7 +171,8 @@
 | KI-005 | 🟡 Medium | Deferred | S-15 |
 | KI-006 | 🟢 Low | Documented | S-12 |
 | KI-007 | 🟠 High | Open | S-04 + юр |
-| KI-008 | 🟢 Low | Open | S-02 |
+| KI-008 | 🟢 Low | Fixed | S-02 |
 | KI-009 | 🟡 Medium | Documented | S-06 (решение Lead) |
 | KI-010 | 🟠 High | Fixed | S-01 (интеграция) |
 | KI-011 | 🟠 High | Open | S-27 + юр |
+| KI-012 | 🟡 Medium | Fixed | S-02 (интеграция Lead) |

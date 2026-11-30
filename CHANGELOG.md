@@ -19,6 +19,29 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-02 (контент-схема lesson.v1, BackEnd):**
+  - `backend/domains/content/models.py` — pydantic-модели `Lesson`, `Block`,
+    `Exercise`, `CheckSpec`, `TextbookRef`, `Pair`: все поля, enum'ы и
+    ограничения `lesson.v1.schema.json`; лишние поля запрещены;
+  - `jsonschema` добавлен в dev-зависимости, hash-lock пересобран
+    (`pip-compile --generate-hashes --extra dev`, RULES § 5.7);
+  - `backend/tests/test_schema_pydantic_sync.py` (KI-008 Fixed) — пример урока
+    и негативные кейсы проверяются JSON Schema + pydantic; контракты схемы и
+    моделей сравниваются, искусственное расхождение падает тест (13 passed);
+  - `backend/domains/content/schema.py` — загрузчик эталонной схемы и
+    `RUSCHOOL_CONTENT_ROOT` для контейнера, где смонтирован только `backend/`;
+  - `backend/domains/content/validate.py` — CLI `python -m domains.content.validate
+    content/`: обход уроков, schema+pydantic, метод-линты (уникальность id,
+    hints для medium/hard, points > 0, ответ не раскрыт в prompt/options);
+    `backend/tests/test_content_validation.py` — гейт «весь content/ валиден»
+    и негативные кейсы (14 passed);
+  - миграция `s02_lesson_content` (таблица `lessons`: id UUID, unit_id/slug,
+    title, content_json JSONB, schema_version INT, status с CHECK
+    draft/review/published) и CLI `python -m domains.content.import_lessons
+    content/ --status published` — upsert по id урока; интеграционный тест
+    импорта (всего 32 backend-теста зелёные);
+  - отчёт `docs/sprint-reports/S-02-2026-11-30.md`, TASK-S-02 закрыта (✅);
+    заведён **KI-012** (локальный CI не видит `content/` — предложение Infra).
 - **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
   статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
 - **Sprint S-01 (каркас монорепо, Infra):**
@@ -69,6 +92,14 @@
   - промпты команды: `docs/agents/` (Lead, Infra/DevOps, UI, BackEnd, TechWriter);
   - отчёт `docs/sprint-reports/S-00-2026-11-30.md`;
   - `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`.
+
+### Fixed
+- **KI-012 (S-02, интеграция Lead):** `docker-compose.dev.yml` — `./content:/srv/content:ro`
+  и `RUSCHOOL_CONTENT_ROOT=/srv/content` добавлены в api/worker/migrate/seed;
+  локальный `scripts/ci.ps1` зелёный (ruff/mypy 0, pytest 32 passed).
+- **Схема lesson.v1 (S-02, Lead по предложению BackEnd):** объект `check` получил
+  `additionalProperties: false`; пробелы контрактов schema↔pydantic закрыты
+  (KNOWN_CONTRACT_GAPS пуст), тест-синхронизация зелёный.
 
 ### Documented
 - **ADR-001:** стек наследуется от production-проекта `ai_chessclass`

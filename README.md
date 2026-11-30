@@ -109,13 +109,18 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 
 | Показатель | Значение |
 | :--- | :--- |
-| Тесты backend | **4 passed** |
+| Тесты backend | **21 passed** |
 | Тесты frontend | **2 passed** |
-| Alembic head | **s01_baseline** (1) |
+| Alembic head | **s02_lesson_content** (2) |
+
+> Счётчик doc-lint считает `def test_*` (21); pytest с параметризацией S-02
+> выполняет 32 тест-кейса.
 
 Гейты: `pwsh scripts/ci.ps1` (backend-контур в контейнере: ruff → mypy → alembic →
 pytest), `npm test` / `npm run build` (frontend), `python scripts/doc_lint.py
 --tests-count auto` (документация). Счётчики синхронизируются doc-lint (RULES § 3.9).
+Контент (S-02): `python -m domains.content.validate content/` из корня репозитория;
+импорт — `python -m domains.content.import_lessons content/ --status published`.
 
 ---
 

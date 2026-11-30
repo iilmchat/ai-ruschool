@@ -74,6 +74,7 @@
         },
         "check": {
           "type": "object",
+          "additionalProperties": false,
           "required": ["kind"],
           "properties": {
             "kind": { "enum": ["choice", "choice_set", "numeric", "fraction", "order", "matching", "text", "expression", "manual"] },

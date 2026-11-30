@@ -23,6 +23,7 @@ dev = [
     "asgi-lifespan>=0.1",
     "ruff>=0.8",
     "mypy>=1.13",
+    "jsonschema>=4.23",
 ]
 
 [build-system]
