@@ -4,12 +4,15 @@
 автоматическая проверка тестами и загрузка решений школьников.**
 Классы 1–11. Старт — с математики.
 
-**Версия:** v0.0.0 — Sprint S-00 (bootstrap: документация, архитектура, промпты команды)
+**Версия:** v0.0.0 — Sprint S-01 (каркас монорепо, dev-стек, CI-гейты)
 · **© 2026 RuChating (iilmchat) · ai-ruschool**
 
-> **Статус:** кодовый каркас ещё не создан (спринт S-01). Репозиторий содержит
-> полный комплект проектной документации, архитектурные решения, контент-модель
-> и рабочие промпты команды из 4 агентов. План — [docs/TODO_DESIGN_SPRINTS.md](docs/TODO_DESIGN_SPRINTS.md).
+[![ci](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml)
+[![e2e](https://github.com/iilmchat/ai-ruschool/actions/workflows/e2e.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/e2e.yml)
+
+> **Статус:** кодовый каркас создан (S-01): backend (FastAPI), frontend (React 19),
+> docker-compose dev-стек, CI-гейты. Домены, engine и UI наполняются по спринтам
+> S-02…S-12. План — [docs/TODO_DESIGN_SPRINTS.md](docs/TODO_DESIGN_SPRINTS.md).
 
 ---
 
@@ -82,18 +85,18 @@ ai-ruschool — платформа, которая превращает школ
 | Компонент | Версия |
 | :--- | :--- |
 | Docker + Docker Compose | актуальные (весь контур — в контейнерах) |
-| Python | 3.12 (только для скриптов; сборка/тесты — в контейнере) |
-| Node.js | 22 LTS (frontend) |
+| Python | 3.11+ для скриптов (`doc_lint.py`); backend — 3.12 в контейнере |
+| Node.js | 22+ (frontend; проверено на 22 и 24) |
 | Git | любая актуальная |
 
-## Быстрый старт (план, появится после S-01)
+## Быстрый старт (dev)
 
 ```bash
 git clone <repo-url> ai-ruschool && cd ai-ruschool
 cp .env.example .env
 docker compose -f docker-compose.dev.yml up -d --build   # db + redis + minio + api + worker + web
-docker compose -f docker-compose.dev.yml run --rm migrate # alembic
-docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккаунты
+docker compose -f docker-compose.dev.yml run --rm migrate # alembic upgrade head
+docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккаунты (заглушка до S-04)
 ```
 
 - Frontend: <http://localhost:3210> · API: <http://localhost:8040/healthz> · Swagger: <http://localhost:8040/docs>
@@ -101,6 +104,18 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 > **Docker-безопасность:** на машине живут соседние проекты (`ai_chessclass` и др.).
 > Порты ai-ruschool выделены отдельным ADR: pg **5441**, redis **6388**, api **8040**,
 > web **3210**, minio **9040/9041**. Чужие контейнеры не трогать (RULES § 5).
+
+## Состояние каркаса (S-01)
+
+| Показатель | Значение |
+| :--- | :--- |
+| Тесты backend | **4 passed** |
+| Тесты frontend | **2 passed** |
+| Alembic head | **s01_baseline** (1) |
+
+Гейты: `pwsh scripts/ci.ps1` (backend-контур в контейнере: ruff → mypy → alembic →
+pytest), `npm test` / `npm run build` (frontend), `python scripts/doc_lint.py
+--tests-count auto` (документация). Счётчики синхронизируются doc-lint (RULES § 3.9).
 
 ---
 

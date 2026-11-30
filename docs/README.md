@@ -14,7 +14,7 @@
 | **Пользователь** (ученик/учитель/родитель) | [user_guide/USER_GUIDE.md](user_guide/USER_GUIDE.md) |
 | **Тестировщик** | [qa/MANUAL_TESTING_GUIDE.md](qa/MANUAL_TESTING_GUIDE.md) · [qa/TESTING_STRATEGY.md](qa/TESTING_STRATEGY.md) |
 | **Разработчик** | [development/RULES.md](development/RULES.md) → [development/ARCHITECTURE.md](development/ARCHITECTURE.md) → [development/SPEC.md](development/SPEC.md) → [development/RELEASES.md](development/RELEASES.md) |
-| **Агент команды** | [agents/README.md](agents/README.md) — промпты и границы владения |
+| **Агент команды** | [agents/README.md](agents/README.md) — промпты и границы владения · [tasks/README.md](tasks/README.md) — текущие задачи (копируемые промпты) |
 | **Контент-методист** | [CONTENT_MODEL.md](CONTENT_MODEL.md) · [../content/schema/lesson.v1.schema.json](../content/schema/lesson.v1.schema.json) |
 | **Впервые в проекте** | [../README.md](../README.md) — обзор, стек, наследие |
 
@@ -31,6 +31,7 @@ docs/
 ├── TODO_KI.md                 ← план устранения KI
 ├── TODO_DESIGN_SPRINTS.md     ← активный план спринтов (S-01…S-26)
 ├── agents/                    ← промпты команды (Lead/Infra/UI/BackEnd/TechWriter)
+├── tasks/                     ← задачи агентам (TASK-S-XX: промпт + статус + отчёт)
 ├── user_guide/
 │   └── USER_GUIDE.md          ← ученик, учитель, родитель (черновик)
 ├── qa/

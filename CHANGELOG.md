@@ -19,6 +19,40 @@
 ## [Unreleased]
 
 ### Added
+- **Конвенция `docs/tasks/`:** копируемые промпты задач (TASK-S-01…S-03) со
+  статусами и ссылками на отчёты; правило RULES § 7.4, протокол команды обновлён.
+- **Sprint S-01 (каркас монорепо, Infra):**
+  - `backend/`: FastAPI-приложение (Python 3.12) — `app/` (main, config, schemas,
+    routers/health, worker-заглушка arq), `domains/` и `engine/` (заглушки),
+    `db/` (SQLAlchemy async, seeds-заглушка), `migrations/` (Alembic, baseline
+    `s01_baseline`), `tests/` (healthz/readyz + smoke, 4 теста);
+  - эндпоинты `GET /healthz` → `{status, db, redis}`, `GET /api/v1/readyz` →
+    конверт `{success, data, message}` с `{status, migrationsUpToDate}` (SPEC § 1),
+    Swagger `/docs`;
+  - hash-lock `backend/requirements.lock` (`pip-compile --generate-hashes --extra dev`
+    в контейнере, RULES § 5.7), `backend/Dockerfile` (python:3.12-slim, non-root);
+  - backend-гейты в контейнере: ruff + mypy strict (0 замечаний) + pytest (4 passed);
+    конверт `Envelope` на PEP 695, `path_separator=os` в Alembic;
+  - `frontend/`: React 19 + TypeScript (strict) + Vite 7, оболочка-заглушка «ai-ruschool»
+    (RU), Vitest (2 теста), `package-lock.json`; dev-порт 3210, прокси `/api` → api;
+  - `docker-compose.dev.yml`: db (postgres:17, 5441), redis (redis:7-alpine, 6388),
+    minio (bitnamilegacy/minio, 9040/9041 — KI-009), api (8040), worker (arq),
+    web (3210), migrate/seed (run-профиль tools); контейнеры `ruschool-*`,
+    сеть `ruschool-net`, volumes `ruschool_pgdata/ruschool_redisdata/ruschool_miniodata`,
+    healthcheck'и; порты строго ADR-008; MinIO dev-образ запиннен по digest,
+    web-контейнер использует `npm ci` (package-lock неизменен);
+  - `scripts/ci.ps1` (backend-контур в контейнере: compose config → alembic → seeds →
+    ruff → mypy → pytest), `scripts/doc_lint.py` (Python 3.11+: относительные ссылки,
+    единая версия, счётчики тестов/миграций, CHANGELOG [Unreleased]);
+  - `.github/workflows/ci.yml` (backend c pg+redis-сервисами, frontend Vitest/tsc/build,
+    gitleaks, docker build) и `e2e.yml` (каркас-заглушка до S-07);
+  - README: быстрый старт (dev), счётчики гейтов для doc-lint (RULES § 3.9),
+    активные CI-бейджи (ci/e2e);
+  - remote `iilmchat/ai-ruschool` (public — решение пользователя через Lead),
+    push ветки feat/s-01, PR #1; secret scanning + push protection + dependabot
+    security updates включены; gitleaks-скан истории чистый (11 commits);
+  - отчёт `docs/sprint-reports/S-01-2026-11-30.md`; TASK-S-01 закрыт (✅);
+    CI на PR #1 зелёный (backend/frontend/secrets/images, e2e-каркас).
 - **Sprint S-00 (bootstrap):** инициализирован git-репозиторий; создан полный
   комплект документации по аналогии с IIChatTools с инженерным процессом
   ai_chessclass:
@@ -42,3 +76,11 @@
   структура документации — от `IIChatTools`.
 - **KI-001…KI-008:** стартовые риски и ограничения зафиксированы в реестре
   (кодовый каркас, лицензии учебников, OCR, remote/CI, CAS, приватность детей).
+- **KI-009:** официальные образы MinIO удалены с Docker Hub; dev — frozen
+  bitnamilegacy (pinned digest); prod-решение Lead до S-06 (ADR-006 обновлён).
+- **KI-010:** инцидент параллельной работы двух агентов в одном worktree
+  (S-01/S-02); refs восстановлены, работа S-02 сохранена, утечек нет;
+  профилактика — RULES § 5.9 (один worktree = один активный агент).
+- **Видимость репо:** `iilmchat/ai-ruschool` — public (решение пользователя);
+  secret scanning + push protection + dependabot включены; биллинг-блокер
+  Actions на private снят.
