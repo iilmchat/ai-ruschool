@@ -12,10 +12,14 @@ from app.config import settings
 from db.base import Base
 
 # Импорт моделей наполняет Base.metadata для autogenerate (S-04+).
+from domains.assignments import models as assignments_models  # noqa: F401
+from domains.attempts import models as attempts_models  # noqa: F401
 from domains.audit import models as audit_models  # noqa: F401
 from domains.auth import models as auth_models  # noqa: F401
 from domains.classes import models as classes_models  # noqa: F401
 from domains.consent import models as consent_models  # noqa: F401
+from domains.content import orm as content_orm  # noqa: F401
+from domains.progress import models as progress_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

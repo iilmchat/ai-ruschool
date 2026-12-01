@@ -1,9 +1,17 @@
-"""HTTP-хелперы тестов S-04: регистрация, классы, авторизация."""
+"""HTTP-хелперы тестов: регистрация, классы, авторизация, контент (S-04/S-05)."""
 
+import json
 import secrets
 from typing import Any
 
 from httpx import AsyncClient
+from sqlalchemy import delete
+
+from db.session import engine
+from domains.content.import_lessons import import_lessons, lesson_row_id
+from domains.content.orm import lessons
+from domains.content.schema import CONTENT_ROOT
+from domains.content.validate import iter_lesson_files
 
 PASSWORD = "test-pass-12345"
 
@@ -101,3 +109,68 @@ async def login_student(
             "password": PASSWORD,
         },
     )
+
+
+def load_lesson(lesson_id: str) -> dict[str, Any]:
+    """Прочитать JSON урока из content/ по стабильному id."""
+    for path in iter_lesson_files(CONTENT_ROOT):
+        data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("id") == lesson_id:
+            return data
+    raise KeyError(lesson_id)
+
+
+def _all_lesson_ids() -> list[object]:
+    return [
+        lesson_row_id(str(json.loads(path.read_text(encoding="utf-8"))["id"]))
+        for path in iter_lesson_files(CONTENT_ROOT)
+    ]
+
+
+async def import_catalog(status: str = "published") -> None:
+    """Импортировать весь контент (30 уроков) для теста."""
+    await engine.dispose()
+    await import_lessons(CONTENT_ROOT, status, engine)
+
+
+async def cleanup_catalog() -> None:
+    """Удалить импортированные уроки и закрыть пул event loop теста."""
+    ids = _all_lesson_ids()
+    async with engine.begin() as connection:
+        await connection.execute(delete(lessons).where(lessons.c.id.in_(ids)))
+    await engine.dispose()
+
+
+async def classroom_with_student(client: AsyncClient) -> dict[str, Any]:
+    """Учитель с классом и взрослый ученик (consent не требуется)."""
+    teacher = await register_teacher(client)
+    classroom = await create_class(client, teacher["accessToken"])
+    student = await register_student(client, classroom["inviteCode"])
+    return {"teacher": teacher, "classroom": classroom, "student": student}
+
+
+def correct_answer(exercise: dict[str, Any]) -> dict[str, Any]:
+    """Собрать корректный ответ по check-спецификации задания."""
+    check = exercise["check"]
+    kind = check["kind"]
+    payload: dict[str, Any] = {
+        "exerciseId": exercise["id"],
+        "type": exercise["type"],
+    }
+    if kind == "choice":
+        payload["selectedIndex"] = check["correctIndex"]
+    elif kind == "choice_set":
+        payload["selectedIndexes"] = list(check["correctIndexes"])
+    elif kind == "numeric":
+        payload["value"] = str(check["value"])
+    elif kind == "fraction":
+        payload["numerator"] = check["numerator"]
+        payload["denominator"] = check["denominator"]
+    elif kind == "order":
+        payload["order"] = list(check["correctOrder"])
+    elif kind == "matching":
+        payload["pairs"] = [list(pair) for pair in check["correctPairs"]]
+    elif kind == "text":
+        payload["value"] = check["accepted"][0]
+    return payload
+

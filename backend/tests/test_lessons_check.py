@@ -104,7 +104,7 @@ async def test_check_choice_and_partial_ordering(
     assert choice.json()["data"]["verdict"] == "correct"
 
     ordering = await client.post(
-        _url("lesson-01"),
+        _url(published_lesson),
         json={"exerciseId": "ex-03", "type": "ordering", "order": ["1", "3", "8", "5"]},
         headers=auths["student"],
     )
@@ -156,7 +156,7 @@ async def test_check_unknown_lesson_and_exercise_404(
     assert missing_lesson.status_code == 404
     body = missing_lesson.json()
     assert body["success"] is False
-    assert body["data"] is None
+    assert body["data"] == {"code": "not_found"}
     assert body["message"]
 
     missing_exercise = await client.post(
@@ -188,7 +188,7 @@ async def test_invalid_request_is_enveloped(
     assert response.status_code == 422
     body = response.json()
     assert body["success"] is False
-    assert body["data"] is None
+    assert body["data"] == {"code": "validation_error"}
     assert body["message"]
 
 

@@ -18,11 +18,13 @@ from db.session import SessionLocal, db_context
 from domains.auth.models import User
 from domains.classes.models import ClassMember, Classroom
 from domains.consent.models import Consent, ParentLink
+from domains.content.import_lessons import import_lessons
+from domains.content.schema import CONTENT_ROOT
 
 DEMO = {
-    "admin_email": "admin@ruschool.local",
-    "teacher_email": "teacher@ruschool.local",
-    "parent_email": "parent@ruschool.local",
+    "admin_email": "admin@ruschool.dev",
+    "teacher_email": "teacher@ruschool.dev",
+    "parent_email": "parent@ruschool.dev",
     "student1_login": "student1",
     "student2_login": "student2",
     "class_name": "6А — демо",
@@ -208,6 +210,12 @@ async def _main() -> None:
         async with SessionLocal() as session:
             await seed(session)
             await session.commit()
+        try:
+            imported = await import_lessons(CONTENT_ROOT, "published")
+        except FileNotFoundError:
+            print("seeds: content/ не найден — уроки не импортированы")
+        else:
+            print(f"seeds: импортировано уроков: {imported}")
 
 
 def main() -> None:

@@ -39,7 +39,7 @@ async def test_me_requires_access_token(client: AsyncClient) -> None:
     assert response.status_code == 401
     body = response.json()
     assert body["success"] is False
-    assert body["data"] is None
+    assert body["data"] == {"code": "unauthorized"}
 
 
 async def test_student_register_and_login_by_invite(client: AsyncClient) -> None:

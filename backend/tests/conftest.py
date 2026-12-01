@@ -21,6 +21,7 @@ from app.main import app
 from db.session import SessionLocal, db_context, engine
 from domains.audit.models import AuditLog
 from domains.auth.models import User
+from tests.helpers import cleanup_catalog, import_catalog
 
 _RL_PATTERN = "ruschool:*"
 
@@ -42,6 +43,16 @@ async def client() -> AsyncIterator[AsyncClient]:
         transport = ASGITransport(app=manager.app)
         async with AsyncClient(transport=transport, base_url="http://test") as ac:
             yield ac
+
+
+@pytest.fixture
+async def catalog() -> AsyncIterator[None]:
+    """Импортировать все 30 уроков (published) и убрать их после теста."""
+    await import_catalog()
+    try:
+        yield
+    finally:
+        await cleanup_catalog()
 
 
 @pytest.fixture(autouse=True)

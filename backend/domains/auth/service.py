@@ -15,7 +15,15 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
-from app.errors import conflict, not_found, unauthorized, unprocessable
+from app.errors import (
+    class_not_found,
+    conflict,
+    email_taken,
+    invalid_credentials,
+    not_found,
+    refresh_invalid,
+    unprocessable,
+)
 from app.security import hash_password, verify_password
 from domains.auth.models import RefreshSession, User
 from domains.classes.models import ClassMember, Classroom
@@ -82,7 +90,7 @@ async def register_user(
             raise conflict("Логин уже занят")
         classroom = await find_class_by_invite(session, invite_code)
         if classroom is None:
-            raise not_found("Код класса не найден")
+            raise class_not_found("Код класса не найден")
         user = User(
             role="student",
             display_name=clean_name,
@@ -97,7 +105,7 @@ async def register_user(
         if login or invite_code:
             raise unprocessable("Логин и инвайт-код предназначены только ученику")
         if await get_user_by_email(session, email) is not None:
-            raise conflict("Email уже зарегистрирован")
+            raise email_taken("Email уже зарегистрирован")
         user = User(
             role=role,
             display_name=clean_name,
@@ -125,9 +133,9 @@ async def authenticate_email(
     """Проверить email+пароль staff/parent; ошибки не раскрывают причину."""
     user = await get_user_by_email(session, email)
     if user is None or not verify_password(password, user.password_hash):
-        raise unauthorized("Неверный email или пароль")
+        raise invalid_credentials("Неверный email или пароль")
     if not user.is_active:
-        raise unauthorized("Аккаунт деактивирован")
+        raise invalid_credentials("Неверный email или пароль")
     return user
 
 
@@ -138,12 +146,12 @@ async def authenticate_student(
     classroom = await find_class_by_invite(session, invite_code)
     user = await get_user_by_login(session, login)
     if classroom is None or user is None or user.role != "student":
-        raise unauthorized("Неверный код класса или логин")
+        raise invalid_credentials("Неверный код класса или логин")
     if not verify_password(password, user.password_hash) or not user.is_active:
-        raise unauthorized("Неверный код класса или логин")
+        raise invalid_credentials("Неверный код класса или логин")
     member = await session.get(ClassMember, (classroom.id, user.id))
     if member is None:
-        raise unauthorized("Неверный код класса или логин")
+        raise invalid_credentials("Неверный код класса или логин")
     return user
 
 
@@ -174,7 +182,7 @@ async def rotate_refresh_session(
     row = (await session.execute(stmt)).scalar_one_or_none()
     now = _now()
     if row is None or row.expires_at < now:
-        raise unauthorized("Refresh-токен недействителен")
+        raise refresh_invalid("Refresh-токен недействителен")
     if row.revoked_at is not None:
         await session.execute(
             update(RefreshSession)
@@ -186,10 +194,10 @@ async def rotate_refresh_session(
         )
         # Commit до raise: get_session иначе откатит отзыв вместе с 401.
         await session.commit()
-        raise unauthorized("Refresh-токен отозван")
+        raise refresh_invalid("Refresh-токен отозван")
     user = await session.get(User, row.user_id)
     if user is None or not user.is_active:
-        raise unauthorized("Пользователь недоступен")
+        raise refresh_invalid("Пользователь недоступен")
     row.revoked_at = now
     new_raw = await create_refresh_session(session, user, user_agent)
     return user, new_raw

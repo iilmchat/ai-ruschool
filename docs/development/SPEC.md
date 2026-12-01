@@ -221,6 +221,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-12-01 | S-08 | контракты плеера: `attemptId` в `/check`, `hintsUsed`, форма `AttemptResult`, публичный DTO урока без `check`/`solutionSteps` (Lead) |
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
 | 2026-12-01 | S-04 | контракт auth/классов/согласий: ученик регистрируется/входит по `login` + `inviteCode` (без email), staff/parent — по email; `users.login` — nullable UNIQUE; `GET /auth/me` (в § 2 — `/me`); `POST /classes/{id}/invite` — перевыпуск кода; `GET /classes/{id}/dashboard`, `POST /consents/revoke`; `GET /lessons/{id}` отдаёт урок без `check`/`solutionSteps`; ошибки BOLA — 403, чужой/неопубликованный урок — 404 |
+| 2026-12-01 | S-05 | API курсов/назначений/попыток/прогресса: `GET /courses`, `GET /courses/{id}`, `POST /assignments`, `GET /assignments/my`, `GET /classes/{id}/assignments`, `POST /attempts`, `POST /attempts/{id}/answers` (батч), `POST /attempts/{id}/finish`, `GET /attempts/{id}`, `GET /progress/my`, `GET /progress/student/{id}`, `GET /classes`; `lessons.slug` = стабильный id урока (KI-013 Fixed); ошибки несут `data.code` (KI-016 Fixed) с новыми кодами `assignment_not_found`, `attempt_not_found`, `lesson_not_published`, `consent_required`; `correctAnswer`/`solutionSteps` раскрываются только в `finish`/`GET /attempts/{id}` после завершения |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
 

@@ -38,6 +38,10 @@ jobs:
     env:
       DATABASE_URL: postgresql+asyncpg://ruschool:ruschool_ci@localhost:5432/ruschool
       REDIS_URL: redis://localhost:6379/0
+      # Демо-пароли seeds (dev/CI-плейсхолдеры, секретов не содержат).
+      SEED_ADMIN_PASSWORD: dev-admin-2026
+      SEED_TEACHER_PASSWORD: dev-teacher-2026
+      SEED_STUDENT_PASSWORD: dev-student-2026
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,7 +55,7 @@ jobs:
         run: mypy .
       - name: Migrations
         run: alembic upgrade head
-      - name: Seeds (smoke, заглушка S-01)
+      - name: Seeds (demo accounts, S-05)
         run: python -m db.seeds
       - name: Tests
         run: python -m pytest -q

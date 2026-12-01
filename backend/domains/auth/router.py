@@ -17,8 +17,8 @@ from app.deps import CurrentUser, DbSession, require_role
 from app.errors import (
     forbidden,
     internal_error,
+    refresh_invalid,
     too_many_requests,
-    unauthorized,
     unprocessable,
 )
 from app.ratelimit import (
@@ -209,7 +209,7 @@ async def refresh(
     """Ротировать refresh-cookie и выдать новый access-токен."""
     raw = request.cookies.get(settings.refresh_cookie_name)
     if not raw:
-        raise unauthorized("Refresh-cookie отсутствует")
+        raise refresh_invalid("Refresh-cookie отсутствует")
     user, new_raw = await auth_svc.rotate_refresh_session(
         session, raw, request.headers.get("user-agent")
     )

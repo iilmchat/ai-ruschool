@@ -19,6 +19,35 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-05 (API курсов, назначений, попыток и прогресса; BackEnd):**
+  - миграции `s05_catalog_attempts` (courses/units/assignments/attempts/answers/
+    progress, связи `lessons.course_id`/`unit_id`, нормализация `slug`) и
+    `s05_rls_attempts` (RLS на attempts/answers/progress);
+  - `backend/domains/content/` — каталог курсов/юнитов (`catalog.py`),
+    расширенный CLI импорта: детерминированные UUID, канонические slug'и
+    (`numbers-1-10`, `numbers-11-20`, `addition-subtraction-20`, `measurements`),
+    30 уроков в 1 курсе и 4 юнитах; `lessons.slug` = стабильный id урока (KI-013);
+  - `GET /api/v1/courses`, `GET /api/v1/courses/{id}` — каталог с units/lessons
+    count и опубликованными уроками; `GET /api/v1/classes` — свои классы;
+  - `backend/domains/assignments/` — `POST /assignments`, `GET /assignments/my`,
+    `GET /classes/{id}/assignments`; BOLA владельца класса, `due_at`/статусы;
+  - `backend/domains/attempts/` — `POST /attempts`, батч
+    `POST /attempts/{id}/answers` (engine → вердикты, upsert по заданию),
+    `POST /attempts/{id}/finish` (Σ баллов, раскрытие `correctAnswer`/
+    `solutionSteps`), `GET /attempts/{id}` (owner/teacher/admin);
+  - `backend/domains/progress/` — `GET /progress/my`, `GET /progress/student/{id}`,
+    EMA-мастерство α=0.3, `attempts_count`, `last_activity_at`;
+  - дашборд класса S-04 расширен реальными данными: `assignmentsCount`,
+    `averageMastery`, `activeStudents`, прогресс по ученикам;
+  - конверт ошибок KI-016: машиночитаемый `data.code` во всех ошибках
+    (`validation_error`, `invalid_credentials`, `email_taken`, `unauthorized`,
+    `refresh_invalid`, `forbidden`, `class_not_found`, `not_found`,
+    `assignment_not_found`, `attempt_not_found`, `lesson_not_published`,
+    `consent_required`) и handler для routing-404;
+  - dev-seeds импортируют 30 уроков в каталог; тесты S-05 — каталог, назначения,
+    попытки, прогресс, RLS, контракт кодов ошибок и сквозной сценарий
+    (всего 96 `def test_*` / 108 pytest-кейсов); отчёт
+    `docs/sprint-reports/S-05-2026-12-01.md`, TASK-S-05 закрыта (✅).
 - **Sprint S-10 (контент: математика 1 класс, полный курс — 30 уроков):**
   - `content/math/grade-01/unit-01/` — юнит «Числа от 1 до 10. Нумерация.
     Сложение и вычитание», 8 уроков (`math-g1-u1-l01`…`l08`): счёт, сравнение
@@ -230,6 +259,18 @@
   - `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`.
 
 ### Fixed
+- **Демо-аккаунты (S-05):** seeds используют `@ruschool.dev` вместо
+  `@ruschool.local` — `email-validator` отклоняет special-use домены, из-за
+  чего вход демо-пользователей давал 422 `validation_error`.
+- **KI-013 (S-05):** `lessons.slug` теперь хранит стабильный id урока
+  (`math-g1-u1-l01`), а не имя файла; миграция `s05_catalog_attempts`
+  нормализует существующие строки, импорт пишет `lesson.id`, поиск в
+  `/check` и `GET /lessons/{id}` принимает slug/id/UUID единообразно.
+- **KI-016 (S-05):** конверт ошибок backend отдаёт машиночитаемый `data.code`
+  (`validation_error`, `invalid_credentials`, `email_taken`, `unauthorized`,
+  `refresh_invalid`, `forbidden`, `class_not_found`, `not_found`,
+  `assignment_not_found`, `attempt_not_found`, `lesson_not_published`,
+  `consent_required`); добавлен handler для routing-404; контрактные тесты.
 - **KI-007 (S-04, техническая часть):** закрыты технические меры приватности детей —
   минимум ПДн у ученика, Argon2id, RLS-изоляция, история родительских согласий,
   consent enforcement и аудит без ПДн. Юр-модель 152-ФЗ выделена в **KI-015** (Open,

@@ -161,17 +161,17 @@
   в `environment`; либо передать `-v` в `scripts/ci.ps1`.
 - **План:** выполнено — `./content:/srv/content:ro` + `RUSCHOOL_CONTENT_ROOT` добавлены в api/worker/migrate/seed; `scripts/ci.ps1` зелёный (32 passed).
 
-### KI-013 — `lessons.slug` не совпадает со стабильным id урока
-- **Приоритет:** 🟢 Low | **Статус:** Open
+### KI-013 — `lessons.slug` не совпадал со стабильным id урока
+- **Приоритет:** 🟢 Low | **Статус:** Fixed
 - **Обнаружено:** 2026-11-30 (S-03)
-- **Описание:** CLI импорта S-02 пишет в `lessons.slug` имя файла (`lesson-01`),
+- **Исправлено:** 2026-12-01 (S-05)
+- **Описание:** CLI импорта S-02 писал в `lessons.slug` имя файла (`lesson-01`),
   а стабильный id урока в контенте — `math-g1-u1-l01` (CONTENT_MODEL § 5).
-  `POST /lessons/{id}/check` ищет урок по UUID, slug и `content_json->>'id'`,
-  поэтому работает, но семантика поля `slug` в DDL/API неоднозначна.
-- **Решение:** в S-05 (courses/units) зафиксировать семантику slug; вариант —
-  писать в `slug` стабильный `lesson.id`, а имя файла не хранить или хранить
-  отдельным полем; переимпорт/миграция при необходимости.
-- **План:** S-05.
+- **Решение:** `lessons.slug` теперь хранит стабильный `lesson.id`; импорт
+  пишет его, миграция `s05_catalog_attempts` нормализует существующие строки,
+  `POST /lessons/{id}/check` и `GET /lessons/{id}` ищут по slug/id/UUID
+  единообразно. Тест `test_import_lesson_is_upserted_by_id` проверяет slug.
+- **План:** S-05 ✅.
 
 ### KI-014 — Отсутствует `scripts/e2e.ps1` (общий e2e-контур)
 - **Приоритет:** 🟢 Low | **Статус:** Open
@@ -195,16 +195,19 @@
 - **План:** до v0.1.0 release (владелец — Lead/юр-ревью).
 
 ### KI-016 — Конверт ошибок backend без `data.code` (расхождение со SPEC § 1)
-- **Приоритет:** 🟡 Medium | **Статус:** Open
+- **Приоритет:** 🟡 Medium | **Статус:** Fixed
 - **Обнаружено:** 2026-12-01 (интеграция S-04, Lead)
-- **Описание:** утверждённый SPEC § 1 (S-07) требует машиночитаемый `data.code`
-  (`validation_error`, `invalid_credentials`, `email_taken`, `unauthorized`,
-  `refresh_invalid`, `forbidden`, `class_not_found`, `not_found`). Backend S-04
-  (`app/errors.py`, `main.py` handlers) отдаёт `data=null` и только `message`.
-  Frontend S-07 (`ApiError.code`) в real-режиме не получит код.
-- **Решение:** добавить коды в хелперы `app/errors.py` и handlers `main.py`
-  (валидация → `validation_error`), маппинг по статусу/сценарию; тесты контракта.
-- **План:** S-05 (BackEnd), до переключения UI в `VITE_API_MODE=real`.
+- **Исправлено:** 2026-12-01 (S-05)
+- **Описание:** утверждённый SPEC § 1 (S-07) требует машиночитаемый `data.code`.
+  Backend S-04 (`app/errors.py`, `main.py` handlers) отдавал `data=null` и только
+  `message`; frontend S-07 (`ApiError.code`) в real-режиме не получал код.
+- **Решение:** `ApiError` с `code`; handler кладёт `data:{code}`; коды
+  `validation_error`, `invalid_credentials`, `email_taken`, `unauthorized`,
+  `refresh_invalid`, `forbidden`, `class_not_found`, `not_found` и новые
+  `assignment_not_found`, `attempt_not_found`, `lesson_not_published`,
+  `consent_required`; routing-404 обрабатывается тем же конвертом; контрактные
+  тесты `test_errors_contract.py`.
+- **План:** S-05 ✅.
 
 ### KI-017 — Страницы `textbookRefs` S-10 ориентировочные, не сверены с изданием
 - **Приоритет:** 🟢 Low | **Статус:** Open
@@ -236,8 +239,8 @@
 | KI-010 | 🟠 High | Fixed | S-01 (интеграция) |
 | KI-011 | 🟠 High | Open | S-27 + юр |
 | KI-012 | 🟡 Medium | Fixed | S-02 (интеграция Lead) |
-| KI-013 | 🟢 Low | Open | S-05 (семантика slug) |
+| KI-013 | 🟢 Low | Fixed | S-05 (выполнено) |
 | KI-014 | 🟢 Low | Open | S-11 (Infra) |
 | KI-015 | 🟠 High | Open | до v0.1.0 (юр-ревью) |
-| KI-016 | 🟡 Medium | Open | S-05 (конверт ошибок) |
+| KI-016 | 🟡 Medium | Fixed | S-05 (выполнено) |
 | KI-017 | 🟢 Low | Open | методическое ревью S-10 |

@@ -12,7 +12,7 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.errors import forbidden, not_found
+from app.errors import consent_required, forbidden, not_found
 from domains.auth.models import User
 from domains.classes import service as classes_svc
 from domains.consent.models import CONSENT_SCOPES, Consent, ParentLink
@@ -209,6 +209,6 @@ async def ensure_processing_allowed(session: AsyncSession, student: User) -> Non
         .limit(1)
     )
     if active is None:
-        raise forbidden(
+        raise consent_required(
             "Для доступа к заданиям нужно согласие родителя (раздел «Согласие»)"
         )

@@ -1,33 +1,36 @@
 """Уроки: GET /lessons/{id} и POST /lessons/{id}/check (SPEC § 2, § 3).
 
-Урок берётся из таблицы ``lessons`` (импорт S-02). RBAC: student/teacher/admin;
-неопубликованный урок видят только teacher/admin. Ученику без родительского
-согласия доступ к заданиям закрыт (consent enforcement). Engine получает только
-задание и ответ; правильный ответ в ответе API не раскрывается.
+Урок берётся из таблицы ``lessons`` (импорт S-02/S-05). RBAC: student/teacher/
+admin; неопубликованный урок видят только teacher/admin. Ученику без
+родительского согласия доступ к заданиям закрыт (consent enforcement).
+Engine получает только задание и ответ; правильный ответ в ответе API не
+раскрывается (раскрытие — только после finish попытки, S-05).
 """
 
-import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.base import CamelModel
 from app.deps import CurrentUser
-from app.errors import forbidden, not_found
+from app.errors import forbidden, internal_error, not_found, unprocessable
 from app.schemas import Envelope
 from db.session import get_session
 from domains.consent.service import ensure_processing_allowed
 from domains.content.models import Exercise
-from domains.content.orm import lessons
+from domains.content.service import (
+    find_exercise,
+    load_lesson_row,
+    sanitize_content,
+)
 from engine import Answer, Verdict, check
 
 router = APIRouter(prefix="/api/v1")
 
 _LESSON_ROLES = frozenset({"student", "teacher", "admin"})
-_PRIVATE_KEYS = frozenset({"check", "solutionSteps", "correctAnswer"})
+_EDITOR_ROLES = frozenset({"teacher", "admin"})
 
 
 class CheckRequest(BaseModel):
@@ -58,57 +61,6 @@ class LessonOut(CamelModel):
     content: dict[str, Any]
 
 
-def _lesson_condition(lesson_id: str) -> Any:
-    """Условие поиска урока по UUID, slug или стабильному id из контента."""
-    conditions: list[Any] = [
-        lessons.c.slug == lesson_id,
-        lessons.c.content_json["id"].astext == lesson_id,
-    ]
-    try:
-        conditions.append(lessons.c.id == uuid.UUID(lesson_id))
-    except ValueError:
-        pass
-    return or_(*conditions)
-
-
-def _sanitize_content(value: Any) -> Any:
-    """Рекурсивно убрать ключи ответов из контента урока."""
-    if isinstance(value, dict):
-        return {
-            key: _sanitize_content(item)
-            for key, item in value.items()
-            if key not in _PRIVATE_KEYS
-        }
-    if isinstance(value, list):
-        return [_sanitize_content(item) for item in value]
-    return value
-
-
-def _find_exercise(content: dict[str, Any], exercise_id: str) -> dict[str, Any] | None:
-    """Найти задание урока или домашней работы по id."""
-    for key in ("exercises", "homework"):
-        raw_items = content.get(key, [])
-        if not isinstance(raw_items, list):
-            continue
-        for raw in raw_items:
-            if isinstance(raw, dict) and raw.get("id") == exercise_id:
-                return raw
-    return None
-
-
-async def _load_lesson(
-    session: AsyncSession, lesson_id: str, user_role: str
-) -> Any:
-    """Найти урок; неопубликованный доступен только teacher/admin."""
-    statement = select(lessons).where(_lesson_condition(lesson_id))
-    row = (await session.execute(statement)).mappings().first()
-    if row is None:
-        raise not_found("Урок не найден")
-    if row["status"] != "published" and user_role not in {"teacher", "admin"}:
-        raise not_found("Урок не найден или не опубликован")
-    return row
-
-
 @router.get("/lessons/{lesson_id}", response_model=Envelope[LessonOut], tags=["lessons"])
 async def get_lesson(
     lesson_id: str,
@@ -118,12 +70,14 @@ async def get_lesson(
     """Отдать урок без правильных ответов (RBAC + consent enforcement)."""
     if user.role not in _LESSON_ROLES:
         raise forbidden("Недостаточно прав")
-    row = await _load_lesson(session, lesson_id, user.role)
+    row = await load_lesson_row(
+        session, lesson_id, allow_unpublished=user.role in _EDITOR_ROLES
+    )
     if user.role == "student":
         await ensure_processing_allowed(session, user)
-    content = _sanitize_content(row["content_json"])
+    content = sanitize_content(row["content_json"])
     if not isinstance(content, dict):
-        raise HTTPException(status_code=500, detail="Повреждённый контент урока")
+        raise internal_error("Повреждённый контент урока")
     return Envelope(
         data=LessonOut(
             id=str(row["id"]),
@@ -146,21 +100,21 @@ async def check_exercise(
     """Проверить один ответ и вернуть вердикт engine в конверте API."""
     if user.role not in _LESSON_ROLES:
         raise forbidden("Недостаточно прав")
-    row = await _load_lesson(session, lesson_id, user.role)
+    row = await load_lesson_row(
+        session, lesson_id, allow_unpublished=user.role in _EDITOR_ROLES
+    )
     if user.role == "student":
         await ensure_processing_allowed(session, user)
 
     content: dict[str, Any] = row["content_json"]
-    raw_exercise = _find_exercise(content, payload.exerciseId)
+    raw_exercise = find_exercise(content, payload.exerciseId)
     if raw_exercise is None:
         raise not_found("Задание не найдено в уроке")
 
     try:
         exercise = Exercise.model_validate(raw_exercise)
     except ValidationError as exc:
-        raise HTTPException(
-            status_code=422, detail="Некорректная конфигурация задания в уроке"
-        ) from exc
+        raise unprocessable("Некорректная конфигурация задания в уроке") from exc
 
     answer = Answer(
         value=payload.value,

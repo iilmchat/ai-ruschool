@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.errors import forbidden, not_found, unprocessable
+from app.errors import class_not_found, forbidden, unprocessable
 from domains.auth.models import User
 from domains.classes.models import ClassMember, Classroom
 from domains.consent.models import Consent
@@ -70,7 +70,7 @@ async def get_class(session: AsyncSession, class_id: uuid.UUID) -> Classroom:
     """Найти класс или вернуть 404."""
     classroom = await session.get(Classroom, class_id)
     if classroom is None:
-        raise not_found("Класс не найден")
+        raise class_not_found("Класс не найден")
     return classroom
 
 
@@ -99,7 +99,7 @@ async def join_class(
         )
     ).scalar_one_or_none()
     if classroom is None:
-        raise not_found("Код класса не найден")
+        raise class_not_found("Код класса не найден")
     existing = await session.get(ClassMember, (classroom.id, student.id))
     if existing is not None:
         return classroom, False
