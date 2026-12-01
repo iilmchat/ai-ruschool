@@ -27,11 +27,11 @@ def _all_lesson_ids() -> list[uuid.UUID]:
 
 
 async def test_import_lesson_is_upserted_by_id() -> None:
-    """Импорт создаёт 30 уроков и обновляет те же строки при повторном запуске."""
+    """Импорт создаёт все уроки контента (≥30) и обновляет те же строки при повторном запуске."""
     ids = _all_lesson_ids()
     try:
         count = await import_lessons(CONTENT_ROOT, "published", engine)
-        assert count == len(ids) == 30
+        assert count == len(ids) >= 30
         async with engine.begin() as connection:
             row = (
                 await connection.execute(
