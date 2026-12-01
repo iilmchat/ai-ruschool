@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 73–78 (действия с длинами)"
+      "pages": "с. 73–78 (действия с длинами)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сравнение и сложение длин"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,134 @@
       "id": "ex-01",
       "type": "single_choice",
       "prompt": "Сравни 1 дм и 8 см. Какой знак подходит?",
-      "options": [">", "<", "="],
-      "check": { "kind": "choice", "correctIndex": 0 },
+      "options": [
+        ">",
+        "<",
+        "="
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Переведи 1 дм в сантиметры."],
-      "solutionSteps": ["1 дм = 10 см, а 10 > 8.", "Значит, 1 дм > 8 см."]
+      "hints": [
+        "Переведи 1 дм в сантиметры."
+      ],
+      "solutionSteps": [
+        "1 дм = 10 см, а 10 > 8.",
+        "Значит, 1 дм > 8 см."
+      ]
     },
     {
       "id": "ex-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 5 см + 4 см = ? (ответ в сантиметрах)",
-      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложи числа, единицы уже одинаковые."],
-      "solutionSteps": ["5 + 4 = 9.", "Получилось 9 см."]
+      "hints": [
+        "Сложи числа, единицы уже одинаковые."
+      ],
+      "solutionSteps": [
+        "5 + 4 = 9.",
+        "Получилось 9 см."
+      ]
     },
     {
       "id": "ex-03",
       "type": "numeric_input",
       "prompt": "Вычисли: 1 дм + 3 см = ? см",
-      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 13,
+        "tolerance": 0
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["1 дм — это 10 см."],
-      "solutionSteps": ["10 см + 3 см = 13 см."]
+      "hints": [
+        "1 дм — это 10 см."
+      ],
+      "solutionSteps": [
+        "10 см + 3 см = 13 см."
+      ]
     },
     {
       "id": "ex-04",
       "type": "matching",
       "prompt": "Соедини пример и его значение.",
       "pairs": [
-        { "left": "6 см + 4 см", "right": "10 см" },
-        { "left": "1 дм + 3 см", "right": "13 см" },
-        { "left": "2 дм − 6 см", "right": "14 см" }
+        {
+          "left": "6 см + 4 см",
+          "right": "10 см"
+        },
+        {
+          "left": "1 дм + 3 см",
+          "right": "13 см"
+        },
+        {
+          "left": "2 дм − 6 см",
+          "right": "14 см"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["6 см + 4 см", "10 см"], ["1 дм + 3 см", "13 см"], ["2 дм − 6 см", "14 см"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "6 см + 4 см",
+            "10 см"
+          ],
+          [
+            "1 дм + 3 см",
+            "13 см"
+          ],
+          [
+            "2 дм − 6 см",
+            "14 см"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Переводи дециметры в сантиметры."],
-      "solutionSteps": ["6 + 4 = 10 см; 10 + 3 = 13 см; 20 − 6 = 14 см."]
+      "hints": [
+        "Переводи дециметры в сантиметры."
+      ],
+      "solutionSteps": [
+        "6 + 4 = 10 см; 10 + 3 = 13 см; 20 − 6 = 14 см."
+      ]
     },
     {
       "id": "ex-05",
       "type": "multi_choice",
       "prompt": "Отметь все длины, которые больше 1 дм.",
-      "options": ["9 см", "13 см", "2 дм", "10 см"],
-      "check": { "kind": "choice_set", "correctIndexes": [1, 2] },
+      "options": [
+        "9 см",
+        "13 см",
+        "2 дм",
+        "10 см"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          1,
+          2
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["1 дм — это 10 см. Ищи длины больше 10 см."],
-      "solutionSteps": ["9 см < 10 см.", "13 см > 10 см — подходит.", "2 дм = 20 см > 10 см — подходит.", "10 см = 1 дм, не больше."]
+      "hints": [
+        "1 дм — это 10 см. Ищи длины больше 10 см."
+      ],
+      "solutionSteps": [
+        "9 см < 10 см.",
+        "13 см > 10 см — подходит.",
+        "2 дм = 20 см > 10 см — подходит.",
+        "10 см = 1 дм, не больше."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +180,77 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 7 см + 2 см = ?",
-      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложи 7 и 2."],
-      "solutionSteps": ["7 + 2 = 9 см."]
+      "hints": [
+        "Сложи 7 и 2."
+      ],
+      "solutionSteps": [
+        "7 + 2 = 9 см."
+      ]
     },
     {
       "id": "hw-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 1 дм − 4 см = ? см",
-      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["1 дм — это 10 см."],
-      "solutionSteps": ["10 см − 4 см = 6 см."]
+      "hints": [
+        "1 дм — это 10 см."
+      ],
+      "solutionSteps": [
+        "10 см − 4 см = 6 см."
+      ]
     },
     {
       "id": "hw-03",
       "type": "single_choice",
       "prompt": "На сколько сантиметров 15 см больше 5 см?",
-      "options": ["5 см", "10 см", "20 см", "15 см"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "5 см",
+        "10 см",
+        "20 см",
+        "15 см"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти из большего меньшее."],
-      "solutionSteps": ["15 − 5 = 10 см."]
+      "hints": [
+        "Вычти из большего меньшее."
+      ],
+      "solutionSteps": [
+        "15 − 5 = 10 см."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Начерти в тетради два отрезка: 8 см и 1 дм 2 см. Сравни их длины. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Переведи 1 дм 2 см в сантиметры."],
-      "solutionSteps": ["1 дм 2 см = 12 см.", "12 см больше 8 см на 4 см."]
+      "hints": [
+        "Переведи 1 дм 2 см в сантиметры."
+      ],
+      "solutionSteps": [
+        "1 дм 2 см = 12 см.",
+        "12 см больше 8 см на 4 см."
+      ]
     }
   ]
 }

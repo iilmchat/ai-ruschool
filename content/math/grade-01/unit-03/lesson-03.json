@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 16–21 (табличные случаи)"
+      "pages": "с. 16–21 (табличные случаи)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличные случаи: 8 + 5, 7 + 6"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,134 @@
       "id": "ex-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 8 + 5 = ?",
-      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 13,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["8 + 2 = 10, останется 3."],
-      "solutionSteps": ["8 + 2 = 10, 10 + 3 = 13."]
+      "hints": [
+        "8 + 2 = 10, останется 3."
+      ],
+      "solutionSteps": [
+        "8 + 2 = 10, 10 + 3 = 13."
+      ]
     },
     {
       "id": "ex-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 7 + 6 = ?",
-      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 13,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["7 + 3 = 10, останется 3."],
-      "solutionSteps": ["7 + 3 = 10, 10 + 3 = 13."]
+      "hints": [
+        "7 + 3 = 10, останется 3."
+      ],
+      "solutionSteps": [
+        "7 + 3 = 10, 10 + 3 = 13."
+      ]
     },
     {
       "id": "ex-03",
       "type": "single_choice",
       "prompt": "Какая сумма равна 15?",
-      "options": ["8 + 6", "9 + 5", "7 + 8", "8 + 9"],
-      "check": { "kind": "choice", "correctIndex": 2 },
+      "options": [
+        "8 + 6",
+        "9 + 5",
+        "7 + 8",
+        "8 + 9"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Посчитай каждую сумму через десяток."],
-      "solutionSteps": ["8 + 6 = 14, 9 + 5 = 14, 7 + 8 = 15, 8 + 9 = 17.", "Подходит 7 + 8."]
+      "hints": [
+        "Посчитай каждую сумму через десяток."
+      ],
+      "solutionSteps": [
+        "8 + 6 = 14, 9 + 5 = 14, 7 + 8 = 15, 8 + 9 = 17.",
+        "Подходит 7 + 8."
+      ]
     },
     {
       "id": "ex-04",
       "type": "matching",
       "prompt": "Соедини пример и его значение.",
       "pairs": [
-        { "left": "8 + 4", "right": "12" },
-        { "left": "7 + 6", "right": "13" },
-        { "left": "6 + 9", "right": "15" }
+        {
+          "left": "8 + 4",
+          "right": "12"
+        },
+        {
+          "left": "7 + 6",
+          "right": "13"
+        },
+        {
+          "left": "6 + 9",
+          "right": "15"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["8 + 4", "12"], ["7 + 6", "13"], ["6 + 9", "15"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "8 + 4",
+            "12"
+          ],
+          [
+            "7 + 6",
+            "13"
+          ],
+          [
+            "6 + 9",
+            "15"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Дополняй первое число до 10."],
-      "solutionSteps": ["8 + 4 = 12, 7 + 6 = 13, 6 + 9 = 15."]
+      "hints": [
+        "Дополняй первое число до 10."
+      ],
+      "solutionSteps": [
+        "8 + 4 = 12, 7 + 6 = 13, 6 + 9 = 15."
+      ]
     },
     {
       "id": "ex-05",
       "type": "multi_choice",
       "prompt": "Отметь все суммы, значение которых больше 12.",
-      "options": ["8 + 5", "7 + 4", "9 + 6", "6 + 5"],
-      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "options": [
+        "8 + 5",
+        "7 + 4",
+        "9 + 6",
+        "6 + 5"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Посчитай суммы и сравни с 12."],
-      "solutionSteps": ["8 + 5 = 13 — больше 12.", "7 + 4 = 11 — меньше.", "9 + 6 = 15 — больше 12.", "6 + 5 = 11 — меньше."]
+      "hints": [
+        "Посчитай суммы и сравни с 12."
+      ],
+      "solutionSteps": [
+        "8 + 5 = 13 — больше 12.",
+        "7 + 4 = 11 — меньше.",
+        "9 + 6 = 15 — больше 12.",
+        "6 + 5 = 11 — меньше."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +180,77 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 8 + 6 = ?",
-      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 14,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["8 + 2 = 10, останется 4."],
-      "solutionSteps": ["8 + 2 = 10, 10 + 4 = 14."]
+      "hints": [
+        "8 + 2 = 10, останется 4."
+      ],
+      "solutionSteps": [
+        "8 + 2 = 10, 10 + 4 = 14."
+      ]
     },
     {
       "id": "hw-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 7 + 7 = ?",
-      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 14,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["7 + 3 = 10, останется 4."],
-      "solutionSteps": ["7 + 3 = 10, 10 + 4 = 14."]
+      "hints": [
+        "7 + 3 = 10, останется 4."
+      ],
+      "solutionSteps": [
+        "7 + 3 = 10, 10 + 4 = 14."
+      ]
     },
     {
       "id": "hw-03",
       "type": "single_choice",
       "prompt": "На первой полке 8 книг, на второй 7 книг. Сколько книг на двух полках?",
-      "options": ["13", "14", "15", "16"],
-      "check": { "kind": "choice", "correctIndex": 2 },
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Книг стало больше. Складываем 8 и 7."],
-      "solutionSteps": ["8 + 2 = 10, останется 5.", "10 + 5 = 15."]
+      "hints": [
+        "Книг стало больше. Складываем 8 и 7."
+      ],
+      "solutionSteps": [
+        "8 + 2 = 10, останется 5.",
+        "10 + 5 = 15."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Заполни в тетради таблицу: 9 + 2, 9 + 3, 9 + 4, 8 + 4, 8 + 5, 7 + 5. Реши примеры. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Каждый раз дополняй первое число до 10."],
-      "solutionSteps": ["9 + 2 = 11, 9 + 3 = 12, 9 + 4 = 13, 8 + 4 = 12, 8 + 5 = 13, 7 + 5 = 12."]
+      "hints": [
+        "Каждый раз дополняй первое число до 10."
+      ],
+      "solutionSteps": [
+        "9 + 2 = 11, 9 + 3 = 12, 9 + 4 = 13, 8 + 4 = 12, 8 + 5 = 13, 7 + 5 = 12."
+      ]
     }
   ]
 }

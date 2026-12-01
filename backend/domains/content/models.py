@@ -27,6 +27,18 @@ Subject = Literal[
 ]
 BlockType = Literal["theory", "example", "note", "media"]
 Difficulty = Literal["easy", "medium", "hard"]
+Level = Literal["base", "advanced"]
+Line = Literal[
+    "moro",
+    "peterson",
+    "vilenkin",
+    "dorofeev-peterson",
+    "makarychev",
+    "atanasyan",
+    "vysotsky",
+    "alimov",
+    "other",
+]
 ExerciseType = Literal[
     "single_choice",
     "multi_choice",
@@ -58,13 +70,22 @@ class _StrictModel(BaseModel):
 
 
 class TextbookRef(_StrictModel):
-    """Библиографическая ссылка на учебник (источник тем, не текст — KI-002)."""
+    """Библиографическая ссылка на учебник (источник тем, не текст — KI-002).
+
+    С 2026-12-01 (v1.1, additive) — поля line/level/edition/parts/sections:
+    линия ФПУ, уровень, издание, части и разделы (см. docs/METHODOLOGY.md).
+    """
 
     title: str
     authors: str | None = None
     publisher: str | None = None
     year: int | None = None
+    edition: str | None = None
+    parts: Annotated[int, Field(ge=1)] | None = None
+    sections: list[str] = Field(default_factory=list)
     pages: str | None = None
+    line: Line | None = None
+    level: Level | None = None
 
 
 class Block(_StrictModel):

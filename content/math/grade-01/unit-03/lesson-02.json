@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 10–15 (переход через десяток)"
+      "pages": "с. 10–15 (переход через десяток)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение с переходом через десяток: 9 + 4"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,136 @@
       "id": "ex-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 9 + 4 = ?",
-      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 13,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Дополни 9 до 10, взяв 1 у четвёрки."],
-      "solutionSteps": ["9 + 1 = 10, осталось 3.", "10 + 3 = 13."]
+      "hints": [
+        "Дополни 9 до 10, взяв 1 у четвёрки."
+      ],
+      "solutionSteps": [
+        "9 + 1 = 10, осталось 3.",
+        "10 + 3 = 13."
+      ]
     },
     {
       "id": "ex-02",
       "type": "single_choice",
       "prompt": "Сколько нужно добавить к 9, чтобы стало 10?",
-      "options": ["1", "2", "3", "9"],
-      "check": { "kind": "choice", "correctIndex": 0 },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "9"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Посчитай от 9 до 10."],
-      "solutionSteps": ["9 + 1 = 10, значит, нужно добавить 1."]
+      "hints": [
+        "Посчитай от 9 до 10."
+      ],
+      "solutionSteps": [
+        "9 + 1 = 10, значит, нужно добавить 1."
+      ]
     },
     {
       "id": "ex-03",
       "type": "numeric_input",
       "prompt": "Вычисли: 8 + 5 = ?",
-      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 13,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Дополни 8 до 10, взяв 2 у пятёрки."],
-      "solutionSteps": ["8 + 2 = 10, осталось 3.", "10 + 3 = 13."]
+      "hints": [
+        "Дополни 8 до 10, взяв 2 у пятёрки."
+      ],
+      "solutionSteps": [
+        "8 + 2 = 10, осталось 3.",
+        "10 + 3 = 13."
+      ]
     },
     {
       "id": "ex-04",
       "type": "matching",
       "prompt": "Соедини пример и его значение.",
       "pairs": [
-        { "left": "9 + 2", "right": "11" },
-        { "left": "9 + 6", "right": "15" },
-        { "left": "9 + 8", "right": "17" }
+        {
+          "left": "9 + 2",
+          "right": "11"
+        },
+        {
+          "left": "9 + 6",
+          "right": "15"
+        },
+        {
+          "left": "9 + 8",
+          "right": "17"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["9 + 2", "11"], ["9 + 6", "15"], ["9 + 8", "17"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "9 + 2",
+            "11"
+          ],
+          [
+            "9 + 6",
+            "15"
+          ],
+          [
+            "9 + 8",
+            "17"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Дополняй 9 до 10 и прибавляй остаток."],
-      "solutionSteps": ["9 + 2 = 11, 9 + 6 = 15, 9 + 8 = 17."]
+      "hints": [
+        "Дополняй 9 до 10 и прибавляй остаток."
+      ],
+      "solutionSteps": [
+        "9 + 2 = 11, 9 + 6 = 15, 9 + 8 = 17."
+      ]
     },
     {
       "id": "ex-05",
       "type": "multi_choice",
       "prompt": "Отметь все примеры, значение которых равно 14.",
-      "options": ["9 + 5", "8 + 6", "6 + 8", "7 + 5"],
-      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "options": [
+        "9 + 5",
+        "8 + 6",
+        "6 + 8",
+        "7 + 5"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Посчитай каждый пример через десяток."],
-      "solutionSteps": ["9 + 5 = 14 — подходит.", "8 + 6 = 14 — подходит.", "6 + 8 = 14 — подходит.", "7 + 5 = 12 — не подходит."]
+      "hints": [
+        "Посчитай каждый пример через десяток."
+      ],
+      "solutionSteps": [
+        "9 + 5 = 14 — подходит.",
+        "8 + 6 = 14 — подходит.",
+        "6 + 8 = 14 — подходит.",
+        "7 + 5 = 12 — не подходит."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +182,77 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 9 + 7 = ?",
-      "check": { "kind": "numeric", "value": 16, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 16,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["9 + 1 = 10, останется 6."],
-      "solutionSteps": ["9 + 1 = 10, 10 + 6 = 16."]
+      "hints": [
+        "9 + 1 = 10, останется 6."
+      ],
+      "solutionSteps": [
+        "9 + 1 = 10, 10 + 6 = 16."
+      ]
     },
     {
       "id": "hw-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 9 + 9 = ?",
-      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 18,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["9 + 1 = 10, останется 8."],
-      "solutionSteps": ["9 + 1 = 10, 10 + 8 = 18."]
+      "hints": [
+        "9 + 1 = 10, останется 8."
+      ],
+      "solutionSteps": [
+        "9 + 1 = 10, 10 + 8 = 18."
+      ]
     },
     {
       "id": "hw-03",
       "type": "single_choice",
       "prompt": "У Тани 9 открыток. Ей подарили ещё 3. Сколько открыток стало?",
-      "options": ["11", "12", "13", "14"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Открыток стало больше. Складываем."],
-      "solutionSteps": ["9 + 1 = 10, осталось 2.", "10 + 2 = 12."]
+      "hints": [
+        "Открыток стало больше. Складываем."
+      ],
+      "solutionSteps": [
+        "9 + 1 = 10, осталось 2.",
+        "10 + 2 = 12."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Нарисуй в тетради 9 кружков и 4 квадрата. Покажи, как дополнить 9 до 10, и запиши пример. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Перенеси один квадрат к кружкам — получится 10."],
-      "solutionSteps": ["9 + 1 = 10, осталось 3 квадрата. 10 + 3 = 13."]
+      "hints": [
+        "Перенеси один квадрат к кружкам — получится 10."
+      ],
+      "solutionSteps": [
+        "9 + 1 = 10, осталось 3 квадрата. 10 + 3 = 13."
+      ]
     }
   ]
 }

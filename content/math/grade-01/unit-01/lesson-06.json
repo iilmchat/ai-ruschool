@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 62–71 (состав чисел)"
+      "pages": "с. 62–71 (состав чисел)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Связь сложения и вычитания. Состав чисел"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,133 @@
       "id": "ex-01",
       "type": "single_choice",
       "prompt": "Известно, что 5 + 4 = 9. Чему равно 9 − 5?",
-      "options": ["3", "4", "5", "9"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "3",
+        "4",
+        "5",
+        "9"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Посмотри на равенство 5 + 4 = 9. Какое число сложили с 5?"],
-      "solutionSteps": ["5 + 4 = 9, значит, 9 − 5 = 4."]
+      "hints": [
+        "Посмотри на равенство 5 + 4 = 9. Какое число сложили с 5?"
+      ],
+      "solutionSteps": [
+        "5 + 4 = 9, значит, 9 − 5 = 4."
+      ]
     },
     {
       "id": "ex-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 10 − 6 = ?",
-      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 4,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вспомни: 6 + 4 = 10."],
-      "solutionSteps": ["10 − 6 = 4."]
+      "hints": [
+        "Вспомни: 6 + 4 = 10."
+      ],
+      "solutionSteps": [
+        "10 − 6 = 4."
+      ]
     },
     {
       "id": "ex-03",
       "type": "matching",
       "prompt": "Соедини число и его состав из двух частей.",
       "pairs": [
-        { "left": "7", "right": "3 + 4" },
-        { "left": "8", "right": "5 + 3" },
-        { "left": "9", "right": "6 + 3" }
+        {
+          "left": "7",
+          "right": "3 + 4"
+        },
+        {
+          "left": "8",
+          "right": "5 + 3"
+        },
+        {
+          "left": "9",
+          "right": "6 + 3"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["7", "3 + 4"], ["8", "5 + 3"], ["9", "6 + 3"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "7",
+            "3 + 4"
+          ],
+          [
+            "8",
+            "5 + 3"
+          ],
+          [
+            "9",
+            "6 + 3"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Посчитай каждую сумму и найди её число."],
-      "solutionSteps": ["3 + 4 = 7, 5 + 3 = 8, 6 + 3 = 9."]
+      "hints": [
+        "Посчитай каждую сумму и найди её число."
+      ],
+      "solutionSteps": [
+        "3 + 4 = 7, 5 + 3 = 8, 6 + 3 = 9."
+      ]
     },
     {
       "id": "ex-04",
       "type": "multi_choice",
       "prompt": "Отметь все пары чисел, которые вместе дают 8.",
-      "options": ["3 и 5", "4 и 5", "6 и 2", "7 и 2"],
-      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "options": [
+        "3 и 5",
+        "4 и 5",
+        "6 и 2",
+        "7 и 2"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Сложи числа в каждой паре."],
-      "solutionSteps": ["3 + 5 = 8 — подходит.", "4 + 5 = 9 — не подходит.", "6 + 2 = 8 — подходит.", "7 + 2 = 9 — не подходит."]
+      "hints": [
+        "Сложи числа в каждой паре."
+      ],
+      "solutionSteps": [
+        "3 + 5 = 8 — подходит.",
+        "4 + 5 = 9 — не подходит.",
+        "6 + 2 = 8 — подходит.",
+        "7 + 2 = 9 — не подходит."
+      ]
     },
     {
       "id": "ex-05",
       "type": "numeric_input",
       "prompt": "Вставь пропущенное число: 6 + □ = 10.",
-      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 4,
+        "tolerance": 0
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Сколько шагов от 6 до 10?"],
-      "solutionSteps": ["6 + 4 = 10, значит, пропущено 4."]
+      "hints": [
+        "Сколько шагов от 6 до 10?"
+      ],
+      "solutionSteps": [
+        "6 + 4 = 10, значит, пропущено 4."
+      ]
     }
   ],
   "homework": [
@@ -97,43 +179,88 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 9 − 6 = ?",
-      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вспомни: 6 + 3 = 9."],
-      "solutionSteps": ["9 − 6 = 3."]
+      "hints": [
+        "Вспомни: 6 + 3 = 9."
+      ],
+      "solutionSteps": [
+        "9 − 6 = 3."
+      ]
     },
     {
       "id": "hw-02",
       "type": "single_choice",
       "prompt": "Известно, что 7 − 3 = 4. Чему равно 4 + 3?",
-      "options": ["3", "4", "7", "10"],
-      "check": { "kind": "choice", "correctIndex": 2 },
+      "options": [
+        "3",
+        "4",
+        "7",
+        "10"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложение проверяет вычитание."],
-      "solutionSteps": ["4 + 3 = 7. Это проверка равенства 7 − 3 = 4."]
+      "hints": [
+        "Сложение проверяет вычитание."
+      ],
+      "solutionSteps": [
+        "4 + 3 = 7. Это проверка равенства 7 − 3 = 4."
+      ]
     },
     {
       "id": "hw-03",
       "type": "ordering",
       "prompt": "Расставь числа от меньшего к большему: 6, 2, 9, 4, 7.",
-      "items": ["6", "2", "9", "4", "7"],
-      "check": { "kind": "order", "correctOrder": ["2", "4", "6", "7", "9"] },
+      "items": [
+        "6",
+        "2",
+        "9",
+        "4",
+        "7"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "2",
+          "4",
+          "6",
+          "7",
+          "9"
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Найди самое маленькое число и начинай с него."],
-      "solutionSteps": ["Порядок: 2, 4, 6, 7, 9."]
+      "hints": [
+        "Найди самое маленькое число и начинай с него."
+      ],
+      "solutionSteps": [
+        "Порядок: 2, 4, 6, 7, 9."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Запиши в тетради все способы составить число 9 из двух частей (например, 4 + 5). Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Начни с 1 + 8 и постепенно увеличивай первое число."],
-      "solutionSteps": ["1 + 8, 2 + 7, 3 + 6, 4 + 5, 5 + 4, 6 + 3, 7 + 2, 8 + 1."]
+      "hints": [
+        "Начни с 1 + 8 и постепенно увеличивай первое число."
+      ],
+      "solutionSteps": [
+        "1 + 8, 2 + 7, 3 + 6, 4 + 5, 5 + 4, 6 + 3, 7 + 2, 8 + 1."
+      ]
     }
   ]
 }

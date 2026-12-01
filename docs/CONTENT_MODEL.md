@@ -47,7 +47,16 @@
 | `unit` | string | slug юнита |
 | `title` | string | тема урока (RU) |
 | `objectives` | string[] | цели («ученик научится…») |
-| `textbookRefs` | object[] | библиография: title, authors?, publisher?, year?, pages? |
+| `textbookRefs` | object[] | библиография: `title*`, `authors*`, `publisher*`, `line*`, `level*`, `edition*`, `parts*`, `sections[]*`, `year` (уточняется), `pages` (ориентировочно) |
+
+**§ 2.1. Линия, уровень, издание (METHODOLOGY).** С 2026-12-01 (решение Lead):
+- `line` — линия ФПУ: `moro`, `peterson`, `vilenkin`, `dorofeev-peterson`,
+  `makarychev`, `atanasyan`, `vysotsky`, `alimov`, `other`;
+- `level` — `base|advanced` (базовая/углублённая линия);
+- `edition` — издание словами («15-е издание, переработанное»), `parts` — число частей;
+- `sections` — **основной локатор** (разделы/темы учебника); `pages` — ориентировочно,
+  уточняется по печатному экземпляру при методической приёмке;
+- карта линий ФПУ 2026/27 и правила выбора — [METHODOLOGY.md](METHODOLOGY.md).
 | `estimatedMinutes` | int | ориентировочная длительность |
 | `blocks` | block[] | теория/примеры/заметки/медиа (порядок = порядок показа) |
 | `exercises` | exercise[] | классные задания (в плеере) |

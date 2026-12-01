@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 4–9 (часть 2, повторение)"
+      "pages": "с. 4–9 (часть 2, повторение)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Повторение: сложение и вычитание в пределах 20"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,141 @@
       "id": "ex-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 13 + 5 = ?",
-      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 18,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложи единицы: 3 + 5."],
-      "solutionSteps": ["3 + 5 = 8, десяток сохраняется.", "13 + 5 = 18."]
+      "hints": [
+        "Сложи единицы: 3 + 5."
+      ],
+      "solutionSteps": [
+        "3 + 5 = 8, десяток сохраняется.",
+        "13 + 5 = 18."
+      ]
     },
     {
       "id": "ex-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 19 − 7 = ?",
-      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 12,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти единицы: 9 − 7."],
-      "solutionSteps": ["9 − 7 = 2, десяток сохраняется.", "19 − 7 = 12."]
+      "hints": [
+        "Вычти единицы: 9 − 7."
+      ],
+      "solutionSteps": [
+        "9 − 7 = 2, десяток сохраняется.",
+        "19 − 7 = 12."
+      ]
     },
     {
       "id": "ex-03",
       "type": "ordering",
       "prompt": "Расставь числа по порядку от меньшего к большему: 16, 11, 20, 14.",
-      "items": ["16", "11", "20", "14"],
-      "check": { "kind": "order", "correctOrder": ["11", "14", "16", "20"] },
+      "items": [
+        "16",
+        "11",
+        "20",
+        "14"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "11",
+          "14",
+          "16",
+          "20"
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Начинай с самого маленького числа."],
-      "solutionSteps": ["Порядок: 11, 14, 16, 20."]
+      "hints": [
+        "Начинай с самого маленького числа."
+      ],
+      "solutionSteps": [
+        "Порядок: 11, 14, 16, 20."
+      ]
     },
     {
       "id": "ex-04",
       "type": "matching",
       "prompt": "Соедини пример и его значение.",
       "pairs": [
-        { "left": "12 + 6", "right": "18" },
-        { "left": "17 − 5", "right": "12" },
-        { "left": "10 + 7", "right": "17" }
+        {
+          "left": "12 + 6",
+          "right": "18"
+        },
+        {
+          "left": "17 − 5",
+          "right": "12"
+        },
+        {
+          "left": "10 + 7",
+          "right": "17"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["12 + 6", "18"], ["17 − 5", "12"], ["10 + 7", "17"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "12 + 6",
+            "18"
+          ],
+          [
+            "17 − 5",
+            "12"
+          ],
+          [
+            "10 + 7",
+            "17"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Посчитай каждый пример отдельно."],
-      "solutionSteps": ["12 + 6 = 18, 17 − 5 = 12, 10 + 7 = 17."]
+      "hints": [
+        "Посчитай каждый пример отдельно."
+      ],
+      "solutionSteps": [
+        "12 + 6 = 18, 17 − 5 = 12, 10 + 7 = 17."
+      ]
     },
     {
       "id": "ex-05",
       "type": "multi_choice",
       "prompt": "Отметь все примеры, значение которых равно 15.",
-      "options": ["10 + 5", "18 − 3", "12 + 4", "19 − 4"],
-      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "options": [
+        "10 + 5",
+        "18 − 3",
+        "12 + 4",
+        "19 − 4"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Посчитай каждый пример."],
-      "solutionSteps": ["10 + 5 = 15 — подходит.", "18 − 3 = 15 — подходит.", "12 + 4 = 16 — не подходит.", "19 − 4 = 15 — подходит."]
+      "hints": [
+        "Посчитай каждый пример."
+      ],
+      "solutionSteps": [
+        "10 + 5 = 15 — подходит.",
+        "18 − 3 = 15 — подходит.",
+        "12 + 4 = 16 — не подходит.",
+        "19 − 4 = 15 — подходит."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +187,76 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 14 + 3 = ?",
-      "check": { "kind": "numeric", "value": 17, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 17,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложи 4 и 3."],
-      "solutionSteps": ["14 + 3 = 17."]
+      "hints": [
+        "Сложи 4 и 3."
+      ],
+      "solutionSteps": [
+        "14 + 3 = 17."
+      ]
     },
     {
       "id": "hw-02",
       "type": "single_choice",
       "prompt": "Какое число на 2 меньше 16?",
-      "options": ["14", "15", "18", "13"],
-      "check": { "kind": "choice", "correctIndex": 0 },
+      "options": [
+        "14",
+        "15",
+        "18",
+        "13"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти 2 из 16."],
-      "solutionSteps": ["16 − 2 = 14."]
+      "hints": [
+        "Вычти 2 из 16."
+      ],
+      "solutionSteps": [
+        "16 − 2 = 14."
+      ]
     },
     {
       "id": "hw-03",
       "type": "numeric_input",
       "prompt": "Вычисли: 18 − 6 = ?",
-      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 12,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти 6 из 8."],
-      "solutionSteps": ["18 − 6 = 12."]
+      "hints": [
+        "Вычти 6 из 8."
+      ],
+      "solutionSteps": [
+        "18 − 6 = 12."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Придумай и запиши в тетради пять примеров на сложение и вычитание в пределах 20 без перехода через десяток. Реши их. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Бери числа от 10 до 20 и прибавляй или вычитай единицы."],
-      "solutionSteps": ["Например: 12 + 5 = 17, 16 − 4 = 12, 11 + 8 = 19."]
+      "hints": [
+        "Бери числа от 10 до 20 и прибавляй или вычитай единицы."
+      ],
+      "solutionSteps": [
+        "Например: 12 + 5 = 17, 16 − 4 = 12, 11 + 8 = 19."
+      ]
     }
   ]
 }

@@ -27,7 +27,14 @@
           "authors": { "type": "string" },
           "publisher": { "type": "string" },
           "year": { "type": "integer" },
-          "pages": { "type": "string" }
+          "edition": { "type": "string" },
+          "parts": { "type": "integer", "minimum": 1 },
+          "sections": { "type": "array", "items": { "type": "string" } },
+          "pages": { "type": "string" },
+          "line": {
+            "enum": ["moro", "peterson", "vilenkin", "dorofeev-peterson", "makarychev", "atanasyan", "vysotsky", "alimov", "other"]
+          },
+          "level": { "enum": ["base", "advanced"] }
         }
       }
     },

@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 85–90 (литр)"
+      "pages": "с. 85–90 (литр)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Объём. Литр"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,131 @@
       "id": "ex-01",
       "type": "single_choice",
       "prompt": "Чем измеряют объём жидкости?",
-      "options": ["мерным стаканом", "линейкой", "весами"],
-      "check": { "kind": "choice", "correctIndex": 0 },
+      "options": [
+        "мерным стаканом",
+        "линейкой",
+        "весами"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["У этого сосуда есть деления в литрах."],
-      "solutionSteps": ["Объём жидкости измеряют мерным стаканом."]
+      "hints": [
+        "У этого сосуда есть деления в литрах."
+      ],
+      "solutionSteps": [
+        "Объём жидкости измеряют мерным стаканом."
+      ]
     },
     {
       "id": "ex-02",
       "type": "numeric_input",
       "prompt": "В банке 3 л сока, в бутылке 2 л. Сколько всего литров?",
-      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 5,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложи 3 л и 2 л."],
-      "solutionSteps": ["3 + 2 = 5 л."]
+      "hints": [
+        "Сложи 3 л и 2 л."
+      ],
+      "solutionSteps": [
+        "3 + 2 = 5 л."
+      ]
     },
     {
       "id": "ex-03",
       "type": "matching",
       "prompt": "Соедини сосуд и его примерный объём.",
       "pairs": [
-        { "left": "бутылка воды", "right": "1 л" },
-        { "left": "банка сока", "right": "3 л" },
-        { "left": "ведро", "right": "10 л" }
+        {
+          "left": "бутылка воды",
+          "right": "1 л"
+        },
+        {
+          "left": "банка сока",
+          "right": "3 л"
+        },
+        {
+          "left": "ведро",
+          "right": "10 л"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["бутылка воды", "1 л"], ["банка сока", "3 л"], ["ведро", "10 л"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "бутылка воды",
+            "1 л"
+          ],
+          [
+            "банка сока",
+            "3 л"
+          ],
+          [
+            "ведро",
+            "10 л"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Сравни сосуды по размеру."],
-      "solutionSteps": ["Бутылка — 1 л, банка — 3 л, ведро — 10 л."]
+      "hints": [
+        "Сравни сосуды по размеру."
+      ],
+      "solutionSteps": [
+        "Бутылка — 1 л, банка — 3 л, ведро — 10 л."
+      ]
     },
     {
       "id": "ex-04",
       "type": "ordering",
       "prompt": "Расставь объёмы по возрастанию: 5 л, 1 л, 9 л, 3 л.",
-      "items": ["5 л", "1 л", "9 л", "3 л"],
-      "check": { "kind": "order", "correctOrder": ["1 л", "3 л", "5 л", "9 л"] },
+      "items": [
+        "5 л",
+        "1 л",
+        "9 л",
+        "3 л"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "1 л",
+          "3 л",
+          "5 л",
+          "9 л"
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Начни с самого маленького объёма."],
-      "solutionSteps": ["Порядок: 1 л, 3 л, 5 л, 9 л."]
+      "hints": [
+        "Начни с самого маленького объёма."
+      ],
+      "solutionSteps": [
+        "Порядок: 1 л, 3 л, 5 л, 9 л."
+      ]
     },
     {
       "id": "ex-05",
       "type": "numeric_input",
       "prompt": "В бочке было 10 л воды. Отлили 4 л. Сколько литров осталось?",
-      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Воды стало меньше. Вычитаем."],
-      "solutionSteps": ["10 − 4 = 6 л."]
+      "hints": [
+        "Воды стало меньше. Вычитаем."
+      ],
+      "solutionSteps": [
+        "10 − 4 = 6 л."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +177,75 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Сколько литров в двух бутылках по 2 л?",
-      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 4,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сложи 2 л и 2 л."],
-      "solutionSteps": ["2 + 2 = 4 л."]
+      "hints": [
+        "Сложи 2 л и 2 л."
+      ],
+      "solutionSteps": [
+        "2 + 2 = 4 л."
+      ]
     },
     {
       "id": "hw-02",
       "type": "single_choice",
       "prompt": "В каких единицах измеряют объём молока?",
-      "options": ["в литрах", "в сантиметрах", "в килограммах"],
-      "check": { "kind": "choice", "correctIndex": 0 },
+      "options": [
+        "в литрах",
+        "в сантиметрах",
+        "в килограммах"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Молоко — это жидкость."],
-      "solutionSteps": ["Объём жидкости измеряют в литрах."]
+      "hints": [
+        "Молоко — это жидкость."
+      ],
+      "solutionSteps": [
+        "Объём жидкости измеряют в литрах."
+      ]
     },
     {
       "id": "hw-03",
       "type": "numeric_input",
       "prompt": "Вычисли: 7 л − 3 л = ?",
-      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 4,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти 3 из 7."],
-      "solutionSteps": ["7 − 3 = 4 л."]
+      "hints": [
+        "Вычти 3 из 7."
+      ],
+      "solutionSteps": [
+        "7 − 3 = 4 л."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "С помощью родителей налей воду в двухлитровую банку и в литровую бутылку. Сравни объёмы и запиши вывод. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["В банку помещается больше, чем в бутылку."],
-      "solutionSteps": ["2 л больше, чем 1 л, поэтому в банку помещается больше воды."]
+      "hints": [
+        "В банку помещается больше, чем в бутылку."
+      ],
+      "solutionSteps": [
+        "2 л больше, чем 1 л, поэтому в банку помещается больше воды."
+      ]
     }
   ]
 }

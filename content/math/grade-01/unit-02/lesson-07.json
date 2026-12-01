@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 115–120 (вычитание без перехода)"
+      "pages": "с. 115–120 (вычитание без перехода)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Вычитание без перехода через десяток"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,135 @@
       "id": "ex-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 17 − 4 = ?",
-      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 13,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти единицы: 7 − 4."],
-      "solutionSteps": ["7 − 4 = 3, десяток сохраняется.", "17 − 4 = 13."]
+      "hints": [
+        "Вычти единицы: 7 − 4."
+      ],
+      "solutionSteps": [
+        "7 − 4 = 3, десяток сохраняется.",
+        "17 − 4 = 13."
+      ]
     },
     {
       "id": "ex-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 19 − 10 = ?",
-      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Убери целый десяток."],
-      "solutionSteps": ["19 − 10 = 9."]
+      "hints": [
+        "Убери целый десяток."
+      ],
+      "solutionSteps": [
+        "19 − 10 = 9."
+      ]
     },
     {
       "id": "ex-03",
       "type": "single_choice",
       "prompt": "Из 15 вычли 3. Какое число получилось?",
-      "options": ["11", "12", "13", "18"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "11",
+        "12",
+        "13",
+        "18"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти единицы: 5 − 3."],
-      "solutionSteps": ["5 − 3 = 2, десяток сохраняется.", "15 − 3 = 12."]
+      "hints": [
+        "Вычти единицы: 5 − 3."
+      ],
+      "solutionSteps": [
+        "5 − 3 = 2, десяток сохраняется.",
+        "15 − 3 = 12."
+      ]
     },
     {
       "id": "ex-04",
       "type": "matching",
       "prompt": "Соедини пример и его значение.",
       "pairs": [
-        { "left": "16 − 5", "right": "11" },
-        { "left": "18 − 6", "right": "12" },
-        { "left": "20 − 10", "right": "10" }
+        {
+          "left": "16 − 5",
+          "right": "11"
+        },
+        {
+          "left": "18 − 6",
+          "right": "12"
+        },
+        {
+          "left": "20 − 10",
+          "right": "10"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["16 − 5", "11"], ["18 − 6", "12"], ["20 − 10", "10"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "16 − 5",
+            "11"
+          ],
+          [
+            "18 − 6",
+            "12"
+          ],
+          [
+            "20 − 10",
+            "10"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Вычитай единицы, десяток не меняется."],
-      "solutionSteps": ["16 − 5 = 11, 18 − 6 = 12, 20 − 10 = 10."]
+      "hints": [
+        "Вычитай единицы, десяток не меняется."
+      ],
+      "solutionSteps": [
+        "16 − 5 = 11, 18 − 6 = 12, 20 − 10 = 10."
+      ]
     },
     {
       "id": "ex-05",
       "type": "ordering",
       "prompt": "Расставь значения примеров по возрастанию: 15 − 4, 18 − 10, 12 − 2, 19 − 5.",
-      "items": ["15 − 4", "18 − 10", "12 − 2", "19 − 5"],
-      "check": { "kind": "order", "correctOrder": ["18 − 10", "12 − 2", "15 − 4", "19 − 5"] },
+      "items": [
+        "15 − 4",
+        "18 − 10",
+        "12 − 2",
+        "19 − 5"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "18 − 10",
+          "12 − 2",
+          "15 − 4",
+          "19 − 5"
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Сначала найди значение каждого примера."],
-      "solutionSteps": ["15 − 4 = 11, 18 − 10 = 8, 12 − 2 = 10, 19 − 5 = 14.", "Порядок: 18 − 10, 12 − 2, 15 − 4, 19 − 5."]
+      "hints": [
+        "Сначала найди значение каждого примера."
+      ],
+      "solutionSteps": [
+        "15 − 4 = 11, 18 − 10 = 8, 12 − 2 = 10, 19 − 5 = 14.",
+        "Порядок: 18 − 10, 12 − 2, 15 − 4, 19 − 5."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +181,76 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 16 − 4 = ?",
-      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 12,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Вычти 4 из 6."],
-      "solutionSteps": ["6 − 4 = 2, значит, 16 − 4 = 12."]
+      "hints": [
+        "Вычти 4 из 6."
+      ],
+      "solutionSteps": [
+        "6 − 4 = 2, значит, 16 − 4 = 12."
+      ]
     },
     {
       "id": "hw-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 13 − 10 = ?",
-      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Убери десяток."],
-      "solutionSteps": ["13 − 10 = 3."]
+      "hints": [
+        "Убери десяток."
+      ],
+      "solutionSteps": [
+        "13 − 10 = 3."
+      ]
     },
     {
       "id": "hw-03",
       "type": "single_choice",
       "prompt": "В коробке 17 карандашей. Взяли 5 карандашей. Сколько осталось?",
-      "options": ["11", "12", "13", "22"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "11",
+        "12",
+        "13",
+        "22"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Карандашей стало меньше. Вычитаем."],
-      "solutionSteps": ["7 − 5 = 2, значит, 17 − 5 = 12."]
+      "hints": [
+        "Карандашей стало меньше. Вычитаем."
+      ],
+      "solutionSteps": [
+        "7 − 5 = 2, значит, 17 − 5 = 12."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Запиши в тетради четыре примера вида «1□ − □» без перехода через десяток и реши их. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Следи, чтобы вычитаемое было не больше числа единиц."],
-      "solutionSteps": ["Например: 15 − 3 = 12, 18 − 5 = 13, 14 − 2 = 12."]
+      "hints": [
+        "Следи, чтобы вычитаемое было не больше числа единиц."
+      ],
+      "solutionSteps": [
+        "Например: 15 − 3 = 12, 18 − 5 = 13, 14 − 2 = 12."
+      ]
     }
   ]
 }

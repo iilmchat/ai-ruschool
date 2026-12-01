@@ -15,7 +15,14 @@
       "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
       "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
       "publisher": "Просвещение",
-      "pages": "с. 22–28 (вычитание с переходом)"
+      "pages": "с. 22–28 (вычитание с переходом)",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Вычитание с переходом через десяток: 12 − 5"
+      ]
     }
   ],
   "estimatedMinutes": 35,
@@ -38,58 +45,135 @@
       "id": "ex-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 12 − 5 = ?",
-      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 7,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Сначала вычти 2, чтобы получилось 10."],
-      "solutionSteps": ["12 − 2 = 10, осталось вычесть 3.", "10 − 3 = 7."]
+      "hints": [
+        "Сначала вычти 2, чтобы получилось 10."
+      ],
+      "solutionSteps": [
+        "12 − 2 = 10, осталось вычесть 3.",
+        "10 − 3 = 7."
+      ]
     },
     {
       "id": "ex-02",
       "type": "single_choice",
       "prompt": "Сколько нужно вычесть из 12, чтобы получилось 10?",
-      "options": ["1", "2", "3", "5"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Посчитай от 12 назад до 10."],
-      "solutionSteps": ["12 − 2 = 10, значит, вычесть нужно 2."]
+      "hints": [
+        "Посчитай от 12 назад до 10."
+      ],
+      "solutionSteps": [
+        "12 − 2 = 10, значит, вычесть нужно 2."
+      ]
     },
     {
       "id": "ex-03",
       "type": "numeric_input",
       "prompt": "Вычисли: 14 − 6 = ?",
-      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 8,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["14 − 4 = 10, останется вычесть 2."],
-      "solutionSteps": ["14 − 4 = 10, 10 − 2 = 8."]
+      "hints": [
+        "14 − 4 = 10, останется вычесть 2."
+      ],
+      "solutionSteps": [
+        "14 − 4 = 10, 10 − 2 = 8."
+      ]
     },
     {
       "id": "ex-04",
       "type": "matching",
       "prompt": "Соедини пример и его значение.",
       "pairs": [
-        { "left": "13 − 4", "right": "9" },
-        { "left": "14 − 6", "right": "8" },
-        { "left": "15 − 9", "right": "6" }
+        {
+          "left": "13 − 4",
+          "right": "9"
+        },
+        {
+          "left": "14 − 6",
+          "right": "8"
+        },
+        {
+          "left": "15 − 9",
+          "right": "6"
+        }
       ],
-      "check": { "kind": "matching", "correctPairs": [["13 − 4", "9"], ["14 − 6", "8"], ["15 − 9", "6"]] },
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "13 − 4",
+            "9"
+          ],
+          [
+            "14 − 6",
+            "8"
+          ],
+          [
+            "15 − 9",
+            "6"
+          ]
+        ]
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Вычитай по частям: сначала до 10."],
-      "solutionSteps": ["13 − 4 = 9, 14 − 6 = 8, 15 − 9 = 6."]
+      "hints": [
+        "Вычитай по частям: сначала до 10."
+      ],
+      "solutionSteps": [
+        "13 − 4 = 9, 14 − 6 = 8, 15 − 9 = 6."
+      ]
     },
     {
       "id": "ex-05",
       "type": "multi_choice",
       "prompt": "Отметь все примеры, значение которых равно 8.",
-      "options": ["12 − 4", "15 − 7", "13 − 6", "16 − 8"],
-      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "options": [
+        "12 − 4",
+        "15 − 7",
+        "13 − 6",
+        "16 − 8"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
       "points": 2,
       "difficulty": "medium",
-      "hints": ["Посчитай каждый пример по частям."],
-      "solutionSteps": ["12 − 4 = 8 — подходит.", "15 − 7 = 8 — подходит.", "13 − 6 = 7 — не подходит.", "16 − 8 = 8 — подходит."]
+      "hints": [
+        "Посчитай каждый пример по частям."
+      ],
+      "solutionSteps": [
+        "12 − 4 = 8 — подходит.",
+        "15 − 7 = 8 — подходит.",
+        "13 − 6 = 7 — не подходит.",
+        "16 − 8 = 8 — подходит."
+      ]
     }
   ],
   "homework": [
@@ -97,42 +181,76 @@
       "id": "hw-01",
       "type": "numeric_input",
       "prompt": "Вычисли: 13 − 6 = ?",
-      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 7,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["13 − 3 = 10, останется вычесть 3."],
-      "solutionSteps": ["13 − 3 = 10, 10 − 3 = 7."]
+      "hints": [
+        "13 − 3 = 10, останется вычесть 3."
+      ],
+      "solutionSteps": [
+        "13 − 3 = 10, 10 − 3 = 7."
+      ]
     },
     {
       "id": "hw-02",
       "type": "numeric_input",
       "prompt": "Вычисли: 16 − 9 = ?",
-      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "check": {
+        "kind": "numeric",
+        "value": 7,
+        "tolerance": 0
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["16 − 6 = 10, останется вычесть 3."],
-      "solutionSteps": ["16 − 6 = 10, 10 − 3 = 7."]
+      "hints": [
+        "16 − 6 = 10, останется вычесть 3."
+      ],
+      "solutionSteps": [
+        "16 − 6 = 10, 10 − 3 = 7."
+      ]
     },
     {
       "id": "hw-03",
       "type": "single_choice",
       "prompt": "В корзине 14 яблок. Шесть яблок съели. Сколько яблок осталось?",
-      "options": ["7", "8", "9", "20"],
-      "check": { "kind": "choice", "correctIndex": 1 },
+      "options": [
+        "7",
+        "8",
+        "9",
+        "20"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
       "points": 1,
       "difficulty": "easy",
-      "hints": ["Яблок стало меньше. Вычитаем."],
-      "solutionSteps": ["14 − 4 = 10, 10 − 2 = 8."]
+      "hints": [
+        "Яблок стало меньше. Вычитаем."
+      ],
+      "solutionSteps": [
+        "14 − 4 = 10, 10 − 2 = 8."
+      ]
     },
     {
       "id": "hw-04",
       "type": "manual_review",
       "prompt": "Запиши в тетради пример 13 − 5 и покажи каждый шаг вычитания по частям. Сфотографируй работу и загрузи.",
-      "check": { "kind": "manual" },
+      "check": {
+        "kind": "manual"
+      },
       "points": 3,
       "difficulty": "medium",
-      "hints": ["Сначала вычти столько, чтобы получилось 10."],
-      "solutionSteps": ["13 − 3 = 10, 10 − 2 = 8. Значит, 13 − 5 = 8."]
+      "hints": [
+        "Сначала вычти столько, чтобы получилось 10."
+      ],
+      "solutionSteps": [
+        "13 − 3 = 10, 10 − 2 = 8. Значит, 13 − 5 = 8."
+      ]
     }
   ]
 }
