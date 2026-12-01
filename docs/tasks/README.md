@@ -55,3 +55,5 @@
 | [TASK-S-12](TASK-S-12.md) | Приёмка MVP и релиз v0.1.0 | Lead | ✅ Выполнена | [S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md) |
 | [TASK-S-13](TASK-S-13.md) | 7 класс, алгебра, юниты 1–3 (выражения, уравнения, линейная функция) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-13-2026-12-01.md](../sprint-reports/S-13-2026-12-01.md) |
 | [TASK-S-14](TASK-S-14.md) | 7 класс, алгебра, юниты 4–8 (степени, многочлены, ФСУ, системы) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-14-2026-12-01.md](../sprint-reports/S-14-2026-12-01.md) |
+| [TASK-S-15a](TASK-S-15a.md) | 7 класс: геометрия + вероятность (37 уроков) | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-S-15b](TASK-S-15b.md) | CAS `expression` + линты валидатора (KI-020) | BackEnd | ⬜ Готова к старту (основной worktree) | — |
