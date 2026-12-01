@@ -293,4 +293,4 @@
 | KI-017 | 🟢 Low | Documented | методическая приёмка (издание зафиксировано) |
 | KI-018 | 🟡 Medium | Documented | v0.1.0 (S3 prod) |
 | KI-019 | 🟢 Low | Open | S-12/CI (npm audit) |
-| KI-020 | 🟡 Medium | Open | S-14 (BackEnd) |
+| KI-020 | 🟡 Medium | Open | S-15 (BackEnd: CAS + линты валидатора) |
