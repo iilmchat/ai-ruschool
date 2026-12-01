@@ -221,6 +221,20 @@
   изданием и, при необходимости, уточнить `year`/`pages`.
 - **План:** методическое ревью S-10 (Lead).
 
+### KI-018 — S3-провайдер для production не выбран (dev — MinIO)
+- **Приоритет:** 🟡 Medium | **Статус:** Documented (решение Lead 2026-12-01)
+- **Обнаружено:** 2026-12-01 (S-06)
+- **Описание:** S-06 реализует S3-абстракцию и dev-хранилище MinIO (frozen
+  bitnamilegacy, KI-009). Для production нужен S3-совместимый провайдер с
+  хостингом ПДн в РФ (Yandex Object Storage / Selectel / VK Cloud) либо
+  self-hosted решение; ADR-006 оставляет выбор за Lead.
+- **Решение (Lead, 2026-12-01):** prod — S3-совместимое облако в РФ
+  (**Yandex Object Storage** — основной кандидат; альтернативы: Selectel, VK Cloud,
+  self-hosted MinIO из исходников). Код не меняется (endpoint/keys/bucket — env),
+  dev остаётся MinIO (KI-009). Окончательный выбор провайдера и retention —
+  при подготовке v0.1.0 release (совместно с KI-015).
+- **План:** v0.1.0 release (infra/юр).
+
 ---
 
 ## Реестр (сводка)
@@ -244,3 +258,4 @@
 | KI-015 | 🟠 High | Open | до v0.1.0 (юр-ревью) |
 | KI-016 | 🟡 Medium | Fixed | S-05 (выполнено) |
 | KI-017 | 🟢 Low | Open | методическое ревью S-10 |
+| KI-018 | 🟡 Medium | Documented | v0.1.0 (S3 prod) |

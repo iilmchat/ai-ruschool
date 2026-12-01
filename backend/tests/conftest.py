@@ -18,31 +18,46 @@ from sqlalchemy import delete
 
 from app.config import settings
 from app.main import app
+from app.storage import MemoryStorage, get_storage
 from db.session import SessionLocal, db_context, engine
 from domains.audit.models import AuditLog
 from domains.auth.models import User
+from domains.submissions.models import Submission
 from tests.helpers import cleanup_catalog, import_catalog
 
-_RL_PATTERN = "ruschool:*"
+_RL_PATTERNS = ("ruschool:*", "arq:*")
 
 
 async def _flush_auth_limits() -> None:
-    """Удалить ключи rate-limit/lockout, накопленные другими тестами."""
+    """Удалить ключи rate-limit/lockout и arq, накопленные другими тестами."""
     client = Redis.from_url(settings.redis_url, decode_responses=True)
     try:
-        async for key in client.scan_iter(match=_RL_PATTERN, count=500):
-            await client.delete(key)
+        for pattern in _RL_PATTERNS:
+            async for key in client.scan_iter(match=pattern, count=500):
+                await client.delete(key)
     finally:
         await client.aclose()
 
 
 @pytest.fixture
-async def client() -> AsyncIterator[AsyncClient]:
-    """Клиент, поднимающий lifespan приложения (клиент Redis, пул БД)."""
-    async with LifespanManager(app) as manager:
-        transport = ASGITransport(app=manager.app)
-        async with AsyncClient(transport=transport, base_url="http://test") as ac:
-            yield ac
+def storage() -> MemoryStorage:
+    """In-memory S3-замена для тестов (подписанные ссылки с TTL)."""
+    return MemoryStorage()
+
+
+@pytest.fixture
+async def client(storage: MemoryStorage) -> AsyncIterator[AsyncClient]:
+    """Клиент с подменой S3 на память (lifespan поднимает Redis/arq/БД)."""
+    app.dependency_overrides[get_storage] = lambda: storage
+    try:
+        async with LifespanManager(app) as manager:
+            transport = ASGITransport(app=manager.app)
+            async with AsyncClient(
+                transport=transport, base_url="http://test"
+            ) as ac:
+                yield ac
+    finally:
+        app.dependency_overrides.pop(get_storage, None)
 
 
 @pytest.fixture
@@ -62,6 +77,7 @@ async def clean_auth_tables() -> AsyncIterator[None]:
     yield
     async with db_context(None, "admin"):
         async with SessionLocal() as session:
+            await session.execute(delete(Submission))
             await session.execute(delete(AuditLog))
             await session.execute(delete(User))
             await session.commit()

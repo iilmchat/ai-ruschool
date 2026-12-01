@@ -313,3 +313,12 @@ async def get_attempt_result(
     return await build_result(
         session, attempt, reveal=attempt.status == "finished"
     )
+
+
+async def get_attempt_for_student(
+    session: AsyncSession, student: User, attempt_id: uuid.UUID
+) -> Attempt:
+    """Попытка ученика (403 на чужую, 404 на несуществующую)."""
+    attempt = await _load(session, attempt_id)
+    ensure_owner(student, attempt)
+    return attempt

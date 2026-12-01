@@ -20,6 +20,7 @@ from domains.classes import models as classes_models  # noqa: F401
 from domains.consent import models as consent_models  # noqa: F401
 from domains.content import orm as content_orm  # noqa: F401
 from domains.progress import models as progress_models  # noqa: F401
+from domains.submissions import models as submissions_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

@@ -79,6 +79,33 @@ def consent_required(detail: str = "Нужно согласие родителя
     return ApiError(403, "consent_required", detail)
 
 
+def submission_not_found(detail: str = "Загрузка не найдена") -> ApiError:
+    """404: загрузка решения не найдена."""
+    return not_found(detail, code="submission_not_found")
+
+
+def invalid_file_type(detail: str = "Недопустимый тип файла") -> ApiError:
+    """422: MIME/расширение/сигнатура файла не из whitelist."""
+    return unprocessable(detail, code="invalid_file_type")
+
+
+def file_too_large(detail: str = "Файл слишком большой") -> ApiError:
+    """413: превышен лимит размера загрузки."""
+    return ApiError(413, "file_too_large", detail)
+
+
+def submission_limit_reached(
+    detail: str = "Достигнут лимит загрузок по заданию",
+) -> ApiError:
+    """409: исчерпан лимит загрузок на одно задание."""
+    return conflict(detail, code="submission_limit_reached")
+
+
+def storage_error(detail: str = "Хранилище файлов недоступно") -> ApiError:
+    """500: ошибка S3/MinIO."""
+    return ApiError(500, "storage_error", detail)
+
+
 def email_taken(detail: str = "Email уже зарегистрирован") -> ApiError:
     """409: email занят другим аккаунтом."""
     return ApiError(409, "email_taken", detail)
@@ -89,9 +116,9 @@ def conflict(detail: str, *, code: str = "conflict") -> ApiError:
     return ApiError(409, code, detail)
 
 
-def unprocessable(detail: str) -> ApiError:
+def unprocessable(detail: str, *, code: str = "validation_error") -> ApiError:
     """422: семантически некорректный запрос."""
-    return ApiError(422, "validation_error", detail)
+    return ApiError(422, code, detail)
 
 
 def too_many_requests(detail: str) -> ApiError:
@@ -112,6 +139,7 @@ STATUS_CODES: dict[int, str] = {
     404: "not_found",
     405: "not_found",
     409: "conflict",
+    413: "file_too_large",
     422: "validation_error",
     429: "too_many_requests",
     500: "internal_error",

@@ -1,9 +1,12 @@
-"""Точка входа FastAPI-приложения ai-ruschool (S-01…S-04)."""
+"""Точка входа FastAPI-приложения ai-ruschool (S-01…S-06)."""
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 import redis.asyncio as aioredis
+from arq import create_pool
+from arq.connections import RedisSettings
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -16,6 +19,7 @@ from app.middleware import RLSContextMiddleware
 from app.routers.health import api_router
 from app.routers.health import router as health_router
 from app.routers.lessons import router as lessons_router
+from app.storage import build_storage
 from db.session import engine
 from domains.assignments.router import router as assignments_router
 from domains.attempts.router import router as attempts_router
@@ -25,18 +29,28 @@ from domains.classes.router import router as classes_router
 from domains.consent.router import router as consent_router
 from domains.courses.router import router as courses_router
 from domains.progress.router import router as progress_router
+from domains.submissions.router import router as submissions_router
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Поднять клиент Redis на старте и закрыть ресурсы на останове."""
+    """Поднять Redis/arq/S3 на старте и закрыть ресурсы на останове."""
     # redis.asyncio.from_url не покрыт стабами redis — точечное послабление strict.
     app.state.redis = aioredis.from_url(  # type: ignore[no-untyped-call]
         settings.redis_url, decode_responses=True
     )
+    app.state.storage = build_storage()
+    try:
+        await app.state.storage.ensure_bucket()
+    except Exception as exc:  # хранилище может быть недоступно в тестах/CI
+        logger.warning("S3 bucket ensure failed: %s", exc)
+    app.state.arq = await create_pool(RedisSettings.from_dsn(settings.redis_url))
     try:
         yield
     finally:
+        await app.state.arq.aclose()
         await app.state.redis.aclose()
         await engine.dispose()
 
@@ -44,7 +58,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="ai-ruschool API",
     version=__version__,
-    description="Платформа интерактивных школьных занятий (S-05: курсы/попытки/прогресс).",
+    description="Платформа интерактивных школьных занятий (S-06: загрузки/ревью).",
     lifespan=lifespan,
 )
 app.add_middleware(RLSContextMiddleware)
@@ -58,6 +72,7 @@ app.include_router(courses_router)
 app.include_router(assignments_router)
 app.include_router(attempts_router)
 app.include_router(progress_router)
+app.include_router(submissions_router)
 app.include_router(lessons_router)
 
 

@@ -15,6 +15,11 @@ from domains.content.validate import iter_lesson_files
 
 PASSWORD = "test-pass-12345"
 
+#: Минимальный валидный PNG (сигнатура + данные) для multipart-тестов.
+PNG_BYTES = b"\x89PNG\r\n\x1a\n" + b"0" * 64
+#: Минимальный валидный PDF для multipart-тестов.
+PDF_BYTES = b"%PDF-1.4\n" + b"0" * 64
+
 
 def unique(prefix: str) -> str:
     """Уникальный суффикс для email/login в пределах прогона."""
@@ -52,6 +57,22 @@ async def register_parent(client: AsyncClient) -> dict[str, Any]:
             "email": email,
             "password": PASSWORD,
             "displayName": "Тестовый родитель",
+        },
+    )
+    assert response.status_code == 201, response.text
+    return dict(response.json()["data"])
+
+
+async def register_admin(client: AsyncClient) -> dict[str, Any]:
+    """Зарегистрировать администратора (dev: регистрация admin разрешена)."""
+    email = f"{unique('admin')}@example.com"
+    response = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "role": "admin",
+            "email": email,
+            "password": PASSWORD,
+            "displayName": "Тестовый админ",
         },
     )
     assert response.status_code == 201, response.text
@@ -147,6 +168,31 @@ async def classroom_with_student(client: AsyncClient) -> dict[str, Any]:
     classroom = await create_class(client, teacher["accessToken"])
     student = await register_student(client, classroom["inviteCode"])
     return {"teacher": teacher, "classroom": classroom, "student": student}
+
+
+async def upload_submission(
+    client: AsyncClient,
+    token: str,
+    *,
+    attempt_id: str | None = None,
+    exercise_id: str | None = None,
+    filename: str = "work.png",
+    content: bytes | None = None,
+    mime: str = "image/png",
+) -> Any:
+    """Загрузить решение через multipart (по умолчанию валидный PNG)."""
+    data: dict[str, str] = {}
+    if attempt_id is not None:
+        data["attemptId"] = attempt_id
+    if exercise_id is not None:
+        data["exerciseId"] = exercise_id
+    body = content if content is not None else PNG_BYTES
+    return await client.post(
+        "/api/v1/submissions",
+        files={"file": (filename, body, mime)},
+        data=data,
+        headers=auth(token),
+    )
 
 
 def correct_answer(exercise: dict[str, Any]) -> dict[str, Any]:

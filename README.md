@@ -105,18 +105,18 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 > Порты ai-ruschool выделены отдельным ADR: pg **5441**, redis **6388**, api **8040**,
 > web **3210**, minio **9040/9041**. Чужие контейнеры не трогать (RULES § 5).
 
-## Состояние каркаса (S-05)
+## Состояние каркаса (S-06)
 
 | Показатель | Значение |
 | :--- | :--- |
-| Тесты backend | **96 passed** |
+| Тесты backend | **107 passed** |
 | Тесты frontend | **87 passed** |
 | E2E Playwright (моки) | **10 passed** + axe 0 critical |
-| Alembic head | **s05_rls_attempts** (6) |
+| Alembic head | **s06_rls_review** (9) |
 | Покрытие engine | **97,66 %** (гейт ≥ 90 %) |
 
-> Счётчик doc-lint считает `def test_*` (96); pytest с параметризацией выполняет
-> 108 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
+> Счётчик doc-lint считает `def test_*` (107); pytest с параметризацией выполняет
+> 119 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
 
 Гейты: `pwsh scripts/ci.ps1` (backend-контур в контейнере: ruff → mypy → alembic →
 pytest), `npm test` / `npm run build` (frontend), `python scripts/doc_lint.py

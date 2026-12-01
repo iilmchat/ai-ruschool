@@ -11,12 +11,12 @@
 
 - База: `/api/v1`. Формат ответа: `{ "success": bool, "data": ..., "message": str|null }`.
 - Ошибки: 400 (валидация), 401 (нет/просрочен access), 403 (RBAC/BOLA),
-  404, 409 (конфликт), 422 (семантика), 429 (rate-limit). Тело — тот же конверт,
-  `data.code` — машиночитаемый код: `validation_error`, `invalid_credentials`,
-  `email_taken`, `unauthorized`, `refresh_invalid`, `forbidden`,
-  `class_not_found`, `not_found` (утверждено Lead 2026-12-01, S-07 § 5;
-  backend обязан совпадать или дать маппинг). **Внимание:** backend S-04 пока
-  отдаёт `data=null` без кода — выравнивание конверта ошибок tracked в KI-016 (S-05).
+  404, 409 (конфликт), 413 (файл слишком большой), 422 (семантика), 429 (rate-limit).
+  Тело — тот же конверт, `data.code` — машиночитаемый код: `validation_error`,
+  `invalid_credentials`, `email_taken`, `unauthorized`, `refresh_invalid`,
+  `forbidden`, `class_not_found`, `not_found`, `assignment_not_found`,
+  `attempt_not_found`, `lesson_not_published`, `consent_required`,
+  `file_too_large` (утверждено Lead 2026-12-01; KI-016 закрыт в S-05).
 - Auth: `Authorization: Bearer <access>` (15 мин); refresh — HttpOnly-cookie
   `refresh_token` (30 дн, ротация, reuse-detection). Access-токен на клиенте —
   только в памяти (не в localStorage); запросы с `credentials: "include"`.
@@ -79,6 +79,12 @@
 | GET | `/submissions/{id}` | owner/teacher | метаданные + подписанная ссылка |
 | GET | `/submissions?status=uploaded` | teacher | очередь ревью |
 | POST | `/submissions/{id}/review` | teacher | вердикт + комментарий |
+
+Загрузка (S-06): multipart `file` (jpeg/png/webp/pdf, ≤ 10 МБ), опционально
+`attemptId`/`exerciseId`; лимит — 3 загрузки на пару (attempt, exercise);
+`GET /submissions/{id}` возвращает `signed_url` + `expires_in` (TTL);
+review: `{verdict: accepted|rejected, comment}`, повторное ревью разрешено (аудит);
+`accepted` → points, `rejected` → 0.
 
 ### Прогресс и согласие
 | Метод | Путь | Роли | Назначение |
@@ -222,6 +228,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
 | 2026-12-01 | S-04 | контракт auth/классов/согласий: ученик регистрируется/входит по `login` + `inviteCode` (без email), staff/parent — по email; `users.login` — nullable UNIQUE; `GET /auth/me` (в § 2 — `/me`); `POST /classes/{id}/invite` — перевыпуск кода; `GET /classes/{id}/dashboard`, `POST /consents/revoke`; `GET /lessons/{id}` отдаёт урок без `check`/`solutionSteps`; ошибки BOLA — 403, чужой/неопубликованный урок — 404 |
 | 2026-12-01 | S-05 | API курсов/назначений/попыток/прогресса: `GET /courses`, `GET /courses/{id}`, `POST /assignments`, `GET /assignments/my`, `GET /classes/{id}/assignments`, `POST /attempts`, `POST /attempts/{id}/answers` (батч), `POST /attempts/{id}/finish`, `GET /attempts/{id}`, `GET /progress/my`, `GET /progress/student/{id}`, `GET /classes`; `lessons.slug` = стабильный id урока (KI-013 Fixed); ошибки несут `data.code` (KI-016 Fixed) с новыми кодами `assignment_not_found`, `attempt_not_found`, `lesson_not_published`, `consent_required`; `correctAnswer`/`solutionSteps` раскрываются только в `finish`/`GET /attempts/{id}` после завершения |
+| 2026-12-01 | S-06 | API загрузок решений: `POST /submissions` (multipart `file` + optional `attemptId`/`exerciseId`; JPEG/PNG/WebP/PDF ≤ 10 МБ, не более 3 на задание), `GET /submissions?status=&limit=&offset=` (очередь учителя класса/admin), `GET /submissions/{id}` (owner/teacher/admin + `signedUrl`/`expiresIn`), `POST /submissions/{id}/review` (`{verdict: accepted\\|rejected, comment}`); accepted засчитывает баллы `manual_review`, rejected — 0; новые коды `invalid_file_type`, `file_too_large`, `submission_limit_reached`, `submission_not_found`, `storage_error` |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
 

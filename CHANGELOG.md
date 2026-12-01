@@ -19,6 +19,30 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-06 (загрузка решений в S3/MinIO и ревью учителя; BackEnd):**
+  - миграции `s06_submissions` (таблица `submissions`: метаданные файла, статус
+    uploaded/reviewed/rejected, verdict/comment/reviewed_at/by) и
+    `s06_rls_submissions` (RLS: ученик — свои, учитель — ученики своих классов,
+    admin — все);
+  - `backend/app/storage.py` — S3-клиент на boto3 (endpoint/keys/region/path-style
+    из env), отдельный публичный endpoint для подписи ссылок (`S3_PUBLIC_ENDPOINT`),
+    идемпотентное создание bucket, приватная запись, подписанные ссылки
+    с TTL; `MemoryStorage` для тестов;
+  - `backend/domains/submissions/` — `POST /submissions` (multipart, whitelist
+    JPEG/PNG/WebP/PDF, проверка сигнатуры, лимит 10 МБ, rate-limit, consent,
+    лимит 3 загрузки на задание, ключ `submissions/{student}/{attempt|standalone}/
+    {uuid}.{ext}`), `GET /submissions?status=` (очередь учителя/админа),
+    `GET /submissions/{id}` (owner/teacher/admin, signed URL), `POST
+    /submissions/{id}/review` (accepted/rejected, комментарий, аудит);
+  - интеграция с попыткой: accepted засчитывает `points` задания `manual_review`,
+    rejected — 0; балл попытки и mastery пересчитываются без инкремента попыток;
+  - arq-задача `scan_submission` (заглушка проверки размера/MIME, read-only,
+    идемпотентный job id), job id пишется в аудит загрузки;
+  - новые коды ошибок `invalid_file_type`, `file_too_large`,
+    `submission_limit_reached`, `submission_not_found`, `storage_error`;
+  - тесты загрузки/ревью/очереди/RLS, истечения подписанной ссылки и сквозной
+    сценарий manual_review → upload → review → прогресс; отчёт
+    `docs/sprint-reports/S-06-2026-12-01.md`, TASK-S-06 закрыта (✅).
 - **Sprint S-05 (API курсов, назначений, попыток и прогресса; BackEnd):**
   - миграции `s05_catalog_attempts` (courses/units/assignments/attempts/answers/
     progress, связи `lessons.course_id`/`unit_id`, нормализация `slug`) и

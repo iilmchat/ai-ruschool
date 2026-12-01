@@ -16,7 +16,21 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://ruschool:ruschool@localhost:5441/ruschool"
     redis_url: str = "redis://localhost:6388/0"
     s3_endpoint: str = "http://localhost:9040"
+    s3_public_endpoint: str | None = None
     s3_bucket: str = "ruschool-submissions"
+    s3_region: str = "ru-central-1"
+    s3_access_key: str = "minioadmin"
+    s3_secret_key: str = "minioadmin"
+    s3_force_path_style: bool = True
+    storage_backend: str = "s3"
+
+    # --- Загрузки решений (S-06) ---
+    upload_max_size_mb: int = 10
+    upload_allowed_mime: str = (
+        "image/jpeg,image/png,image/webp,application/pdf"
+    )
+    signed_url_ttl_s: int = 300
+    max_submissions_per_exercise: int = 3
 
     # --- Auth (ADR-005) ---
     jwt_secret: str = "dev-insecure-change-me"

@@ -83,6 +83,35 @@ async def record_attempt(
     return progress
 
 
+async def recalculate_mastery(
+    session: AsyncSession,
+    student_id: uuid.UUID,
+    lesson_id: uuid.UUID,
+    ratio: float,
+) -> Progress:
+    """Пересчитать мастерство после ревью, не увеличивая счётчик попыток."""
+    clean_ratio = _clamp_ratio(ratio)
+    progress = await session.get(Progress, (student_id, lesson_id))
+    now = _now()
+    if progress is None:
+        progress = Progress(
+            student_id=student_id,
+            lesson_id=lesson_id,
+            mastery=Decimal(str(EMA_ALPHA * clean_ratio)),
+            attempts_count=0,
+            last_activity_at=now,
+        )
+        session.add(progress)
+    else:
+        previous = float(progress.mastery)
+        progress.mastery = Decimal(
+            str(EMA_ALPHA * clean_ratio + (1 - EMA_ALPHA) * previous)
+        )
+        progress.last_activity_at = now
+    await session.flush()
+    return progress
+
+
 async def list_for_student(
     session: AsyncSession, student_id: uuid.UUID
 ) -> list[ProgressRow]:
