@@ -53,3 +53,4 @@
 | [TASK-S-11b](TASK-S-11b.md) | Security-hardening: headers/CSP/rate-limit, e2e.ps1 | Infra+BackEnd | ⬜ Готова к старту (основной worktree) | — |
 | [TASK-S-12b](TASK-S-12b.md) | Math rendering: KaTeX + figure-блоки (SVG) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-12b-2026-12-01.md](../sprint-reports/S-12b-2026-12-01.md) |
 | [TASK-S-12](TASK-S-12.md) | Приёмка MVP и релиз v0.1.0 | Lead | ✅ Выполнена | [S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md) |
+| [TASK-S-13](TASK-S-13.md) | 7 класс, алгебра, юниты 1–3 (выражения, уравнения, линейная функция) | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |

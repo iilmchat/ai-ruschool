@@ -130,6 +130,7 @@ content/
 **Канонические slug'и юнитов математики 1 класса** (S-10; использовать в S-05 и
 импорте без переименований): `numbers-1-10`, `numbers-11-20`,
 `addition-subtraction-20`, `measurements`.
+**7 класс, алгебра** (S-13): `expressions`, `equations`, `linear-function`.
 
 ## § 6. Расширение на новые предметы
 
