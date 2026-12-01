@@ -19,6 +19,43 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-07 (web-оболочка, ui-kit, auth-экраны; UI, контракт-first):**
+  - `frontend/src/shared/i18n/` — словарь RU (`ru.ts`, типизированные ключи,
+    подстановки `{name}`), `I18nProvider`/`useT`, форматирование дат; UI-строки
+    в компонентах не хардкодятся (ADR-007);
+  - `frontend/src/shared/ui/` — ui-kit: `Button`, `Input`, `Card`, `Alert`,
+    `Spinner`, `Modal`; тач-цели ≥ 44px (`--tap-target`), видимый фокус,
+    контраст WCAG AA, семантика/aria, ловушка фокуса и Escape в модальном окне;
+  - `frontend/src/shared/api/` — typed fetch-обёртка под конверт SPEC § 1:
+    Bearer, авто-refresh при 401 с дедупликацией, единый `ApiError`
+    (`status`, `code`, `message`), сетевые ошибки; `createApi` — фасад
+    контрактов SPEC § 2 (`auth/register`, `auth/login`, `auth/refresh`,
+    `auth/logout`, `me`, `classes`, `classes/join`);
+  - `frontend/src/shared/api/mock/` — типизированный мок-слой по SPEC § 2
+    (демо: учитель `teacher@ruschool.dev`/`teacher123`, ученик `MAT-1A`/`masha`),
+    переключение `VITE_API_MODE=mock|real` без правок экранов;
+  - `frontend/src/shared/api/*.test.ts` — Vitest контрактов клиента и моков
+    (refresh-flow, ошибки, инвайт-код, классы).
+  - `frontend/src/shared/ui/*.test.tsx` — Vitest-тесты компонентов и статическая
+    проверка тач-целей.
+  - `frontend/src/features/auth/` — `AuthProvider` (восстановление сессии через
+    `/auth/refresh`, реакция на `unauthorized`), guard'ы `RequireAuth`/
+    `PublicOnly`, формы входа взрослого, входа ученика по инвайт-коду и
+    регистрации учителя/родителя с клиентской валидацией, ошибками API и
+    состояниями загрузки; `validation.test.ts` — покрытие правил валидации.
+  - `frontend/src/app/` — оболочка SPA: `AppLayout` (skip-link, шапка с
+    навигацией по ролям, `main#main` с переносом фокуса, футер, модальное окно
+    помощи), маршруты `/`, `/login`, `/join`, `/register`, `/dashboard`,
+    `/lesson/:id`, `/homework`, `/teacher`, 404; `document.title` по маршруту;
+  - `frontend/src/pages/` — экраны MVP: главная, дашборд роли, урок-заглушка,
+    домашние задания, кабинет учителя с инвайт-кодами классов, 404;
+  - `frontend/src/App.test.tsx` — интеграционные тесты оболочки: публичная
+    главная, guard защищённых маршрутов, вход ученика по инвайт-коду, ошибка
+    пароля, валидация формы, регистрация, кабинет учителя, 404;
+  - `frontend/playwright.config.ts`, `frontend/e2e/` — каркас сквозных тестов
+    на мок-API (порт 3221, `VITE_API_MODE=mock`): путь ученика по инвайт-коду,
+    запрет кабинета учителя, вход/выход учителя, ошибки формы и axe-ворота
+    `0 critical` на `/login`, `/join`, `/register`.
 - **Sprint S-03 (engine проверки заданий, BackEnd):**
   - `backend/engine/` — чистый детерминированный engine (ADR-003):
     `models.py` (`Answer`, `Verdict`), `errors.py`, `service.py`

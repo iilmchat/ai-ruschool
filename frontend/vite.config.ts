@@ -16,5 +16,8 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    // E2E Playwright-тесты живут в e2e/ и запускаются отдельной командой.
+    include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
 });

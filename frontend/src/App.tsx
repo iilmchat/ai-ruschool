@@ -1,10 +1,17 @@
-/** Корневой компонент-заглушка (S-01); роутер и страницы появятся в S-07. */
+import { BrowserRouter } from "react-router-dom";
+import { AuthProvider } from "./features/auth";
+import { I18nProvider } from "./shared/i18n";
+import { AppLayout } from "./app/AppLayout";
+
+/** Корень SPA: i18n RU, роутер, сессия, оболочка (ADR-007). */
 export default function App() {
   return (
-    <main className="shell">
-      <h1>ai-ruschool</h1>
-      <p>Интерактивная школьная программа: уроки, задания и автоматическая проверка.</p>
-      <p>Каркас приложения (S-01). Первый курс — математика, 1 класс.</p>
-    </main>
+    <I18nProvider>
+      <BrowserRouter>
+        <AuthProvider>
+          <AppLayout />
+        </AuthProvider>
+      </BrowserRouter>
+    </I18nProvider>
   );
 }
