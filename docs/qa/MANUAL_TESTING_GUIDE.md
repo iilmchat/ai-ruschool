@@ -1,9 +1,25 @@
 # MANUAL_TESTING_GUIDE — ручная приёмка ai-ruschool
 
 **Обновлено:** 2026-11-30 (S-00)
-**Статус:** черновик до v0.1.0 (KI-006). Сценарии описывают план MVP;
-помечены ⬜ «ожидает реализации». Наполняются реальными шагами по спринтам S-07…S-12.
-**Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md)
+**Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
+**Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
+
+## Результаты приёмки v0.1.0 (2026-12-01)
+
+| Проверка | Результат |
+| :--- | :--- |
+| Live-цикл API (класс → назначение → ученик → попытка → finish → прогресс → загрузка → ревью → дашборд) | ✅ 19/19 шагов |
+| Попытка: 5/5 вердиктов correct, finish 9/9, `solutionSteps` только после finish | ✅ |
+| `/check` stateless: неверный ответ → incorrect, `correctAnswer` не раскрыт | ✅ |
+| 401 без токена; 403 на чужой объект (backend-тесты) | ✅ |
+| E2E (моки, 22 теста) + axe 0 critical/serious | ✅ |
+| Бюджеты: main 102,6/130 kB, lesson 128,9/160 kB gzip | ✅ |
+| Security headers (live), CSP prod-образа, pip-audit | ✅ |
+
+Полный протокол — [S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md).
+Сценарии ниже — эталон для повторной приёмки; отметки ✅ проставлены по
+результатам run v0.1.0, где проверка выполнялась через API/автотесты (UI-ручная
+часть — по e2e-мокам и S-09 real-smoke).
 
 Найденный дефект → запись `KI-XXX` в [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) (RULES § 2.8).
 

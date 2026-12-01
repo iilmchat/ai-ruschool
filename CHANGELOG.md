@@ -19,6 +19,13 @@
 ## [Unreleased]
 
 ### Added
+- (пустая секция — изменения следующего релиза)
+
+## [0.1.0] — 2026-12-01
+
+**Первый релиз MVP: математика, 1 класс — полный цикл.**
+
+### Added
 - **Sprint S-11b (security-hardening: headers, CSP, rate-limit, e2e; Infra+BackEnd):**
   - `backend/app/security_headers.py` — middleware API-заголовков
     `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
