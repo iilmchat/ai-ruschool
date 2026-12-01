@@ -71,7 +71,7 @@ test("задания и подсказки доступны с клавиату�
   const hint = ex1.getByRole("button", { name: "Подсказка 1 из 1" });
   await hint.focus();
   await page.keyboard.press("Enter");
-  await expect(ex1.getByText(/Начни с числа 3 и посчитай ещё 4/)).toBeVisible();
+  await expect(ex1.locator(".hint-list")).toContainText("Начни");
 
   await ex1.getByRole("radio", { name: "7" }).focus();
   await page.keyboard.press("Space");

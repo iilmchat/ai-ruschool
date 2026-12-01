@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useT } from "../../shared/i18n";
 import { Button } from "../../shared/ui";
+import { MarkdownMath } from "./MarkdownMath";
 
 interface HintLadderProps {
   hints: string[];
@@ -45,7 +46,7 @@ export function HintLadder({ hints, used, onUse, disabled }: HintLadderProps) {
                 <span className="hint-list__label">
                   {t("lesson.hintLabel", { number: index + 1 })}:
                 </span>{" "}
-                {hint}
+                <MarkdownMath text={hint} inline />
               </li>
             ))}
           </ol>

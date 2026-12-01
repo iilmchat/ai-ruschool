@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Markdown } from "./Markdown";
+import { MarkdownMath } from "./MarkdownMath";
 import { HintLadder } from "./HintLadder";
 import {
   ManualUpload,
@@ -33,12 +33,12 @@ function makeFile(name: string, type: string, size = 4): File {
 }
 
 describe("Markdown урока", () => {
-  it("рендерит абзацы и жирный текст без HTML", () => {
+  it("рендерит абзацы, жирный текст и удаляет HTML", () => {
     const { container } = render(
-      <Markdown text={"Первый **важный** шаг.\n\nВторой <b>абзац</b>."} />,
+      <MarkdownMath text={"Первый **важный** шаг.\n\nВторой <b>абзац</b>."} />,
     );
     expect(screen.getByText("важный").tagName).toBe("STRONG");
-    expect(screen.getByText(/Второй/).textContent).toContain("<b>абзац</b>");
+    expect(screen.getByText(/Второй/).textContent).toContain("Второй абзац.");
     expect(container.querySelector("b")).toBeNull();
   });
 });

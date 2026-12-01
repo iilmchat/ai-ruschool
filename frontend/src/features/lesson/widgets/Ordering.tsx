@@ -1,6 +1,7 @@
 import { useId, useState, type DragEvent } from "react";
 import { useT } from "../../../shared/i18n";
 import { Button } from "../../../shared/ui";
+import { MarkdownMath } from "../MarkdownMath";
 
 interface OrderingProps {
   items: string[];
@@ -56,7 +57,9 @@ export function Ordering({ items, value, onChange, disabled }: OrderingProps) {
             <span className="order-item__grip" aria-hidden="true">
               ⠿
             </span>
-            <span className="order-item__value">{item}</span>
+            <span className="order-item__value">
+              <MarkdownMath text={item} inline />
+            </span>
             <span className="order-item__buttons">
               <Button
                 variant="secondary"

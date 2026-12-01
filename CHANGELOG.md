@@ -109,6 +109,31 @@
     сравнение длин, килограмм, литр, приборы измерения, задачи с величинами.
   - Итог S-10: **30 уроков** математики 1 класса, валидатор
     `domains.content.validate` — зелёный (30/30).
+- **Sprint S-12b (KaTeX и figure-блоки lesson.v1 v1.2):**
+  - зависимости `katex`, `react-markdown`, `remark-math`, `rehype-katex`,
+    `rehype-sanitize`; KaTeX и фигуры попадают только в async-чанк урока;
+  - `frontend/src/features/lesson/MarkdownMath.tsx` — единый рендер
+    `$...$`/`$$...$$` с `output: "htmlAndMathml"`, санитизацией MathML/HTML
+    и fallback исходного текста для некорректного TeX (`console.warn`,
+    урок не падает); используется в блоках, prompt, options, hints,
+    solutionSteps, feedback, objectives и подписях фигур;
+  - `frontend/src/features/lesson/FigureBlock.tsx` — SVG для 8 kinds
+    (`function_plot`, `coordinate_points`, `number_line`, `triangle`,
+    `angle`, `parallel_lines`, `bar_chart`, `histogram`): сетка/оси,
+    подписи, точки, `alt`/`desc` → `<title>`/`<desc>`, print-CSS;
+  - `frontend/src/features/lesson/math/expression.ts` — tokenizer +
+    shunting-yard без `eval`/`new Function`: `+ - * / ^ ( )`, `x`, числа,
+    `sin cos tan sqrt abs`, `pi`, `e`, радианы; лимиты 256 символов и
+    200 точек, ошибка → плашка «Не удалось построить график»;
+  - мок-фикстура урока: display-формула, формулы в prompt/options/hints/
+    solutionSteps, 3 figure-блока (линейная функция, треугольник,
+    гистограмма) для тестов и e2e; `content/` не изменялся;
+  - бюджет обновлён под S-12b: main entry ≤130 kB gzip (факт 102,6),
+    lesson route JS ≤160 kB gzip (факт 128,8); `npm run budget` проверяет
+    оба лимита;
+  - Vitest: 120 тестов (парсер и отказ eval, 8 снапшотов фигур, TeX
+    inline/display/fallback, санитизация); e2e `math-render.spec.ts` и
+    axe на уроке с формулами/фигурами.
 - **Sprint S-11a (a11y-аудит, мобильная вёрстка, производительность):**
   - a11y-аудит всех маршрутов (`/`, `/login`, `/join`, `/register`,
     `/dashboard`, `/lesson/:id`, `/homework`, `/teacher`, 404): axe

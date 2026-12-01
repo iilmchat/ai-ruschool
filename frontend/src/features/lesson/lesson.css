@@ -37,6 +37,140 @@
   padding-left: 1.2rem;
 }
 
+/* --- Markdown/KaTeX --- */
+.math-fallback {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+/* --- Фигуры lesson.v1 v1.2 --- */
+.lesson-block--figure {
+  border-left-color: var(--color-accent);
+}
+
+.figure-block {
+  margin: 0;
+}
+
+.figure-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  color: var(--color-ink);
+}
+
+.figure-grid {
+  stroke: #c7cfe3;
+  stroke-width: 1;
+}
+
+.figure-axis {
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.figure-shape {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.figure-shape--filled {
+  fill: var(--color-primary-soft);
+}
+
+.figure-arc {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.figure-point {
+  fill: currentColor;
+}
+
+.figure-bar {
+  fill: var(--color-primary);
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.figure-text {
+  fill: currentColor;
+  font-size: 13px;
+  font-family: var(--font-base);
+}
+
+.figure-caption {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+}
+
+.figure-fallback {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-weight: 700;
+  margin: 0;
+}
+
+@media print {
+  .lesson-block,
+  .figure-block,
+  .figure-svg,
+  .katex-display {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .figure-grid {
+    stroke: #999999;
+  }
+
+  .figure-shape,
+  .figure-axis,
+  .figure-text,
+  .figure-point {
+    stroke: #000000;
+    fill: #000000;
+    color: #000000;
+  }
+
+  .figure-shape {
+    fill: none;
+  }
+
+  .figure-shape--filled {
+    fill: #dddddd;
+  }
+
+  .figure-bar {
+    fill: #777777;
+    stroke: #000000;
+  }
+
+  .math-fallback {
+    background: transparent;
+    color: #000000;
+  }
+}
+
 /* --- Блоки контента --- */
 .lesson-blocks {
   display: flex;

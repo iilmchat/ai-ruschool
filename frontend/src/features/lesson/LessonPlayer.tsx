@@ -18,6 +18,7 @@ import { BlockRenderer } from "./BlockRenderer";
 import { ExerciseCard, type ExerciseAnswer } from "./ExerciseCard";
 import { DEMO_LESSON_ID } from "./lessonIds";
 import { MasteryWidget } from "./MasteryWidget";
+import { MarkdownMath } from "./MarkdownMath";
 import { ResultScreen } from "./ResultScreen";
 import { formatScore } from "./format";
 import "./lesson.css";
@@ -242,7 +243,9 @@ export function LessonPlayer() {
             <h2>{t("lesson.objectives")}</h2>
             <ul>
               {lesson.objectives.map((objective) => (
-                <li key={objective}>{objective}</li>
+                <li key={objective}>
+                  <MarkdownMath text={objective} inline />
+                </li>
               ))}
             </ul>
           </section>

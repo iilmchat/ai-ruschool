@@ -51,4 +51,4 @@
 | [TASK-S-09](TASK-S-09.md) | Домашние задания и кабинет учителя (реальный API) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-09-2026-12-01.md](../sprint-reports/S-09-2026-12-01.md) |
 | [TASK-S-11a](TASK-S-11a.md) | A11y-аудит, перф, мобильная вёрстка | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-11a-2026-12-01.md](../sprint-reports/S-11a-2026-12-01.md) |
 | [TASK-S-11b](TASK-S-11b.md) | Security-hardening: headers/CSP/rate-limit, e2e.ps1 | Infra+BackEnd | ⬜ Готова к старту (основной worktree) | — |
-| [TASK-S-12b](TASK-S-12b.md) | Math rendering: KaTeX + figure-блоки (SVG) | UI | ⬜ Готова к старту (после S-11a/S-11b) | — |
+| [TASK-S-12b](TASK-S-12b.md) | Math rendering: KaTeX + figure-блоки (SVG) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-12b-2026-12-01.md](../sprint-reports/S-12b-2026-12-01.md) |

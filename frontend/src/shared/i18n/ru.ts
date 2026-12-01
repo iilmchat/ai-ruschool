@@ -178,6 +178,8 @@ export const ru = {
   "lesson.example": "Пример",
   "lesson.note": "Запомни",
   "lesson.media": "Медиа-материал",
+  "lesson.figure": "Фигура",
+  "lesson.figure.error": "Не удалось построить график. Попробуйте открыть урок ещё раз.",
   "lesson.mediaSoon": "Картинка или видео появятся позже.",
   "lesson.mediaLink": "Открыть материал",
   "lesson.exerciseNav": "Задания урока",

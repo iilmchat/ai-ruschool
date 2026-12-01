@@ -4,6 +4,7 @@ import type { AttemptResult, LessonDetail, LessonExercise } from "../../shared/a
 import { useT } from "../../shared/i18n";
 import { Button } from "../../shared/ui";
 import { formatScore, percentOf } from "./format";
+import { MarkdownMath } from "./MarkdownMath";
 import { VERDICT_LABEL } from "./verdicts";
 
 interface ResultScreenProps {
@@ -55,7 +56,8 @@ export function ResultScreen({ lesson, exercises, result, onRestart }: ResultScr
           return (
             <li key={exercise.id} className="result-item">
               <h3 className="result-item__title">
-                {t("lesson.result.exercise", { number: index + 1 })}: {exercise.prompt}
+                {t("lesson.result.exercise", { number: index + 1 })}:{" "}
+                <MarkdownMath text={exercise.prompt} inline />
               </h3>
               <p className="result-item__verdict">
                 {item
@@ -70,7 +72,9 @@ export function ResultScreen({ lesson, exercises, result, onRestart }: ResultScr
                 {item && item.solutionSteps.length > 0 ? (
                   <ol className="result-solution__steps">
                     {item.solutionSteps.map((step) => (
-                      <li key={step}>{step}</li>
+                      <li key={step}>
+                        <MarkdownMath text={step} inline />
+                      </li>
                     ))}
                   </ol>
                 ) : (

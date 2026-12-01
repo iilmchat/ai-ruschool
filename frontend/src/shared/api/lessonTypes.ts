@@ -1,14 +1,56 @@
 /** DTO плеера урока: контент lesson.v1, проверка ответа и попытки (SPEC § 2–3). */
 
-export type LessonBlockType = "theory" | "example" | "note" | "media";
+export type LessonBlockType = "theory" | "example" | "note" | "media" | "figure";
 
-/** Блок теории/примера/заметки или медиа-заглушка. */
+/** 8 видов фигур lesson.v1 v1.2 (ADR-012). */
+export type FigureKind =
+  | "function_plot"
+  | "coordinate_points"
+  | "number_line"
+  | "triangle"
+  | "angle"
+  | "parallel_lines"
+  | "bar_chart"
+  | "histogram";
+
+export interface FigurePoint {
+  x: number;
+  /** Для number_line достаточно x; для плоскости — y. */
+  y?: number;
+  label?: string;
+}
+
+export interface FigureDatum {
+  label: string;
+  value: number;
+}
+
+/** Спецификация фигуры из `figure`-блока lesson.v1 v1.2. */
+export interface FigureSpec {
+  kind: FigureKind;
+  expr?: string;
+  domain?: number[];
+  yDomain?: number[];
+  grid?: boolean;
+  label?: string;
+  points?: FigurePoint[];
+  vertices?: number[][];
+  labels?: string[];
+  marks?: string[];
+  data?: FigureDatum[];
+  alt?: string;
+  desc?: string;
+}
+
+/** Блок теории/примера/заметки, медиа или фигуры. */
 export interface LessonBlock {
   type: LessonBlockType;
-  /** Markdown-текст блока. */
+  /** Markdown-текст блока (может содержать `$...$`/`$$...$$`). */
   content: string;
   /** Ссылка на медиа; пока контент не опубликован — null. */
   mediaUrl?: string | null;
+  /** Данные фигуры для type="figure". */
+  figure?: FigureSpec;
 }
 
 /** Типы заданий, которые умеет показывать плеер. */

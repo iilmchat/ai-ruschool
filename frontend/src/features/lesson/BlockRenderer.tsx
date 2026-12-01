@@ -1,22 +1,32 @@
 import type { LessonBlock, LessonBlockType } from "../../shared/api";
 import { useT, type TranslationKey } from "../../shared/i18n";
-import { Markdown } from "./Markdown";
+import { FigureBlock } from "./FigureBlock";
+import { MarkdownMath } from "./MarkdownMath";
 
 const LABEL_KEYS: Record<LessonBlockType, TranslationKey> = {
   theory: "lesson.theory",
   example: "lesson.example",
   note: "lesson.note",
   media: "lesson.media",
+  figure: "lesson.figure",
 };
 
 interface BlockRendererProps {
   block: LessonBlock;
 }
 
-/** Блок урока: Markdown для theory/example/note и заглушка для media. */
+/** Блок урока: Markdown+KaTeX для theory/example/note, медиа и фигуры. */
 export function BlockRenderer({ block }: BlockRendererProps) {
   const t = useT();
   const label = t(LABEL_KEYS[block.type]);
+
+  if (block.type === "figure" && block.figure) {
+    return (
+      <div className="lesson-block lesson-block--figure">
+        <FigureBlock figure={block.figure} caption={block.content} />
+      </div>
+    );
+  }
 
   if (block.type === "media") {
     return (
@@ -36,7 +46,11 @@ export function BlockRenderer({ block }: BlockRendererProps) {
         )}
         <figcaption>
           <span className="lesson-block__label">{label}</span>
-          {block.content ? <Markdown text={block.content} /> : <p>{t("lesson.mediaSoon")}</p>}
+          {block.content ? (
+            <MarkdownMath text={block.content} />
+          ) : (
+            <p>{t("lesson.mediaSoon")}</p>
+          )}
         </figcaption>
       </figure>
     );
@@ -47,7 +61,7 @@ export function BlockRenderer({ block }: BlockRendererProps) {
       <span className="lesson-block__label" aria-hidden="true">
         {label}
       </span>
-      <Markdown text={block.content} />
+      <MarkdownMath text={block.content} />
     </section>
   );
 }

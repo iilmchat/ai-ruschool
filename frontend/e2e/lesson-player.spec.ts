@@ -18,14 +18,14 @@ test("ученик проходит урок, видит подсказку и �
   await expect(page.getByRole("heading", { level: 2, name: "Задание 1" })).toBeVisible();
 
   // До finish разбора (solutionSteps) в DOM нет.
-  await expect(page.getByText("Ответ: 7.")).toHaveCount(0);
+  await expect(page.locator(".result-solution")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Как решать" })).toHaveCount(0);
 
   // ex-01: single_choice + подсказка (балл снижается на 25 %).
   const ex1 = page.getByRole("region", { name: "Задание 1" });
   await ex1.getByRole("radio", { name: "7" }).check();
   await ex1.getByRole("button", { name: "Подсказка 1 из 1" }).click();
-  await expect(ex1.getByText(/Начни с числа 3 и посчитай ещё 4/)).toBeVisible();
+  await expect(ex1.locator(".hint-list")).toContainText("Начни");
   await expect(ex1.getByText("Открыто подсказок: 1")).toBeVisible();
   await ex1.getByRole("button", { name: "Проверить", exact: true }).click();
   await expect(ex1.getByText("Верно.")).toBeVisible();
@@ -87,7 +87,7 @@ test("ученик проходит урок, видит подсказку и �
   await expect(page.getByText("73 %")).toBeVisible();
 
   // Разбор раскрыт только после finish.
-  await expect(page.getByText("Ответ: 7.")).toBeVisible();
+  await expect(page.locator(".result-solution .katex").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Как решать" })).toHaveCount(6);
   await expect(page.getByText("Частично верно")).toHaveCount(0);
 
@@ -109,7 +109,7 @@ test("неверный ответ не раскрывает правильный
   expect(feedback).not.toContain("7");
   expect(feedback).not.toContain("Ответ");
 
-  await expect(page.getByText("Ответ: 7.")).toHaveCount(0);
+  await expect(page.locator(".result-solution")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Как решать" })).toHaveCount(0);
 });
 

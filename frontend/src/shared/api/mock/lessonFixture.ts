@@ -2,6 +2,7 @@ import rawLesson from "../../../../../content/math/grade-01/unit-01/lesson-01.js
 import type {
   Difficulty,
   ExerciseType,
+  FigureSpec,
   LessonBlock,
   LessonBlockType,
   LessonDetail,
@@ -50,7 +51,7 @@ interface RawLesson {
   title: string;
   objectives: string[];
   estimatedMinutes: number;
-  blocks: Array<{ type: string; content: string; mediaUrl?: string }>;
+  blocks: Array<{ type: string; content: string; mediaUrl?: string; figure?: FigureSpec }>;
   exercises: RawExercise[];
   homework: RawExercise[];
 }
@@ -90,15 +91,90 @@ const allExercises: RawExercise[] = [
   ...(manualExercise ? [manualExercise] : []),
 ];
 
+const FORMULA_OVERRIDES: Record<
+  string,
+  { prompt?: string; options?: string[]; hints?: string[] }
+> = {
+  "ex-01": {
+    prompt: "Сколько будет $3 + 4$?",
+    options: ["$5$", "$6$", "$7$", "$8$"],
+    hints: ["Начни с $3$ и посчитай ещё $4$: $4, 5, 6, \\ldots$"],
+  },
+  "ex-02": {
+    prompt: "Вычисли: $7 - 2 = ?$",
+    hints: ["Было $7$, убрали $2$. Посчитай, сколько осталось."],
+  },
+};
+
+/** Мок-фигуры v1.2: график, треугольник и диаграмма (content/ не меняем). */
+const MOCK_MATH_NOTE: LessonBlock = {
+  type: "note",
+  content: "Проверь себя: $$\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$$",
+};
+
+const MOCK_FIGURE_BLOCKS: LessonBlock[] = [
+  {
+    type: "figure",
+    content: "График функции $y = 2x + 1$.",
+    figure: {
+      kind: "function_plot",
+      expr: "2*x+1",
+      domain: [-3, 3],
+      yDomain: [-5, 7],
+      grid: true,
+      label: "y = 2x + 1",
+      alt: "Прямая y = 2x + 1 возрастает и проходит через точку 1 на оси y.",
+      desc: "График линейной функции y = 2x + 1 на отрезке от минус трёх до трёх.",
+      points: [{ x: 0, y: 1, label: "1" }],
+    },
+  },
+  {
+    type: "figure",
+    content: "Прямоугольный треугольник $ABC$.",
+    figure: {
+      kind: "triangle",
+      vertices: [
+        [0, 0],
+        [4, 0],
+        [0, 3],
+      ],
+      labels: ["A", "B", "C"],
+      marks: ["4", "3", "5"],
+      grid: false,
+      alt: "Прямоугольный треугольник ABC с катетами 4 и 3 и гипотенузой 5.",
+      desc: "Треугольник с вершинами A, B, C; стороны подписаны 4, 3 и 5.",
+    },
+  },
+  {
+    type: "figure",
+    content: "Сколько уроков посетили за неделю.",
+    figure: {
+      kind: "bar_chart",
+      data: [
+        { label: "Пн", value: 3 },
+        { label: "Вт", value: 5 },
+        { label: "Ср", value: 4 },
+        { label: "Чт", value: 2 },
+        { label: "Пт", value: 6 },
+      ],
+      grid: false,
+      label: "Уроки за неделю",
+      alt: "Столбчатая диаграмма посещённых уроков: в пятницу больше всего — шесть.",
+      desc: "Диаграмма по дням недели: понедельник 3, вторник 5, среда 4, четверг 2, пятница 6.",
+    },
+  },
+];
+
 function toPublicExercise(exercise: RawExercise): LessonExercise {
+  const formula = FORMULA_OVERRIDES[exercise.id];
   return {
     id: exercise.id,
     type: exercise.type as ExerciseType,
-    prompt: exercise.prompt,
+    prompt: formula?.prompt ?? exercise.prompt,
     points: exercise.points ?? 1,
     difficulty: (exercise.difficulty ?? "easy") as Difficulty,
-    hints: exercise.hints ?? [],
-    ...(exercise.options ? { options: exercise.options } : {}),
+    hints: formula?.hints ?? exercise.hints ?? [],
+    ...(formula?.options ?? exercise.options ? { options: formula?.options ?? exercise.options } : {}),
     ...(exercise.items ? { items: exercise.items } : {}),
     ...(exercise.pairs ? { pairs: exercise.pairs } : {}),
   };
@@ -109,6 +185,7 @@ function toPublicBlocks(): LessonBlock[] {
     type: isBlockType(block.type) ? block.type : "note",
     content: block.content,
     mediaUrl: block.mediaUrl ?? null,
+    ...(block.figure ? { figure: block.figure } : {}),
   }));
 }
 
@@ -128,7 +205,7 @@ export function buildMockLesson(): LessonDetail {
     title: source.title,
     objectives: source.objectives,
     estimatedMinutes: source.estimatedMinutes,
-    blocks: toPublicBlocks(),
+    blocks: [...toPublicBlocks(), MOCK_MATH_NOTE, ...MOCK_FIGURE_BLOCKS],
     exercises: toPublicExercises(allExercises.filter((item) => item.id !== "hw-04")),
     homework: toPublicExercises(source.homework),
   };
@@ -142,6 +219,15 @@ export function findMockExercise(exerciseId: string): RawExercise | null {
   );
 }
 
+const SOLUTION_FORMULAS: Record<string, string[]> = {
+  "ex-01": ["$3 + 4$: считаем от $3$ ещё четыре — $4, 5, 6, 7$.", "Ответ: $7$."],
+  "ex-02": ["$7 - 2$: от $7$ считаем назад два — $6, 5$.", "Ответ: $5$."],
+  "hw-01": ["$9 - 3 = 6$."],
+  "hw-02": ["После $7$ идёт $8$."],
+  "hw-03": ["$4 + 5 = 9$, значит пропущено $5$."],
+  "hw-04": ["$5 + 3 = 8$ кружков."],
+};
+
 export function mockSolutionSteps(exerciseId: string): string[] {
-  return findMockExercise(exerciseId)?.solutionSteps ?? [];
+  return SOLUTION_FORMULAS[exerciseId] ?? findMockExercise(exerciseId)?.solutionSteps ?? [];
 }

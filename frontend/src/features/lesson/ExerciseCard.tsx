@@ -5,6 +5,7 @@ import { Alert, Button } from "../../shared/ui";
 import { errorText } from "../auth/errors";
 import { formatScore } from "./format";
 import { HintLadder } from "./HintLadder";
+import { MarkdownMath } from "./MarkdownMath";
 import { VERDICT_LABEL, VERDICT_VARIANT } from "./verdicts";
 import {
   ManualUpload,
@@ -219,7 +220,7 @@ export function ExerciseCard({
         </span>
       </header>
       <p className="exercise__prompt" id={promptId}>
-        {exercise.prompt}
+        <MarkdownMath text={exercise.prompt} inline />
       </p>
 
       {widget()}
@@ -251,7 +252,7 @@ export function ExerciseCard({
           {startsWithLabel(verdict.feedback, t(VERDICT_LABEL[verdict.verdict])) ? null : (
             <strong>{t(VERDICT_LABEL[verdict.verdict])}.</strong>
           )}{" "}
-          {verdict.feedback}{" "}
+          <MarkdownMath text={verdict.feedback} inline />{" "}
           <span className="verdict__score">
             {t("lesson.score", {
               score: formatScore(verdict.score),

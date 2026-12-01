@@ -28,7 +28,16 @@ describe("мок урока и попыток (SPEC § 2–3)", () => {
 
     expect(lesson.id).toBe(LESSON_ID);
     expect(lesson.title).toContain("Счёт от 1 до 10");
-    expect(lesson.blocks.map((block) => block.type)).toEqual(["theory", "example", "note"]);
+    expect(lesson.blocks.map((block) => block.type)).toEqual([
+      "theory",
+      "example",
+      "note",
+      "note",
+      "figure",
+      "figure",
+      "figure",
+    ]);
+    expect(lesson.blocks.filter((block) => block.type === "figure")).toHaveLength(3);
     expect(lesson.exercises.map((exercise) => exercise.type)).toEqual([
       "single_choice",
       "numeric_input",
@@ -49,9 +58,9 @@ describe("мок урока и попыток (SPEC § 2–3)", () => {
     expect(ex01).toMatchObject({
       type: "single_choice",
       points: 1,
-      hints: ["Начни с числа 3 и посчитай ещё 4: 4, 5, 6, …"],
+      hints: ["Начни с $3$ и посчитай ещё $4$: $4, 5, 6, \\ldots$"],
     });
-    expect(ex01?.options).toEqual(["5", "6", "7", "8"]);
+    expect(ex01?.options).toEqual(["$5$", "$6$", "$7$", "$8$"]);
   });
 
   it("начинает попытку и проверяет ответы серверным engine", async () => {
@@ -212,7 +221,7 @@ describe("мок урока и попыток (SPEC § 2–3)", () => {
     const ex01 = result.answers.find((item) => item.exerciseId === "ex-01");
     expect(ex01?.verdict).toBe("correct");
     expect(ex01?.solutionSteps.length).toBeGreaterThan(0);
-    expect(ex01?.solutionSteps.join(" ")).toContain("Ответ: 7");
+    expect(ex01?.solutionSteps.join(" ")).toContain("Ответ: $7$");
 
     const untouched = result.answers.find((item) => item.exerciseId === "ex-05");
     expect(untouched).toBeUndefined();

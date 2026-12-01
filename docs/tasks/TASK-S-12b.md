@@ -1,9 +1,9 @@
 # TASK S-12b — Math rendering platform: KaTeX + figure-блоки (SVG)
 
-**Статус:** 🔶 В работе (ветка feat/s-12b-math-render; S-11a/S-11b влиты в main)
+**Статус:** ✅ Выполнена (отчёт: [S-12b-2026-12-01.md](../sprint-reports/S-12b-2026-12-01.md))
 **Владелец:** UI · **Зависимости:** S-11a ✅ (a11y/перф), контракт v1.2 уже в main
-**Отчёт:** —
-**Коммит/ветка:** feat/s-12b-math-render (создать при старте от main; worktree ai-ruschool-ui)
+**Отчёт:** [S-12b-2026-12-01.md](../sprint-reports/S-12b-2026-12-01.md)
+**Коммит/ветка:** feat/s-12b-math-render (worktree ai-ruschool-ui)
 
 ## Текст задачи (скопировать агенту)
 

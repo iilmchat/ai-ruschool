@@ -19,7 +19,13 @@ export interface ClassOutRaw {
   createdAt: string;
 }
 
-const BLOCK_TYPES: readonly LessonBlockType[] = ["theory", "example", "note", "media"];
+const BLOCK_TYPES: readonly LessonBlockType[] = [
+  "theory",
+  "example",
+  "note",
+  "media",
+  "figure",
+];
 
 function isBlockType(value: string): value is LessonBlockType {
   return (BLOCK_TYPES as readonly string[]).includes(value);
@@ -70,6 +76,7 @@ function toLessonDetailFromContent(
       type: isBlockType(block.type) ? block.type : "note",
       content: block.content,
       mediaUrl: block.mediaUrl ?? null,
+      ...(block.figure ? { figure: block.figure } : {}),
     })),
     exercises: (content.exercises ?? []).map(normalizeExercise),
     homework: (content.homework ?? []).map(normalizeExercise),

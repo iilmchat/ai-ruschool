@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useT } from "../../../shared/i18n";
+import { MarkdownMath } from "../MarkdownMath";
 
 interface MatchingProps {
   pairs: Array<{ left: string; right: string }>;
@@ -29,7 +30,7 @@ export function Matching({ pairs, value, onChange, disabled }: MatchingProps) {
           return (
             <li key={pair.left} className="matching-row">
               <label className="matching-row__label" htmlFor={selectId}>
-                {pair.left}
+                <MarkdownMath text={pair.left} inline />
               </label>
               <select
                 id={selectId}

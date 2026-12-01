@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useT } from "../../../shared/i18n";
 import { cx } from "../../../shared/lib/cx";
+import { MarkdownMath } from "../MarkdownMath";
 
 interface SingleChoiceProps {
   options: string[];
@@ -30,7 +31,9 @@ export function SingleChoice({ options, value, onChange, disabled }: SingleChoic
               onChange={() => onChange(index)}
               disabled={disabled}
             />
-            <span className="choice__text">{option}</span>
+            <span className="choice__text">
+              <MarkdownMath text={option} inline />
+            </span>
           </label>
         ))}
       </div>
