@@ -48,3 +48,4 @@
 | [TASK-S-10](TASK-S-10.md) | Контент: математика 1 класс (≥30 уроков) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-10-2026-12-01.md](../sprint-reports/S-10-2026-12-01.md) |
 | [TASK-S-05](TASK-S-05.md) | API: курсы, назначения, попытки, прогресс | BackEnd | ✅ Выполнена (worktree ai-ruschool) | [S-05-2026-12-01.md](../sprint-reports/S-05-2026-12-01.md) |
 | [TASK-S-06](TASK-S-06.md) | Загрузка решений + ревью учителя | BackEnd | ✅ Выполнена (worktree ai-ruschool) | [S-06-2026-12-01.md](../sprint-reports/S-06-2026-12-01.md) |
+| [TASK-S-09](TASK-S-09.md) | Домашние задания и кабинет учителя (реальный API) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-09-2026-12-01.md](../sprint-reports/S-09-2026-12-01.md) |

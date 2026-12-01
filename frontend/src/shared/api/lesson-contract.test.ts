@@ -192,45 +192,38 @@ describe("мок урока и попыток (SPEC § 2–3)", () => {
     const api = await studentApi();
     const attempt = await api.startAttempt({ lessonId: LESSON_ID });
 
-    await api.checkAnswer(LESSON_ID, {
-      exerciseId: "ex-01",
-      type: "single_choice",
-      selectedIndex: 2,
-      hintsUsed: 0,
-      attemptId: attempt.id,
-    });
-    await api.checkAnswer(LESSON_ID, {
-      exerciseId: "ex-02",
-      type: "numeric_input",
-      value: "5",
-      hintsUsed: 1,
-      attemptId: attempt.id,
-    });
-    await api.checkAnswer(LESSON_ID, {
-      exerciseId: "ex-03",
-      type: "ordering",
-      order: ["1", "3", "5", "8"],
-      hintsUsed: 0,
-      attemptId: attempt.id,
-    });
+    await api.submitAnswers(attempt.id, [
+      { exerciseId: "ex-01", type: "single_choice", selectedIndex: 2, hintsUsed: 0 },
+    ]);
+    await api.submitAnswers(attempt.id, [
+      { exerciseId: "ex-02", type: "numeric_input", value: "5", hintsUsed: 1 },
+    ]);
+    await api.submitAnswers(attempt.id, [
+      { exerciseId: "ex-03", type: "ordering", order: ["1", "3", "5", "8"], hintsUsed: 0 },
+    ]);
 
     const result = await api.finishAttempt(attempt.id);
     expect(result.status).toBe("finished");
-    expect(result.maxScore).toBe(12);
+    // Максимум считается по отвеченным заданиям (S-05).
+    expect(result.maxScore).toBe(4);
     expect(result.score).toBe(3.75);
-    expect(result.exercises).toHaveLength(6);
+    expect(result.answers).toHaveLength(3);
 
-    const ex01 = result.exercises.find((item) => item.exerciseId === "ex-01");
+    const ex01 = result.answers.find((item) => item.exerciseId === "ex-01");
     expect(ex01?.verdict).toBe("correct");
     expect(ex01?.solutionSteps.length).toBeGreaterThan(0);
     expect(ex01?.solutionSteps.join(" ")).toContain("Ответ: 7");
 
-    const untouched = result.exercises.find((item) => item.exerciseId === "ex-05");
-    expect(untouched).toMatchObject({ verdict: null, score: 0, maxScore: 2 });
+    const untouched = result.answers.find((item) => item.exerciseId === "ex-05");
+    expect(untouched).toBeUndefined();
 
     const again = await api.finishAttempt(attempt.id);
     expect(again.score).toBe(3.75);
     expect(again.finishedAt).toBe(result.finishedAt);
+
+    const fetched = await api.getAttempt(attempt.id);
+    expect(fetched.score).toBe(3.75);
+    expect(fetched.answers).toHaveLength(3);
   });
 
   it("возвращает 404/422 в едином конверте", async () => {

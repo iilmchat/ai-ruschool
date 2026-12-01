@@ -1,11 +1,34 @@
 import { isApiError } from "../../shared/api";
-import type { Translate } from "../../shared/i18n";
-import type { TranslationKey } from "../../shared/i18n";
+import type { Translate, TranslationKey } from "../../shared/i18n";
 
 /**
- * Единый перевод ошибки API в дружелюбный текст. Сетевая ошибка и неизвестный
- * сбой получают словарные формулировки; остальное — сообщение backend (SPEC § 1).
+ * Машинные коды API (SPEC § 1, KI-016, S-06) → дружелюбные RU-тексты.
+ * Если кода нет в таблице, показываем сообщение backend; иначе — общий текст.
  */
+const CODE_KEYS: Record<string, TranslationKey> = {
+  validation_error: "error.validation_error",
+  invalid_credentials: "error.invalid_credentials",
+  email_taken: "error.email_taken",
+  unauthorized: "error.unauthorized",
+  refresh_invalid: "error.refresh_invalid",
+  forbidden: "error.forbidden",
+  not_found: "error.not_found",
+  class_not_found: "error.class_not_found",
+  assignment_not_found: "error.assignment_not_found",
+  attempt_not_found: "error.attempt_not_found",
+  submission_not_found: "error.submission_not_found",
+  lesson_not_published: "error.lesson_not_published",
+  lesson_not_found: "error.lesson_not_found",
+  exercise_not_found: "error.not_found",
+  consent_required: "error.consent_required",
+  file_too_large: "error.file_too_large",
+  invalid_file_type: "error.invalid_file_type",
+  submission_limit_reached: "error.submission_limit_reached",
+  storage_error: "error.storage_error",
+  conflict: "error.conflict",
+  bad_json: "error.bad_json",
+};
+
 export function errorText(
   error: unknown,
   t: Translate,
@@ -14,6 +37,10 @@ export function errorText(
   if (isApiError(error)) {
     if (error.code === "network_error") {
       return t("common.networkError");
+    }
+    const key = CODE_KEYS[error.code];
+    if (key) {
+      return t(key);
     }
     if (error.message.length > 0) {
       return error.message;

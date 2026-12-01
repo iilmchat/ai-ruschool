@@ -36,6 +36,9 @@
 | POST | `/auth/logout` | any | отзыв refresh |
 | GET | `/auth/me` | any | профиль + роль + age_group (S-04: путь сгруппирован под `/auth`) |
 
+Refresh (S-09): `POST /auth/refresh` возвращает `TokenOut` `{accessToken, tokenType}`
+**без пользователя**; профиль клиент получает отдельно — `GET /auth/me`.
+
 ### Классы
 | Метод | Путь | Роли | Назначение |
 | :--- | :--- | :--- | :--- |
@@ -46,16 +49,21 @@
 | GET | `/classes/{id}/dashboard` | teacher(owner) | прогресс/флаги класса |
 | POST | `/classes/{id}/invite` | teacher(owner) | перевыпуск инвайт-кода (S-04) |
 
-Форма класса (утверждено Lead 2026-12-01, S-07 § 5):
-`{id, name, grade, inviteCode, teacherId, memberCount, createdAt}`;
-`POST /classes` — только teacher (иначе 403), `name` 2–60, `grade` 1–11.
+Форма класса (S-04/S-09): `{id, name, grade, schoolYear, ownerTeacherId,
+inviteCode, memberCount, createdAt}`; список — `{items, total}`; `inviteCode`
+возвращается `null` для не-владельца. `POST /classes` — только teacher (иначе 403),
+`name` 2–60, `grade` 1–11.
 
 ### Контент и уроки
 | Метод | Путь | Роли | Назначение |
 | :--- | :--- | :--- | :--- |
 | GET | `/courses?subject=&grade=` | any | каталог курсов |
 | GET | `/lessons/{id}` | any | урок (theory + exercises без ответов) |
-| POST | `/lessons/{id}/check` | student | мгновенная проверка одного ответа (вердикт engine) |
+| POST | `/lessons/{id}/check` | student | stateless-проверка одного ответа (вердикт engine) |
+
+Урок (S-09): `{id, slug, title, status, schemaVersion, content}`; `content` без
+`check`/`solutionSteps`; набор для classwork — `exercises`, для homework —
+`homework` (в lesson-01 `manual_review` есть только в homework).
 
 ### Задания и попытки
 | Метод | Путь | Роли | Назначение |
@@ -67,10 +75,11 @@
 | POST | `/attempts/{id}/finish` | student(owner) | завершить → score |
 | GET | `/attempts/{id}` | owner/teacher | результат попытки |
 
-Форма результата попытки (S-08, утверждено Lead):
-`{id, lessonId, status, startedAt, finishedAt, score, maxScore, exercises:
+Форма результата попытки (S-09, утверждено Lead):
+`{id, lessonId, status, startedAt, finishedAt, score, maxScore, answers:
 [{exerciseId, verdict, score, maxScore, hintsUsed, solutionSteps}]}`.
-`solutionSteps` и `correctAnswer` — только в результате завершённой попытки.
+`maxScore` — сумма максимумов **отвеченных** заданий; `solutionSteps` и
+`correctAnswer` — только в результате завершённой попытки.
 
 ### Загрузка решений
 | Метод | Путь | Роли | Назначение |
@@ -80,9 +89,9 @@
 | GET | `/submissions?status=uploaded` | teacher | очередь ревью |
 | POST | `/submissions/{id}/review` | teacher | вердикт + комментарий |
 
-Загрузка (S-06): multipart `file` (jpeg/png/webp/pdf, ≤ 10 МБ), опционально
+Загрузка (S-06/S-09): multipart `file` (jpeg/png/webp/pdf, ≤ 10 МБ), опционально
 `attemptId`/`exerciseId`; лимит — 3 загрузки на пару (attempt, exercise);
-`GET /submissions/{id}` возвращает `signed_url` + `expires_in` (TTL);
+`GET /submissions/{id}` возвращает `signedUrl` + `expiresIn` (TTL 300 с);
 review: `{verdict: accepted|rejected, comment}`, повторное ревью разрешено (аудит);
 `accepted` → points, `rejected` → 0.
 
@@ -103,10 +112,10 @@ review: `{verdict: accepted|rejected, comment}`, повторное ревью �
 { "exerciseId": "ex-02", "type": "single_choice", "selectedIndex": 2 }
 { "exerciseId": "ex-03", "type": "ordering", "order": ["1","3","5","8"] }
 { "exerciseId": "ex-04", "type": "matching", "pairs": [["2+3","5"],["4+4","8"]] }
-{ "exerciseId": "ex-05", "type": "numeric_input", "value": "5",
-  "attemptId": "<uuid>", "hintsUsed": 1 }
+{ "exerciseId": "ex-05", "type": "numeric_input", "value": "5", "hintsUsed": 1 }
 
-// attemptId (S-08) — необязательная привязка ответа к попытке.
+// /check — stateless: attemptId НЕ принимается (422, S-09).
+// Вердикты внутри попытки фиксируются батчем POST /attempts/{id}/answers.
 // hintsUsed — camelCase в API (в engine параметр hints_used); −25% за подсказку.
 
 // Verdict — ответ engine
@@ -225,6 +234,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-11-30 | S-03 | engine `check(exercise, answer, hints_used) -> Verdict`; `POST /lessons/{id}/check`; вердикт `manual_review` для типа manual (автооценки нет); политики оценивания и чекеров закреплены в § 3.2 (Lead) |
 | 2026-12-01 | S-07 | утверждены контракты UI: payload student-login `{inviteCode, login, password}`, `GET /classes`, форма класса, коды ошибок `data.code` (Lead) |
 | 2026-12-01 | S-08 | контракты плеера: `attemptId` в `/check`, `hintsUsed`, форма `AttemptResult`, публичный DTO урока без `check`/`solutionSteps` (Lead) |
+| 2026-12-01 | S-09 | фактические контракты: `/auth/me` + refresh без пользователя; `/check` stateless (`attemptId` → 422); `AttemptOut.answers[]`; класс `{schoolYear, ownerTeacherId}`, список `{items,total}`; урок `{slug, status, content}`; submissions `signedUrl` TTL 300 (Lead) |
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
 | 2026-12-01 | S-04 | контракт auth/классов/согласий: ученик регистрируется/входит по `login` + `inviteCode` (без email), staff/parent — по email; `users.login` — nullable UNIQUE; `GET /auth/me` (в § 2 — `/me`); `POST /classes/{id}/invite` — перевыпуск кода; `GET /classes/{id}/dashboard`, `POST /consents/revoke`; `GET /lessons/{id}` отдаёт урок без `check`/`solutionSteps`; ошибки BOLA — 403, чужой/неопубликованный урок — 404 |
 | 2026-12-01 | S-05 | API курсов/назначений/попыток/прогресса: `GET /courses`, `GET /courses/{id}`, `POST /assignments`, `GET /assignments/my`, `GET /classes/{id}/assignments`, `POST /attempts`, `POST /attempts/{id}/answers` (батч), `POST /attempts/{id}/finish`, `GET /attempts/{id}`, `GET /progress/my`, `GET /progress/student/{id}`, `GET /classes`; `lessons.slug` = стабильный id урока (KI-013 Fixed); ошибки несут `data.code` (KI-016 Fixed) с новыми кодами `assignment_not_found`, `attempt_not_found`, `lesson_not_published`, `consent_required`; `correctAnswer`/`solutionSteps` раскрываются только в `finish`/`GET /attempts/{id}` после завершения |

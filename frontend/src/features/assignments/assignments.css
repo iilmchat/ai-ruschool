@@ -1,0 +1,86 @@
+/* «Мои задания» S-09. */
+
+.assignment-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.assignment-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.1rem 1.3rem;
+}
+
+.assignment-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+.assignment-item__title {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.assignment-item__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.assignment-item__meta {
+  color: var(--color-muted);
+  margin-bottom: 0.75rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.chip--classwork {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.chip--homework {
+  background: var(--color-surface-muted);
+  color: #3730a3;
+}
+
+.chip--status-pending {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.chip--status-completed {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.chip--status-overdue {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.chip--status-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.assignment-progress {
+  margin-bottom: 1rem;
+}

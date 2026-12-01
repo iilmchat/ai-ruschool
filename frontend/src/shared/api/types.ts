@@ -20,13 +20,19 @@ export interface UserProfile {
   role: Role;
   displayName: string;
   email: string | null;
+  login?: string | null;
   ageGroup: AgeGroup;
+  createdAt?: string;
+}
+
+/** Пара токенов без профиля (ответ `/auth/refresh`, S-04). */
+export interface AuthTokens {
+  accessToken: string;
+  tokenType: string;
 }
 
 /** Ответ успешной аутентификации (access — Bearer, refresh — HttpOnly-cookie). */
-export interface AuthSession {
-  accessToken: string;
-  tokenType: "bearer";
+export interface AuthSession extends AuthTokens {
   user: UserProfile;
 }
 
@@ -47,25 +53,6 @@ export interface StudentLoginPayload {
   inviteCode: string;
   login: string;
   password: string;
-}
-
-export interface ClassSummary {
-  id: string;
-  name: string;
-  grade: number;
-  inviteCode: string;
-  teacherId: string;
-  memberCount: number;
-  createdAt: string;
-}
-
-export interface CreateClassPayload {
-  name: string;
-  grade: number;
-}
-
-export interface JoinClassPayload {
-  inviteCode: string;
 }
 
 /** Конверт пагинации SPEC § 1. */

@@ -111,7 +111,7 @@ describe("Оболочка SPA (S-07)", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Кабинет учителя" }),
     ).toBeDefined();
-    expect(await screen.findByRole("heading", { level: 2, name: "1 «А»" })).toBeDefined();
+    expect(await screen.findByRole("heading", { level: 2, name: "Дашборд класса" })).toBeDefined();
     expect(screen.getByText("MAT-1A")).toBeDefined();
   });
 

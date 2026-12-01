@@ -112,6 +112,12 @@ function toPublicBlocks(): LessonBlock[] {
   }));
 }
 
+function toPublicExercises(exercises: RawExercise[]): LessonExercise[] {
+  return exercises
+    .filter((exercise) => isExerciseType(exercise.type))
+    .map(toPublicExercise);
+}
+
 /** Публичный DTO урока без правильных ответов. */
 export function buildMockLesson(): LessonDetail {
   return {
@@ -123,12 +129,17 @@ export function buildMockLesson(): LessonDetail {
     objectives: source.objectives,
     estimatedMinutes: source.estimatedMinutes,
     blocks: toPublicBlocks(),
-    exercises: allExercises.filter((exercise) => isExerciseType(exercise.type)).map(toPublicExercise),
+    exercises: toPublicExercises(allExercises.filter((item) => item.id !== "hw-04")),
+    homework: toPublicExercises(source.homework),
   };
 }
 
 export function findMockExercise(exerciseId: string): RawExercise | null {
-  return allExercises.find((exercise) => exercise.id === exerciseId) ?? null;
+  return (
+    allExercises.find((exercise) => exercise.id === exerciseId) ??
+    source.homework.find((exercise) => exercise.id === exerciseId) ??
+    null
+  );
 }
 
 export function mockSolutionSteps(exerciseId: string): string[] {

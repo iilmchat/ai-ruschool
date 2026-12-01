@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   api,
   isApiError,
+  toAnswerItem,
   type AnswerPayload,
   type Attempt,
   type AttemptResult,
   type CheckResult,
   type LessonDetail,
+  type LessonExercise,
 } from "../../shared/api";
 import { useT } from "../../shared/i18n";
 import { Alert, Button, SpinnerBlock } from "../../shared/ui";
@@ -31,13 +33,16 @@ type PlayerState =
     };
 
 /**
- * Плеер урока (S-08): блоки контента, задания всех типов, подсказки,
- * серверная проверка ответа и экран результата после finish.
+ * Плеер урока: блоки контента, задания classwork/homework, подсказки,
+ * серверная проверка через батч попытки и экран результата после finish.
  */
 export function LessonPlayer() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
   const lessonId = id && id.trim().length > 0 ? id : DEMO_LESSON_ID;
+  const assignmentId = searchParams.get("assignmentId") ?? undefined;
+  const assignmentKind = searchParams.get("kind") === "homework" ? "homework" : "classwork";
 
   const [state, setState] = useState<PlayerState>({ status: "loading" });
   const [verdicts, setVerdicts] = useState<Record<string, CheckResult>>({});
@@ -45,7 +50,7 @@ export function LessonPlayer() {
   const [resetKey, setResetKey] = useState(0);
   const [finishing, setFinishing] = useState(false);
   const [finishError, setFinishError] = useState<string | null>(null);
-  const startRef = useRef<{ lessonId: string; promise: Promise<Attempt> } | null>(null);
+  const startRef = useRef<{ key: string; promise: Promise<Attempt> } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,9 +59,13 @@ export function LessonPlayer() {
     setResult(null);
     setFinishError(null);
 
+    const attemptKey = `${lessonId}:${assignmentId ?? ""}`;
     const startAttempt = (): Promise<Attempt> => {
-      if (!startRef.current || startRef.current.lessonId !== lessonId) {
-        startRef.current = { lessonId, promise: api.startAttempt({ lessonId }) };
+      if (!startRef.current || startRef.current.key !== attemptKey) {
+        startRef.current = {
+          key: attemptKey,
+          promise: api.startAttempt({ lessonId, assignmentId }),
+        };
       }
       return startRef.current.promise;
     };
@@ -69,7 +78,7 @@ export function LessonPlayer() {
         try {
           attempt = await startAttempt();
         } catch (error) {
-          // Роль без права проходить урок: показываем контент для чтения.
+          // Роль без права проходить урок (учитель) — читаем контент.
           if (isApiError(error) && error.status === 403) {
             readOnly = true;
           } else {
@@ -96,7 +105,7 @@ export function LessonPlayer() {
     return () => {
       cancelled = true;
     };
-  }, [lessonId, resetKey, t]);
+  }, [lessonId, assignmentId, resetKey, t]);
 
   const checkAnswer = async (
     exerciseId: string,
@@ -112,7 +121,23 @@ export function LessonPlayer() {
       ...(state.attempt ? { attemptId: state.attempt.id } : {}),
       ...answer,
     } as AnswerPayload;
-    const verdict = await api.checkAnswer(state.lesson.id, payload);
+
+    if (answer.type === "manual_review" && answer.file && state.attempt) {
+      // Реальная загрузка в S3/MinIO (S-06) до фиксации ответа.
+      await api.uploadSubmission({
+        file: answer.file,
+        attemptId: state.attempt.id,
+        exerciseId,
+      });
+    }
+
+    let verdict: CheckResult;
+    if (state.attempt) {
+      const items = await api.submitAnswers(state.attempt.id, [toAnswerItem(payload)]);
+      verdict = items[0];
+    } else {
+      verdict = await api.checkAnswer(state.lesson.id, payload);
+    }
     setVerdicts((current) => ({ ...current, [exerciseId]: verdict }));
   };
 
@@ -128,7 +153,9 @@ export function LessonPlayer() {
     setFinishing(true);
     setFinishError(null);
     try {
-      const finished = await api.finishAttempt(attempt.id);
+      await api.finishAttempt(attempt.id);
+      // Результат читаем отдельным GET — контракт SPEC § 2.
+      const finished = await api.getAttempt(attempt.id);
       setResult(finished);
     } catch (error) {
       setFinishError(errorText(error, t, "lesson.loadError"));
@@ -163,9 +190,7 @@ export function LessonPlayer() {
         </header>
         <Alert variant="error">{state.message}</Alert>
         <div className="lesson-error__actions">
-          {state.notFound ? null : (
-            <Button onClick={retry}>{t("lesson.retry")}</Button>
-          )}
+          {state.notFound ? null : <Button onClick={retry}>{t("lesson.retry")}</Button>}
           <Link className="ui-button ui-button--secondary" to="/">
             {t("lesson.toDashboard")}
           </Link>
@@ -175,17 +200,26 @@ export function LessonPlayer() {
   }
 
   const { lesson, attempt, readOnly } = state;
+  const exercises: LessonExercise[] =
+    assignmentKind === "homework" ? lesson.homework : lesson.exercises;
 
   if (result) {
-    return <ResultScreen lesson={lesson} result={result} onRestart={restart} />;
+    return (
+      <ResultScreen
+        lesson={lesson}
+        exercises={exercises}
+        result={result}
+        onRestart={restart}
+      />
+    );
   }
 
-  const checked = lesson.exercises.filter((exercise) => verdicts[exercise.id]).length;
-  const score = lesson.exercises.reduce(
+  const checked = exercises.filter((exercise) => verdicts[exercise.id]).length;
+  const score = exercises.reduce(
     (sum, exercise) => sum + (verdicts[exercise.id]?.score ?? 0),
     0,
   );
-  const maxScore = lesson.exercises.reduce((sum, exercise) => sum + exercise.points, 0);
+  const maxScore = exercises.reduce((sum, exercise) => sum + exercise.points, 0);
 
   return (
     <article className="lesson-player">
@@ -219,7 +253,7 @@ export function LessonPlayer() {
           score={score}
           maxScore={maxScore}
           checked={checked}
-          total={lesson.exercises.length}
+          total={exercises.length}
         />
         <div className="lesson-progress__summary">
           <span className="lesson-progress__score">
@@ -229,13 +263,13 @@ export function LessonPlayer() {
             })}
           </span>
           <span className="hint">
-            {t("lesson.progress.checked", { checked, total: lesson.exercises.length })}
+            {t("lesson.progress.checked", { checked, total: exercises.length })}
           </span>
         </div>
       </div>
 
       <nav className="exercise-nav" aria-label={t("lesson.exerciseNav")}>
-        {lesson.exercises.map((exercise, index) => (
+        {exercises.map((exercise, index) => (
           <button
             key={exercise.id}
             type="button"
@@ -249,7 +283,7 @@ export function LessonPlayer() {
       </nav>
 
       <div className="exercise-list">
-        {lesson.exercises.map((exercise, index) => (
+        {exercises.map((exercise, index) => (
           <ExerciseCard
             key={exercise.id}
             exercise={exercise}

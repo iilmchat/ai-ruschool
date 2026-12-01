@@ -1,56 +1,123 @@
 import { HttpApiClient, type ApiClientOptions } from "./client";
-import type { Transport } from "./transport";
+import { toClassSummary, toLessonDetail, type ClassOutRaw } from "./adapters";
 import type {
+  AnswerItem,
   AnswerPayload,
+  AnswersBatchResponse,
   Attempt,
   AttemptResult,
   AttemptStartPayload,
   CheckResult,
   LessonDetail,
+  LessonResponse,
 } from "./lessonTypes";
 import type {
-  AuthSession,
+  Assignment,
+  ClassDashboard,
   ClassSummary,
+  CourseDetail,
+  CourseSummary,
+  CreateAssignmentPayload,
   CreateClassPayload,
-  EmailLoginPayload,
   JoinClassPayload,
+  Progress,
+  ReviewSubmissionPayload,
+  Submission,
+  SubmissionList,
+  SubmissionStatus,
+  UploadSubmissionPayload,
+} from "./schoolTypes";
+import type {
+  AuthSession,
+  AuthTokens,
+  EmailLoginPayload,
   RegisterPayload,
   StudentLoginPayload,
   UserProfile,
 } from "./types";
 
 export interface Api {
-  /** Регистрация учителя или родителя (email + пароль). */
   register(payload: RegisterPayload): Promise<AuthSession>;
-  /** Вход учителя/родителя/админа по email. */
   login(payload: EmailLoginPayload): Promise<AuthSession>;
-  /** Вход ученика по коду класса + логину (без email). */
   loginStudent(payload: StudentLoginPayload): Promise<AuthSession>;
-  /** Восстановление сессии по HttpOnly refresh-cookie. */
-  refresh(): Promise<AuthSession>;
+  refresh(): Promise<AuthTokens>;
   logout(): Promise<void>;
   me(): Promise<UserProfile>;
+
   listClasses(): Promise<ClassSummary[]>;
   createClass(payload: CreateClassPayload): Promise<ClassSummary>;
   joinClass(payload: JoinClassPayload): Promise<ClassSummary>;
-  /** Урок без правильных ответов (SPEC § 2). */
+  getClassDashboard(classId: string): Promise<ClassDashboard>;
+
+  listCourses(): Promise<CourseSummary[]>;
+  getCourse(courseId: string): Promise<CourseDetail>;
+
   getLesson(lessonId: string): Promise<LessonDetail>;
-  /** Мгновенная проверка ответа серверным engine (SPEC § 3). */
+  /** Мгновенная проверка без попытки (в `/check` нет attemptId — SPEC § 3). */
   checkAnswer(lessonId: string, payload: AnswerPayload): Promise<CheckResult>;
-  /** Начать попытку прохождения урока. */
+
   startAttempt(payload: AttemptStartPayload): Promise<Attempt>;
-  /** Завершить попытку и получить разбор (solutionSteps только здесь). */
+  /** Батч ответов S-05: вердикты + сохранение в попытке. */
+  submitAnswers(attemptId: string, answers: AnswerItem[]): Promise<CheckResult[]>;
   finishAttempt(attemptId: string): Promise<AttemptResult>;
+  getAttempt(attemptId: string): Promise<AttemptResult>;
+
+  listMyAssignments(): Promise<Assignment[]>;
+  listClassAssignments(classId: string): Promise<Assignment[]>;
+  createAssignment(payload: CreateAssignmentPayload): Promise<Assignment>;
+
+  listSubmissions(status?: SubmissionStatus): Promise<SubmissionList>;
+  getSubmission(submissionId: string): Promise<Submission>;
+  uploadSubmission(payload: UploadSubmissionPayload): Promise<Submission>;
+  reviewSubmission(
+    submissionId: string,
+    payload: ReviewSubmissionPayload,
+  ): Promise<Submission>;
+
+  getMyProgress(): Promise<Progress>;
+
   getAccessToken(): string | null;
   setAccessToken(token: string | null): void;
 }
 
 export interface CreateApiOptions extends ApiClientOptions {
-  transport: Transport;
+  transport: import("./transport").Transport;
+}
+
+function unwrapList<T>(data: { items: T[] }): T[] {
+  return data.items;
+}
+
+function toAnswerItem(payload: AnswerPayload): AnswerItem {
+  const item: AnswerItem = {
+    exerciseId: payload.exerciseId,
+    type: payload.type,
+    hintsUsed: payload.hintsUsed,
+  };
+  switch (payload.type) {
+    case "single_choice":
+      item.selectedIndex = payload.selectedIndex;
+      break;
+    case "multi_choice":
+      item.selectedIndexes = payload.selectedIndexes;
+      break;
+    case "numeric_input":
+      item.value = payload.value;
+      break;
+    case "ordering":
+      item.order = payload.order;
+      break;
+    case "matching":
+      item.pairs = payload.pairs;
+      break;
+    case "manual_review":
+      break;
+  }
+  return item;
 }
 
 /**
- * Typed-фасад над контрактами SPEC § 2. Один и тот же facade используется
+ * Typed-фасад контрактов SPEC § 2. Один и тот же facade используется
  * и реальным API, и моками — переключение только на уровне транспорта.
  */
 export function createApi(options: CreateApiOptions): Api {
@@ -81,26 +148,101 @@ export function createApi(options: CreateApiOptions): Api {
         client.setAccessToken(null);
       }
     },
-    me: () => client.request<UserProfile>("/me"),
-    listClasses: () => client.request<ClassSummary[]>("/classes"),
+    me: () => client.request<UserProfile>("/auth/me"),
+
+    listClasses: () =>
+      client
+        .request<{ items: ClassOutRaw[]; total: number }>("/classes")
+        .then((data) => data.items.map(toClassSummary)),
     createClass: (payload) =>
-      client.request<ClassSummary>("/classes", { method: "POST", body: payload }),
+      client
+        .request<ClassOutRaw>("/classes", { method: "POST", body: payload })
+        .then(toClassSummary),
     joinClass: (payload) =>
-      client.request<ClassSummary>("/classes/join", { method: "POST", body: payload }),
+      client
+        .request<ClassOutRaw>("/classes/join", { method: "POST", body: payload })
+        .then(toClassSummary),
+    getClassDashboard: (classId) =>
+      client.request<ClassDashboard>(`/classes/${encodeURIComponent(classId)}/dashboard`),
+
+    listCourses: () =>
+      client
+        .request<{ items: CourseSummary[]; total: number }>("/courses")
+        .then(unwrapList),
+    getCourse: (courseId) =>
+      client.request<CourseDetail>(`/courses/${encodeURIComponent(courseId)}`),
+
     getLesson: (lessonId) =>
-      client.request<LessonDetail>(`/lessons/${encodeURIComponent(lessonId)}`),
-    checkAnswer: (lessonId, payload) =>
-      client.request<CheckResult>(`/lessons/${encodeURIComponent(lessonId)}/check`, {
-        method: "POST",
-        body: payload,
-      }),
+      client
+        .request<LessonResponse>(`/lessons/${encodeURIComponent(lessonId)}`)
+        .then(toLessonDetail),
+    checkAnswer: (lessonId, payload) => {
+      const body: Record<string, unknown> = { ...payload };
+      delete body.attemptId;
+      delete body.file;
+      delete body.fileName;
+      return client.request<CheckResult>(
+        `/lessons/${encodeURIComponent(lessonId)}/check`,
+        { method: "POST", body },
+      );
+    },
+
     startAttempt: (payload) =>
       client.request<Attempt>("/attempts", { method: "POST", body: payload }),
+    submitAnswers: (attemptId, answers) =>
+      client
+        .request<AnswersBatchResponse>(
+          `/attempts/${encodeURIComponent(attemptId)}/answers`,
+          { method: "POST", body: { answers } },
+        )
+        .then((data) => data.items),
     finishAttempt: (attemptId) =>
-      client.request<AttemptResult>(`/attempts/${encodeURIComponent(attemptId)}/finish`, {
-        method: "POST",
-      }),
+      client.request<AttemptResult>(
+        `/attempts/${encodeURIComponent(attemptId)}/finish`,
+        { method: "POST" },
+      ),
+    getAttempt: (attemptId) =>
+      client.request<AttemptResult>(`/attempts/${encodeURIComponent(attemptId)}`),
+
+    listMyAssignments: () =>
+      client
+        .request<{ items: Assignment[]; total: number }>("/assignments/my")
+        .then(unwrapList),
+    listClassAssignments: (classId) =>
+      client
+        .request<{ items: Assignment[]; total: number }>(
+          `/classes/${encodeURIComponent(classId)}/assignments`,
+        )
+        .then(unwrapList),
+    createAssignment: (payload) =>
+      client.request<Assignment>("/assignments", { method: "POST", body: payload }),
+
+    listSubmissions: (status = "uploaded") =>
+      client.request<SubmissionList>("/submissions", { query: { status } }),
+    getSubmission: (submissionId) =>
+      client.request<Submission>(`/submissions/${encodeURIComponent(submissionId)}`),
+    uploadSubmission: (payload) => {
+      const form = new FormData();
+      form.append("file", payload.file, payload.file.name);
+      if (payload.attemptId) {
+        form.append("attemptId", payload.attemptId);
+      }
+      if (payload.exerciseId) {
+        form.append("exerciseId", payload.exerciseId);
+      }
+      return client.request<Submission>("/submissions", { method: "POST", form });
+    },
+    reviewSubmission: (submissionId, payload) =>
+      client.request<Submission>(
+        `/submissions/${encodeURIComponent(submissionId)}/review`,
+        { method: "POST", body: payload },
+      ),
+
+    getMyProgress: () => client.request<Progress>("/progress/my"),
+
     getAccessToken: () => client.getAccessToken(),
     setAccessToken: (token) => client.setAccessToken(token),
   };
 }
+
+export { toAnswerItem };

@@ -7,12 +7,14 @@ import {
 } from "./errors";
 import { createTokenStore, type AccessTokenStore } from "./tokenStore";
 import type { HttpMethod, HttpRequest, HttpResponse, Transport } from "./transport";
-import type { AuthSession } from "./types";
+import type { AuthTokens } from "./types";
 
 export interface RequestOptions {
   method?: HttpMethod;
   /** Тело запроса; сериализуется в JSON. */
   body?: unknown;
+  /** Multipart-тело (загрузка файла); имеет приоритет над `body`. */
+  form?: FormData;
   /** Query-параметры (undefined-значения отбрасываются). */
   query?: Record<string, string | number | undefined>;
   /**
@@ -33,7 +35,7 @@ export interface ApiClientOptions {
 export interface ApiClient {
   request<T>(path: string, options?: RequestOptions): Promise<T>;
   /** Ротация refresh-cookie → новый access-токен. */
-  refreshSession(): Promise<AuthSession>;
+  refreshSession(): Promise<AuthTokens>;
   getAccessToken(): string | null;
   setAccessToken(token: string | null): void;
 }
@@ -49,7 +51,7 @@ export class HttpApiClient implements ApiClient {
   private readonly transport: Transport;
   private readonly tokenStore: AccessTokenStore;
   private readonly onUnauthorized?: () => void;
-  private refreshPromise: Promise<AuthSession> | null = null;
+  private refreshPromise: Promise<AuthTokens> | null = null;
 
   constructor(options: ApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/+$/, "");
@@ -88,9 +90,9 @@ export class HttpApiClient implements ApiClient {
     return this.parse<T>(response);
   }
 
-  refreshSession(): Promise<AuthSession> {
+  refreshSession(): Promise<AuthTokens> {
     if (!this.refreshPromise) {
-      this.refreshPromise = this.request<AuthSession>("/auth/refresh", {
+      this.refreshPromise = this.request<AuthTokens>("/auth/refresh", {
         method: "POST",
         refresh: false,
       })
@@ -126,8 +128,11 @@ export class HttpApiClient implements ApiClient {
       headers.Authorization = `Bearer ${token}`;
     }
 
-    let body: string | null = null;
-    if (options.body !== undefined) {
+    let body: string | FormData | null = null;
+    if (options.form !== undefined) {
+      // Content-Type с boundary выставляет браузер; вручную не задаём.
+      body = options.form;
+    } else if (options.body !== undefined) {
       headers["Content-Type"] = "application/json";
       body = JSON.stringify(options.body);
     }

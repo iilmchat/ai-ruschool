@@ -49,9 +49,15 @@ export function createMockTransport(options: MockTransportOptions = {}): Transpo
     }
 
     let body: unknown = null;
-    if (request.body !== null) {
+    if (typeof FormData !== "undefined" && request.body instanceof FormData) {
+      const form: Record<string, unknown> = {};
+      request.body.forEach((value, key) => {
+        form[key] = value;
+      });
+      body = form;
+    } else if (request.body !== null) {
       try {
-        body = JSON.parse(request.body) as unknown;
+        body = JSON.parse(request.body as string) as unknown;
       } catch {
         return {
           status: 400,

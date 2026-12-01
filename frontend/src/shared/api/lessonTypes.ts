@@ -11,7 +11,7 @@ export interface LessonBlock {
   mediaUrl?: string | null;
 }
 
-/** Типы заданий, которые умеет показывать плеер S-08. */
+/** Типы заданий, которые умеет показывать плеер. */
 export type ExerciseType =
   | "single_choice"
   | "multi_choice"
@@ -53,13 +53,41 @@ export interface LessonDetail {
   objectives: string[];
   estimatedMinutes: number;
   blocks: LessonBlock[];
+  /** Классные задания (kind=classwork, свободная практика). */
   exercises: LessonExercise[];
+  /** Домашние задания (kind=homework), включая manual_review. */
+  homework: LessonExercise[];
+}
+
+/** Ответ реального `GET /lessons/{id}` (S-05): контент вложен в `content`. */
+export interface LessonResponse {
+  id: string;
+  slug: string;
+  title: string;
+  status: string;
+  schemaVersion: number;
+  content: LessonContent;
+}
+
+export interface LessonContent {
+  id?: string;
+  subject?: string;
+  grade?: number;
+  unit?: string;
+  title?: string;
+  objectives?: string[];
+  estimatedMinutes?: number;
+  blocks?: LessonBlock[];
+  exercises?: LessonExercise[];
+  homework?: LessonExercise[];
 }
 
 export type VerdictKind = "correct" | "incorrect" | "partial" | "manual_review";
 
 /** Ответ engine (SPEC § 3); `correctAnswer` в `/check` всегда null. */
 export interface CheckResult {
+  /** Заполняется в батче `/attempts/{id}/answers`. */
+  exerciseId?: string;
   verdict: VerdictKind;
   score: number;
   maxScore: number;
@@ -69,7 +97,11 @@ export interface CheckResult {
 
 interface AnswerBase {
   exerciseId: string;
-  /** Попытка, к которой относится ответ (мок-расширение SPEC § 2, см. отчёт S-08 § 5). */
+  /**
+   * Попытка, к которой относится ответ. В реальном `POST /lessons/{id}/check`
+   * поле не принимается (`extra=forbid`); для попытки используется батч
+   * `POST /attempts/{id}/answers` (см. отчёт S-09 § 5).
+   */
   attemptId?: string;
   /** Сколько подсказок уже открыто (engine: −25 % за каждую). */
   hintsUsed: number;
@@ -81,7 +113,25 @@ export type AnswerPayload =
   | (AnswerBase & { type: "numeric_input"; value: string })
   | (AnswerBase & { type: "ordering"; order: string[] })
   | (AnswerBase & { type: "matching"; pairs: Array<[string, string]> })
-  | (AnswerBase & { type: "manual_review"; fileName?: string });
+  | (AnswerBase & { type: "manual_review"; fileName?: string; file?: File });
+
+/** Элемент батча S-05: те же поля, что у ответа, без `attemptId`. */
+export interface AnswerItem {
+  exerciseId: string;
+  type?: string;
+  value?: string | number | null;
+  selectedIndex?: number | null;
+  selectedIndexes?: number[] | null;
+  order?: string[] | null;
+  pairs?: Array<[string, string]> | null;
+  hintsUsed: number;
+}
+
+export interface AnswersBatchResponse {
+  attemptId: string;
+  items: CheckResult[];
+  total: number;
+}
 
 export interface AttemptStartPayload {
   lessonId: string;
@@ -93,24 +143,31 @@ export type AttemptStatus = "in_progress" | "finished";
 export interface Attempt {
   id: string;
   lessonId: string;
+  lessonSlug?: string;
+  lessonTitle?: string;
+  assignmentId?: string | null;
   status: AttemptStatus;
   startedAt: string;
   finishedAt?: string | null;
+  score?: number;
+  maxScore?: number;
 }
 
-/** Разбор задания в результате попытки: `solutionSteps` только после finish. */
-export interface AttemptExerciseResult {
+/** Сохранённый ответ попытки; `solutionSteps` — только после finish. */
+export interface AttemptAnswer {
   exerciseId: string;
-  /** null — задание не проверялось. */
-  verdict: VerdictKind | null;
+  verdict: VerdictKind;
   score: number;
   maxScore: number;
   hintsUsed: number;
+  feedback: string;
+  payload?: Record<string, unknown>;
+  correctAnswer?: unknown;
   solutionSteps: string[];
 }
 
 export interface AttemptResult extends Attempt {
   score: number;
   maxScore: number;
-  exercises: AttemptExerciseResult[];
+  answers: AttemptAnswer[];
 }

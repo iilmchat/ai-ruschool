@@ -1,4 +1,4 @@
-import type { AgeGroup, ClassSummary, Role, UserProfile } from "../types";
+import type { AgeGroup, Role, UserProfile } from "../types";
 
 /** Внутренняя запись мока: пароль и логин есть только здесь, наружу не уходят. */
 export interface MockUserRecord {
@@ -103,17 +103,5 @@ export function toProfile(user: MockUserRecord): UserProfile {
     displayName: user.displayName,
     email: user.email,
     ageGroup: user.ageGroup,
-  };
-}
-
-export function toClassSummary(db: MockDb, cls: MockClassRecord): ClassSummary {
-  return {
-    id: cls.id,
-    name: cls.name,
-    grade: cls.grade,
-    inviteCode: cls.inviteCode,
-    teacherId: cls.teacherId,
-    memberCount: db.memberships.filter((m) => m.classId === cls.id).length,
-    createdAt: cls.createdAt,
   };
 }

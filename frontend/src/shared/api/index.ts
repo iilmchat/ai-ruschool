@@ -6,11 +6,14 @@ import { fetchTransport, type Transport } from "./transport";
 export type ApiMode = "mock" | "real";
 
 /**
- * Один переключатель режима API (S-07 DoD):
- * `VITE_API_MODE=mock` — типизированные моки по SPEC § 2 (по умолчанию);
+ * Один переключатель режима API (S-07):
+ * `VITE_API_MODE=mock` — типизированные моки по SPEC;
  * `VITE_API_MODE=real` — реальный backend через fetch + refresh-cookie.
  */
-export const API_MODE: ApiMode = import.meta.env.VITE_API_MODE === "real" ? "real" : "mock";
+export const API_MODE: ApiMode =
+  import.meta.env.MODE === "test" || import.meta.env.VITE_API_MODE !== "real"
+    ? "mock"
+    : "real";
 export const IS_MOCK_MODE = API_MODE === "mock";
 
 const baseUrl = import.meta.env.VITE_API_BASE ?? "/api/v1";
@@ -28,11 +31,13 @@ export const api: Api = createApi({
 
 export { ApiError, NETWORK_ERROR_CODE, isApiError } from "./errors";
 export { subscribeUnauthorized } from "./authEvents";
-export type { Api } from "./endpoints";
+export { toAnswerItem, type Api } from "./endpoints";
 export type {
+  AnswerItem,
   AnswerPayload,
+  AnswersBatchResponse,
   Attempt,
-  AttemptExerciseResult,
+  AttemptAnswer,
   AttemptResult,
   AttemptStartPayload,
   AttemptStatus,
@@ -41,18 +46,41 @@ export type {
   ExerciseType,
   LessonBlock,
   LessonBlockType,
+  LessonContent,
   LessonDetail,
   LessonExercise,
+  LessonResponse,
   MatchPairOption,
   VerdictKind,
 } from "./lessonTypes";
 export type {
+  Assignment,
+  AssignmentKind,
+  AssignmentStatus,
+  ClassDashboard,
+  ClassDashboardStudent,
+  ClassSummary,
+  CourseDetail,
+  CourseLesson,
+  CourseSummary,
+  CourseUnit,
+  CreateAssignmentPayload,
+  CreateClassPayload,
+  JoinClassPayload,
+  Progress,
+  ProgressItem,
+  ReviewSubmissionPayload,
+  ReviewVerdict,
+  Submission,
+  SubmissionList,
+  SubmissionStatus,
+  UploadSubmissionPayload,
+} from "./schoolTypes";
+export type {
   AgeGroup,
   AuthSession,
-  ClassSummary,
-  CreateClassPayload,
+  AuthTokens,
   EmailLoginPayload,
-  JoinClassPayload,
   Paginated,
   RegisterPayload,
   Role,

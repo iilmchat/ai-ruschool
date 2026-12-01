@@ -85,9 +85,11 @@ export function AppLayout() {
                 <NavLink to="/dashboard" className={navLinkClass}>
                   {t("nav.dashboard")}
                 </NavLink>
-                <NavLink to="/homework" className={navLinkClass}>
-                  {t("nav.homework")}
-                </NavLink>
+                {user.role === "student" ? (
+                  <NavLink to="/homework" className={navLinkClass}>
+                    {t("nav.homework")}
+                  </NavLink>
+                ) : null}
                 {isTeacher ? (
                   <NavLink to="/teacher" className={navLinkClass}>
                     {t("nav.teacher")}

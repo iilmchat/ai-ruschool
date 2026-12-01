@@ -93,6 +93,31 @@
     сравнение длин, килограмм, литр, приборы измерения, задачи с величинами.
   - Итог S-10: **30 уроков** математики 1 класса, валидатор
     `domains.content.validate` — зелёный (30/30).
+- **Sprint S-09 (задания и кабинет учителя на реальном API):**
+  - `frontend/src/shared/api/` — реальные контракты S-05/S-06: классы
+    (`ownerTeacherId` → `teacherId`, `items`), каталог курсов, назначения,
+    попытки (`answers`, `GET /attempts/{id}`), загрузки `POST /submissions`
+    (multipart), очередь и ревью, прогресс; адаптеры урока из вложенного
+    `content`;
+  - поддержка `FormData` в транспорте и клиенте (401-refresh сохраняется),
+    `/auth/me` вместо `/me`, `refresh` без профиля (TokenOut S-04);
+  - маппинг `data.code` → дружелюбные RU-тексты (`validation_error`,
+    `forbidden`, `file_too_large`, `invalid_file_type`, …), тесты;
+  - `frontend/src/features/assignments/` — страница «Мои задания»:
+    classwork/homework, `due_at`, статусы pending/completed/overdue,
+    мастерство, переход в урок с `assignmentId`;
+  - плеер: выбор набора classwork/homework, вердикты через батч
+    `POST /attempts/{id}/answers`, реальная загрузка `manual_review` в
+    `POST /submissions`, finish + `GET /attempts/{id}`, разбор только после
+    finish;
+  - `frontend/src/features/teacher/` — кабинет на реальном API: дашборд
+    класса, создание назначения, список назначений, очередь ревью,
+    превью по `signedUrl`, форма accepted/rejected с комментарием;
+  - `frontend/e2e/teacher-cabinet.spec.ts`, `a11y-cabinet.spec.ts` —
+    сквозной путь «ученик сдаёт работу → учитель принимает» и axe-ворота
+    новых страниц;
+  - мок-слой расширен по контрактам S-05/S-06 для e2e: назначения,
+    батч ответов, загрузки, ревью, дашборд, курсы, прогресс.
 - **Sprint S-08 (плеер урока, контракт-first):**
   - `frontend/src/shared/api/lessonTypes.ts` — DTO урока (`LessonDetail`,
     `LessonExercise` без правильных ответов), ответов (`AnswerPayload`),

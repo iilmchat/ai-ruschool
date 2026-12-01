@@ -15,6 +15,16 @@ import {
   SingleChoice,
 } from "./widgets";
 
+/** Не дублируем «Верно.» перед серверным «Верно! …». */
+function startsWithLabel(feedback: string, label: string): boolean {
+  const normalizedFeedback = feedback.trim().toLocaleLowerCase("ru");
+  const normalizedLabel = label.trim().toLocaleLowerCase("ru");
+  return (
+    normalizedFeedback.startsWith(normalizedLabel) ||
+    normalizedFeedback.startsWith(`${normalizedLabel}!`)
+  );
+}
+
 /** Ответ без служебных полей: их добавляет карточка (id, попытка, подсказки). */
 export type ExerciseAnswer =
   | { type: "single_choice"; selectedIndex: number }
@@ -22,7 +32,7 @@ export type ExerciseAnswer =
   | { type: "numeric_input"; value: string }
   | { type: "ordering"; order: string[] }
   | { type: "matching"; pairs: Array<[string, string]> }
-  | { type: "manual_review"; fileName?: string };
+  | { type: "manual_review"; file: File | null };
 
 interface ExerciseCardProps {
   exercise: LessonExercise;
@@ -87,7 +97,7 @@ export function ExerciseCard({
           : null;
       }
       case "manual_review":
-        return file ? { type: "manual_review", fileName: file.name } : null;
+        return file ? { type: "manual_review", file } : null;
       default:
         return null;
     }
@@ -238,7 +248,10 @@ export function ExerciseCard({
 
       {verdict ? (
         <Alert variant={VERDICT_VARIANT[verdict.verdict]} className="verdict">
-          <strong>{t(VERDICT_LABEL[verdict.verdict])}.</strong> {verdict.feedback}{" "}
+          {startsWithLabel(verdict.feedback, t(VERDICT_LABEL[verdict.verdict])) ? null : (
+            <strong>{t(VERDICT_LABEL[verdict.verdict])}.</strong>
+          )}{" "}
+          {verdict.feedback}{" "}
           <span className="verdict__score">
             {t("lesson.score", {
               score: formatScore(verdict.score),

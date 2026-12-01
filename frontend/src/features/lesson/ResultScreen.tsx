@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import type { AttemptResult, LessonDetail } from "../../shared/api";
+import type { AttemptResult, LessonDetail, LessonExercise } from "../../shared/api";
 import { useT } from "../../shared/i18n";
 import { Button } from "../../shared/ui";
 import { formatScore, percentOf } from "./format";
@@ -8,6 +8,8 @@ import { VERDICT_LABEL } from "./verdicts";
 
 interface ResultScreenProps {
   lesson: LessonDetail;
+  /** Набор заданий попытки: classwork или homework. */
+  exercises: LessonExercise[];
   result: AttemptResult;
   onRestart(): void;
 }
@@ -16,7 +18,7 @@ interface ResultScreenProps {
  * Экран результата попытки. Разбор `solutionSteps` показывается только здесь —
  * после `POST /attempts/{id}/finish` (SPEC § 3, CONTENT_MODEL § 4).
  */
-export function ResultScreen({ lesson, result, onRestart }: ResultScreenProps) {
+export function ResultScreen({ lesson, exercises, result, onRestart }: ResultScreenProps) {
   const t = useT();
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -48,15 +50,15 @@ export function ResultScreen({ lesson, result, onRestart }: ResultScreenProps) {
 
       <h2>{t("lesson.result.breakdown")}</h2>
       <ol className="result-list">
-        {lesson.exercises.map((exercise, index) => {
-          const item = result.exercises.find((entry) => entry.exerciseId === exercise.id);
+        {exercises.map((exercise, index) => {
+          const item = result.answers.find((entry) => entry.exerciseId === exercise.id);
           return (
             <li key={exercise.id} className="result-item">
               <h3 className="result-item__title">
                 {t("lesson.result.exercise", { number: index + 1 })}: {exercise.prompt}
               </h3>
               <p className="result-item__verdict">
-                {item?.verdict
+                {item
                   ? `${t(VERDICT_LABEL[item.verdict])} · ${t("lesson.score", {
                       score: formatScore(item.score),
                       max: formatScore(item.maxScore),

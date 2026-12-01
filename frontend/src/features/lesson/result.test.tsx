@@ -14,6 +14,7 @@ const lesson: LessonDetail = {
   objectives: ["Ученик складывает числа в пределах 10"],
   estimatedMinutes: 35,
   blocks: [],
+  homework: [],
   exercises: [
     {
       id: "ex-01",
@@ -43,13 +44,14 @@ const result: AttemptResult = {
   finishedAt: "2026-12-01T10:10:00Z",
   score: 2.75,
   maxScore: 3,
-  exercises: [
+  answers: [
     {
       exerciseId: "ex-01",
       verdict: "correct",
       score: 1,
       maxScore: 1,
       hintsUsed: 1,
+      feedback: "Отличная работа!",
       solutionSteps: ["3 + 4: считаем от 3 ещё четыре — 4, 5, 6, 7.", "Ответ: 7."],
     },
     {
@@ -58,6 +60,7 @@ const result: AttemptResult = {
       score: 1.75,
       maxScore: 2,
       hintsUsed: 0,
+      feedback: "Проверь остальное.",
       solutionSteps: [],
     },
   ],
@@ -67,7 +70,7 @@ describe("экран результата", () => {
   it("показывает баллы, вердикты и разбор solutionSteps", () => {
     render(
       <MemoryRouter>
-        <ResultScreen lesson={lesson} result={result} onRestart={vi.fn()} />
+        <ResultScreen lesson={lesson} exercises={lesson.exercises} result={result} onRestart={vi.fn()} />
       </MemoryRouter>,
     );
 
@@ -86,7 +89,7 @@ describe("экран результата", () => {
     const onRestart = vi.fn();
     render(
       <MemoryRouter>
-        <ResultScreen lesson={lesson} result={result} onRestart={onRestart} />
+        <ResultScreen lesson={lesson} exercises={lesson.exercises} result={result} onRestart={onRestart} />
       </MemoryRouter>,
     );
 
@@ -100,7 +103,7 @@ describe("экран результата", () => {
   it("разбор пустого задания показывает мягкую заглушку", () => {
     render(
       <MemoryRouter>
-        <ResultScreen lesson={lesson} result={result} onRestart={vi.fn()} />
+        <ResultScreen lesson={lesson} exercises={lesson.exercises} result={result} onRestart={vi.fn()} />
       </MemoryRouter>,
     );
     expect(screen.getByText("Разбор появится позже.")).toBeDefined();

@@ -93,7 +93,7 @@ test("ученик проходит урок, видит подсказку и �
 
   await page.getByRole("link", { name: "Домашнее задание" }).click();
   await expect(page).toHaveURL(/\/homework$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Домашние задания" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Мои задания" })).toBeVisible();
 });
 
 test("неверный ответ не раскрывает правильный ответ и разбор", async ({ page }) => {

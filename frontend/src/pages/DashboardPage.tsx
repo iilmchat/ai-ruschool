@@ -43,16 +43,18 @@ export function DashboardPage() {
           <p>{t("dashboard.continue.text")}</p>
         </Card>
 
-        <Card
-          title={t("dashboard.homework.title")}
-          actions={
-            <Link className="ui-button ui-button--secondary" to="/homework">
-              {t("dashboard.homework.action")}
-            </Link>
-          }
-        >
-          <p>{t("dashboard.homework.text")}</p>
-        </Card>
+        {user?.role === "student" ? (
+          <Card
+            title={t("dashboard.homework.title")}
+            actions={
+              <Link className="ui-button ui-button--secondary" to="/homework">
+                {t("dashboard.homework.action")}
+              </Link>
+            }
+          >
+            <p>{t("dashboard.homework.text")}</p>
+          </Card>
+        ) : null}
 
         {isTeacher ? (
           <Card
