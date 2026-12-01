@@ -7,6 +7,10 @@ export default defineConfig({
   server: {
     host: true,
     port: 3210,
+    // Мок-фикстура урока импортируется из ../content (read-only, зона S-10).
+    fs: {
+      allow: [".."],
+    },
     proxy: {
       "/api": {
         target: process.env.API_PROXY ?? "http://localhost:8040",

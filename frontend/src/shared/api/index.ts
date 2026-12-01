@@ -30,6 +30,23 @@ export { ApiError, NETWORK_ERROR_CODE, isApiError } from "./errors";
 export { subscribeUnauthorized } from "./authEvents";
 export type { Api } from "./endpoints";
 export type {
+  AnswerPayload,
+  Attempt,
+  AttemptExerciseResult,
+  AttemptResult,
+  AttemptStartPayload,
+  AttemptStatus,
+  CheckResult,
+  Difficulty,
+  ExerciseType,
+  LessonBlock,
+  LessonBlockType,
+  LessonDetail,
+  LessonExercise,
+  MatchPairOption,
+  VerdictKind,
+} from "./lessonTypes";
+export type {
   AgeGroup,
   AuthSession,
   ClassSummary,

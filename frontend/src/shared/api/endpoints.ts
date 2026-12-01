@@ -1,6 +1,14 @@
 import { HttpApiClient, type ApiClientOptions } from "./client";
 import type { Transport } from "./transport";
 import type {
+  AnswerPayload,
+  Attempt,
+  AttemptResult,
+  AttemptStartPayload,
+  CheckResult,
+  LessonDetail,
+} from "./lessonTypes";
+import type {
   AuthSession,
   ClassSummary,
   CreateClassPayload,
@@ -25,6 +33,14 @@ export interface Api {
   listClasses(): Promise<ClassSummary[]>;
   createClass(payload: CreateClassPayload): Promise<ClassSummary>;
   joinClass(payload: JoinClassPayload): Promise<ClassSummary>;
+  /** Урок без правильных ответов (SPEC § 2). */
+  getLesson(lessonId: string): Promise<LessonDetail>;
+  /** Мгновенная проверка ответа серверным engine (SPEC § 3). */
+  checkAnswer(lessonId: string, payload: AnswerPayload): Promise<CheckResult>;
+  /** Начать попытку прохождения урока. */
+  startAttempt(payload: AttemptStartPayload): Promise<Attempt>;
+  /** Завершить попытку и получить разбор (solutionSteps только здесь). */
+  finishAttempt(attemptId: string): Promise<AttemptResult>;
   getAccessToken(): string | null;
   setAccessToken(token: string | null): void;
 }
@@ -71,6 +87,19 @@ export function createApi(options: CreateApiOptions): Api {
       client.request<ClassSummary>("/classes", { method: "POST", body: payload }),
     joinClass: (payload) =>
       client.request<ClassSummary>("/classes/join", { method: "POST", body: payload }),
+    getLesson: (lessonId) =>
+      client.request<LessonDetail>(`/lessons/${encodeURIComponent(lessonId)}`),
+    checkAnswer: (lessonId, payload) =>
+      client.request<CheckResult>(`/lessons/${encodeURIComponent(lessonId)}/check`, {
+        method: "POST",
+        body: payload,
+      }),
+    startAttempt: (payload) =>
+      client.request<Attempt>("/attempts", { method: "POST", body: payload }),
+    finishAttempt: (attemptId) =>
+      client.request<AttemptResult>(`/attempts/${encodeURIComponent(attemptId)}/finish`, {
+        method: "POST",
+      }),
     getAccessToken: () => client.getAccessToken(),
     setAccessToken: (token) => client.setAccessToken(token),
   };

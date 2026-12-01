@@ -1,5 +1,11 @@
 import type { HttpMethod } from "../transport";
 import type { ApiEnvelope, AuthSession } from "../types";
+import type {
+  Attempt,
+  AttemptExerciseResult,
+  AttemptResult,
+  VerdictKind,
+} from "../lessonTypes";
 import {
   createSeedDb,
   toClassSummary,
@@ -8,6 +14,13 @@ import {
   type MockDb,
   type MockUserRecord,
 } from "./db";
+import { evaluateAnswer } from "./lessonEngine";
+import {
+  MOCK_LESSON_ID,
+  buildMockLesson,
+  findMockExercise,
+  mockSolutionSteps,
+} from "./lessonFixture";
 
 /** Ключ sessionStorage: имитация HttpOnly refresh-cookie в мок-режиме. */
 export const MOCK_REFRESH_STORAGE_KEY = "ruschool.mock.refresh";
@@ -17,10 +30,29 @@ interface PersistedRefresh {
   userId: string;
 }
 
+interface MockAttemptExercise {
+  verdict: VerdictKind;
+  score: number;
+  maxScore: number;
+  hintsUsed: number;
+}
+
+/** Попытка в памяти мок-сервера: последние вердикты по заданиям урока. */
+export interface MockAttemptRecord {
+  id: string;
+  lessonId: string;
+  studentId: string;
+  status: "in_progress" | "finished";
+  startedAt: string;
+  finishedAt: string | null;
+  results: Map<string, MockAttemptExercise>;
+}
+
 export interface MockStore {
   db: MockDb;
   accessTokens: Map<string, string>;
   refreshTokens: Map<string, string>;
+  attempts: MockAttemptRecord[];
   readRefreshToken(): string | null;
   saveRefresh(value: PersistedRefresh): void;
   clearRefresh(): void;
@@ -72,6 +104,7 @@ export function createMockStore(): MockStore {
     db,
     accessTokens,
     refreshTokens,
+    attempts: [],
     readRefreshToken: () => {
       const saved = readPersistedRefresh();
       return saved && refreshTokens.has(saved.token) ? saved.token : null;
@@ -163,6 +196,56 @@ function invalidStudentLogin(): MockResult {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+function toPublicAttempt(attempt: MockAttemptRecord): Attempt {
+  return {
+    id: attempt.id,
+    lessonId: attempt.lessonId,
+    status: attempt.status,
+    startedAt: attempt.startedAt,
+    finishedAt: attempt.finishedAt,
+  };
+}
+
+function roundScore(value: number): number {
+  return Math.round((value + Number.EPSILON) * 10_000) / 10_000;
+}
+
+function toAttemptResult(attempt: MockAttemptRecord): AttemptResult {
+  const lesson = buildMockLesson();
+  let score = 0;
+  let maxScore = 0;
+  const exercises: AttemptExerciseResult[] = lesson.exercises.map((exercise) => {
+    const saved = attempt.results.get(exercise.id);
+    const exerciseScore = saved?.score ?? 0;
+    const exerciseMax = saved?.maxScore ?? exercise.points;
+    score += exerciseScore;
+    maxScore += exerciseMax;
+    return {
+      exerciseId: exercise.id,
+      verdict: saved?.verdict ?? null,
+      score: exerciseScore,
+      maxScore: exerciseMax,
+      hintsUsed: saved?.hintsUsed ?? 0,
+      // Разбор раскрывается только после finish (SPEC § 3, CONTENT_MODEL § 4).
+      solutionSteps: mockSolutionSteps(exercise.id),
+    };
+  });
+  return {
+    ...toPublicAttempt(attempt),
+    score: roundScore(score),
+    maxScore: roundScore(maxScore),
+    exercises,
+  };
+}
 
 /**
  * Роутер мок-API по контрактам SPEC § 2. Возвращает тот же конверт
@@ -344,6 +427,98 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
       store.db.memberships.push({ classId: cls.id, studentId: user.id });
     }
     return ok(toClassSummary(store.db, cls));
+  }
+
+  const lessonMatch = /^\/lessons\/([^/]+)$/.exec(path);
+  if (method === "GET" && lessonMatch) {
+    const user = resolveUser(store, request.accessToken);
+    if (!user) {
+      return unauthorized();
+    }
+    const lessonId = safeDecode(lessonMatch[1]);
+    if (lessonId !== MOCK_LESSON_ID) {
+      return fail(404, "lesson_not_found", "Урок не найден");
+    }
+    return ok(buildMockLesson());
+  }
+
+  const checkMatch = /^\/lessons\/([^/]+)\/check$/.exec(path);
+  if (method === "POST" && checkMatch) {
+    const user = resolveUser(store, request.accessToken);
+    if (!user) {
+      return unauthorized();
+    }
+    const lessonId = safeDecode(checkMatch[1]);
+    if (lessonId !== MOCK_LESSON_ID) {
+      return fail(404, "lesson_not_found", "Урок не найден");
+    }
+    const body = asRecord(request.body);
+    const exerciseId = str(body, "exerciseId");
+    const exercise = findMockExercise(exerciseId);
+    if (!exercise) {
+      return fail(404, "exercise_not_found", "Задание не найдено");
+    }
+    const evaluation = evaluateAnswer(exercise, body);
+    if ("error" in evaluation) {
+      return fail(422, "validation_error", evaluation.error);
+    }
+
+    const attemptId = str(body, "attemptId");
+    const attempt = attemptId
+      ? store.attempts.find((item) => item.id === attemptId && item.studentId === user.id)
+      : undefined;
+    if (attempt && attempt.status === "in_progress") {
+      attempt.results.set(exerciseId, {
+        verdict: evaluation.result.verdict,
+        score: evaluation.result.score,
+        maxScore: evaluation.result.maxScore,
+        hintsUsed: Number(body.hintsUsed ?? 0),
+      });
+    }
+    return ok(evaluation.result);
+  }
+
+  if (method === "POST" && path === "/attempts") {
+    const user = resolveUser(store, request.accessToken);
+    if (!user) {
+      return unauthorized();
+    }
+    const body = asRecord(request.body);
+    const lessonId = str(body, "lessonId");
+    if (lessonId !== MOCK_LESSON_ID) {
+      return fail(404, "lesson_not_found", "Урок не найден");
+    }
+    const attempt: MockAttemptRecord = {
+      id: `attempt-${makeToken("access")}`,
+      lessonId,
+      studentId: user.id,
+      status: "in_progress",
+      startedAt: new Date().toISOString(),
+      finishedAt: null,
+      results: new Map(),
+    };
+    store.attempts.push(attempt);
+    return ok(toPublicAttempt(attempt), 201);
+  }
+
+  const finishMatch = /^\/attempts\/([^/]+)\/finish$/.exec(path);
+  if (method === "POST" && finishMatch) {
+    const user = resolveUser(store, request.accessToken);
+    if (!user) {
+      return unauthorized();
+    }
+    const attemptId = safeDecode(finishMatch[1]);
+    const attempt = store.attempts.find(
+      (item) => item.id === attemptId && item.studentId === user.id,
+    );
+    if (!attempt) {
+      return fail(404, "attempt_not_found", "Попытка не найдена");
+    }
+    if (attempt.status !== "finished") {
+      attempt.status = "finished";
+      attempt.finishedAt = new Date().toISOString();
+    }
+    return ok(toAttemptResult(attempt));
   }
 
   return fail(404, "not_found", "Такой запрос не поддерживается мок-API");

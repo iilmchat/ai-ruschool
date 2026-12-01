@@ -67,6 +67,11 @@
 | POST | `/attempts/{id}/finish` | student(owner) | завершить → score |
 | GET | `/attempts/{id}` | owner/teacher | результат попытки |
 
+Форма результата попытки (S-08, утверждено Lead):
+`{id, lessonId, status, startedAt, finishedAt, score, maxScore, exercises:
+[{exerciseId, verdict, score, maxScore, hintsUsed, solutionSteps}]}`.
+`solutionSteps` и `correctAnswer` — только в результате завершённой попытки.
+
 ### Загрузка решений
 | Метод | Путь | Роли | Назначение |
 | :--- | :--- | :--- | :--- |
@@ -92,6 +97,11 @@
 { "exerciseId": "ex-02", "type": "single_choice", "selectedIndex": 2 }
 { "exerciseId": "ex-03", "type": "ordering", "order": ["1","3","5","8"] }
 { "exerciseId": "ex-04", "type": "matching", "pairs": [["2+3","5"],["4+4","8"]] }
+{ "exerciseId": "ex-05", "type": "numeric_input", "value": "5",
+  "attemptId": "<uuid>", "hintsUsed": 1 }
+
+// attemptId (S-08) — необязательная привязка ответа к попытке.
+// hintsUsed — camelCase в API (в engine параметр hints_used); −25% за подсказку.
 
 // Verdict — ответ engine
 {
@@ -118,6 +128,8 @@
   (явная ошибка конфигурации, не тихий incorrect) — KI-005.
 - **Ошибки конфигурации задания** (`InvalidExerciseError`, `UnsupportedCheckKindError`)
   отличаются от ошибок ответа ученика: мусор/пустота → `incorrect`, не exception.
+- **Повторная проверка** задания перезаписывает вердикт; итог попытки — сумма
+  последних вердиктов по заданиям (S-08; семантику повторных попыток уточняет S-05).
 
 ## § 3.1. Golden-кейсы engine (обязательный минимум для S-03)
 
@@ -206,6 +218,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-11-30 | S-02 | pydantic-модели lesson.v1 синхронизированы с JSON Schema: тест контрактов, пример и негативные кейсы прогоняются обоими валидаторами (KI-008 Fixed) |
 | 2026-11-30 | S-03 | engine `check(exercise, answer, hints_used) -> Verdict`; `POST /lessons/{id}/check`; вердикт `manual_review` для типа manual (автооценки нет); политики оценивания и чекеров закреплены в § 3.2 (Lead) |
 | 2026-12-01 | S-07 | утверждены контракты UI: payload student-login `{inviteCode, login, password}`, `GET /classes`, форма класса, коды ошибок `data.code` (Lead) |
+| 2026-12-01 | S-08 | контракты плеера: `attemptId` в `/check`, `hintsUsed`, форма `AttemptResult`, публичный DTO урока без `check`/`solutionSteps` (Lead) |
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
 | 2026-12-01 | S-04 | контракт auth/классов/согласий: ученик регистрируется/входит по `login` + `inviteCode` (без email), staff/parent — по email; `users.login` — nullable UNIQUE; `GET /auth/me` (в § 2 — `/me`); `POST /classes/{id}/invite` — перевыпуск кода; `GET /classes/{id}/dashboard`, `POST /consents/revoke`; `GET /lessons/{id}` отдаёт урок без `check`/`solutionSteps`; ошибки BOLA — 403, чужой/неопубликованный урок — 404 |
 

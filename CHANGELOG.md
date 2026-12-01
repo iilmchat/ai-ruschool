@@ -40,6 +40,38 @@
     сравнение длин, килограмм, литр, приборы измерения, задачи с величинами.
   - Итог S-10: **30 уроков** математики 1 класса, валидатор
     `domains.content.validate` — зелёный (30/30).
+- **Sprint S-08 (плеер урока, контракт-first):**
+  - `frontend/src/shared/api/lessonTypes.ts` — DTO урока (`LessonDetail`,
+    `LessonExercise` без правильных ответов), ответов (`AnswerPayload`),
+    вердикта (`CheckResult`) и попытки (`Attempt`, `AttemptResult`);
+  - `frontend/src/shared/api/mock/lessonFixture.ts` — фикстура
+    `content/math/grade-01/unit-01/lesson-01.json` (read-only) с публичным DTO
+    без `check`/`solutionSteps`; ручная работа `hw-04` добавлена как `ex-06`,
+    чтобы на одной фикстуре работали все типы S-08;
+  - `frontend/src/shared/api/mock/lessonEngine.ts` — мок-имитация серверного
+    engine (ADR-003): numeric с запятой/точкой, choice_set/order/matching с
+    частичным баллом, `manual_review` без автооценки, штраф −25 % за подсказку;
+  - `frontend/src/shared/api` — `GET /lessons/{id}`, `POST /lessons/{id}/check`,
+    `POST /attempts`, `POST /attempts/{id}/finish` в фасаде и моках;
+    `solutionSteps` выдаются только в результате завершённой попытки;
+  - `frontend/src/shared/api/lesson-contract.test.ts` — контрактные тесты
+    (скрытие ответов, вердикты, подсказки, partial, manual_review, finish);
+  - `frontend/src/features/lesson/` — плеер `/lesson/:id`: Markdown-блоки
+    theory/example/note и медиа-заглушка, виджеты single_choice,
+    multi_choice, numeric_input (запятая/точка), ordering (кнопки и
+    drag-and-drop), matching, manual_review (JPEG/PNG/WebP/PDF ≤ 10 МБ,
+    превью); мгновенная обратная связь от API, лестница подсказок со
+    счётчиком и −25 %, «мастерство», завершение попытки и экран результата
+    с `solutionSteps` только после finish;
+  - `frontend/src/features/lesson/*.test.tsx` — Vitest виджетов, Markdown,
+    лестницы подсказок, экрана результата и виджета мастерства;
+  - `frontend/src/shared/i18n/ru.ts` — RU-строки плеера; дашборд ведёт на
+    реальный `math-g1-u1-l01`;
+  - `frontend/e2e/lesson-player.spec.ts` — сквозной путь: вход ученика,
+    решение всех типов на фикстуре, подсказка, finish, разбор; проверки
+    «неверный ответ не раскрывает ответ» и клавиатурного фокуса;
+  - `frontend/e2e/a11y-lesson.spec.ts` — axe-ворота `0 critical` на плеере
+    (включая раскрытую подсказку и вердикт).
 - **Sprint S-07 (web-оболочка, ui-kit, auth-экраны; UI, контракт-first):**
   - `frontend/src/shared/i18n/` — словарь RU (`ru.ts`, типизированные ключи,
     подстановки `{name}`), `I18nProvider`/`useT`, форматирование дат; UI-строки

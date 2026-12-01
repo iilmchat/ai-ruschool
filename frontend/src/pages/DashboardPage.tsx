@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useT } from "../shared/i18n";
 import { Card } from "../shared/ui";
+import { DEMO_LESSON_ID } from "../features/lesson";
 import { useAuth } from "../features/auth";
 import type { TranslationKey } from "../shared/i18n";
 
@@ -34,7 +35,7 @@ export function DashboardPage() {
         <Card
           title={t("dashboard.continue.title")}
           actions={
-            <Link className="ui-button ui-button--primary" to="/lesson/1">
+            <Link className="ui-button ui-button--primary" to={`/lesson/${DEMO_LESSON_ID}`}>
               {t("dashboard.continue.action")}
             </Link>
           }
