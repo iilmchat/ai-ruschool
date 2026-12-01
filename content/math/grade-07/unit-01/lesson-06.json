@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u1-l06",
+  "subject": "math",
+  "grade": 7,
+  "unit": "expressions",
+  "title": "Приведение подобных слагаемых",
+  "objectives": [
+    "Ученик находит подобные слагаемые",
+    "Ученик приводит подобные слагаемые",
+    "Ученик применяет приведение подобных при вычислениях"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Приведение подобных слагаемых"
+      ],
+      "pages": "с. 36–42 (подобные слагаемые)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Слагаемые, у которых одинаковая буквенная часть, называют **подобными**. Например, $6a$ и $4a$ подобны, а $6a$ и $6b$ — нет.\n\nЧтобы привести подобные, складывают их коэффициенты, а буквенную часть оставляют."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Упростим выражение $7x + 3x - 2x$:\n\n$$7x + 3x - 2x = (7 + 3 - 2)x = 8x.$$"
+    },
+    {
+      "type": "note",
+      "content": "Если перед буквой нет числа, коэффициент равен 1: $x = 1x$. Если стоит знак минус, коэффициент равен $-1$: $-x = -1x$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Приведите подобные слагаемые в выражении $6a + 4a - 3a$ и найдите значение при $a = 5$.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите коэффициенты: $6 + 4 - 3$."],
+      "solutionSteps": ["$6a + 4a - 3a = 7a$.", "При $a = 5$: $7 \\cdot 5 = 35$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Упростите $5x + 2y - 3x + y$.",
+      "options": ["$2x + 3y$", "$8x + 3y$", "$2x + y$", "$8x + y$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сгруппируйте слагаемые с $x$ и слагаемые с $y$."],
+      "solutionSteps": ["$5x - 3x = 2x$.", "$2y + y = 3y$.", "Получаем $2x + 3y$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Отметьте все выражения, которые после приведения подобных равны $4a$.",
+      "options": ["$a + 3a$", "$7a - 3a$", "$2a + 3a$", "$9a - 5a$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Приведите подобные в каждом выражении."],
+      "solutionSteps": ["$a + 3a = 4a$ — подходит.", "$7a - 3a = 4a$ — подходит.", "$2a + 3a = 5a$ — не подходит.", "$9a - 5a = 4a$ — подходит."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат упрощения.",
+      "pairs": [
+        { "left": "$3x + 5x$", "right": "$8x$" },
+        { "left": "$9y - 4y$", "right": "$5y$" },
+        { "left": "$2a + a + 3a$", "right": "$6a$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$3x + 5x$", "$8x$"], ["$9y - 4y$", "$5y$"], ["$2a + a + 3a$", "$6a$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Помните, что $a = 1a$."],
+      "solutionSteps": ["$3x + 5x = 8x$; $9y - 4y = 5y$; $2a + a + 3a = 6a$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какое выражение тождественно равно $7m - 2m + m$?",
+      "options": ["$6m$", "$5m$", "$4m$", "$10m$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите коэффициенты: $7 - 2 + 1$."],
+      "solutionSteps": ["$7 - 2 + 1 = 6$, значит, $7m - 2m + m = 6m$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Упростите $8b - 3b + 2b$ и найдите значение при $b = 4$.",
+      "check": { "kind": "numeric", "value": 28, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала приведите подобные."],
+      "solutionSteps": ["$8b - 3b + 2b = 7b$.", "При $b = 4$: $7 \\cdot 4 = 28$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Упростите $4x + 3 - x + 5$.",
+      "options": ["$3x + 8$", "$5x + 8$", "$3x + 2$", "$4x + 8$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отдельно сложите слагаемые с $x$ и числа."],
+      "solutionSteps": ["$4x - x = 3x$.", "$3 + 5 = 8$.", "Получаем $3x + 8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $5x + 3x - 2x$ при $x = 6$.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала упростите выражение."],
+      "solutionSteps": ["$5x + 3x - 2x = 6x$.", "При $x = 6$: $6 \\cdot 6 = 36$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Упростите в тетради выражения $7a + 2a - 4a$ и $5x + 3y - 2x + y$. Подчеркните подобные слагаемые. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала подчеркните слагаемые с одинаковой буквой."],
+      "solutionSteps": ["$7a + 2a - 4a = 5a$.", "$5x + 3y - 2x + y = 3x + 4y$."]
+    }
+  ]
+}

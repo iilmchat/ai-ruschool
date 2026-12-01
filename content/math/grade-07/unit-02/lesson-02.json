@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u2-l02",
+  "subject": "math",
+  "grade": 7,
+  "unit": "equations",
+  "title": "Линейное уравнение с одной переменной",
+  "objectives": [
+    "Ученик узнаёт линейное уравнение",
+    "Ученик решает уравнение вида $ax = b$",
+    "Ученик определяет число корней уравнения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Линейное уравнение с одной переменной"
+      ],
+      "pages": "с. 67–73 (линейное уравнение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Уравнение вида $ax = b$, где $x$ — переменная, называют **линейным уравнением с одной переменной**.\n\nЕсли $a \\neq 0$, то уравнение имеет единственный корень $x = \\frac{b}{a}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Решим $4x = 20$:\n\n$$x = \\frac{20}{4} = 5.$$\n\nЕсли $a = 0$, возможны два случая: $0 \\cdot x = 0$ — бесконечно много корней, $0 \\cdot x = 8$ — корней нет."
+    },
+    {
+      "type": "note",
+      "content": "При делении обеих частей на число помните: на ноль делить нельзя, поэтому коэффициент $a$ должен быть отличен от нуля."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $5x = 35$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разделите обе части на 5."],
+      "solutionSteps": ["$x = \\frac{35}{5} = 7$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Сколько корней имеет уравнение $0 \\cdot x = 8$?",
+      "options": ["один", "два", "ни одного", "бесконечно много"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["При умножении на 0 всегда получается 0."],
+      "solutionSteps": ["Левая часть равна 0 при любом $x$, а правая равна 8.", "Равенство невозможно, корней нет."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Сколько корней имеет уравнение $0 \\cdot x = 0$?",
+      "options": ["один", "два", "ни одного", "бесконечно много"],
+      "check": { "kind": "choice", "correctIndex": 3 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверьте несколько чисел."],
+      "solutionSteps": ["При любом $x$ левая часть равна 0.", "Равенство верно для всех $x$, корней бесконечно много."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините уравнение и его корень.",
+      "pairs": [
+        { "left": "$3x = 12$", "right": "4" },
+        { "left": "$2x = 18$", "right": "9" },
+        { "left": "$x - 3 = 5$", "right": "8" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$3x = 12$", "4"], ["$2x = 18$", "9"], ["$x - 3 = 5$", "8"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Для уравнений с умножением делите на коэффициент."],
+      "solutionSteps": ["$x = 4$; $x = 9$; $x = 8$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $-4x = 20$.",
+      "check": { "kind": "numeric", "value": -5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разделите 20 на $-4$."],
+      "solutionSteps": ["$x = \\frac{20}{-4} = -5$.", "Проверка: $-4 \\cdot (-5) = 20$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $7x = 42$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разделите 42 на 7."],
+      "solutionSteps": ["$x = \\frac{42}{7} = 6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какое уравнение не имеет корней?",
+      "options": ["$0 \\cdot x = 5$", "$0 \\cdot x = 0$", "$2x = 0$", "$x + 0 = 0$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Ищите уравнение, где слева всегда 0, а справа не 0."],
+      "solutionSteps": ["$0 \\cdot x = 5$ невозможно ни при каком $x$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $-3x = -18$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Минус на минус даёт плюс."],
+      "solutionSteps": ["$x = \\frac{-18}{-3} = 6$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради три линейных уравнения: $6x = 54$, $-2x = 14$, $0 \\cdot x = 3$. Для последнего объясните, почему корней нет. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Делите обе части на коэффициент при $x$."],
+      "solutionSteps": ["$x = 9$; $x = -7$; третье уравнение корней не имеет, так как $0 \\neq 3$."]
+    }
+  ]
+}

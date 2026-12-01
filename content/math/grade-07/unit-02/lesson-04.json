@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u2-l04",
+  "subject": "math",
+  "grade": 7,
+  "unit": "equations",
+  "title": "Решение уравнений с дробными коэффициентами",
+  "objectives": [
+    "Ученик решает уравнения с дробным коэффициентом",
+    "Ученик умножает и делит обе части уравнения",
+    "Ученик выполняет проверку найденного корня"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Решение уравнений"
+      ],
+      "pages": "с. 81–86 (дробные коэффициенты)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если коэффициент при $x$ — дробь, удобно умножить обе части уравнения на знаменатель. Например, из $\\frac{x}{4} = 3$ получаем $x = 12$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Решим $\\frac{2}{3}x = 8$.\n\nУмножим обе части на 3, затем разделим на 2:\n\n$$2x = 24, \\qquad x = 12.$$"
+    },
+    {
+      "type": "note",
+      "content": "Десятичную дробь можно записать обыкновенной: $0{,}5 = \\frac{1}{2}$, $0{,}2 = \\frac{1}{5}$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\frac{x}{4} = 3$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножьте обе части на 4."],
+      "solutionSteps": ["$x = 3 \\cdot 4 = 12$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $0{,}5x = 7$.",
+      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разделите 7 на 0,5."],
+      "solutionSteps": ["$x = 7 : 0{,}5 = 14$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Решите уравнение $\\frac{2}{3}x = 8$.",
+      "options": ["6", "12", "16", "24"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножьте обе части на 3, потом разделите на 2."],
+      "solutionSteps": ["$2x = 24$.", "$x = 12$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините уравнение и его корень.",
+      "pairs": [
+        { "left": "$\\frac{x}{5} = 2$", "right": "10" },
+        { "left": "$0{,}2x = 6$", "right": "30" },
+        { "left": "$\\frac{3x}{4} = 9$", "right": "12" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$\\frac{x}{5} = 2$", "10"], ["$0{,}2x = 6$", "30"], ["$\\frac{3x}{4} = 9$", "12"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Избавьтесь от знаменателя умножением."],
+      "solutionSteps": ["$x = 10$; $x = 30$; $3x = 36$, $x = 12$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Решите уравнение $\\frac{x+1}{2} = 4$.",
+      "options": ["7", "8", "9", "6"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножьте обе части на 2."],
+      "solutionSteps": ["$x + 1 = 8$.", "$x = 7$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\frac{x}{6} = 4$.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножьте обе части на 6."],
+      "solutionSteps": ["$x = 4 \\cdot 6 = 24$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $0{,}4x = 12$.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разделите 12 на 0,4."],
+      "solutionSteps": ["$x = 12 : 0{,}4 = 30$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Решите уравнение $\\frac{3}{5}x = 9$.",
+      "options": ["5", "10", "15", "20"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножьте обе части на 5."],
+      "solutionSteps": ["$3x = 45$.", "$x = 15$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради уравнения $\\frac{x}{3} = 5$, $0{,}25x = 2$ и $\\frac{4}{7}x = 8$. Покажите, как избавляетесь от дробей. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножайте обе части на знаменатель."],
+      "solutionSteps": ["$x = 15$; $x = 8$; $4x = 56$, $x = 14$."]
+    }
+  ]
+}
