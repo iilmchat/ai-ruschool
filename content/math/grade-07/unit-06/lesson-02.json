@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u6-l02",
+  "subject": "math",
+  "grade": 7,
+  "unit": "multiplication-formulas",
+  "title": "Квадрат разности",
+  "objectives": [
+    "Ученик знает формулу квадрата разности",
+    "Ученик применяет формулу при раскрытии скобок",
+    "Ученик различает квадрат суммы и квадрат разности"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадрат разности"
+      ],
+      "pages": "с. 249–254 (квадрат разности)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Квадрат разности:**\n\n$$(a - b)^2 = a^2 - 2ab + b^2.$$\n\nОтличается от квадрата суммы только знаком удвоенного произведения."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(x - 4)^2 = x^2 - 8x + 16$.\n\n$(3a - 2)^2 = 9a^2 - 12a + 4$."
+    },
+    {
+      "type": "note",
+      "content": "Квадрат разности всегда неотрицателен, поэтому знак перед $2ab$ не влияет на результат при $a = b$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(x - 4)^2$.",
+      "options": ["$x^2 - 8x + 16$", "$x^2 - 16$", "$x^2 - 4x + 16$", "$x^2 + 8x + 16$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Примените формулу квадрата разности."],
+      "solutionSteps": ["$x^2 - 2 \\cdot 4x + 16 = x^2 - 8x + 16$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(3a - 2)^2$.",
+      "options": ["$9a^2 - 12a + 4$", "$9a^2 - 6a + 4$", "$9a^2 + 12a + 4$", "$9a^2 - 4$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$(3a)^2 = 9a^2$, удвоенное произведение равно $12a$."],
+      "solutionSteps": ["$9a^2 - 12a + 4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $(x - 1)^2$ при $x = 6$.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычтите 1."],
+      "solutionSteps": ["$5^2 = 25$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат раскрытия скобок.",
+      "pairs": [
+        { "left": "$(a - 5)^2$", "right": "$a^2 - 10a + 25$" },
+        { "left": "$(2x - 1)^2$", "right": "$4x^2 - 4x + 1$" },
+        { "left": "$(3 - b)^2$", "right": "$9 - 6b + b^2$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$(a - 5)^2$", "$a^2 - 10a + 25$"], ["$(2x - 1)^2$", "$4x^2 - 4x + 1$"], ["$(3 - b)^2$", "$9 - 6b + b^2$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Следите за знаком удвоенного произведения."],
+      "solutionSteps": ["$a^2 - 10a + 25$; $4x^2 - 4x + 1$; $9 - 6b + b^2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все выражения, тождественно равные $x^2 - 6x + 9$.",
+      "options": ["$(x - 3)^2$", "$(3 - x)^2$", "$(x + 3)^2$", "$(x - 9)^2$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Квадрат противоположных чисел одинаков."],
+      "solutionSteps": ["$(x - 3)^2 = x^2 - 6x + 9$ — подходит.", "$(3 - x)^2$ — то же самое.", "$(x + 3)^2 = x^2 + 6x + 9$.", "$(x - 9)^2 = x^2 - 18x + 81$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(y - 7)^2$.",
+      "options": ["$y^2 - 14y + 49$", "$y^2 - 7y + 49$", "$y^2 - 49$", "$y^2 + 14y + 49$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Удвоенное произведение равно $14y$."],
+      "solutionSteps": ["$y^2 - 14y + 49$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $(x - 3)^2$ при $x = 8$.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычтите 3."],
+      "solutionSteps": ["$5^2 = 25$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(4a - 1)^2$.",
+      "options": ["$16a^2 - 8a + 1$", "$16a^2 - 4a + 1$", "$16a^2 + 8a + 1$", "$16a^2 - 1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$(4a)^2 = 16a^2$, удвоенное произведение $8a$."],
+      "solutionSteps": ["$16a^2 - 8a + 1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Раскройте в тетради скобки $(x - 2)^2$ и $(3b - 5)^2$. Сравните с квадратом суммы и запишите, чем отличаются формулы. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["В квадрате разности перед удвоенным произведением минус."],
+      "solutionSteps": ["$x^2 - 4x + 4$; $9b^2 - 30b + 25$."]
+    }
+  ]
+}

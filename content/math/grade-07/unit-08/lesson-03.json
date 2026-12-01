@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u8-l03",
+  "subject": "math",
+  "grade": 7,
+  "unit": "review-7",
+  "title": "Повторение: степени и многочлены",
+  "objectives": [
+    "Ученик применяет свойства степеней",
+    "Ученик выполняет действия с многочленами",
+    "Ученик применяет формулы сокращённого умножения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Степени и многочлены"
+      ],
+      "pages": "с. 351–356 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим свойства степеней, действия с одночленами и многочленами, а также формулы сокращённого умножения."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2^3 \\cdot 2^2 = 2^5 = 32$.\n\n$(x + 3)(x - 3) = x^2 - 9$."
+    },
+    {
+      "type": "figure",
+      "content": "График функции $y = x^3$ помогает вспомнить степень с натуральным показателем.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^3",
+        "domain": [-2, 2],
+        "yDomain": [-8, 8],
+        "grid": true,
+        "label": "y = x³",
+        "points": [
+          { "x": 2, "y": 8, "label": "(2; 8)" }
+        ],
+        "alt": "Кубическая парабола игрек равно икс в кубе",
+        "desc": "При x = 2 значение куба равно 8."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Следите за порядком действий и знаками при раскрытии скобок."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $2^3 \\cdot 2^2$.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите показатели."],
+      "solutionSteps": ["$2^5 = 32$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(x + 3)(x - 3)$.",
+      "options": ["$x^2 - 9$", "$x^2 + 9$", "$x^2 - 6x + 9$", "$x^2 - 3$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Примените разность квадратов."],
+      "solutionSteps": ["$x^2 - 9$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $3a(a - 2)$ при $a = 3$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала подставьте 3 в скобки."],
+      "solutionSteps": ["$3 \\cdot 3 \\cdot 1 = 9$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат упрощения.",
+      "pairs": [
+        { "left": "$x^3 \\cdot x^2$", "right": "$x^5$" },
+        { "left": "$(x^2)^3$", "right": "$x^6$" },
+        { "left": "$6a^2 - 2a$", "right": "$2a(3a - 1)$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$x^3 \\cdot x^2$", "$x^5$"], ["$(x^2)^3$", "$x^6$"], ["$6a^2 - 2a$", "$2a(3a - 1)$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте свойства степеней и вынесение общего множителя."],
+      "solutionSteps": ["$x^5$; $x^6$; $2a(3a - 1)$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все выражения, тождественно равные $4x^2 - 9$.",
+      "options": ["$(2x - 3)(2x + 3)$", "$4x^2 - 3^2$", "$(2x - 3)^2$", "$(2x + 3)^2$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Это разность квадратов."],
+      "solutionSteps": ["$(2x - 3)(2x + 3) = 4x^2 - 9$ — подходит.", "$4x^2 - 3^2$ — то же самое.", "$(2x - 3)^2 = 4x^2 - 12x + 9$.", "$(2x + 3)^2 = 4x^2 + 12x + 9$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $2^4$.",
+      "check": { "kind": "numeric", "value": 16, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножьте четыре двойки."],
+      "solutionSteps": ["$16$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(2a + 1)^2$.",
+      "options": ["$4a^2 + 4a + 1$", "$4a^2 + 2a + 1$", "$4a^2 + 1$", "$2a^2 + 4a + 1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Удвоенное произведение равно $4a$."],
+      "solutionSteps": ["$4a^2 + 4a + 1$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $5x(x - 2)$ при $x = 3$.",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычислите $x - 2$."],
+      "solutionSteps": ["$5 \\cdot 3 \\cdot 1 = 15$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Упростите в тетради $(3a - 2)(3a + 2)$ и $2x(x + 4) - x^2$. Запишите шаги. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["В первом выражении примените разность квадратов."],
+      "solutionSteps": ["$9a^2 - 4$.", "$2x^2 + 8x - x^2 = x^2 + 8x$."]
+    }
+  ]
+}

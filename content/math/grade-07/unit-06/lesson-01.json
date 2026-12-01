@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u6-l01",
+  "subject": "math",
+  "grade": 7,
+  "unit": "multiplication-formulas",
+  "title": "Квадрат суммы",
+  "objectives": [
+    "Ученик знает формулу квадрата суммы",
+    "Ученик применяет формулу при раскрытии скобок",
+    "Ученик узнаёт квадрат суммы в выражениях"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадрат суммы"
+      ],
+      "pages": "с. 243–248 (квадрат суммы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Квадрат суммы:**\n\n$$(a + b)^2 = a^2 + 2ab + b^2.$$\n\nФормула получается умножением $(a + b)(a + b)$ и помогает быстро раскрывать скобки."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(x + 3)^2 = x^2 + 2 \\cdot x \\cdot 3 + 3^2 = x^2 + 6x + 9$.\n\n$(2a + 1)^2 = 4a^2 + 4a + 1$."
+    },
+    {
+      "type": "note",
+      "content": "Не забывайте про удвоенное произведение $2ab$ — это самая частая ошибка."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(x + 3)^2$.",
+      "options": ["$x^2 + 6x + 9$", "$x^2 + 9$", "$x^2 + 3x + 9$", "$x^2 + 6x + 6$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Примените формулу квадрата суммы."],
+      "solutionSteps": ["$x^2 + 2 \\cdot x \\cdot 3 + 9 = x^2 + 6x + 9$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(2a + 1)^2$.",
+      "options": ["$4a^2 + 4a + 1$", "$4a^2 + 2a + 1$", "$4a^2 + 1$", "$2a^2 + 4a + 1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Возведите $2a$ в квадрат и найдите удвоенное произведение."],
+      "solutionSteps": ["$(2a)^2 = 4a^2$; $2 \\cdot 2a \\cdot 1 = 4a$; $1^2 = 1$.", "Получаем $4a^2 + 4a + 1$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $(x + 2)^2$ при $x = 3$.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 3 в скобки."],
+      "solutionSteps": ["$(3 + 2)^2 = 5^2 = 25$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат раскрытия скобок.",
+      "pairs": [
+        { "left": "$(a + 4)^2$", "right": "$a^2 + 8a + 16$" },
+        { "left": "$(2x + 1)^2$", "right": "$4x^2 + 4x + 1$" },
+        { "left": "$(3 + y)^2$", "right": "$9 + 6y + y^2$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$(a + 4)^2$", "$a^2 + 8a + 16$"], ["$(2x + 1)^2$", "$4x^2 + 4x + 1$"], ["$(3 + y)^2$", "$9 + 6y + y^2$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Следите за удвоенным произведением."],
+      "solutionSteps": ["$a^2 + 8a + 16$; $4x^2 + 4x + 1$; $9 + 6y + y^2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все выражения, тождественно равные $x^2 + 10x + 25$.",
+      "options": ["$(x + 5)^2$", "$(5 + x)^2$", "$(x + 10)^2$", "$(x - 5)^2$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Слагаемые в квадрате суммы можно менять местами."],
+      "solutionSteps": ["$(x + 5)^2 = x^2 + 10x + 25$ — подходит.", "$(5 + x)^2$ — то же самое.", "$(x + 10)^2 = x^2 + 20x + 100$.", "$(x - 5)^2 = x^2 - 10x + 25$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(a + 4)^2$.",
+      "options": ["$a^2 + 8a + 16$", "$a^2 + 4a + 16$", "$a^2 + 16$", "$a^2 + 8a + 8$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Удвоенное произведение равно $8a$."],
+      "solutionSteps": ["$a^2 + 2 \\cdot 4a + 16 = a^2 + 8a + 16$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $(x + 5)^2$ при $x = 2$.",
+      "check": { "kind": "numeric", "value": 49, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала сложите числа в скобках."],
+      "solutionSteps": ["$7^2 = 49$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Раскройте скобки: $(3 + y)^2$.",
+      "options": ["$9 + 6y + y^2$", "$9 + 3y + y^2$", "$9 + y^2$", "$3 + 6y + y^2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Порядок слагаемых не важен."],
+      "solutionSteps": ["$9 + 6y + y^2$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Раскройте в тетради скобки $(x + 6)^2$ и $(2a + 3)^2$. Покажите удвоенное произведение. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте формулу $(a + b)^2 = a^2 + 2ab + b^2$."],
+      "solutionSteps": ["$x^2 + 12x + 36$.", "$4a^2 + 12a + 9$."]
+    }
+  ]
+}

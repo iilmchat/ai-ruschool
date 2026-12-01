@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u7-l03",
+  "subject": "math",
+  "grade": 7,
+  "unit": "linear-systems",
+  "title": "Метод подстановки",
+  "objectives": [
+    "Ученик выражает одну переменную через другую",
+    "Ученик решает систему методом подстановки",
+    "Ученик выполняет проверку решения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Метод подстановки"
+      ],
+      "pages": "с. 303–309 (метод подстановки)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Метод подстановки:** из одного уравнения выражают одну переменную через другую, подставляют это выражение во второе уравнение и решают его."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Система $y = x + 1$, $x + y = 7$.\n\nПодставим $y$: $x + (x + 1) = 7$, $2x = 6$, $x = 3$. Тогда $y = 4$."
+    },
+    {
+      "type": "note",
+      "content": "После нахождения одной переменной обязательно найдите вторую и проверьте пару в обоих уравнениях."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x + y = 7$, $y = x + 1$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте $x + 1$ вместо $y$ в первое уравнение."],
+      "solutionSteps": ["$x + x + 1 = 7$.", "$2x = 6$, $x = 3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Какое уравнение получится, если подставить $y = 2x$ в $x + y = 9$?",
+      "options": ["$x + 2x = 9$", "$x + 2 = 9$", "$2x = 9$", "$x - 2x = 9$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Замените $y$ на $2x$."],
+      "solutionSteps": ["$x + 2x = 9$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Решите систему $y = 3x$, $x + y = 8$. Найдите $y$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подставьте $3x$ вместо $y$."],
+      "solutionSteps": ["$x + 3x = 8$, $4x = 8$, $x = 2$.", "$y = 3 \\cdot 2 = 6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините систему и её решение.",
+      "pairs": [
+        { "left": "$y = x + 2$, $x + y = 6$", "right": "$(2; 4)$" },
+        { "left": "$y = 2x$, $x + y = 9$", "right": "$(3; 6)$" },
+        { "left": "$x = y + 1$, $x + y = 7$", "right": "$(4; 3)$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$y = x + 2$, $x + y = 6$", "$(2; 4)$"],
+          ["$y = 2x$, $x + y = 9$", "$(3; 6)$"],
+          ["$x = y + 1$, $x + y = 7$", "$(4; 3)$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверьте пары подстановкой."],
+      "solutionSteps": ["$(2; 4)$; $(3; 6)$; $(4; 3)$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какая пара является решением системы $x + y = 5$, $x - y = 1$?",
+      "options": ["(3; 2)", "(2; 3)", "(4; 1)", "(1; 4)"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложите уравнения или проверьте варианты."],
+      "solutionSteps": ["$3 + 2 = 5$ и $3 - 2 = 1$ — подходит."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $y = x - 1$, $x + y = 7$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте $x - 1$ вместо $y$."],
+      "solutionSteps": ["$x + x - 1 = 7$, $2x = 8$, $x = 4$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x = 2y$, $x + y = 9$. Найдите $y$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подставьте $2y$ вместо $x$."],
+      "solutionSteps": ["$2y + y = 9$, $3y = 9$, $y = 3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какая пара является решением системы $y = x + 3$, $x + y = 7$?",
+      "options": ["(2; 5)", "(1; 4)", "(3; 6)", "(0; 3)"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Проверьте обе строки системы."],
+      "solutionSteps": ["$5 = 2 + 3$ и $2 + 5 = 7$ — подходит."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради методом подстановки систему $y = 2x - 1$, $x + y = 8$. Покажите подстановку, найдите обе переменные и проверьте. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Замените $y$ на $2x - 1$ во втором уравнении."],
+      "solutionSteps": ["$x + 2x - 1 = 8$, $3x = 9$, $x = 3$.", "$y = 2 \\cdot 3 - 1 = 5$. Пара $(3; 5)$."]
+    }
+  ]
+}

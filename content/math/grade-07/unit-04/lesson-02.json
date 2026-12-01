@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u4-l02",
+  "subject": "math",
+  "grade": 7,
+  "unit": "powers",
+  "title": "Свойства степеней с натуральным показателем",
+  "objectives": [
+    "Ученик применяет свойства степеней при умножении и делении",
+    "Ученик возводит степень в степень",
+    "Ученик упрощает выражения со степенями"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Свойства степеней"
+      ],
+      "pages": "с. 166–172 (свойства степеней)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Основные свойства степеней:\n\n$$a^m \\cdot a^n = a^{m+n}, \\qquad a^m : a^n = a^{m-n} \\ (m > n), \\qquad (a^m)^n = a^{mn}.$$\n\nТакже $(ab)^n = a^n b^n$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2^3 \\cdot 2^4 = 2^{3+4} = 2^7 = 128$.\n\n$(3^2)^3 = 3^{2 \\cdot 3} = 3^6 = 729$."
+    },
+    {
+      "type": "figure",
+      "content": "Степени двойки на числовой прямой: $2, 4, 8, 16$.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["2", "4", "8", "16"],
+        "domain": [0, 18],
+        "alt": "Числовая прямая с отметками 2, 4, 8 и 16",
+        "desc": "Каждая следующая степень двойки вдвое больше предыдущей."
+      }
+    },
+    {
+      "type": "note",
+      "content": "При умножении степеней с одинаковым основанием показатели складывают, при делении — вычитают, при возведении степени в степень — перемножают."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $2^3 \\cdot 2^2$.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите показатели."],
+      "solutionSteps": ["$2^3 \\cdot 2^2 = 2^5 = 32$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Упростите $a^5 : a^2$ при $a \\neq 0$.",
+      "options": ["$a^3$", "$a^7$", "$a^{10}$", "$a^2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["При делении показатели вычитают."],
+      "solutionSteps": ["$a^5 : a^2 = a^{5-2} = a^3$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $(3^2)^3$.",
+      "check": { "kind": "numeric", "value": 729, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножьте показатели."],
+      "solutionSteps": ["$(3^2)^3 = 3^6 = 729$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат упрощения.",
+      "pairs": [
+        { "left": "$x^3 \\cdot x^4$", "right": "$x^7$" },
+        { "left": "$(x^2)^3$", "right": "$x^6$" },
+        { "left": "$x^8 : x^3$", "right": "$x^5$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$x^3 \\cdot x^4$", "$x^7$"], ["$(x^2)^3$", "$x^6$"], ["$x^8 : x^3$", "$x^5$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте правила сложения, вычитания и умножения показателей."],
+      "solutionSteps": ["$x^3 \\cdot x^4 = x^7$; $(x^2)^3 = x^6$; $x^8 : x^3 = x^5$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все верные равенства.",
+      "options": ["$a^2 \\cdot a^3 = a^5$", "$a^6 : a^2 = a^3$", "$(a^2)^3 = a^6$", "$a^3 + a^2 = a^5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Свойства работают для умножения и деления, но не для сложения."],
+      "solutionSteps": ["$a^2 \\cdot a^3 = a^5$ — верно.", "$a^6 : a^2 = a^4$, а не $a^3$.", "$(a^2)^3 = a^6$ — верно.", "$a^3 + a^2$ нельзя заменить на $a^5$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $3^2 \\cdot 3^3$.",
+      "check": { "kind": "numeric", "value": 243, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите показатели."],
+      "solutionSteps": ["$3^5 = 243$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Упростите $(2^3)^2$.",
+      "options": ["$2^5$", "$2^6$", "$2^9$", "$4^6$"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Показатели перемножаются."],
+      "solutionSteps": ["$(2^3)^2 = 2^{3 \\cdot 2} = 2^6$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $10^6 : 10^4$.",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычтите показатели."],
+      "solutionSteps": ["$10^6 : 10^4 = 10^2 = 100$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Упростите в тетради выражения $a^4 \\cdot a^5$, $(b^3)^4$ и $c^9 : c^4$. Запишите, какое свойство применили. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Основания одинаковые, поэтому работаем с показателями."],
+      "solutionSteps": ["$a^9$; $b^{12}$; $c^5$."]
+    }
+  ]
+}

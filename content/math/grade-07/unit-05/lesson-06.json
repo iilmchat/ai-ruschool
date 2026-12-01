@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u5-l06",
+  "subject": "math",
+  "grade": 7,
+  "unit": "polynomials",
+  "title": "Многочлены: обобщение и задачи",
+  "objectives": [
+    "Ученик применяет многочлены к геометрическим задачам",
+    "Ученик упрощает выражения разными способами",
+    "Ученик проверяет тождественные преобразования"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Многочлены"
+      ],
+      "pages": "с. 237–242 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Многочлены помогают записывать площади и периметры фигур с переменными сторонами. Например, площадь прямоугольника со сторонами $x$ и $x + 3$ равна $x(x + 3) = x^2 + 3x$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Периметр прямоугольника со сторонами $a$ и $b + 1$:\n\n$$2a + 2(b + 1) = 2a + 2b + 2.$$"
+    },
+    {
+      "type": "note",
+      "content": "Перед подстановкой числа удобно сначала упростить выражение — вычисления станут короче."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Стороны прямоугольника равны $x$ и $x + 3$. Найдите его площадь при $x = 2$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Площадь равна произведению сторон."],
+      "solutionSteps": ["$x(x + 3) = 2 \\cdot 5 = 10$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Стороны прямоугольника равны $a$ и $b + 1$. Какое выражение описывает его периметр?",
+      "options": ["$2a + 2b + 2$", "$ab + 1$", "$2a + b + 1$", "$a + b + 1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Периметр — сумма всех сторон."],
+      "solutionSteps": ["$2a + 2(b + 1) = 2a + 2b + 2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Упростите $(x + 2)(x + 3) - (x^2 + 5x)$.",
+      "options": ["6", "$6x$", "$x + 6$", "$6x + 6$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Раскройте скобки и приведите подобные."],
+      "solutionSteps": ["$x^2 + 5x + 6 - x^2 - 5x = 6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат упрощения.",
+      "pairs": [
+        { "left": "$(x + 1)(x + 4)$", "right": "$x^2 + 5x + 4$" },
+        { "left": "$(a - 2)(a + 2)$", "right": "$a^2 - 4$" },
+        { "left": "$3x(x - 2)$", "right": "$3x^2 - 6x$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$(x + 1)(x + 4)$", "$x^2 + 5x + 4$"], ["$(a - 2)(a + 2)$", "$a^2 - 4$"], ["$3x(x - 2)$", "$3x^2 - 6x$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножьте все пары слагаемых."],
+      "solutionSteps": ["$x^2 + 5x + 4$; $a^2 - 4$; $3x^2 - 6x$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все верные тождества.",
+      "options": ["$a(b + c) = ab + ac$", "$(a + b)(a + b) = a^2 + 2ab + b^2$", "$(a - b)(a + b) = a^2 - b^2$", "$(a + b)^2 = a^2 + b^2$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверьте каждое равенство раскрытием скобок."],
+      "solutionSteps": ["Первые три равенства верны.", "$(a + b)^2 = a^2 + 2ab + b^2$, а не $a^2 + b^2$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Стороны прямоугольника равны $x + 2$ и $x - 1$. Найдите площадь при $x = 4$.",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 4 в каждую сторону."],
+      "solutionSteps": ["$6 \\cdot 3 = 18$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Упростите $(x + 4)(x - 4) + 16$.",
+      "options": ["$x^2$", "$x^2 + 32$", "$x^2 - 32$", "$x^2 + 16$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$(x + 4)(x - 4) = x^2 - 16$."],
+      "solutionSteps": ["$x^2 - 16 + 16 = x^2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $(a + 1)(a - 1)$ при $a = 5$.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 5 в обе скобки."],
+      "solutionSteps": ["$6 \\cdot 4 = 24$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Стороны прямоугольника равны $x + 1$ и $x + 4$. Запишите в тетради выражение для площади, упростите его и найдите значение при $x = 3$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Площадь равна $(x + 1)(x + 4)$."],
+      "solutionSteps": ["$(x + 1)(x + 4) = x^2 + 5x + 4$.", "При $x = 3$: $9 + 15 + 4 = 28$."]
+    }
+  ]
+}

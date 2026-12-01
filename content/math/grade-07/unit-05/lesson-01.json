@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u5-l01",
+  "subject": "math",
+  "grade": 7,
+  "unit": "polynomials",
+  "title": "Сумма и разность многочленов",
+  "objectives": [
+    "Ученик складывает и вычитает многочлены",
+    "Ученик приводит подобные слагаемые в многочлене",
+    "Ученик раскрывает скобки со знаком «минус»"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Сумма и разность многочленов"
+      ],
+      "pages": "с. 201–207 (сумма и разность многочленов)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Многочлен** — сумма одночленов. Чтобы сложить многочлены, раскрывают скобки и приводят подобные слагаемые. При вычитании знаки всех слагаемых вычитаемого меняются."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.**\n\n$$(3x^2 + 2x) + (x^2 - 5x) = 4x^2 - 3x,$$\n\n$$(5a - 3) - (2a + 4) = 5a - 3 - 2a - 4 = 3a - 7.$$"
+    },
+    {
+      "type": "note",
+      "content": "Перед тем как приводить подобные, раскройте все скобки. Особенно внимательно — со знаком «минус»."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Упростите $(3x^2 + 2x) + (x^2 - 5x)$.",
+      "options": ["$4x^2 - 3x$", "$4x^2 + 7x$", "$2x^2 - 3x$", "$4x^2 - 7x$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите подобные слагаемые отдельно."],
+      "solutionSteps": ["$3x^2 + x^2 = 4x^2$.", "$2x - 5x = -3x$.", "Получаем $4x^2 - 3x$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Упростите $(5a - 3) - (2a + 4)$.",
+      "options": ["$3a - 7$", "$3a + 1$", "$7a - 7$", "$3a - 1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Перед скобками минус — меняйте знаки."],
+      "solutionSteps": ["$5a - 3 - 2a - 4$.", "$3a - 7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение многочлена $2x^2 - 3x + 1$ при $x = 2$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 2 вместо $x$."],
+      "solutionSteps": ["$2 \\cdot 4 - 6 + 1 = 8 - 6 + 1 = 3$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат упрощения.",
+      "pairs": [
+        { "left": "$(2x + 3) + (x - 1)$", "right": "$3x + 2$" },
+        { "left": "$(4a - 2) - (a - 5)$", "right": "$3a + 3$" },
+        { "left": "$(x^2 + x) + (x^2 - x)$", "right": "$2x^2$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$(2x + 3) + (x - 1)$", "$3x + 2$"], ["$(4a - 2) - (a - 5)$", "$3a + 3$"], ["$(x^2 + x) + (x^2 - x)$", "$2x^2$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раскройте скобки, затем приведите подобные."],
+      "solutionSteps": ["$3x + 2$; $3a + 3$; $2x^2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все двучлены.",
+      "options": ["$x^2 + 2x$", "$3x^2$", "$a - b$", "$5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Двучлен состоит ровно из двух слагаемых."],
+      "solutionSteps": ["$x^2 + 2x$ — два слагаемых.", "$3x^2$ — одночлен.", "$a - b$ — два слагаемых.", "$5$ — одно число."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Упростите $(7x - 2) + (3x + 5)$.",
+      "options": ["$10x + 3$", "$10x - 7$", "$4x + 3$", "$10x + 7$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите подобные слагаемые."],
+      "solutionSteps": ["$7x + 3x = 10x$; $-2 + 5 = 3$.", "Получаем $10x + 3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Упростите $(6a + 1) - (2a - 3)$.",
+      "options": ["$4a + 4$", "$4a - 2$", "$8a + 4$", "$4a - 4$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Минус перед скобками меняет оба знака."],
+      "solutionSteps": ["$6a + 1 - 2a + 3 = 4a + 4$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение многочлена $x^2 + 2x - 5$ при $x = 3$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 3 вместо $x$."],
+      "solutionSteps": ["$9 + 6 - 5 = 10$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Упростите в тетради $(4x^2 - x + 2) + (x^2 + 3x - 5)$ и $(7a - 2b) - (3a - 5b)$. Запишите шаги. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала раскройте скобки."],
+      "solutionSteps": ["$5x^2 + 2x - 3$.", "$7a - 2b - 3a + 5b = 4a + 3b$."]
+    }
+  ]
+}

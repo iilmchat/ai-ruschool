@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u4-l04",
+  "subject": "math",
+  "grade": 7,
+  "unit": "powers",
+  "title": "Умножение одночленов и возведение в степень",
+  "objectives": [
+    "Ученик умножает одночлены",
+    "Ученик возводит одночлен в степень",
+    "Ученик находит значение одночлена"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 7-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Умножение одночленов. Возведение одночлена в степень"
+      ],
+      "pages": "с. 180–186 (действия с одночленами)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы умножить одночлены, перемножают коэффициенты, а степени с одинаковыми основаниями складывают:\n\n$$(4x^2) \\cdot (3x^3) = 12x^5.$$\n\nПри возведении одночлена в степень каждый множитель возводят в эту степень."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(2x^3)^2 = 2^2 \\cdot (x^3)^2 = 4x^6$.\n\n$(-2b)^3 = (-2)^3 \\cdot b^3 = -8b^3$."
+    },
+    {
+      "type": "note",
+      "content": "Не забывайте возводить в степень и коэффициент: $(3a)^2 = 9a^2$, а не $3a^2$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Упростите $4x^2 \\cdot 3x^3$.",
+      "options": ["$12x^5$", "$12x^6$", "$7x^5$", "$12x$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножьте коэффициенты, показатели сложите."],
+      "solutionSteps": ["$4 \\cdot 3 = 12$; $x^2 \\cdot x^3 = x^5$.", "Получаем $12x^5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите коэффициент произведения $(-2a^2b) \\cdot (3ab^2)$.",
+      "check": { "kind": "numeric", "value": -6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножьте только числовые множители."],
+      "solutionSteps": ["$(-2) \\cdot 3 = -6$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Упростите $(2x^3)^2$.",
+      "options": ["$2x^6$", "$4x^6$", "$4x^5$", "$4x^9$"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Возведите в квадрат и коэффициент, и степень."],
+      "solutionSteps": ["$2^2 = 4$; $(x^3)^2 = x^6$.", "Получаем $4x^6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините выражение и результат.",
+      "pairs": [
+        { "left": "$(3a)^2$", "right": "$9a^2$" },
+        { "left": "$(-2b)^3$", "right": "$-8b^3$" },
+        { "left": "$5x^2 \\cdot 2x$", "right": "$10x^3$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$(3a)^2$", "$9a^2$"], ["$(-2b)^3$", "$-8b^3$"], ["$5x^2 \\cdot 2x$", "$10x^3$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Следите за знаком при нечётной степени."],
+      "solutionSteps": ["$9a^2$; $-8b^3$; $10x^3$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите значение выражения $(2x)^3$ при $x = 3$.",
+      "check": { "kind": "numeric", "value": 216, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала подставьте 3, затем возведите в куб."],
+      "solutionSteps": ["$2 \\cdot 3 = 6$.", "$6^3 = 216$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Упростите $(3x^2)^2$.",
+      "options": ["$3x^4$", "$6x^4$", "$9x^4$", "$9x^2$"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Возведите 3 в квадрат и умножьте показатель на 2."],
+      "solutionSteps": ["$(3x^2)^2 = 9x^4$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите коэффициент произведения $(-4a^3) \\cdot (-2a)$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Минус на минус даёт плюс."],
+      "solutionSteps": ["$(-4) \\cdot (-2) = 8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Упростите $2a^2 \\cdot 5a$ и найдите значение при $a = 2$.",
+      "check": { "kind": "numeric", "value": 80, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Получится $10a^3$."],
+      "solutionSteps": ["$2a^2 \\cdot 5a = 10a^3$.", "При $a = 2$: $10 \\cdot 8 = 80$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Упростите в тетради $(2x^2)^3$ и $(-3a)^2 \\cdot 2a$. Запишите каждый шаг. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала возведите каждый множитель в степень."],
+      "solutionSteps": ["$(2x^2)^3 = 8x^6$.", "$(-3a)^2 \\cdot 2a = 9a^2 \\cdot 2a = 18a^3$."]
+    }
+  ]
+}
