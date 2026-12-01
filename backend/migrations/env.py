@@ -11,6 +11,12 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from app.config import settings
 from db.base import Base
 
+# Импорт моделей наполняет Base.metadata для autogenerate (S-04+).
+from domains.audit import models as audit_models  # noqa: F401
+from domains.auth import models as auth_models  # noqa: F401
+from domains.classes import models as classes_models  # noqa: F401
+from domains.consent import models as consent_models  # noqa: F401
+
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

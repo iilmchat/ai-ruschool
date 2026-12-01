@@ -56,6 +56,33 @@
     на мок-API (порт 3221, `VITE_API_MODE=mock`): путь ученика по инвайт-коду,
     запрет кабинета учителя, вход/выход учителя, ошибки формы и axe-ворота
     `0 critical` на `/login`, `/join`, `/register`.
+- **Sprint S-04 (auth, классы, consent, RLS, аудит; BackEnd):**
+  - `backend/domains/auth/` — Argon2id-пароли, access-JWT 15 мин, opaque refresh
+    30 дней (HttpOnly-cookie, в БД только SHA-256-хэш), ротация + reuse-detection
+    с отзывом всех сессий, logout, Redis rate-limit/lockout (5/мин на аккаунт);
+    staff/parent входят по email, ученик — по инвайт-коду класса + логину (без email);
+    `GET /api/v1/auth/me`, `PATCH /api/v1/admin/users/{id}/role` (только admin);
+  - `backend/domains/classes/` — классы учителя (grade 1–11, уникальный `invite_code`),
+    `POST /classes`, `POST /classes/join` (идемпотентно), `GET /classes/{id}/members`,
+    `GET /classes/{id}/dashboard`, `POST /classes/{id}/invite`; BOLA: чужой класс → 403;
+  - `backend/domains/consent/` — `parent_links`, история согласий
+    (`granted_at`/`revoked_at`, без удаления), `POST /consents`, `POST /consents/revoke`,
+    `GET /consents/status`; consent enforcement: child/teen без действующего
+    `personal_data` получает 403 на задания;
+  - `backend/domains/audit/` — `audit_logs` (actor_id, action, target, at, meta JSONB);
+    записи входов, смены ролей, действий классов и согласий без ПДн и текстов решений;
+  - RLS (ADR-004): политики на `class_members`/`parent_links`/`consents`,
+    `FORCE ROW LEVEL SECURITY`, непривилегированная роль `ruschool_app` и
+    транзакционный контекст `app.current_user_id/role` в `db/session.py`;
+  - миграции `s04_core_schema` и `s04_rls_isolation` (Alembic head `s04_rls_isolation`);
+  - `GET /api/v1/lessons/{id}` — урок без `check`/`solutionSteps`; RBAC и consent
+    enforcement на `GET /lessons/{id}` и `POST /lessons/{id}/check`, draft виден
+    только teacher/admin;
+  - идемпотентные dev-seeds: admin/teacher/parent/student1/student2, класс
+    `DEMO2026`, связь родителя и согласие student1;
+  - тесты auth/классов/consent/RLS/уроков — 73 `def test_*` / 84 pytest-кейса,
+    включая кросс-тенантные 403 и RLS-изоляцию; отчёт
+    `docs/sprint-reports/S-04-2026-12-01.md`, TASK-S-04 закрыта (✅).
 - **Sprint S-03 (engine проверки заданий, BackEnd):**
   - `backend/engine/` — чистый детерминированный engine (ADR-003):
     `models.py` (`Answer`, `Verdict`), `errors.py`, `service.py`
@@ -150,6 +177,10 @@
   - `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`.
 
 ### Fixed
+- **KI-007 (S-04, техническая часть):** закрыты технические меры приватности детей —
+  минимум ПДн у ученика, Argon2id, RLS-изоляция, история родительских согласий,
+  consent enforcement и аудит без ПДн. Юр-модель 152-ФЗ выделена в **KI-015** (Open,
+  до публичного релиза): политика, retention/DSAR, хостинг ПДн в РФ.
 - **KI-012 (S-02, интеграция Lead):** `docker-compose.dev.yml` — `./content:/srv/content:ro`
   и `RUSCHOOL_CONTENT_ROOT=/srv/content` добавлены в api/worker/migrate/seed;
   локальный `scripts/ci.ps1` зелёный (ruff/mypy 0, pytest 32 passed).

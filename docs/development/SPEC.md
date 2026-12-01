@@ -15,7 +15,8 @@
   `data.code` — машиночитаемый код: `validation_error`, `invalid_credentials`,
   `email_taken`, `unauthorized`, `refresh_invalid`, `forbidden`,
   `class_not_found`, `not_found` (утверждено Lead 2026-12-01, S-07 § 5;
-  backend обязан совпадать или дать маппинг).
+  backend обязан совпадать или дать маппинг). **Внимание:** backend S-04 пока
+  отдаёт `data=null` без кода — выравнивание конверта ошибок tracked в KI-016 (S-05).
 - Auth: `Authorization: Bearer <access>` (15 мин); refresh — HttpOnly-cookie
   `refresh_token` (30 дн, ротация, reuse-detection). Access-токен на клиенте —
   только в памяти (не в localStorage); запросы с `credentials: "include"`.
@@ -33,7 +34,7 @@
 | POST | `/auth/login` | public | логин; ученик: `{inviteCode, login, password}` (без email, ADR-005; утверждено Lead 2026-12-01) |
 | POST | `/auth/refresh` | cookie | ротация refresh |
 | POST | `/auth/logout` | any | отзыв refresh |
-| GET | `/me` | any | профиль + роль + age_group |
+| GET | `/auth/me` | any | профиль + роль + age_group (S-04: путь сгруппирован под `/auth`) |
 
 ### Классы
 | Метод | Путь | Роли | Назначение |
@@ -43,6 +44,7 @@
 | GET | `/classes` | any auth | свои классы (teacher: owner; student: member) |
 | GET | `/classes/{id}/members` | teacher(owner) | список учеников |
 | GET | `/classes/{id}/dashboard` | teacher(owner) | прогресс/флаги класса |
+| POST | `/classes/{id}/invite` | teacher(owner) | перевыпуск инвайт-кода (S-04) |
 
 Форма класса (утверждено Lead 2026-12-01, S-07 § 5):
 `{id, name, grade, inviteCode, teacherId, memberCount, createdAt}`;
@@ -79,6 +81,7 @@
 | GET | `/progress/my` | student | мастерство по урокам (EMA) |
 | GET | `/progress/student/{id}` | teacher/parent(link) | прогресс ученика |
 | POST | `/consents` | parent | согласие на обработку (scope) |
+| POST | `/consents/revoke` | parent | отзыв согласия (S-04) |
 | GET | `/consents/status?student_id=` | teacher/parent | статус согласий |
 
 ## § 3. DTO проверки (engine)
@@ -180,7 +183,8 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 Полный DDL — Alembic-миграции по спринтам (S-04…). Ключевое:
 
 - `users(id UUID PK, role TEXT CHECK, display_name TEXT, email TEXT NULL UNIQUE,
-  password_hash TEXT, age_group TEXT, created_at TIMESTAMPTZ)`
+  login TEXT NULL UNIQUE (ученик, S-04), password_hash TEXT, age_group TEXT,
+  created_at TIMESTAMPTZ)`
 - `classes(id UUID PK, owner_teacher_id UUID FK users, grade INT CHECK 1..11,
   name TEXT, invite_code TEXT UNIQUE, school_year TEXT)`
 - `class_members(class_id FK, student_id FK, PRIMARY KEY(class_id, student_id))`
@@ -203,6 +207,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-11-30 | S-03 | engine `check(exercise, answer, hints_used) -> Verdict`; `POST /lessons/{id}/check`; вердикт `manual_review` для типа manual (автооценки нет); политики оценивания и чекеров закреплены в § 3.2 (Lead) |
 | 2026-12-01 | S-07 | утверждены контракты UI: payload student-login `{inviteCode, login, password}`, `GET /classes`, форма класса, коды ошибок `data.code` (Lead) |
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
+| 2026-12-01 | S-04 | контракт auth/классов/согласий: ученик регистрируется/входит по `login` + `inviteCode` (без email), staff/parent — по email; `users.login` — nullable UNIQUE; `GET /auth/me` (в § 2 — `/me`); `POST /classes/{id}/invite` — перевыпуск кода; `GET /classes/{id}/dashboard`, `POST /consents/revoke`; `GET /lessons/{id}` отдаёт урок без `check`/`solutionSteps`; ошибки BOLA — 403, чужой/неопубликованный урок — 404 |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
 
