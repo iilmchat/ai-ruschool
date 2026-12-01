@@ -1,20 +1,28 @@
 name: e2e
 
-# Каркас S-01: Playwright journey + axe-core появятся с S-07 (web-оболочка).
-# Порты e2e-контура — ADR-008: pg 5442, redis 6389, api 8041, web 3211.
-# До S-07 workflow — заглушка, чтобы гейт был виден в Actions и не ломался.
+# E2E-контур S-11b (KI-014): Playwright + axe-core в mock-режиме.
+# Backend/db/redis не нужны — mock-режим не ходит в API; порт 3221
+# (playwright.config.ts). Скрипт scripts/e2e.ps1 запускает официальный
+# образ Playwright и чистит артефакты прошлого прогона.
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
 
 jobs:
-  e2e-stub:
+  e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: E2E каркас (заглушка до S-07)
-        run: |
-          echo "e2e: Playwright + axe-core будут добавлены в S-07+."
-          echo "План: docs/TODO_DESIGN_SPRINTS.md; порты: ADR-008."
+      - name: E2E (Playwright mock, port 3221)
+        run: pwsh scripts/e2e.ps1 test
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7

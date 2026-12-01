@@ -15,10 +15,12 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app import __version__
 from app.config import settings
 from app.errors import code_for_status, error_payload
+from app.logging_hygiene import install_log_redaction, mask_text
 from app.middleware import RLSContextMiddleware
 from app.routers.health import api_router
 from app.routers.health import router as health_router
 from app.routers.lessons import router as lessons_router
+from app.security_headers import SecurityHeadersMiddleware
 from app.storage import build_storage
 from db.session import engine
 from domains.assignments.router import router as assignments_router
@@ -32,6 +34,7 @@ from domains.progress.router import router as progress_router
 from domains.submissions.router import router as submissions_router
 
 logger = logging.getLogger(__name__)
+install_log_redaction()
 
 
 @asynccontextmanager
@@ -62,6 +65,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.add_middleware(RLSContextMiddleware)
+# Security-заголовки — outermost: попадают и на ответы об ошибках.
+app.add_middleware(SecurityHeadersMiddleware)
 app.include_router(health_router)
 app.include_router(api_router)
 app.include_router(auth_router)
@@ -87,7 +92,7 @@ async def http_exception_handler(
         content={
             "success": False,
             "data": error_payload(str(code)),
-            "message": str(exc.detail),
+            "message": mask_text(str(exc.detail)),
         },
         headers=exc.headers,
     )

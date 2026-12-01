@@ -134,7 +134,10 @@ async def upload_submission(
     if redis is None:
         raise internal_error("Redis недоступен")
     await enforce_rate_limit(
-        redis, f"submission:{student.id}", limit=10, window_s=60
+        redis,
+        f"submission:{student.id}",
+        limit=settings.ratelimit_submission_limit,
+        window_s=settings.ratelimit_submission_window_s,
     )
 
     max_bytes = settings.upload_max_size_mb * 1024 * 1024

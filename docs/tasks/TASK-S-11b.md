@@ -1,8 +1,9 @@
 # TASK S-11b — Security-hardening: headers, CSP, rate-limit, e2e.ps1 (Infra+BackEnd)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнено (Infra + BackEnd)
 **Владелец:** Infra + BackEnd · **Зависимости:** S-04…S-09 ✅
-**Отчёт:** —
+**Отчёт:** [S-11b-2026-12-01](../sprint-reports/S-11b-2026-12-01.md)
+**Коммит/ветка:** `feat/s-11b-security` (готова к вливанию в `main`; не пушить)
 **Коммит/ветка:** feat/s-11b-security (создать при старте от main)
 **Примечание (Lead):** параллельно S-11a (UI a11y/perf) работает в `ai-ruschool-ui`.
 Его зону (`frontend/src`, `frontend/e2e`, `frontend/package.json`) НЕ трогать;

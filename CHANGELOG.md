@@ -19,6 +19,22 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-11b (security-hardening: headers, CSP, rate-limit, e2e; Infra+BackEnd):**
+  - `backend/app/security_headers.py` — middleware API-заголовков
+    `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+    `Permissions-Policy`, `Cross-Origin-Opener-Policy` на всех ответах,
+    включая ошибки; HSTS — только prod-edge (`deploy/nginx`);
+  - `frontend/Dockerfile` + `frontend/nginx.conf` — prod-образ фронтенда
+    (`vite build` → nginx), CSP и security headers, SPA-fallback, прокси
+    `/api/` → `api:8040`; dev-контур на 3210 не изменён;
+  - `deploy/nginx/ruschool-edge.conf` — шаблон prod-edge: TLS, HTTP→HTTPS,
+    HSTS, CSP, прокси; `deploy/nginx/README.md`;
+  - `scripts/e2e.ps1` (KI-014 Fixed) — отдельный e2e-контур Playwright + axe
+    в mock-режиме на порту 3221 (официальный образ Playwright, reset/cleanup
+    артефактов, режимы `test`/`cleanup`, `-Local`); `e2e.yml` вызывает скрипт
+    и публикует отчёт, `ci.yml` собирает prod-образ фронтенда;
+  - `docs/runbooks/security.md` — runbook по headers/CSP/rate-limit/логам;
+  - тесты `test_security_headers.py`, `test_ratelimit.py`, `test_log_hygiene.py`.
 - **Sprint S-06 (загрузка решений в S3/MinIO и ревью учителя; BackEnd):**
   - миграции `s06_submissions` (таблица `submissions`: метаданные файла, статус
     uploaded/reviewed/rejected, verdict/comment/reviewed_at/by) и
@@ -329,6 +345,12 @@
   - отчёт `docs/sprint-reports/S-00-2026-11-30.md`;
   - `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`.
 
+### Changed
+- **S-11b:** rate-limit/lockout вынесены в настройки `RATELIMIT_*`
+  (`backend/app/config.py`; дефолты прежние — 5/мин на аккаунт, lockout 10 мин,
+  50/мин на IP, 10/мин регистрации и загрузок); per-account lockout настраивается
+  env; код ошибки 429 в конверте — `rate_limited` (SPEC § 1).
+
 ### Fixed
 - **Демо-аккаунты (S-05):** seeds используют `@ruschool.dev` вместо
   `@ruschool.local` — `email-validator` отклоняет special-use домены, из-за
@@ -352,6 +374,19 @@
 - **Схема lesson.v1 (S-02, Lead по предложению BackEnd):** объект `check` получил
   `additionalProperties: false`; пробелы контрактов schema↔pydantic закрыты
   (KNOWN_CONTRACT_GAPS пуст), тест-синхронизация зелёный.
+
+### Security
+- **S-11b — security-заголовки API:** `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  `Permissions-Policy` (минимальный), `Cross-Origin-Opener-Policy: same-origin`
+  на всех ответах API (включая ошибки); HSTS выставляет только prod-edge.
+- **S-11b — CSP фронтенда:** prod-like nginx и `deploy/nginx` отдают
+  `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none';
+  base-uri 'self'; form-action 'self'`.
+- **S-11b — гигиена логов:** audit-мета пишется по белому списку полей
+  (`app/logging_hygiene.py`), тексты решений/ПДн/токены не попадают в аудит;
+  JWT/Bearer/секретные поля маскируются в логах и сообщениях ошибок.
 
 ### Documented
 - **ADR-012 — математическая визуализация (Lead, 2026-12-01):** формулы — KaTeX

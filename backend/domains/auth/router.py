@@ -100,7 +100,10 @@ async def register(
 ) -> Envelope[AuthOut]:
     """Зарегистрировать staff/parent (email) или ученика (логин+инвайт-код)."""
     await enforce_rate_limit(
-        _redis(request), f"register:{_client_ip(request)}", limit=10, window_s=60
+        _redis(request),
+        f"register:{_client_ip(request)}",
+        limit=settings.ratelimit_register_limit,
+        window_s=settings.ratelimit_register_window_s,
     )
     if payload.role == "admin" and settings.env == "production":
         raise forbidden("Регистрация администратора в production отключена")

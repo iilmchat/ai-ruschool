@@ -16,7 +16,8 @@
   `invalid_credentials`, `email_taken`, `unauthorized`, `refresh_invalid`,
   `forbidden`, `class_not_found`, `not_found`, `assignment_not_found`,
   `attempt_not_found`, `lesson_not_published`, `consent_required`,
-  `file_too_large` (утверждено Lead 2026-12-01; KI-016 закрыт в S-05).
+  `file_too_large`, `rate_limited` (утверждено Lead 2026-12-01; KI-016 закрыт
+  в S-05, 429-код добавлен в S-11b).
 - Auth: `Authorization: Bearer <access>` (15 мин); refresh — HttpOnly-cookie
   `refresh_token` (30 дн, ротация, reuse-detection). Access-токен на клиенте —
   только в памяти (не в localStorage); запросы с `credentials: "include"`.
@@ -239,6 +240,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-12-01 | S-04 | контракт auth/классов/согласий: ученик регистрируется/входит по `login` + `inviteCode` (без email), staff/parent — по email; `users.login` — nullable UNIQUE; `GET /auth/me` (в § 2 — `/me`); `POST /classes/{id}/invite` — перевыпуск кода; `GET /classes/{id}/dashboard`, `POST /consents/revoke`; `GET /lessons/{id}` отдаёт урок без `check`/`solutionSteps`; ошибки BOLA — 403, чужой/неопубликованный урок — 404 |
 | 2026-12-01 | S-05 | API курсов/назначений/попыток/прогресса: `GET /courses`, `GET /courses/{id}`, `POST /assignments`, `GET /assignments/my`, `GET /classes/{id}/assignments`, `POST /attempts`, `POST /attempts/{id}/answers` (батч), `POST /attempts/{id}/finish`, `GET /attempts/{id}`, `GET /progress/my`, `GET /progress/student/{id}`, `GET /classes`; `lessons.slug` = стабильный id урока (KI-013 Fixed); ошибки несут `data.code` (KI-016 Fixed) с новыми кодами `assignment_not_found`, `attempt_not_found`, `lesson_not_published`, `consent_required`; `correctAnswer`/`solutionSteps` раскрываются только в `finish`/`GET /attempts/{id}` после завершения |
 | 2026-12-01 | S-06 | API загрузок решений: `POST /submissions` (multipart `file` + optional `attemptId`/`exerciseId`; JPEG/PNG/WebP/PDF ≤ 10 МБ, не более 3 на задание), `GET /submissions?status=&limit=&offset=` (очередь учителя класса/admin), `GET /submissions/{id}` (owner/teacher/admin + `signedUrl`/`expiresIn`), `POST /submissions/{id}/review` (`{verdict: accepted\\|rejected, comment}`); accepted засчитывает баллы `manual_review`, rejected — 0; новые коды `invalid_file_type`, `file_too_large`, `submission_limit_reached`, `submission_not_found`, `storage_error` |
+| 2026-12-01 | S-11b | security-hardening: API-заголовки (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), CSP и HSTS на prod-edge; rate-limit/lockout параметризованы `RATELIMIT_*` (дефолты S-04 без изменений); код ошибки 429 в конверте — **`rate_limited`** (предложение Lead: добавить в § 1 рядом с остальными кодами) |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
 

@@ -1,0 +1,16 @@
+# Контекст сборки frontend-образа — корень репозитория (S-11b).
+.git
+.gitignore
+.github
+docs
+scripts
+backend
+frontend/node_modules
+frontend/dist
+frontend/playwright-report
+frontend/test-results
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+!.env.example

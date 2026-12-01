@@ -122,8 +122,8 @@ def unprocessable(detail: str, *, code: str = "validation_error") -> ApiError:
 
 
 def too_many_requests(detail: str) -> ApiError:
-    """429: превышен rate-limit или lockout."""
-    return ApiError(429, "too_many_requests", detail)
+    """429: превышен rate-limit или lockout (код ``rate_limited``)."""
+    return ApiError(429, "rate_limited", detail)
 
 
 def internal_error(detail: str = "Внутренняя ошибка сервера") -> ApiError:
@@ -141,7 +141,7 @@ STATUS_CODES: dict[int, str] = {
     409: "conflict",
     413: "file_too_large",
     422: "validation_error",
-    429: "too_many_requests",
+    429: "rate_limited",
     500: "internal_error",
 }
 

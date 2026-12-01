@@ -9,6 +9,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.logging_hygiene import sanitize_meta
 from domains.audit.models import AuditLog
 from domains.auth.models import User
 
@@ -26,7 +27,7 @@ async def record(
         actor_id=actor.id if actor is not None else None,
         action=action,
         target=target,
-        meta=meta or {},
+        meta=sanitize_meta(meta),
     )
     session.add(log)
     await session.flush()

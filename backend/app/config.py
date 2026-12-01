@@ -43,6 +43,18 @@ class Settings(BaseSettings):
     argon2_memory_cost: int = 65536
     argon2_parallelism: int = 4
 
+    # --- Rate-limit и lockout (S-11b; дефолты = S-04) ---
+    ratelimit_auth_fail_threshold: int = 5
+    ratelimit_auth_fail_window_s: int = 60
+    ratelimit_auth_lockout_s: int = 600
+    ratelimit_auth_ip_fail_threshold: int = 50
+    ratelimit_auth_ip_fail_window_s: int = 60
+    ratelimit_auth_ip_lockout_s: int = 60
+    ratelimit_register_limit: int = 10
+    ratelimit_register_window_s: int = 60
+    ratelimit_submission_limit: int = 10
+    ratelimit_submission_window_s: int = 60
+
     # --- Parental consent ---
     consent_policy_version: str = "2026-12-01"
     consent_ttl_days: int = 7

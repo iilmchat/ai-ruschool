@@ -103,3 +103,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build backend image (hash-lock)
         run: docker build ./backend
+      - name: Build frontend prod image (nginx + CSP, S-11b)
+        run: docker build -f frontend/Dockerfile -t ruschool/frontend:ci .
