@@ -25,7 +25,7 @@ Subject = Literal[
     "french",
     "german",
 ]
-BlockType = Literal["theory", "example", "note", "media"]
+BlockType = Literal["theory", "example", "note", "media", "figure"]
 Difficulty = Literal["easy", "medium", "hard"]
 Level = Literal["base", "advanced"]
 Line = Literal[
@@ -88,12 +88,58 @@ class TextbookRef(_StrictModel):
     level: Level | None = None
 
 
+class FigurePoint(_StrictModel):
+    """Точка на фигуре (координатная плоскость, ломаная)."""
+
+    x: float
+    y: float
+    label: str | None = None
+
+
+class FigureBar(_StrictModel):
+    """Столбец диаграммы/гистограммы."""
+
+    label: str
+    value: float
+
+
+class Figure(_StrictModel):
+    """Декларативная фигура урока (ADR-012): рендер в SVG на клиенте.
+
+    `expr` вычисляется ограниченным парсером (без eval) — только для отображения.
+    """
+
+    kind: Literal[
+        "function_plot",
+        "coordinate_points",
+        "number_line",
+        "triangle",
+        "angle",
+        "parallel_lines",
+        "bar_chart",
+        "histogram",
+    ]
+    expr: str | None = None
+    domain: list[float] | None = None
+    yDomain: list[float] | None = None
+    grid: bool | None = None
+    label: str | None = None
+    points: list[FigurePoint] | None = None
+    vertices: list[list[float]] | None = None
+    labels: list[str] | None = None
+    marks: list[str] | None = None
+    data: list[FigureBar] | None = None
+    alt: str | None = None
+    desc: str | None = None
+
+
 class Block(_StrictModel):
-    """Блок теории, примера, заметки или медиа в теле урока."""
+    """Блок теории, примера, заметки, медиа или фигуры в теле урока."""
 
     type: BlockType
     content: str
     mediaUrl: str | None = None
+    figure: Figure | None = None
 
 
 class Pair(_StrictModel):

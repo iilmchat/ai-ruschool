@@ -46,9 +46,10 @@
         "additionalProperties": false,
         "required": ["type", "content"],
         "properties": {
-          "type": { "enum": ["theory", "example", "note", "media"] },
+          "type": { "enum": ["theory", "example", "note", "media", "figure"] },
           "content": { "type": "string" },
-          "mediaUrl": { "type": "string" }
+          "mediaUrl": { "type": "string" },
+          "figure": { "$ref": "#/$defs/figure" }
         }
       }
     },
@@ -56,6 +57,51 @@
     "homework": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
   },
   "$defs": {
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": ["function_plot", "coordinate_points", "number_line", "triangle", "angle", "parallel_lines", "bar_chart", "histogram"]
+        },
+        "expr": { "type": "string" },
+        "domain": { "type": "array", "items": { "type": "number" } },
+        "yDomain": { "type": "array", "items": { "type": "number" } },
+        "grid": { "type": "boolean" },
+        "label": { "type": "string" },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "vertices": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "marks": { "type": "array", "items": { "type": "string" } },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "number" }
+            }
+          }
+        },
+        "alt": { "type": "string" },
+        "desc": { "type": "string" }
+      }
+    },
     "exercise": {
       "type": "object",
       "additionalProperties": false,

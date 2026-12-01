@@ -58,11 +58,21 @@
   уточняется по печатному экземпляру при методической приёмке;
 - карта линий ФПУ 2026/27 и правила выбора — [METHODOLOGY.md](METHODOLOGY.md).
 | `estimatedMinutes` | int | ориентировочная длительность |
-| `blocks` | block[] | теория/примеры/заметки/медиа (порядок = порядок показа) |
+| `blocks` | block[] | теория/примеры/заметки/медиа/фигуры (порядок = порядок показа) |
 | `exercises` | exercise[] | классные задания (в плеере) |
 | `homework` | exercise[] | домашние задания (отдельная выдача) |
 
-**block:** `{ type: theory|example|note|media, content: string (Markdown), mediaUrl? }`.
+**block:** `{ type: theory|example|note|media|figure, content: string (Markdown), mediaUrl?, figure? }`.
+
+**§ 2.2. Математика в тексте и фигуры (ADR-012).**
+- Формулы — в Markdown: `$...$` inline, `$$...$$` display; рендер KaTeX
+  (`htmlAndMathml` — доступно скринридерам) во ВСЕХ текстовых полях:
+  blocks, prompt, options, hints, solutionSteps, feedback.
+- Фигуры — блок `type: "figure"` с декларативной спекой (`function_plot`,
+  `coordinate_points`, `number_line`, `triangle`, `angle`, `parallel_lines`,
+  `bar_chart`, `histogram`); `alt`/`desc` — обязательны по методике;
+  `expr` вычисляется ограниченным парсером (без eval) только для отображения.
+- Валидатор: баланс `$`/`$$`; валидность figure-спеки (S-12b).
 
 ## § 3. Типы заданий и check-спецификации
 

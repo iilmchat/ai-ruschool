@@ -27,6 +27,9 @@
 | ADR-007 | Frontend: React 19 SPA + a11y-гейт | [ARCHITECTURE.md § 8](../ARCHITECTURE.md) |
 | ADR-008 | Порты и docker-изоляция от соседей | [ARCHITECTURE.md § 8](../ARCHITECTURE.md) |
 | ADR-009 | Процесс: спринты S-XX + гейты + doc-lint | [ARCHITECTURE.md § 8](../ARCHITECTURE.md) |
+| ADR-010 | LLM-шлюз: провайдеры, ключи, квоты | [ARCHITECTURE.md § 8](../ARCHITECTURE.md) |
+| ADR-011 | Педагогическая политика ИИ и античит | [ARCHITECTURE.md § 8](../ARCHITECTURE.md) |
+| ADR-012 | Математическая визуализация: KaTeX + figure spec (SVG) | [ARCHITECTURE.md § 8](../ARCHITECTURE.md) |
 
 > Если решение выделено в отдельный файл — оно добавляется сюда отдельной строкой
 > и ссылкой; в ARCHITECTURE.md остаётся краткое резюме.
