@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-u2-l04",
+  "subject": "math",
+  "grade": 1,
+  "unit": "numbers-11-20",
+  "title": "Разрядный состав чисел 11–20",
+  "objectives": [
+    "Ученик определяет число десятков и единиц",
+    "Ученик составляет число по его составу",
+    "Ученик понимает запись двузначного числа"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
+      "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
+      "publisher": "Просвещение",
+      "pages": "с. 100–105 (десятки и единицы)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В двузначном числе первая цифра показывает десятки, вторая — единицы. Например, в числе 15 один десяток и пять единиц."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Число 18 — это 1 десяток и 8 единиц: 10 + 8 = 18."
+    },
+    {
+      "type": "note",
+      "content": "Число 20 — это два десятка и ноль единиц: 10 + 10 = 20."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько единиц в числе 17?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Посмотри на вторую цифру числа."],
+      "solutionSteps": ["В числе 17 один десяток и 7 единиц."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Сколько десятков в числе 14?",
+      "options": ["1", "4", "14", "10"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Первая цифра числа показывает десятки."],
+      "solutionSteps": ["В числе 14 один десяток."]
+    },
+    {
+      "id": "ex-03",
+      "type": "matching",
+      "prompt": "Соедини число и его состав.",
+      "pairs": [
+        { "left": "13", "right": "1 дес. 3 ед." },
+        { "left": "16", "right": "1 дес. 6 ед." },
+        { "left": "20", "right": "2 дес. 0 ед." }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["13", "1 дес. 3 ед."], ["16", "1 дес. 6 ед."], ["20", "2 дес. 0 ед."]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Первая цифра — десятки, вторая — единицы."],
+      "solutionSteps": ["13 = 1 дес. 3 ед.; 16 = 1 дес. 6 ед.; 20 = 2 дес. 0 ед."]
+    },
+    {
+      "id": "ex-04",
+      "type": "multi_choice",
+      "prompt": "Отметь все числа, у которых один десяток и больше пяти единиц.",
+      "options": ["16", "17", "14", "19"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сравни число единиц с числом 5."],
+      "solutionSteps": ["16 — 6 единиц, больше 5.", "17 — 7 единиц, больше 5.", "14 — 4 единицы, меньше 5.", "19 — 9 единиц, больше 5."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколько десятков в числе 20?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["20 — это два пучка по 10."],
+      "solutionSteps": ["20 = 2 десятка."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько единиц в числе 18?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это вторая цифра в записи числа."],
+      "solutionSteps": ["18 = 1 дес. 8 ед., единиц — 8."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какое число состоит из одного десятка и двух единиц?",
+      "options": ["12", "21", "10", "2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала пишем десяток."],
+      "solutionSteps": ["10 + 2 = 12."]
+    },
+    {
+      "id": "hw-03",
+      "type": "ordering",
+      "prompt": "Расставь числа по убыванию: 15, 11, 19, 13.",
+      "items": ["15", "11", "19", "13"],
+      "check": { "kind": "order", "correctOrder": ["19", "15", "13", "11"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала самое большое число."],
+      "solutionSteps": ["Порядок: 19, 15, 13, 11."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради числа от 11 до 20. Подчеркни цифру десятков и обведи цифру единиц. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Цифра десятков стоит первой."],
+      "solutionSteps": ["Например, в числе 15 подчёркиваем 1, обводим 5."]
+    }
+  ]
+}

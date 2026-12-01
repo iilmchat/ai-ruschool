@@ -44,3 +44,4 @@
 | [TASK-S-03](TASK-S-03.md) | Engine проверки MVP | BackEnd | ✅ Выполнена | [S-03-2026-11-30.md](../sprint-reports/S-03-2026-11-30.md) |
 | [TASK-S-04](TASK-S-04.md) | Auth, классы, consent, RLS | BackEnd | 🔶 В работе | — |
 | [TASK-S-07](TASK-S-07.md) | Web-оболочка + ui-kit + auth-экраны (контракт-first) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-07-2026-12-01.md](../sprint-reports/S-07-2026-12-01.md) |
+| [TASK-S-10](TASK-S-10.md) | Контент: математика 1 класс (≥30 уроков) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-10-2026-12-01.md](../sprint-reports/S-10-2026-12-01.md) |

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-u4-l02",
+  "subject": "math",
+  "grade": 1,
+  "unit": "measurements",
+  "title": "Дециметр. Измерение длины",
+  "objectives": [
+    "Ученик знает, что 1 дм = 10 см",
+    "Ученик переводит дециметры в сантиметры",
+    "Ученик измеряет и сравнивает длины"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
+      "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
+      "publisher": "Просвещение",
+      "pages": "с. 67–72 (дециметр)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Для больших длин используют **дециметр** (дм). Один дециметр равен 10 сантиметрам: 1 дм = 10 см."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Длина стола 2 дм. Это 20 см, потому что 10 + 10 = 20."
+    },
+    {
+      "type": "note",
+      "content": "15 см — это 1 дм и ещё 5 см. Длину удобно записывать в дм и см."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько сантиметров в одном дециметре? Запиши число.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни запись 1 дм = … см."],
+      "solutionSteps": ["1 дм = 10 см."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "В 20 см сколько дециметров?",
+      "options": ["1", "2", "10", "20"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Каждые 10 см — это 1 дм."],
+      "solutionSteps": ["20 см = 10 см + 10 см = 2 дм."]
+    },
+    {
+      "id": "ex-03",
+      "type": "matching",
+      "prompt": "Соедини длины.",
+      "pairs": [
+        { "left": "1 дм", "right": "10 см" },
+        { "left": "2 дм", "right": "20 см" },
+        { "left": "3 дм", "right": "30 см" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["1 дм", "10 см"], ["2 дм", "20 см"], ["3 дм", "30 см"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый дециметр — это 10 см."],
+      "solutionSteps": ["1 дм = 10 см, 2 дм = 20 см, 3 дм = 30 см."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "15 см — это 1 дм и сколько ещё сантиметров?",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отдели от 15 см один дециметр — 10 см."],
+      "solutionSteps": ["15 − 10 = 5.", "15 см = 1 дм 5 см."]
+    },
+    {
+      "id": "ex-05",
+      "type": "ordering",
+      "prompt": "Расставь длины по возрастанию: 2 дм, 9 см, 1 дм, 14 см.",
+      "items": ["2 дм", "9 см", "1 дм", "14 см"],
+      "check": { "kind": "order", "correctOrder": ["9 см", "1 дм", "14 см", "2 дм"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Переведи дециметры в сантиметры."],
+      "solutionSteps": ["2 дм = 20 см, 1 дм = 10 см.", "Порядок: 9 см, 1 дм, 14 см, 2 дм."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько сантиметров в четырёх дециметрах?",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["1 дм — 10 см. Умножь на 4."],
+      "solutionSteps": ["10 + 10 + 10 + 10 = 40 см."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какая длина меньше: 11 см или 1 дм?",
+      "options": ["11 см", "1 дм", "равны"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Переведи 1 дм в сантиметры."],
+      "solutionSteps": ["1 дм = 10 см, а 10 меньше 11.", "Значит, 1 дм меньше."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "18 см — это 1 дм и сколько ещё сантиметров?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычти из 18 десять."],
+      "solutionSteps": ["18 − 10 = 8.", "18 см = 1 дм 8 см."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Измерь длину трёх предметов дома. Запиши результаты в сантиметрах, а потом переведи в дециметры и сантиметры. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["10 см — это 1 дм."],
+      "solutionSteps": ["Например: 25 см = 2 дм 5 см; 14 см = 1 дм 4 см."]
+    }
+  ]
+}

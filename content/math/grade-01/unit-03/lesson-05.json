@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-u3-l05",
+  "subject": "math",
+  "grade": 1,
+  "unit": "addition-subtraction-20",
+  "title": "Табличные случаи вычитания",
+  "objectives": [
+    "Ученик запоминает табличные случаи вычитания",
+    "Ученик вычитает с переходом через десяток",
+    "Ученик находит разности и сравнивает их"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
+      "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
+      "publisher": "Просвещение",
+      "pages": "с. 29–35 (табличное вычитание)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Табличные случаи вычитания тоже решают по частям. Например, 15 − 8: сначала 15 − 5 = 10, потом 10 − 3 = 7."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 17 − 9 = 17 − 7 − 2 = 10 − 2 = 8."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй вычитание сложением: 8 + 9 = 17, значит, 17 − 9 = 8."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 15 − 8 = ?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["15 − 5 = 10, останется вычесть 3."],
+      "solutionSteps": ["15 − 5 = 10, 10 − 3 = 7."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 17 − 9 = ?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["17 − 7 = 10, останется вычесть 2."],
+      "solutionSteps": ["17 − 7 = 10, 10 − 2 = 8."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какая разность равна 6?",
+      "options": ["14 − 8", "13 − 6", "12 − 7", "11 − 4"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждую разность."],
+      "solutionSteps": ["14 − 8 = 6 — подходит.", "13 − 6 = 7.", "12 − 7 = 5.", "11 − 4 = 7."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и его значение.",
+      "pairs": [
+        { "left": "13 − 9", "right": "4" },
+        { "left": "16 − 7", "right": "9" },
+        { "left": "12 − 5", "right": "7" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["13 − 9", "4"], ["16 − 7", "9"], ["12 − 5", "7"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала вычитай до 10, потом остаток."],
+      "solutionSteps": ["13 − 9 = 4, 16 − 7 = 9, 12 − 5 = 7."]
+    },
+    {
+      "id": "ex-05",
+      "type": "ordering",
+      "prompt": "Расставь значения примеров по возрастанию: 13 − 5, 16 − 9, 11 − 2, 14 − 8.",
+      "items": ["13 − 5", "16 − 9", "11 − 2", "14 − 8"],
+      "check": { "kind": "order", "correctOrder": ["14 − 8", "16 − 9", "13 − 5", "11 − 2"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди значение каждой разности."],
+      "solutionSteps": ["13 − 5 = 8, 16 − 9 = 7, 11 − 2 = 9, 14 − 8 = 6.", "Порядок: 14 − 8, 16 − 9, 13 − 5, 11 − 2."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 14 − 7 = ?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["14 − 4 = 10, останется вычесть 3."],
+      "solutionSteps": ["14 − 4 = 10, 10 − 3 = 7."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 13 − 9 = ?",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["13 − 3 = 10, останется вычесть 6."],
+      "solutionSteps": ["13 − 3 = 10, 10 − 6 = 4."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "В пакете 12 конфет. Пять конфет отдали. Сколько конфет осталось?",
+      "options": ["6", "7", "8", "17"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Конфет стало меньше. Вычитаем."],
+      "solutionSteps": ["12 − 2 = 10, 10 − 3 = 7."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь и запиши в тетради четыре примера на вычитание с переходом через десяток. Реши их по частям. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Бери числа от 11 до 18 и вычитай больше, чем число единиц."],
+      "solutionSteps": ["Например: 15 − 7 = 8, 14 − 6 = 8, 16 − 9 = 7."]
+    }
+  ]
+}

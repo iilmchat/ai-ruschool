@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-u4-l07",
+  "subject": "math",
+  "grade": 1,
+  "unit": "measurements",
+  "title": "Задачи с величинами. Закрепление",
+  "objectives": [
+    "Ученик решает задачи с длиной, массой и объёмом",
+    "Ученик выбирает подходящую единицу измерения",
+    "Ученик применяет знания о величинах"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. 1 класс. Учебник для общеобразовательных организаций",
+      "authors": "М. И. Моро, С. И. Волкова, С. В. Степанова",
+      "publisher": "Просвещение",
+      "pages": "с. 97–104 (задачи с величинами)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Мы познакомились с длиной, массой и объёмом. Теперь потренируемся решать задачи, где величины складывают, вычитают и сравнивают."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Купили 3 кг яблок и 4 кг груш. Всего 3 + 4 = 7 кг фруктов."
+    },
+    {
+      "type": "note",
+      "content": "В ответе всегда указывай единицу: см, кг или л."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Купили 3 кг яблок и 4 кг груш. Сколько всего килограммов фруктов?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 3 и 4."],
+      "solutionSteps": ["3 + 4 = 7 кг."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "В бидоне 9 л молока. Отлили 2 л. Сколько литров осталось?",
+      "options": ["6", "7", "11", "8"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Молока стало меньше. Вычитаем."],
+      "solutionSteps": ["9 − 2 = 7 л."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Отрезок длиной 12 см уменьшили на 5 см. Какой длины стал отрезок?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Отрезок стал короче. Вычитаем."],
+      "solutionSteps": ["12 − 5 = 7 см."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и его значение.",
+      "pairs": [
+        { "left": "3 кг + 4 кг", "right": "7 кг" },
+        { "left": "9 л − 2 л", "right": "7 л" },
+        { "left": "12 см − 5 см", "right": "7 см" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["3 кг + 4 кг", "7 кг"], ["9 л − 2 л", "7 л"], ["12 см − 5 см", "7 см"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Следи за единицами: кг, л, см."],
+      "solutionSteps": ["3 + 4 = 7 кг; 9 − 2 = 7 л; 12 − 5 = 7 см."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все величины, которые измеряют в сантиметрах.",
+      "options": ["длина карандаша", "масса арбуза", "высота стола", "объём сока"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сантиметр — единица длины."],
+      "solutionSteps": ["Длина карандаша — в см.", "Масса арбуза — в кг.", "Высота стола — в см.", "Объём сока — в л."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В пакете 2 кг моркови и 5 кг картофеля. Сколько всего килограммов овощей?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 2 и 5."],
+      "solutionSteps": ["2 + 5 = 7 кг."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "В ведре 10 л воды, а в кастрюле 4 л. На сколько литров больше в ведре?",
+      "options": ["5", "6", "14", "7"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычти из большего объёма меньший."],
+      "solutionSteps": ["10 − 4 = 6 л.", "В ведре на 6 л больше."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 8 см + 7 см = ?",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 8 и 7."],
+      "solutionSteps": ["8 + 7 = 15 см."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу с величинами про покупки. Запиши условие, решение с единицами и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Можно взять килограммы или литры."],
+      "solutionSteps": ["Например: купили 4 кг яблок и 3 кг груш. 4 + 3 = 7 кг фруктов."]
+    }
+  ]
+}
