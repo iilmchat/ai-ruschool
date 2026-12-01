@@ -19,6 +19,20 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-15b (CAS-чекер `expression` + линты валидатора; BackEnd):**
+  - `backend/engine/checkers/expression.py` — sympy-чекер: безопасный парсинг
+    (charset, длина ≤ 256, запрет `__`/`lambda`/`import`/`eval`/`exec`,
+    `local_dict` только из `variables` и функций `sqrt/abs/sin/cos/tan/log/exp/pi/e`),
+    эквивалентность `simplify` + детерминированные точки с tolerance 1e-9;
+    невалидный ответ → incorrect, ошибка конфигурации → `InvalidExerciseError`;
+  - dispatch `expression` в `engine/service.py`, `sympy` в зависимостях;
+  - `backend/domains/content/validate.py` — линты KI-020: чётность неэкранированных
+    `$` во всех текстовых полях, figure-спека (`alt`/`desc`, charset/длина `expr`,
+    `domain` из 2 чисел, ≤50 точек, непустой `data` для bar_chart/histogram);
+  - golden-тесты `tests/test_engine_expression.py` (раскрытие, порядок, формулы
+    сокращённого умножения, мусор, инъекции, домены) и тесты линтов в
+    `test_content_validation.py`; KI-005 Fixed (частично), KI-020 Fixed; отчёт
+    `docs/sprint-reports/S-15b-2026-12-01.md`, TASK-S-15b закрыта (✅).
 - **Sprint S-14 (контент: алгебра 7 класс, юниты 4–8 — 31 урок):**
   - `content/math/grade-07/unit-04/` — юнит «Степень с натуральным
     показателем» (`powers`), 6 уроков (`math-g7-u4-l01`…`l06`): степень и её

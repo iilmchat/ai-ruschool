@@ -6,7 +6,7 @@ import pytest
 
 from domains.content.models import Exercise
 from engine import check
-from engine.errors import InvalidExerciseError, UnsupportedCheckKindError
+from engine.errors import InvalidExerciseError
 
 _TYPES = {
     "numeric": "numeric_input",
@@ -153,11 +153,11 @@ def test_invalid_exercise_configuration_raises_engine_error() -> None:
             check(exercise, {"value": "1"})
 
 
-def test_expression_unsupported_until_s15() -> None:
-    """expression (CAS) — вне S-03: явная ошибка, не тихий неверный вердикт."""
-    exercise = make("expression", equivalentTo="x + 1")
-    with pytest.raises(UnsupportedCheckKindError):
-        check(exercise, {"value": "x + 1"})
+def test_expression_cas_available() -> None:
+    """expression (CAS) проверяется sympy-чекером (S-15b)."""
+    exercise = make("expression", equivalentTo="x + 1", variables=["x"])
+    assert check(exercise, {"value": "1 + x"}).verdict == "correct"
+    assert check(exercise, {"value": "x + 2"}).verdict == "incorrect"
 
 
 def test_partial_only_for_partial_types() -> None:

@@ -12,6 +12,7 @@ from typing import Any, Final
 from domains.content.models import Exercise
 from engine.checkers.base import Outcome
 from engine.checkers.choice import check_choice, check_choice_set
+from engine.checkers.expression import check_expression
 from engine.checkers.fraction import check_fraction
 from engine.checkers.manual import check_manual
 from engine.checkers.matching import check_matching
@@ -33,6 +34,7 @@ _CHECKERS: Final[dict[str, Checker]] = {
     "matching": check_matching,
     "text": check_text,
     "manual": check_manual,
+    "expression": check_expression,
 }
 _FEEDBACK: Final[dict[VerdictKind, str]] = {
     "correct": "Верно!",

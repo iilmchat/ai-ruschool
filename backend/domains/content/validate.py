@@ -6,6 +6,7 @@
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections.abc import Iterator, Sequence
@@ -19,6 +20,118 @@ from domains.content.schema import lesson_validator, load_lesson_schema
 
 _LEAK_MARKERS = r"(?:ответ|верно|правильно|результат)"
 _LEAK_LIMIT = 20
+_MAX_EXPRESSION_LENGTH = 256
+_EXPRESSION_CHARSET = re.compile(r"^[0-9a-zA-Z_+\-*/^(). ]+$")
+_FORBIDDEN_EXPRESSION = re.compile(
+    r"(__|lambda|import|eval|exec)", re.IGNORECASE
+)
+_FIGURE_KINDS = frozenset(
+    {
+        "function_plot",
+        "coordinate_points",
+        "number_line",
+        "triangle",
+        "angle",
+        "parallel_lines",
+        "bar_chart",
+        "histogram",
+    }
+)
+_MAX_FIGURE_POINTS = 50
+
+
+def _is_number(value: Any) -> bool:
+    """True для конечного int/float (bool не считается числом)."""
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
+
+
+def _lint_delimiters(label: str, text: Any, errors: list[str]) -> None:
+    """Проверить чётность неэкранированных ``$`` в текстовом поле."""
+    if not isinstance(text, str):
+        return
+    count = len(re.findall(r"(?<!\\)\$", text))
+    if count % 2:
+        errors.append(
+            f"{label}: несбалансированные $ (нечётное число, формула не закрыта)"
+        )
+
+
+def _lint_figure(label: str, figure: dict[str, Any], errors: list[str]) -> None:
+    """Проверить декларативную figure-спеку (CONTENT_MODEL § 2.2, ADR-012)."""
+    kind = figure.get("kind")
+    if kind not in _FIGURE_KINDS:
+        errors.append(f"{label}: недопустимый kind фигуры {kind!r}")
+    for key in ("alt", "desc"):
+        value = figure.get(key)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"{label}: {key} обязателен для фигуры")
+
+    expr = figure.get("expr")
+    if expr is not None:
+        if not isinstance(expr, str) or not expr:
+            errors.append(f"{label}: expr должен быть непустой строкой")
+        elif (
+            len(expr) > _MAX_EXPRESSION_LENGTH
+            or _EXPRESSION_CHARSET.fullmatch(expr) is None
+            or _FORBIDDEN_EXPRESSION.search(expr) is not None
+        ):
+            errors.append(f"{label}: expr содержит недопустимые символы")
+    elif kind == "function_plot":
+        errors.append(f"{label}: для function_plot обязателен expr")
+
+    domain = figure.get("domain")
+    if domain is not None:
+        if (
+            not isinstance(domain, list)
+            or len(domain) != 2
+            or not all(_is_number(item) for item in domain)
+        ):
+            errors.append(f"{label}: domain должен содержать 2 числа")
+
+    points = figure.get("points")
+    if points is not None:
+        if not isinstance(points, list):
+            errors.append(f"{label}: points должен быть массивом")
+        elif len(points) > _MAX_FIGURE_POINTS:
+            errors.append(
+                f"{label}: не более {_MAX_FIGURE_POINTS} точек на фигуре"
+            )
+
+    if kind in {"bar_chart", "histogram"}:
+        data = figure.get("data")
+        if not isinstance(data, list) or not data:
+            errors.append(f"{label}: для {kind} нужен непустой data")
+        else:
+            for index, item in enumerate(data):
+                if not isinstance(item, dict):
+                    errors.append(f"{label}: data[{index}] должен быть объектом")
+                    continue
+                if not str(item.get("label", "")).strip():
+                    errors.append(f"{label}: data[{index}].label обязателен")
+                if not _is_number(item.get("value")):
+                    errors.append(f"{label}: data[{index}].value должен быть числом")
+
+
+def _lint_blocks(data: dict[str, Any], errors: list[str]) -> None:
+    """Проверить текстовые блоки и figure-спеки урока."""
+    for index, block in enumerate(data.get("blocks", [])):
+        if not isinstance(block, dict):
+            continue
+        _lint_delimiters(f"block[{index}].content", block.get("content"), errors)
+        if block.get("type") != "figure":
+            continue
+        figure = block.get("figure")
+        if not isinstance(figure, dict):
+            errors.append(f"block[{index}]: figure обязателен для type=figure")
+            continue
+        label = f"block[{index}].figure"
+        _lint_figure(label, figure, errors)
+        _lint_delimiters(f"{label}.alt", figure.get("alt"), errors)
+        _lint_delimiters(f"{label}.desc", figure.get("desc"), errors)
 
 
 def iter_lesson_files(root: Path) -> Iterator[Path]:
@@ -75,6 +188,25 @@ def _answer_leaked(prompt: str, options: Sequence[str], candidates: Sequence[str
     return False
 
 
+def _lint_exercise_text(
+    exercise_id: str, exercise: dict[str, Any], errors: list[str]
+) -> None:
+    """Проверить баланс ``$`` во всех текстовых полях задания."""
+    _lint_delimiters(f"{exercise_id}.prompt", exercise.get("prompt"), errors)
+    for key in ("options", "items", "hints", "solutionSteps"):
+        for index, value in enumerate(exercise.get(key) or []):
+            _lint_delimiters(f"{exercise_id}.{key}[{index}]", value, errors)
+    _lint_delimiters(f"{exercise_id}.feedback", exercise.get("feedback"), errors)
+    for index, pair in enumerate(exercise.get("pairs") or []):
+        if isinstance(pair, dict):
+            for side in ("left", "right"):
+                _lint_delimiters(
+                    f"{exercise_id}.pairs[{index}].{side}",
+                    pair.get(side),
+                    errors,
+                )
+
+
 def _lint_exercises(data: dict[str, Any], errors: list[str]) -> None:
     """Метод-линты: уникальность id, подсказки, баллы и раскрытие ответа."""
     exercises = [*data.get("exercises", []), *data.get("homework", [])]
@@ -86,6 +218,8 @@ def _lint_exercises(data: dict[str, Any], errors: list[str]) -> None:
         if exercise_id in seen:
             errors.append(f"дублирующийся id задания: {exercise_id}")
         seen.add(exercise_id)
+
+        _lint_exercise_text(exercise_id, exercise, errors)
 
         points = exercise.get("points", 1)
         if isinstance(points, bool) or not isinstance(points, (int, float)) or points <= 0:
@@ -126,6 +260,7 @@ def validate_lesson_data(data: Any, schema: dict[str, Any] | None = None) -> lis
             location = ".".join(str(part) for part in detail["loc"])
             errors.append(f"pydantic: {location}: {detail['msg']}")
     if isinstance(data, dict):
+        _lint_blocks(data, errors)
         _lint_exercises(data, errors)
     return errors
 

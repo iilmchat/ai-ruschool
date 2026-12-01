@@ -120,3 +120,100 @@ def test_empty_content_root_rejected(tmp_path: Path) -> None:
     """Отсутствие уроков в каталоге считается ошибкой конвейера."""
     errors = validate_content(tmp_path)
     assert errors and "не найдено ни одного lesson-файла" in errors[0]
+
+
+def _figure_block() -> dict[str, Any]:
+    """Валидный figure-блок (number_line) для мутаций линта."""
+    return {
+        "type": "figure",
+        "content": "Числовая прямая.",
+        "figure": {
+            "kind": "number_line",
+            "marks": ["0", "1", "2"],
+            "domain": [0, 2],
+            "alt": "Числовая прямая от 0 до 2",
+            "desc": "На прямой отмечены числа 0, 1 и 2.",
+        },
+    }
+
+
+def test_unbalanced_dollar_in_block_rejected() -> None:
+    """Нечётное число $ в blocks.content ловит линт KI-020."""
+    data = _example_data()
+    data["blocks"][0]["content"] = "Формула $x+1 не закрыта."
+    errors = validate_lesson_data(data)
+    assert any("несбалансированные $" in error for error in errors)
+
+
+def test_unbalanced_dollar_in_prompt_rejected() -> None:
+    """Нечётное число $ в prompt ловит линт KI-020."""
+    data = _example_data()
+    data["exercises"][0]["prompt"] = "Найдите $x$ и $y."
+    errors = validate_lesson_data(data)
+    assert any("несбалансированные $" in error for error in errors)
+
+
+def test_escaped_dollar_is_not_counted() -> None:
+    """Экранированный \\$ не считается формулой и не даёт ложной ошибки."""
+    data = _example_data()
+    data["exercises"][0]["prompt"] = "Цена \\$5 и \\$10."
+    errors = validate_lesson_data(data)
+    assert not any("несбалансированные $" in error for error in errors)
+
+
+def test_figure_requires_alt_and_desc() -> None:
+    """figure без alt/desc отклоняется линтом."""
+    data = _example_data()
+    block = _figure_block()
+    block["figure"].pop("alt")
+    block["figure"].pop("desc")
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("alt обязателен" in error for error in errors)
+    assert any("desc обязателен" in error for error in errors)
+
+
+def test_figure_invalid_expr_and_domain_rejected() -> None:
+    """figure с плохим expr/domain отклоняется линтом."""
+    data = _example_data()
+    block = _figure_block()
+    block["figure"]["kind"] = "function_plot"
+    block["figure"]["expr"] = "y = 2x + 1; DROP TABLE"
+    block["figure"]["domain"] = [0]
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("expr содержит недопустимые символы" in error for error in errors)
+    assert any("domain должен содержать 2 числа" in error for error in errors)
+
+
+def test_figure_too_many_points_rejected() -> None:
+    """Более 50 точек на figure отклоняется линтом."""
+    data = _example_data()
+    block = _figure_block()
+    block["figure"]["points"] = [{"x": 1, "y": 1}] * 51
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("не более 50 точек" in error for error in errors)
+
+
+def test_bar_chart_requires_data() -> None:
+    """bar_chart/histogram с пустым data отклоняется линтом."""
+    data = _example_data()
+    block = _figure_block()
+    block["figure"]["kind"] = "bar_chart"
+    block["figure"]["data"] = []
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("непустой data" in error for error in errors)
+
+
+def test_function_plot_requires_expr() -> None:
+    """function_plot без expr отклоняется линтом."""
+    data = _example_data()
+    block = _figure_block()
+    block["figure"]["kind"] = "function_plot"
+    block["figure"]["domain"] = [-3, 3]
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("обязателен expr" in error for error in errors)
+
