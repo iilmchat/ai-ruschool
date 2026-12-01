@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u11-l04",
+  "subject": "math",
+  "grade": 7,
+  "unit": "parallel-lines",
+  "title": "Следствия из аксиомы параллельных прямых",
+  "objectives": [
+    "Ученик применяет следствия из аксиомы",
+    "Ученик рассуждает о перпендикулярности и параллельности",
+    "Ученик решает задачи с несколькими прямыми"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Следствия из аксиомы параллельных прямых"
+      ],
+      "pages": "с. 101–106 (следствия)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Из аксиомы параллельных следуют важные утверждения:\n\n- если прямая перпендикулярна одной из двух параллельных прямых, то она перпендикулярна и другой;\n- две прямые, параллельные третьей, параллельны между собой."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Прямые $a$ и $b$ параллельны, а прямая $c$ перпендикулярна $a$. Тогда $c$ перпендикулярна и $b$."
+    },
+    {
+      "type": "note",
+      "content": "Следствия позволяют делать выводы о новых прямых, опираясь на уже известную параллельность."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Прямая перпендикулярна одной из двух параллельных прямых. Как она расположена ко второй?",
+      "options": ["перпендикулярна ей", "параллельна ей", "совпадает с ней", "образует угол $45^\\circ$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это следствие из аксиомы параллельных."],
+      "solutionSteps": ["Прямая перпендикулярна и второй прямой."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Перпендикуляр пересекает параллельную прямую. Чему равен образованный угол в градусах?",
+      "check": { "kind": "numeric", "value": 90, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перпендикуляр образует прямой угол."],
+      "solutionSteps": ["Угол равен $90^\\circ$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Две прямые параллельны третьей. Как расположены они между собой?",
+      "options": ["параллельны", "перпендикулярны", "пересекаются", "совпадают"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Транзитивность параллельности."],
+      "solutionSteps": ["Если $a \\parallel c$ и $b \\parallel c$, то $a \\parallel b$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините условие и вывод.",
+      "pairs": [
+        { "left": "$a \\parallel b$, $c \\perp a$", "right": "$c \\perp b$" },
+        { "left": "$a \\parallel c$, $b \\parallel c$", "right": "$a \\parallel b$" },
+        { "left": "$a \\perp c$, $b \\perp c$", "right": "$a \\parallel b$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$a \\parallel b$, $c \\perp a$", "$c \\perp b$"], ["$a \\parallel c$, $b \\parallel c$", "$a \\parallel b$"], ["$a \\perp c$, $b \\perp c$", "$a \\parallel b$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте следствия из аксиомы."],
+      "solutionSteps": ["Перпендикуляр к одной параллельной перпендикулярен другой; две параллельные третьей параллельны; два перпендикуляра к одной прямой параллельны."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все верные утверждения.",
+      "options": ["Если $a \\parallel b$ и $c \\perp a$, то $c \\perp b$", "Если $a \\parallel c$ и $b \\parallel c$, то $a \\parallel b$", "Если $a \\perp c$ и $b \\perp c$, то $a \\perp b$", "Если $a \\parallel b$, то любая прямая, пересекающая $a$, пересекает $b$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверьте каждое следствие."],
+      "solutionSteps": ["Первое, второе и четвёртое верны; два перпендикуляра к одной прямой параллельны, а не перпендикулярны."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Если $a \\parallel b$ и $b \\parallel c$, то...",
+      "options": ["$a \\parallel c$", "$a \\perp c$", "$a$ совпадает с $c$", "нельзя сделать вывод"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Параллельность передаётся через третью прямую."],
+      "solutionSteps": ["$a \\parallel c$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Прямые $a$ и $b$ параллельны, прямая $c$ перпендикулярна $a$. Чему равен угол между $c$ и $b$ в градусах?",
+      "check": { "kind": "numeric", "value": 90, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Используйте следствие."],
+      "solutionSteps": ["$c \\perp b$, угол $90^\\circ$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедините пару прямых и их взаимное расположение.",
+      "pairs": [
+        { "left": "$a \\parallel b$, $c \\perp a$", "right": "$c \\perp b$" },
+        { "left": "$a \\perp c$, $b \\perp c$", "right": "$a \\parallel b$" },
+        { "left": "$a \\parallel b$, $c \\parallel a$", "right": "$c \\parallel b$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$a \\parallel b$, $c \\perp a$", "$c \\perp b$"], ["$a \\perp c$, $b \\perp c$", "$a \\parallel b$"], ["$a \\parallel b$, $c \\parallel a$", "$c \\parallel b$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Примените следствия."],
+      "solutionSteps": ["$c \\perp b$; $a \\parallel b$; $c \\parallel b$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начертите две параллельные прямые и прямую, перпендикулярную одной из них. Убедитесь, что она перпендикулярна и второй. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверьте углы по клеткам или транспортиром."],
+      "solutionSteps": ["Оба угла равны $90^\\circ$, поэтому прямая перпендикулярна обеим параллельным."]
+    }
+  ]
+}

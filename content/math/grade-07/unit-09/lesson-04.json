@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g7-u9-l04",
+  "subject": "math",
+  "grade": 7,
+  "unit": "initial-geometry",
+  "title": "Измерение углов",
+  "objectives": [
+    "Ученик измеряет углы транспортиром",
+    "Ученик применяет свойство биссектрисы",
+    "Ученик находит части угла"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Измерение углов"
+      ],
+      "pages": "с. 24–30 (измерение углов)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Углы измеряют в градусах транспортиром. **Биссектриса угла** — луч, который делит угол на два равных угла.\n\nЕсли луч $OC$ проходит внутри угла $AOB$, то $\\angle AOB = \\angle AOC + \\angle COB$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\angle AOB = 80^\\circ$, $OC$ — биссектриса. Тогда $\\angle AOC = \\angle COB = 40^\\circ$."
+    },
+    {
+      "type": "figure",
+      "content": "Угол $AOB$ величиной $60^\\circ$.",
+      "figure": {
+        "kind": "angle",
+        "vertices": [
+          [0, 3],
+          [0, 0],
+          [4, 2]
+        ],
+        "labels": ["A", "O", "B"],
+        "marks": ["60°"],
+        "alt": "Угол AOB величиной 60 градусов",
+        "desc": "Луч OA и луч OB образуют острый угол 60 градусов."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Транспортир прикладывают так, чтобы вершина угла совпала с центром, а одна сторона — с нулевой отметкой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Угол $AOB$ равен $48^\\circ$. Луч $OC$ делит его пополам. Найдите $\\angle AOC$ в градусах.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разделите угол на 2."],
+      "solutionSteps": ["$48 : 2 = 24^\\circ$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Угол $ABC$ прямой. Луч $BD$ проходит внутри угла, и $\\angle ABD = 30^\\circ$. Найдите $\\angle DBC$ в градусах.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Прямой угол равен $90^\\circ$."],
+      "solutionSteps": ["$90 - 30 = 60^\\circ$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Что делает биссектриса с углом?",
+      "options": ["делит пополам", "увеличивает его", "уменьшает его на $10^\\circ$", "проводит прямую"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Название связано с делением на две равные части."],
+      "solutionSteps": ["Биссектриса делит угол на два равных угла."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедините угол и его половину.",
+      "pairs": [
+        { "left": "$60^\\circ$", "right": "$30^\\circ$" },
+        { "left": "$90^\\circ$", "right": "$45^\\circ$" },
+        { "left": "$120^\\circ$", "right": "$60^\\circ$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$60^\\circ$", "$30^\\circ$"], ["$90^\\circ$", "$45^\\circ$"], ["$120^\\circ$", "$60^\\circ$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Разделите каждое число на 2."],
+      "solutionSteps": ["$30^\\circ$, $45^\\circ$, $60^\\circ$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметьте все пары углов, которые могут быть смежными.",
+      "options": ["$30^\\circ$ и $150^\\circ$", "$45^\\circ$ и $45^\\circ$", "$90^\\circ$ и $100^\\circ$", "$120^\\circ$ и $60^\\circ$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сумма смежных углов равна $180^\\circ$."],
+      "solutionSteps": ["$30 + 150 = 180$ — подходит.", "$45 + 45 = 90$, но это не $180$ — не подходит.", "$90 + 100 = 190$ — не подходит.", "$120 + 60 = 180$ — подходит."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Угол $80^\\circ$ разделили биссектрисой пополам. Найдите каждый из получившихся углов в градусах.",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разделите на 2."],
+      "solutionSteps": ["$80 : 2 = 40^\\circ$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Прямой угол разделили на два угла, один из них $25^\\circ$. Найдите второй угол в градусах.",
+      "check": { "kind": "numeric", "value": 65, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прямой угол — $90^\\circ$."],
+      "solutionSteps": ["$90 - 25 = 65^\\circ$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедините угол и его биссектрису (половину).",
+      "pairs": [
+        { "left": "$100^\\circ$", "right": "$50^\\circ$" },
+        { "left": "$70^\\circ$", "right": "$35^\\circ$" },
+        { "left": "$140^\\circ$", "right": "$70^\\circ$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$100^\\circ$", "$50^\\circ$"], ["$70^\\circ$", "$35^\\circ$"], ["$140^\\circ$", "$70^\\circ$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Найдите половину каждого угла."],
+      "solutionSteps": ["$50^\\circ$, $35^\\circ$, $70^\\circ$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начертите в тетради угол $70^\\circ$ и проведите его биссектрису. Запишите градусные меры получившихся углов. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Биссектриса проходит посередине угла."],
+      "solutionSteps": ["Получатся два угла по $35^\\circ$."]
+    }
+  ]
+}
