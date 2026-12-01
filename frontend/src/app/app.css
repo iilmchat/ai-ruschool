@@ -106,6 +106,7 @@
   max-width: 1100px;
   margin: 0 auto;
   padding: 1.75rem 1.25rem 3rem;
+  scroll-margin-top: 84px;
 }
 
 /* main получает фокус после смены маршрута — рамка вокруг всей страницы не нужна. */
@@ -354,6 +355,11 @@
 
   .main {
     padding: 1.25rem 0.9rem 2.5rem;
+    scroll-margin-top: 12rem;
+  }
+
+  .exercise {
+    scroll-margin-top: 12rem;
   }
 
   .user-chip {

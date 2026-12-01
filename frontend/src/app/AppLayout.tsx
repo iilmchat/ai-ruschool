@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ROLE_LABEL_KEYS, useAuth } from "../features/auth";
 import { useT, type TranslationKey } from "../shared/i18n";
@@ -32,16 +32,26 @@ export function AppLayout() {
   const { status, user, logout } = useAuth();
   const [helpOpen, setHelpOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const previousPath = useRef<string | null>(null);
 
   const isTeacher = user?.role === "teacher" || user?.role === "admin";
   const isAuthenticated = status === "authenticated" && user !== null;
 
   useEffect(() => {
-    const main = document.getElementById("main");
-    main?.focus({ preventScroll: true });
-    // Новая страница начинается сверху; scrollTo в jsdom не реализован.
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    // На первом рендере не перехватываем фокус: skip-link должен быть
+    // первым в Tab-порядке. После SPA-перехода фокус уходит в main.
+    const isFirstRender = previousPath.current === null;
+    const pathChanged = previousPath.current !== location.pathname;
+    previousPath.current = location.pathname;
+    if (isFirstRender) {
+      return;
+    }
+    if (pathChanged) {
+      document.getElementById("main")?.focus({ preventScroll: true });
+      // Новая страница начинается сверху; scrollTo в jsdom не реализован.
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
   }, [location.pathname]);
 
   const titleKey: TranslationKey = location.pathname.startsWith("/lesson/")

@@ -23,7 +23,7 @@ describe("Оболочка SPA (S-07)", () => {
     renderAt("/");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Учиться — это интересно!" }),
+      await screen.findByRole("heading", { level: 1, name: "Учиться — это интересно!" }),
     ).toBeDefined();
     expect(
       screen
@@ -45,6 +45,7 @@ describe("Оболочка SPA (S-07)", () => {
 
   it("вход ученика по инвайт-коду ведёт на дашборд", async () => {
     renderAt("/join");
+    await screen.findByLabelText("Код класса");
 
     fill("Код класса", "MAT-1A");
     fill("Логин", "masha");
@@ -85,6 +86,7 @@ describe("Оболочка SPA (S-07)", () => {
 
   it("регистрация учителя открывает кабинет класса", async () => {
     renderAt("/register");
+    await screen.findByLabelText("Как вас зовут");
 
     fill("Как вас зовут", "Ирина Сергеевна");
     fill("Электронная почта", "irina.teacher@ruschool.dev");
@@ -117,6 +119,8 @@ describe("Оболочка SPA (S-07)", () => {
 
   it("неизвестный маршрут показывает доброжелательную 404", async () => {
     renderAt("/such-page");
-    expect(screen.getByRole("heading", { level: 1, name: "Страница потерялась" })).toBeDefined();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Страница потерялась" }),
+    ).toBeDefined();
   });
 });

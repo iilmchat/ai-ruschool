@@ -252,4 +252,29 @@ describe("мок урока и попыток (SPEC § 2–3)", () => {
     const api = makeApi();
     await expect(api.getLesson(LESSON_ID)).rejects.toMatchObject({ status: 401 });
   });
+
+  it("кэширует GET урока без повторных запросов", async () => {
+    const inner = createMockTransport({ latencyMs: 0 });
+    let lessonRequests = 0;
+    const api = createApi({
+      baseUrl: "/api/v1",
+      transport: (request) => {
+        if (request.method === "GET" && request.url.includes(`/lessons/${LESSON_ID}`)) {
+          lessonRequests += 1;
+        }
+        return inner(request);
+      },
+    });
+    await api.loginStudent({ inviteCode: "MAT-1A", login: "masha", password: "masha123" });
+
+    const [first, second] = await Promise.all([
+      api.getLesson(LESSON_ID),
+      api.getLesson(LESSON_ID),
+    ]);
+    const third = await api.getLesson(LESSON_ID);
+
+    expect(lessonRequests).toBe(1);
+    expect(first.id).toBe(second.id);
+    expect(third.title).toBe(first.title);
+  });
 });

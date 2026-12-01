@@ -175,7 +175,16 @@ export function LessonPlayer() {
   };
 
   const focusExercise = (exerciseId: string): void => {
-    document.getElementById(`exercise-${exerciseId}`)?.focus();
+    const target = document.getElementById(`exercise-${exerciseId}`);
+    if (!target) {
+      return;
+    }
+    target.focus({ preventScroll: true });
+    // Sticky-шапка не должна перекрывать заголовок задания.
+    const headerHeight =
+      document.querySelector(".topbar")?.getBoundingClientRect().height ?? 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+    window.scrollTo({ top: Math.max(0, top) });
   };
 
   if (state.status === "loading") {

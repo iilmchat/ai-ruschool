@@ -26,6 +26,8 @@ export function Alert({ variant = "info", children, className }: AlertProps) {
     <div
       className={cx("ui-alert", `ui-alert--${variant}`, className)}
       role={assertive ? "alert" : "status"}
+      aria-live={assertive ? "assertive" : "polite"}
+      aria-atomic="true"
     >
       <span className="ui-alert__icon" aria-hidden="true">
         {ICONS[variant]}

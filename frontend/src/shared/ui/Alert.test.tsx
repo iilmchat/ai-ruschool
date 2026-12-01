@@ -23,4 +23,14 @@ describe("Alert", () => {
     const status = screen.getByRole("status");
     expect(status.className).toContain("ui-alert--success");
   });
+
+  it("живой регион объявляет сообщение целиком", () => {
+    render(<Alert variant="info">Подсказка</Alert>);
+    const status = screen.getByRole("status");
+    expect(status.getAttribute("aria-live")).toBe("polite");
+    expect(status.getAttribute("aria-atomic")).toBe("true");
+
+    render(<Alert variant="error">Ошибка</Alert>);
+    expect(screen.getByRole("alert").getAttribute("aria-live")).toBe("assertive");
+  });
 });

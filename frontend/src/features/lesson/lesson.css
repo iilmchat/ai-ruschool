@@ -4,6 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  /* Запас снизу, чтобы фокус на последнем задании не упирался в sticky-шапку. */
+  padding-bottom: 6rem;
 }
 
 .lesson-hero h1 {
@@ -189,10 +191,12 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   padding: 1.15rem 1.35rem 1.35rem;
+  scroll-margin-top: 7rem;
 }
 
 .exercise:focus {
-  outline: none;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
 }
 
 .exercise:focus-visible {
@@ -565,4 +569,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .exercise {
+    scroll-margin-top: 12rem;
+  }
 }

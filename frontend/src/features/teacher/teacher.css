@@ -36,6 +36,11 @@
   overflow-x: auto;
 }
 
+.teacher-table-wrap:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .teacher-table {
   width: 100%;
   border-collapse: collapse;
@@ -162,4 +167,23 @@
 
 .teacher-error__action {
   margin-top: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .teacher-table {
+    font-size: 0.85rem;
+  }
+
+  .teacher-table th,
+  .teacher-table td {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .review-card__actions .ui-button {
+    flex: 1 1 140px;
+  }
+
+  .teacher-toolbar__select {
+    min-width: 100%;
+  }
 }

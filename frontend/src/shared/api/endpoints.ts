@@ -122,6 +122,8 @@ function toAnswerItem(payload: AnswerPayload): AnswerItem {
  */
 export function createApi(options: CreateApiOptions): Api {
   const client = new HttpApiClient(options);
+  // Контент урока статичен: кэш убирает повторные GET при StrictMode/возврате.
+  const lessonCache = new Map<string, Promise<LessonDetail>>();
 
   const authenticate = async (
     path: string,
@@ -172,10 +174,18 @@ export function createApi(options: CreateApiOptions): Api {
     getCourse: (courseId) =>
       client.request<CourseDetail>(`/courses/${encodeURIComponent(courseId)}`),
 
-    getLesson: (lessonId) =>
-      client
+    getLesson: (lessonId) => {
+      const cached = lessonCache.get(lessonId);
+      if (cached) {
+        return cached;
+      }
+      const request = client
         .request<LessonResponse>(`/lessons/${encodeURIComponent(lessonId)}`)
-        .then(toLessonDetail),
+        .then(toLessonDetail);
+      lessonCache.set(lessonId, request);
+      request.catch(() => lessonCache.delete(lessonId));
+      return request;
+    },
     checkAnswer: (lessonId, payload) => {
       const body: Record<string, unknown> = { ...payload };
       delete body.attemptId;

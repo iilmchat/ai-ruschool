@@ -175,9 +175,16 @@ export function TeacherPage() {
               </div>
 
               {dashboard.students.length > 0 ? (
-                <div className="teacher-table-wrap">
+                <div
+                  className="teacher-table-wrap"
+                  role="region"
+                  aria-label={t("teacher.students.title")}
+                  tabIndex={0}
+                >
                   <table className="teacher-table">
-                    <caption className="visually-hidden">{t("teacher.students.title")}</caption>
+                    <caption className="visually-hidden">
+                      {t("teacher.students.title")}
+                    </caption>
                     <thead>
                       <tr>
                         <th scope="col">{t("teacher.students.student")}</th>

@@ -1,58 +1,79 @@
+import { lazy, Suspense, type ComponentType } from "react";
 import { Route, Routes } from "react-router-dom";
 import { RequireAuth } from "../features/auth";
-import { DashboardPage } from "../pages/DashboardPage";
-import { HomeworkPage } from "../pages/HomeworkPage";
-import { JoinPage } from "../pages/JoinPage";
-import { LandingPage } from "../pages/LandingPage";
-import { LessonPage } from "../pages/LessonPage";
-import { LoginPage } from "../pages/LoginPage";
-import { NotFoundPage } from "../pages/NotFoundPage";
-import { RegisterPage } from "../pages/RegisterPage";
-import { TeacherPage } from "../pages/TeacherPage";
+import { useT } from "../shared/i18n";
+import { SpinnerBlock } from "../shared/ui";
 
-/** Маршруты MVP v0.1 (S-07): публичные auth-экраны и защищённые разделы. */
+/**
+ * Ленивые маршруты (S-11a): каждая страница — отдельный чанк, поэтому
+ * начальный бандл не тянет кабинет/плеер. Suspense показывает скелет.
+ */
+function lazyPage<T extends Record<string, ComponentType>>(
+  loader: () => Promise<T>,
+  name: keyof T,
+) {
+  return lazy(async () => {
+    const module = await loader();
+    return { default: module[name] };
+  });
+}
+
+const LandingPage = lazyPage(() => import("../pages/LandingPage"), "LandingPage");
+const LoginPage = lazyPage(() => import("../pages/LoginPage"), "LoginPage");
+const JoinPage = lazyPage(() => import("../pages/JoinPage"), "JoinPage");
+const RegisterPage = lazyPage(() => import("../pages/RegisterPage"), "RegisterPage");
+const DashboardPage = lazyPage(() => import("../pages/DashboardPage"), "DashboardPage");
+const LessonPage = lazyPage(() => import("../pages/LessonPage"), "LessonPage");
+const HomeworkPage = lazyPage(() => import("../pages/HomeworkPage"), "HomeworkPage");
+const TeacherPage = lazyPage(() => import("../pages/TeacherPage"), "TeacherPage");
+const NotFoundPage = lazyPage(() => import("../pages/NotFoundPage"), "NotFoundPage");
+
+/** Маршруты MVP: публичные auth-экраны и защищённые разделы. */
 export function AppRoutes() {
+  const t = useT();
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/join" element={<JoinPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+    <Suspense fallback={<SpinnerBlock label={t("common.loading")} />}>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/join" element={<JoinPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
-      <Route
-        path="/dashboard"
-        element={
-          <RequireAuth>
-            <DashboardPage />
-          </RequireAuth>
-        }
-      />
-      <Route
-        path="/lesson/:id"
-        element={
-          <RequireAuth>
-            <LessonPage />
-          </RequireAuth>
-        }
-      />
-      <Route
-        path="/homework"
-        element={
-          <RequireAuth>
-            <HomeworkPage />
-          </RequireAuth>
-        }
-      />
-      <Route
-        path="/teacher"
-        element={
-          <RequireAuth roles={["teacher", "admin"]}>
-            <TeacherPage />
-          </RequireAuth>
-        }
-      />
+        <Route
+          path="/dashboard"
+          element={
+            <RequireAuth>
+              <DashboardPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/lesson/:id"
+          element={
+            <RequireAuth>
+              <LessonPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/homework"
+          element={
+            <RequireAuth>
+              <HomeworkPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/teacher"
+          element={
+            <RequireAuth roles={["teacher", "admin"]}>
+              <TeacherPage />
+            </RequireAuth>
+          }
+        />
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
