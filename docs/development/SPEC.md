@@ -11,9 +11,14 @@
 
 - База: `/api/v1`. Формат ответа: `{ "success": bool, "data": ..., "message": str|null }`.
 - Ошибки: 400 (валидация), 401 (нет/просрочен access), 403 (RBAC/BOLA),
-  404, 409 (конфликт), 422 (семантика), 429 (rate-limit). Тело — тот же конверт.
+  404, 409 (конфликт), 422 (семантика), 429 (rate-limit). Тело — тот же конверт,
+  `data.code` — машиночитаемый код: `validation_error`, `invalid_credentials`,
+  `email_taken`, `unauthorized`, `refresh_invalid`, `forbidden`,
+  `class_not_found`, `not_found` (утверждено Lead 2026-12-01, S-07 § 5;
+  backend обязан совпадать или дать маппинг).
 - Auth: `Authorization: Bearer <access>` (15 мин); refresh — HttpOnly-cookie
-  `refresh_token` (30 дн, ротация, reuse-detection).
+  `refresh_token` (30 дн, ротация, reuse-detection). Access-токен на клиенте —
+  только в памяти (не в localStorage); запросы с `credentials: "include"`.
 - Пагинация: `?limit=&offset=` → `data: { items, total, limit, offset }`.
 - Даты: ISO 8601 UTC (`...Z`). Id: UUID.
 - Служебные: `GET /healthz` → `{status, db, redis}`;
@@ -25,7 +30,7 @@
 | Метод | Путь | Роли | Назначение |
 | :--- | :--- | :--- | :--- |
 | POST | `/auth/register` | public | учитель/родитель/админ (email + пароль) |
-| POST | `/auth/login` | public | логин (ученик — по инвайт-коду класса + логину) |
+| POST | `/auth/login` | public | логин; ученик: `{inviteCode, login, password}` (без email, ADR-005; утверждено Lead 2026-12-01) |
 | POST | `/auth/refresh` | cookie | ротация refresh |
 | POST | `/auth/logout` | any | отзыв refresh |
 | GET | `/me` | any | профиль + роль + age_group |
@@ -35,8 +40,13 @@
 | :--- | :--- | :--- | :--- |
 | POST | `/classes` | teacher | создать класс (grade, name) → invite_code |
 | POST | `/classes/join` | student | вход по инвайт-коду |
+| GET | `/classes` | any auth | свои классы (teacher: owner; student: member) |
 | GET | `/classes/{id}/members` | teacher(owner) | список учеников |
 | GET | `/classes/{id}/dashboard` | teacher(owner) | прогресс/флаги класса |
+
+Форма класса (утверждено Lead 2026-12-01, S-07 § 5):
+`{id, name, grade, inviteCode, teacherId, memberCount, createdAt}`;
+`POST /classes` — только teacher (иначе 403), `name` 2–60, `grade` 1–11.
 
 ### Контент и уроки
 | Метод | Путь | Роли | Назначение |
@@ -191,6 +201,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-11-30 | S-00 | создан эскиз контрактов MVP |
 | 2026-11-30 | S-02 | pydantic-модели lesson.v1 синхронизированы с JSON Schema: тест контрактов, пример и негативные кейсы прогоняются обоими валидаторами (KI-008 Fixed) |
 | 2026-11-30 | S-03 | engine `check(exercise, answer, hints_used) -> Verdict`; `POST /lessons/{id}/check`; вердикт `manual_review` для типа manual (автооценки нет); политики оценивания и чекеров закреплены в § 3.2 (Lead) |
+| 2026-12-01 | S-07 | утверждены контракты UI: payload student-login `{inviteCode, login, password}`, `GET /classes`, форма класса, коды ошибок `data.code` (Lead) |
 | 2026-11-30 | этап G | добавлен § 7: эскиз ИИ-контура и админки (S-27…S-30) |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
