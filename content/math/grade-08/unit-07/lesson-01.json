@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u7-l01",
+  "subject": "math",
+  "grade": 8,
+  "unit": "statistics-8",
+  "title": "Выборка и среднее арифметическое",
+  "objectives": [
+    "Ученик объясняет, что такое выборка",
+    "Ученик находит среднее арифметическое",
+    "Ученик восстанавливает сумму по среднему"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 5–12 (выборка и среднее)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Выборка** — часть данных, по которой изучают всю совокупность.\n\n**Среднее арифметическое** нескольких чисел равно сумме этих чисел, делённой на их количество."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Среднее чисел $4, 6, 8, 10$ равно $\\frac{4+6+8+10}{4} = 7$."
+    },
+    {
+      "type": "figure",
+      "content": "Частоты оценок в выборке.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "2", "value": 1 },
+          { "label": "3", "value": 3 },
+          { "label": "4", "value": 4 },
+          { "label": "5", "value": 2 }
+        ],
+        "alt": "Столбчатая диаграмма частот оценок",
+        "desc": "Оценка 2 встретилась 1 раз, оценка 3 — 3 раза, оценка 4 — 4 раза, оценка 5 — 2 раза."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Среднее может не совпадать ни с одним из чисел выборки."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 4, 6, 8, 10.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите числа и разделите на 4."],
+      "solutionSteps": ["$\\frac{28}{4} = 7$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Среднее арифметическое пяти чисел равно 12. Найдите их сумму.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна среднему, умноженному на количество."],
+      "solutionSteps": ["$12 \\cdot 5 = 60$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 3, 5, 7, 9, 11.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 35."],
+      "solutionSteps": ["$\\frac{35}{5} = 7$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Что называют средним арифметическим нескольких чисел?",
+      "options": [
+        "сумму чисел, делённую на их количество",
+        "наибольшее число",
+        "наименьшее число",
+        "разность наибольшего и наименьшего"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомните определение."],
+      "solutionSteps": ["Сумма, делённая на количество чисел."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 10, 20, 30, 40.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 100."],
+      "solutionSteps": ["$\\frac{100}{4} = 25$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 2, 4, 6, 8.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{20}{4}$."],
+      "solutionSteps": ["Среднее равно 5."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Среднее арифметическое пяти чисел равно 9. Найдите их сумму.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$9 \\cdot 5$."],
+      "solutionSteps": ["Сумма равна 45."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 15, 18, 12.",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сумма равна 45."],
+      "solutionSteps": ["$\\frac{45}{3} = 15$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Проведите в тетради небольшой опрос (например, о времени на домашнее задание) и найдите среднее значение. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сложите все значения и разделите на их количество."],
+      "solutionSteps": ["Среднее равно сумме значений, делённой на объём выборки."]
+    }
+  ]
+}

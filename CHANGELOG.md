@@ -19,7 +19,26 @@
 ## [Unreleased]
 
 ### Added
-- (пустая секция — изменения следующего релиза)
+- **Sprint S-16g1 (контент: математика 8 класс — алгебра, геометрия,
+  вероятность; база, 32 урока):**
+  - **Алгебра** (`line: makarychev`, 16 уроков):
+    `content/math/grade-08/unit-01/` — «Рациональные дроби»
+    (`rational-fractions`, 6 уроков); `unit-02/` — «Квадратные корни»
+    (`square-roots`, 5); `unit-03/` — «Квадратные уравнения»
+    (`quadratic-equations`, 5);
+  - **Геометрия** (`line: atanasyan`, 10 уроков): `unit-04/` —
+    «Четырёхугольники» (`quadrilaterals`, 4); `unit-05/` — «Площади»
+    (`areas`, 3); `unit-06/` — «Подобные треугольники»
+    (`similar-triangles`, 3);
+  - **Вероятность и статистика** (`line: vysotsky`, 6 уроков):
+    `unit-07/` — «Статистика» (`statistics-8`, 3); `unit-08/` —
+    «Вероятность» (`probability-8`, 3);
+  - 12 figure-блоков (`function_plot` — 3, `triangle` — 6,
+    `bar_chart` — 2, `histogram` — 1) с `alt`/`desc`; формулы KaTeX
+    (`\sqrt`, `\frac`, квадратные уравнения); 5 классных + 4 домашних
+    задания, ровно один `manual_review` в ДЗ;
+  - Итог S-16g1: **32 урока**, всего в content/ — **306 уроков**; валидатор
+    `domains.content.validate` — зелёный.
 
 ## [0.2.2] — 2026-12-02
 

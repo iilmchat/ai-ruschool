@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u5-l01",
+  "subject": "math",
+  "grade": 8,
+  "unit": "areas",
+  "title": "Площадь параллелограмма и треугольника",
+  "objectives": [
+    "Ученик применяет формулу площади параллелограмма",
+    "Ученик применяет формулу площади треугольника",
+    "Ученик находит неизвестную высоту или основание"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Площадь"
+      ],
+      "pages": "с. 131–138 (площадь параллелограмма и треугольника)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Площадь параллелограмма: $S = ah$, где $a$ — основание, $h$ — высота.\n\nПлощадь треугольника: $S = \\frac{1}{2}ah$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Параллелограмм с основанием $9$ и высотой $4$: $S = 9 \\cdot 4 = 36$."
+    },
+    {
+      "type": "figure",
+      "content": "Параллелограмм с основанием 7 и высотой 3.",
+      "figure": {
+        "kind": "triangle",
+        "vertices": [
+          [0, 0],
+          [7, 0],
+          [8, 3],
+          [1, 3]
+        ],
+        "labels": ["A", "B", "C", "D"],
+        "marks": ["7", "3", "7", "3"],
+        "alt": "Параллелограмм с основанием 7 и высотой 3",
+        "desc": "Основание параллелограмма равно 7, высота равна 3, поэтому его площадь равна 21."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Высота должна быть проведена к выбранному основанию."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь параллелограмма с основанием 9 и высотой 4.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S = ah$."],
+      "solutionSteps": ["$9 \\cdot 4 = 36$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь треугольника с основанием 10 и высотой 6.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S = \\frac{1}{2}ah$."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot 10 \\cdot 6 = 30$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Площадь треугольника равна 24, основание 8. Найдите высоту.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$24 = \\frac{1}{2} \\cdot 8 \\cdot h$."],
+      "solutionSteps": ["$24 = 4h$, значит, $h = 6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "По какой формуле вычисляют площадь параллелограмма?",
+      "options": ["$S=ah$", "$S=\\frac{1}{2}ah$", "$S=\\frac{a+b}{2}h$", "$S=\\frac{ab}{2}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Площадь параллелограмма равна произведению основания на высоту."],
+      "solutionSteps": ["$S=ah$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Площадь параллелограмма равна 48, высота 6. Найдите основание.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$a = S : h$."],
+      "solutionSteps": ["$48 : 6 = 8$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь параллелограмма с основанием 12 и высотой 5.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$12 \\cdot 5$."],
+      "solutionSteps": ["Площадь равна 60."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь треугольника с основанием 14 и высотой 9.",
+      "check": { "kind": "numeric", "value": 63, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Половина произведения."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot 14 \\cdot 9 = 63$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Площадь треугольника равна 36, высота 8. Найдите основание.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$36 = \\frac{1}{2} \\cdot a \\cdot 8$."],
+      "solutionSteps": ["$36 = 4a$, значит, $a = 9$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начертите в тетради параллелограмм и треугольник, измерьте основание и высоту, вычислите площади. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Высота проводится перпендикулярно основанию."],
+      "solutionSteps": ["Сравните формулы $S=ah$ и $S=\\frac{1}{2}ah$."]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u5-l02",
+  "subject": "math",
+  "grade": 8,
+  "unit": "areas",
+  "title": "Площадь трапеции",
+  "objectives": [
+    "Ученик применяет формулу площади трапеции",
+    "Ученик использует среднюю линию",
+    "Ученик находит высоту по площади"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Площадь"
+      ],
+      "pages": "с. 139–144 (площадь трапеции)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Площадь трапеции равна произведению полусуммы оснований на высоту:\n\n$S = \\frac{a+b}{2} \\cdot h$.\n\nЧерез среднюю линию $m$: $S = mh$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Основания $10$ и $6$, высота $4$: $S = \\frac{10+6}{2} \\cdot 4 = 32$."
+    },
+    {
+      "type": "note",
+      "content": "Высота трапеции — расстояние между основаниями."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь трапеции с основаниями 10 и 6 и высотой 4.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S = \\frac{a+b}{2}h$."],
+      "solutionSteps": ["$\\frac{10+6}{2} \\cdot 4 = 32$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь трапеции с основаниями 12 и 8 и высотой 5.",
+      "check": { "kind": "numeric", "value": 50, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Полусумма оснований равна 10."],
+      "solutionSteps": ["$10 \\cdot 5 = 50$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Площадь трапеции равна 42, основания 10 и 4. Найдите высоту.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$42 = \\frac{10+4}{2} \\cdot h$."],
+      "solutionSteps": ["$42 = 7h$, значит, $h = 6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "По какой формуле вычисляют площадь трапеции?",
+      "options": ["$S=\\frac{a+b}{2}h$", "$S=ah$", "$S=\\frac{1}{2}ah$", "$S=ab$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Используйте полусумму оснований."],
+      "solutionSteps": ["$S=\\frac{a+b}{2}h$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Средняя линия трапеции равна 7, высота 5. Найдите площадь.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$S = mh$."],
+      "solutionSteps": ["$7 \\cdot 5 = 35$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь трапеции с основаниями 9 и 5 и высотой 6.",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{9+5}{2} \\cdot 6$."],
+      "solutionSteps": ["Площадь равна 42."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь трапеции с основаниями 14 и 10 и высотой 4.",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Полусумма оснований 12."],
+      "solutionSteps": ["$12 \\cdot 4 = 48$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Площадь трапеции равна 45, высота 5. Найдите среднюю линию.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$m = S : h$."],
+      "solutionSteps": ["$45 : 5 = 9$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начертите в тетради трапецию, измерьте основания и высоту, вычислите площадь. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Высота перпендикулярна основаниям."],
+      "solutionSteps": ["$S = \\frac{a+b}{2}h$."]
+    }
+  ]
+}

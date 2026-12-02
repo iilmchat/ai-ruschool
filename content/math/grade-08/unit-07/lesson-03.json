@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u7-l03",
+  "subject": "math",
+  "grade": 8,
+  "unit": "statistics-8",
+  "title": "Диаграммы и закрепление статистики",
+  "objectives": [
+    "Ученик читает диаграммы",
+    "Ученик выбирает подходящий вид диаграммы",
+    "Ученик вычисляет статистические характеристики"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 21–28 (диаграммы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Для частот интервалов строят **гистограмму**, для сравнения категорий — **столбчатую диаграмму**, для частей целого — **круговую**."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Если в интервале $5$–$9$ частота равна $5$, на гистограмме этому интервалу соответствует столбец высотой $5$."
+    },
+    {
+      "type": "figure",
+      "content": "Гистограмма частот по интервалам.",
+      "figure": {
+        "kind": "histogram",
+        "data": [
+          { "label": "0–4", "value": 3 },
+          { "label": "5–9", "value": 5 },
+          { "label": "10–14", "value": 4 },
+          { "label": "15–19", "value": 2 }
+        ],
+        "alt": "Гистограмма частот по четырём интервалам",
+        "desc": "Частота интервала 0–4 равна 3, интервала 5–9 — 5, интервала 10–14 — 4, интервала 15–19 — 2."
+      }
+    },
+    {
+      "type": "note",
+      "content": "По диаграмме можно быстро оценить наибольшую и наименьшую частоты."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 10, 20, 30, 40.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 100."],
+      "solutionSteps": ["$\\frac{100}{4} = 25$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 8, 15, 22.",
+      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$22 - 8$."],
+      "solutionSteps": ["Размах равен 14."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 6, 8, 10, 12.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Среднее двух средних чисел."],
+      "solutionSteps": ["$\\frac{8+10}{2} = 9$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Какая диаграмма показывает частоты интервалов?",
+      "options": ["гистограмма", "круговая диаграмма", "график функции", "таблица"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Столбцы стоят вплотную друг к другу."],
+      "solutionSteps": ["Это гистограмма."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 4, 8, 12, 16.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 40."],
+      "solutionSteps": ["$\\frac{40}{4} = 10$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 7, 9, 11, 13.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 40."],
+      "solutionSteps": ["Среднее равно 10."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 3, 6, 9, 12, 15.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Среднее число ряда."],
+      "solutionSteps": ["Медиана равна 9."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 4, 10, 18.",
+      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$18 - 4$."],
+      "solutionSteps": ["Размах равен 14."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради столбчатую диаграмму для своих данных и найдите среднее значение. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Подпишите оси и значения."],
+      "solutionSteps": ["Диаграмма должна соответствовать данным, среднее — сумме, делённой на количество."]
+    }
+  ]
+}

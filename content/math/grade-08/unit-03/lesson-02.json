@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u3-l02",
+  "subject": "math",
+  "grade": 8,
+  "unit": "quadratic-equations",
+  "title": "Формула корней квадратного уравнения",
+  "objectives": [
+    "Ученик вычисляет дискриминант",
+    "Ученик применяет формулу корней",
+    "Ученик определяет число корней по дискриминанту"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 8-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадратные уравнения"
+      ],
+      "pages": "с. 99–108 (формула корней)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Для уравнения $ax^2+bx+c=0$ дискриминант равен $D = b^2-4ac$.\n\nЕсли $D>0$, корней два: $x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$. Если $D=0$, корень один. Если $D<0$, действительных корней нет."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $x^2-5x+6=0$: $D = 25-24 = 1$, $x_{1,2} = \\frac{5 \\pm 1}{2}$, то есть $x_1=3$, $x_2=2$."
+    },
+    {
+      "type": "note",
+      "content": "Сначала вычислите дискриминант, затем подставляйте в формулу."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите дискриминант уравнения $x^2-5x+6=0$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$D=b^2-4ac$."],
+      "solutionSteps": ["$D = 25 - 24 = 1$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $x^2-5x+6=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Корни 2 и 3."],
+      "solutionSteps": ["$x_1=3$, $x_2=2$; больший корень 3."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $x^2+2x-3=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$D = 4+12 = 16$."],
+      "solutionSteps": ["$x_{1,2} = \\frac{-2 \\pm 4}{2}$, корни $-3$ и $1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Сколько действительных корней имеет уравнение, если $D<0$?",
+      "options": ["0", "1", "2", "бесконечно много"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Из отрицательного числа корень не извлекается."],
+      "solutionSteps": ["При $D<0$ действительных корней нет."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $2x^2-7x+3=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$D = 49-24 = 25$."],
+      "solutionSteps": ["$x_{1,2} = \\frac{7 \\pm 5}{4}$, корни $3$ и $0{,}5$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите дискриминант уравнения $x^2-4x+3=0$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$D = 16-12$."],
+      "solutionSteps": ["$D = 4$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $x^2-4x+3=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Корни 1 и 3."],
+      "solutionSteps": ["Больший корень 3."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $x^2+5x+6=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": -2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$D = 25-24 = 1$."],
+      "solutionSteps": ["Корни $-3$ и $-2$; больший $-2$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради уравнения $x^2-6x+8=0$ и $3x^2-5x+2=0$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Найдите дискриминант, затем корни."],
+      "solutionSteps": ["$2$ и $4$; $1$ и $\\frac{2}{3}$."]
+    }
+  ]
+}

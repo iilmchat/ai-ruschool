@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u2-l03",
+  "subject": "math",
+  "grade": 8,
+  "unit": "square-roots",
+  "title": "Вынесение множителя из-под знака корня",
+  "objectives": [
+    "Ученик выносит множитель из-под знака корня",
+    "Ученик вносит множитель под знак корня",
+    "Ученик сравнивает выражения с корнями"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 8-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадратные корни"
+      ],
+      "pages": "с. 69–76 (вынесение и внесение множителя)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если под корнем есть квадратный множитель, его можно вынести:\n\n$\\sqrt{a^2b} = a\\sqrt{b}$ при $a \\ge 0$.\n\nОбратное действие — внесение множителя под корень: $a\\sqrt{b} = \\sqrt{a^2b}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$; $3\\sqrt{5} = \\sqrt{9 \\cdot 5} = \\sqrt{45}$."
+    },
+    {
+      "type": "note",
+      "content": "Выносите наибольший квадратный множитель."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Вынесите множитель из-под знака корня: $\\sqrt{50}$.",
+      "options": ["$5\\sqrt{2}$", "$2\\sqrt{5}$", "$5\\sqrt{10}$", "$10\\sqrt{5}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$50 = 25 \\cdot 2$."],
+      "solutionSteps": ["$\\sqrt{25 \\cdot 2} = 5\\sqrt{2}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Вынесите множитель из-под знака корня: $\\sqrt{72}$.",
+      "options": ["$6\\sqrt{2}$", "$2\\sqrt{6}$", "$8\\sqrt{3}$", "$3\\sqrt{8}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$72 = 36 \\cdot 2$."],
+      "solutionSteps": ["$\\sqrt{36 \\cdot 2} = 6\\sqrt{2}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Внесите множитель под знак корня: $3\\sqrt{5}$.",
+      "options": ["$\\sqrt{45}$", "$\\sqrt{15}$", "$\\sqrt{75}$", "$15$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 = \\sqrt{9}$."],
+      "solutionSteps": ["$3\\sqrt{5} = \\sqrt{9 \\cdot 5} = \\sqrt{45}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Внесите множитель под знак корня: $2\\sqrt{3}$.",
+      "options": ["$\\sqrt{12}$", "$\\sqrt{6}$", "$\\sqrt{9}$", "$\\sqrt{18}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Возведите 2 в квадрат."],
+      "solutionSteps": ["$2\\sqrt{3} = \\sqrt{4 \\cdot 3} = \\sqrt{12}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{8} \\cdot \\sqrt{2}$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{8 \\cdot 2} = \\sqrt{16}$."],
+      "solutionSteps": ["$\\sqrt{16} = 4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Вынесите множитель из-под знака корня: $\\sqrt{32}$.",
+      "options": ["$4\\sqrt{2}$", "$2\\sqrt{4}$", "$8\\sqrt{2}$", "$2\\sqrt{8}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$32 = 16 \\cdot 2$."],
+      "solutionSteps": ["$\\sqrt{16 \\cdot 2} = 4\\sqrt{2}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Внесите множитель под знак корня: $5\\sqrt{2}$.",
+      "options": ["$\\sqrt{50}$", "$\\sqrt{25}$", "$\\sqrt{10}$", "$\\sqrt{100}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5 = \\sqrt{25}$."],
+      "solutionSteps": ["$5\\sqrt{2} = \\sqrt{25 \\cdot 2} = \\sqrt{50}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{18} \\cdot \\sqrt{2}$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Объедините под одним корнем."],
+      "solutionSteps": ["$\\sqrt{36} = 6$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вынесите множитель в тетради: $\\sqrt{48}$ и $\\sqrt{98}$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Ищите наибольший квадратный множитель."],
+      "solutionSteps": ["$4\\sqrt{3}$; $7\\sqrt{2}$."]
+    }
+  ]
+}

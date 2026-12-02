@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u3-l03",
+  "subject": "math",
+  "grade": 8,
+  "unit": "quadratic-equations",
+  "title": "Теорема Виета",
+  "objectives": [
+    "Ученик применяет теорему Виета",
+    "Ученик находит сумму и произведение корней",
+    "Ученик восстанавливает корни по сумме и произведению"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 8-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадратные уравнения"
+      ],
+      "pages": "с. 109–116 (теорема Виета)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если $x_1$ и $x_2$ — корни уравнения $x^2+px+q=0$, то\n\n$x_1+x_2 = -p$, $x_1x_2 = q$.\n\nЭто **теорема Виета**."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $x^2-7x+10=0$ сумма корней равна $7$, произведение равно $10$; корни $2$ и $5$."
+    },
+    {
+      "type": "figure",
+      "content": "Парабола $y=x^2-4$ и её корни.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^2-4",
+        "domain": [-4, 4],
+        "grid": true,
+        "label": "y = x² - 4",
+        "points": [
+          { "x": -2, "y": 0, "label": "(-2; 0)" },
+          { "x": 2, "y": 0, "label": "(2; 0)" }
+        ],
+        "alt": "Парабола игрек равно икс квадрат минус четыре",
+        "desc": "Корни уравнения x² - 4 = 0 равны -2 и 2. Их сумма равна 0, произведение равно -4."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Теорема Виета удобна для устной проверки найденных корней."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму корней уравнения $x^2-7x+10=0$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x_1+x_2 = -p$."],
+      "solutionSteps": ["Сумма корней равна 7."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите произведение корней уравнения $x^2-7x+10=0$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x_1x_2 = q$."],
+      "solutionSteps": ["Произведение корней равно 10."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму корней уравнения $x^2+3x-4=0$.",
+      "check": { "kind": "numeric", "value": -3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$p=3$, поэтому сумма равна $-3$."],
+      "solutionSteps": ["$x_1+x_2 = -3$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Если $x_1$ и $x_2$ — корни уравнения $x^2+px+q=0$, то...",
+      "options": ["$x_1+x_2=-p$", "$x_1+x_2=p$", "$x_1x_2=-q$", "$x_1-x_2=q$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомните теорему Виета."],
+      "solutionSteps": ["$x_1+x_2=-p$, $x_1x_2=q$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Один корень уравнения $x^2-5x+6=0$ равен 2. Найдите второй корень.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сумма корней равна 5."],
+      "solutionSteps": ["$2 + x_2 = 5$, значит, $x_2=3$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму корней уравнения $x^2-9x+20=0$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна $-p$."],
+      "solutionSteps": ["Сумма корней 9."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите произведение корней уравнения $x^2-9x+20=0$.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Произведение равно $q$."],
+      "solutionSteps": ["Произведение корней 20."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму корней уравнения $x^2-2x-15=0$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$p=-2$."],
+      "solutionSteps": ["$x_1+x_2 = 2$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Для уравнения $x^2-6x+8=0$ найдите в тетради сумму и произведение корней, затем сами корни. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Подберите два числа с суммой 6 и произведением 8."],
+      "solutionSteps": ["Сумма 6, произведение 8; корни 2 и 4."]
+    }
+  ]
+}

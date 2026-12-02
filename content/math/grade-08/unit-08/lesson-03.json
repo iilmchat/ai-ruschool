@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u8-l03",
+  "subject": "math",
+  "grade": 8,
+  "unit": "probability-8",
+  "title": "Комбинаторные задачи. Правило умножения",
+  "objectives": [
+    "Ученик применяет правило умножения",
+    "Ученик считает число вариантов",
+    "Ученик решает комбинаторные задачи"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Вероятность"
+      ],
+      "pages": "с. 45–52 (комбинаторика)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Правило умножения:** если первый выбор можно сделать $m$ способами, а второй — $n$ способами, то пару выборов можно сделать $m \\cdot n$ способами."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Если есть 3 вида супа и 4 вида второго блюда, обед можно выбрать $3 \\cdot 4 = 12$ способами."
+    },
+    {
+      "type": "note",
+      "content": "Правило умножения применяют, когда выборы независимы друг от друга."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько двузначных чисел можно составить из цифр 1, 2, 3, если цифры могут повторяться?",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["На первое место 3 варианта, на второе тоже 3."],
+      "solutionSteps": ["$3 \\cdot 3 = 9$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В меню 3 первых и 4 вторых блюда. Сколько вариантов обеда из двух блюд?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Примените правило умножения."],
+      "solutionSteps": ["$3 \\cdot 4 = 12$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколько трёхзначных кодов можно составить из цифр 0–9, если цифры могут повторяться?",
+      "check": { "kind": "numeric", "value": 1000, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["На каждом месте 10 вариантов."],
+      "solutionSteps": ["$10 \\cdot 10 \\cdot 10 = 1000$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Если первый выбор можно сделать $m$ способами, а второй $n$ способами, то всего пар...",
+      "options": ["$m \\cdot n$", "$m+n$", "$m-n$", "$\\frac{m}{n}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это правило умножения."],
+      "solutionSteps": ["Всего $m \\cdot n$ пар."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколько различных пар можно составить из 4 мальчиков и 3 девочек?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$4 \\cdot 3$."],
+      "solutionSteps": ["$4 \\cdot 3 = 12$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Есть 2 ручки и 5 тетрадей. Сколько различных наборов из ручки и тетради можно составить?",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2 \\cdot 5$."],
+      "solutionSteps": ["$2 \\cdot 5 = 10$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько двузначных чисел можно составить из цифр 4, 5, 6 без повторений?",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["На первое место 3 варианта, на второе — 2."],
+      "solutionSteps": ["$3 \\cdot 2 = 6$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Из A в B ведут 3 дороги, из B в C — 2 дороги. Сколько маршрутов из A в C через B?",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$3 \\cdot 2$."],
+      "solutionSteps": ["$3 \\cdot 2 = 6$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради комбинаторную задачу на правило умножения и решите её. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определите число вариантов на каждом шаге."],
+      "solutionSteps": ["Ответ равен произведению чисел вариантов."]
+    }
+  ]
+}

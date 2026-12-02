@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u7-l02",
+  "subject": "math",
+  "grade": 8,
+  "unit": "statistics-8",
+  "title": "Медиана, мода и размах",
+  "objectives": [
+    "Ученик находит медиану ряда",
+    "Ученик находит моду и размах",
+    "Ученик различает статистические характеристики"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 13–20 (медиана, мода, размах)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Медиана** — число в середине упорядоченного ряда. Если чисел чётное количество, медиана равна среднему двух средних чисел.\n\n**Мода** — наиболее часто встречающееся значение.\n\n**Размах** — разность наибольшего и наименьшего значений."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для ряда $3, 7, 9, 12, 15$ медиана равна $9$, размах равен $15-3=12$."
+    },
+    {
+      "type": "note",
+      "content": "Перед поиском медианы ряд обязательно упорядочивают."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 3, 7, 9, 12, 15.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Ряд уже упорядочен; среднее число — третье."],
+      "solutionSteps": ["Медиана равна 9."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 4, 6, 8, 10.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Чисел четыре, возьмите среднее двух средних."],
+      "solutionSteps": ["$\\frac{6+8}{2} = 7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите моду ряда 2, 3, 3, 5, 7.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Какое число встречается чаще всего?"],
+      "solutionSteps": ["Мода равна 3."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 5, 9, 12, 20.",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$20 - 5$."],
+      "solutionSteps": ["Размах равен 15."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Что называют модой ряда?",
+      "options": [
+        "чаще всего встречающееся значение",
+        "среднее значение",
+        "середину упорядоченного ряда",
+        "разность наибольшего и наименьшего"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Мода связана с частотой."],
+      "solutionSteps": ["Мода — наиболее частое значение."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 1, 5, 8, 10, 14.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Среднее число упорядоченного ряда."],
+      "solutionSteps": ["Медиана равна 8."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 2, 4, 6, 8.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Среднее двух средних чисел."],
+      "solutionSteps": ["$\\frac{4+6}{2} = 5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите моду ряда 6, 7, 7, 8, 9.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Ищите повторяющееся число."],
+      "solutionSteps": ["Мода равна 7."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запишите в тетради ряд из семи чисел и найдите его медиану, моду и размах. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала упорядочьте ряд."],
+      "solutionSteps": ["Медиана — середина, мода — частое значение, размах — max − min."]
+    }
+  ]
+}

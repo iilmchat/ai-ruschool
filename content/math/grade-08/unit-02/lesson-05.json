@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u2-l05",
+  "subject": "math",
+  "grade": 8,
+  "unit": "square-roots",
+  "title": "Вычисления и закрепление: квадратные корни",
+  "objectives": [
+    "Ученик вычисляет выражения с корнями",
+    "Ученик сравнивает числа с корнями",
+    "Ученик применяет свойства корней"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 8-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадратные корни"
+      ],
+      "pages": "с. 85–90 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим вычисление корней, свойства корней произведения и дроби, вынесение множителя."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\sqrt{0{,}49} + \\sqrt{0{,}01} = 0{,}7 + 0{,}1 = 0{,}8$."
+    },
+    {
+      "type": "note",
+      "content": "Чтобы сравнить число с корнем, возведите число в квадрат."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{0{,}49} + \\sqrt{0{,}01}$.",
+      "check": { "kind": "numeric", "value": 0.8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Извлеките каждый корень отдельно."],
+      "solutionSteps": ["$0{,}7 + 0{,}1 = 0{,}8$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{144} - \\sqrt{25}$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{144}=12$, $\\sqrt{25}=5$."],
+      "solutionSteps": ["$12 - 5 = 7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какое число больше: $\\sqrt{30}$ или 5?",
+      "options": ["$\\sqrt{30}$", "5", "они равны", "нельзя сравнить"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сравните $30$ и $5^2 = 25$."],
+      "solutionSteps": ["$30 > 25$, значит, $\\sqrt{30} > 5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Упростите $\\sqrt{a^4}$.",
+      "options": ["$a^2$", "$a$", "$a^4$", "$2a$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$a^4 = (a^2)^2$."],
+      "solutionSteps": ["$\\sqrt{a^4} = a^2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычислите $(\\sqrt{10})^2 - \\sqrt{16}$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Квадрат корня равен подкоренному числу."],
+      "solutionSteps": ["$10 - 4 = 6$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{0{,}64} + \\sqrt{0{,}36}$.",
+      "check": { "kind": "numeric", "value": 1.4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$0{,}8 + 0{,}6$."],
+      "solutionSteps": ["$1{,}4$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{196} - \\sqrt{49}$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$14 - 7$."],
+      "solutionSteps": ["$7$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Вынесите множитель из-под знака корня: $\\sqrt{20}$.",
+      "options": ["$2\\sqrt{5}$", "$4\\sqrt{5}$", "$5\\sqrt{2}$", "$10\\sqrt{2}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$20 = 4 \\cdot 5$."],
+      "solutionSteps": ["$\\sqrt{4 \\cdot 5} = 2\\sqrt{5}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради $\\sqrt{81}+\\sqrt{16}$ и $\\sqrt{3} \\cdot \\sqrt{12}$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте свойства корней."],
+      "solutionSteps": ["$13$; $6$."]
+    }
+  ]
+}
