@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l07",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Задачи на движение",
+  "objectives": [
+    "Ученик применяет формулы пути и скорости",
+    "Ученик решает задачи на встречное движение",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Задачи на движение"
+      ],
+      "pages": "с. 93–100 (движение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Путь равен скорости, умноженной на время: $s = v \\cdot t$.\n\nСкорость равна пути, делённому на время: $v = s : t$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $80 \\cdot 4 = 320$ км; $420 : 7 = 60$ км/ч."
+    },
+    {
+      "type": "note",
+      "content": "При движении навстречу скорости складывают."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Поезд ехал 4 часа со скоростью 80 км/ч. Какой путь он прошёл?",
+      "check": { "kind": "numeric", "value": 320, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$80 \\cdot 4$."],
+      "solutionSteps": ["$320$ км."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Автобус проехал 420 км за 7 часов. Найдите скорость.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$420 : 7$."],
+      "solutionSteps": ["$60$ км/ч."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Машина ехала 3 часа со скоростью 90 км/ч. Какой путь она прошла?",
+      "options": ["270", "93", "300", "180"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$90 \\cdot 3$."],
+      "solutionSteps": ["$270$ км."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "60 км/ч, 4 часа", "right": "$60 \\cdot 4$" },
+        { "left": "300 км за 5 часов", "right": "$300 : 5$" },
+        { "left": "70 км/ч, 3 часа", "right": "$70 \\cdot 3$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["60 км/ч, 4 часа", "$60 \\cdot 4$"],
+          ["300 км за 5 часов", "$300 : 5$"],
+          ["70 км/ч, 3 часа", "$70 \\cdot 3$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определи, что нужно найти."],
+      "solutionSteps": ["$240$; $60$; $210$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Два поезда вышли навстречу друг другу со скоростями 60 км/ч и 70 км/ч. Через сколько часов они встретятся, если расстояние 520 км?",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди скорость сближения."],
+      "solutionSteps": ["$60 + 70 = 130$; $520 : 130 = 4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Велосипедист ехал 5 часов со скоростью 12 км/ч. Какой путь он проехал?",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$12 \\cdot 5$."],
+      "solutionSteps": ["$60$ км."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Самолёт пролетел 900 км за 3 часа. Найдите скорость.",
+      "check": { "kind": "numeric", "value": 300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$900 : 3$."],
+      "solutionSteps": ["$300$ км/ч."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Турист шёл 6 часов со скоростью 4 км/ч. Сколько километров он прошёл?",
+      "options": ["24", "10", "20", "30"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$4 \\cdot 6$."],
+      "solutionSteps": ["$24$ км."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на движение и реши её. Запиши формулу, решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй $s = v \\cdot t$."],
+      "solutionSteps": ["Например: $75 \\cdot 4 = 300$ км."]
+    }
+  ]
+}

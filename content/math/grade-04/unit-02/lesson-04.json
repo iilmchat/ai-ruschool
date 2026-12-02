@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l04",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Деление с остатком",
+  "objectives": [
+    "Ученик делит многозначные числа с остатком",
+    "Ученик находит остаток",
+    "Ученик проверяет деление с остатком"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Деление с остатком"
+      ],
+      "pages": "с. 71–78 (деление с остатком)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При делении с остатком остаток всегда меньше делителя. Проверка:\n\n$$a = b \\cdot c + r.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $527 : 4 = 131$ (ост. 3), потому что $131 \\cdot 4 = 524$, а $527 - 524 = 3$."
+    },
+    {
+      "type": "note",
+      "content": "Если остаток больше делителя, частное найдено неверно."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $527 : 4$. Запиши только остаток.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$131 \\cdot 4 = 524$."],
+      "solutionSteps": ["$527 - 524 = 3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $830 : 7$. Запиши только неполное частное.",
+      "check": { "kind": "numeric", "value": 118, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$118 \\cdot 7 = 826$."],
+      "solutionSteps": ["$830 = 118 \\cdot 7 + 4$, частное 118."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какое число может быть остатком при делении на 9?",
+      "options": ["8", "9", "10", "11"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Остаток меньше делителя."],
+      "solutionSteps": ["Подходит 8."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и результат.",
+      "pairs": [
+        { "left": "$500 : 7$", "right": "$71$ (ост. $3$)" },
+        { "left": "$620 : 8$", "right": "$77$ (ост. $4$)" },
+        { "left": "$725 : 9$", "right": "$80$ (ост. $5$)" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$500 : 7$", "$71$ (ост. $3$)"], ["$620 : 8$", "$77$ (ост. $4$)"], ["$725 : 9$", "$80$ (ост. $5$)"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала найди частное, затем остаток."],
+      "solutionSteps": ["$71$ (ост.3); $77$ (ост.4); $80$ (ост.5)."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные утверждения.",
+      "options": ["Остаток всегда меньше делителя", "$527 : 4 = 131$ (ост. 3)", "$830 : 7 = 118$ (ост. 4)", "Остаток может быть равен делителю"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждое утверждение."],
+      "solutionSteps": ["Первые три верны; остаток не может быть равен делителю."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $643 : 5$. Запиши остаток.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$128 \\cdot 5 = 640$."],
+      "solutionSteps": ["$643 - 640 = 3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $750 : 8$. Запиши неполное частное.",
+      "check": { "kind": "numeric", "value": 93, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$93 \\cdot 8 = 744$."],
+      "solutionSteps": ["$750 = 93 \\cdot 8 + 6$, частное 93."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и остаток.",
+      "pairs": [
+        { "left": "$527 : 4$", "right": "$3$" },
+        { "left": "$830 : 7$", "right": "$4$" },
+        { "left": "$725 : 9$", "right": "$5$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$527 : 4$", "$3$"], ["$830 : 7$", "$4$"], ["$725 : 9$", "$5$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$3$; $4$; $5$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради два примера на деление с остатком и проверь их по формуле. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: делитель · частное + остаток."],
+      "solutionSteps": ["Например: $527 : 4 = 131$ (ост. 3), $4 \\cdot 131 + 3 = 527$."]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u4-l01",
+  "subject": "math",
+  "grade": 4,
+  "unit": "quantities-geometry-4",
+  "title": "Единицы длины",
+  "objectives": [
+    "Ученик переводит единицы длины",
+    "Ученик сравнивает длины",
+    "Ученик выбирает подходящую единицу"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Величины. Единицы длины"
+      ],
+      "pages": "с. 179–186 (единицы длины)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Единицы длины: $1$ см $= 10$ мм, $1$ дм $= 10$ см, $1$ м $= 100$ см, $1$ км $= 1000$ м.\n\nЗначит, $1$ м $= 1000$ мм."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $5$ км $= 5000$ м."
+    },
+    {
+      "type": "figure",
+      "content": "Соотношение единиц длины.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "мм", "value": 1 },
+          { "label": "см", "value": 10 },
+          { "label": "дм", "value": 100 },
+          { "label": "м", "value": 1000 }
+        ],
+        "alt": "Столбчатая диаграмма соотношения единиц длины",
+        "desc": "Каждая следующая единица в 10 раз больше предыдущей: 10 мм в см, 10 см в дм, 10 дм в метре."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Километр — самая крупная единица длины в школьном курсе."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько метров в одном километре?",
+      "check": { "kind": "numeric", "value": 1000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни соотношение."],
+      "solutionSteps": ["$1$ км $= 1000$ м."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько метров в пяти километрах?",
+      "check": { "kind": "numeric", "value": 5000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5 \\cdot 1000$."],
+      "solutionSteps": ["$5000$ м."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколько миллиметров в одном метре?",
+      "check": { "kind": "numeric", "value": 1000, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$1$ м $= 100$ см, $1$ см $= 10$ мм."],
+      "solutionSteps": ["$100 \\cdot 10 = 1000$ мм."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини единицы длины.",
+      "pairs": [
+        { "left": "$1$ см", "right": "$10$ мм" },
+        { "left": "$1$ дм", "right": "$10$ см" },
+        { "left": "$1$ км", "right": "$1000$ м" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$1$ см", "$10$ мм"], ["$1$ дм", "$10$ см"], ["$1$ км", "$1000$ м"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вспомни таблицу единиц."],
+      "solutionSteps": ["$10$; $10$; $1000$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные равенства.",
+      "options": ["$1$ см $= 10$ мм", "$1$ м $= 100$ см", "$1$ км $= 1000$ м", "$1$ дм $= 100$ см"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждое равенство."],
+      "solutionSteps": ["Первые три верны; $1$ дм $= 10$ см."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько сантиметров в трёх метрах?",
+      "check": { "kind": "numeric", "value": 300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 100$."],
+      "solutionSteps": ["$300$ см."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько метров в семи километрах?",
+      "check": { "kind": "numeric", "value": 7000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$7 \\cdot 1000$."],
+      "solutionSteps": ["$7000$ м."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини длину и её запись.",
+      "pairs": [
+        { "left": "$4$ м", "right": "$400$ см" },
+        { "left": "$6$ км", "right": "$6000$ м" },
+        { "left": "$9$ дм", "right": "$90$ см" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$4$ м", "$400$ см"], ["$6$ км", "$6000$ м"], ["$9$ дм", "$90$ см"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Переводи по таблице."],
+      "solutionSteps": ["$400$; $6000$; $90$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Измерь длину комнаты и запиши её в метрах, сантиметрах и миллиметрах. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$1$ м $= 100$ см $= 1000$ мм."],
+      "solutionSteps": ["Например: 4 м = 400 см = 4000 мм."]
+    }
+  ]
+}

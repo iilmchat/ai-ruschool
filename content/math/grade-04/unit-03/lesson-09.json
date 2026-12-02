@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u3-l09",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-above-1000",
+  "title": "Закрепление: числа больше 1000",
+  "objectives": [
+    "Ученик обобщает действия с многозначными числами",
+    "Ученик применяет проверку",
+    "Ученик решает задачи"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Числа, которые больше 1000"
+      ],
+      "pages": "с. 171–178 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим чтение, сравнение и действия с многозначными числами."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $34000 + 26000 = 60000$; $100000 - 37000 = 63000$."
+    },
+    {
+      "type": "note",
+      "content": "Следи за нулями при вычислениях."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $34000 + 26000$.",
+      "check": { "kind": "numeric", "value": 60000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$34 + 26$ тысячи."],
+      "solutionSteps": ["$60000$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $100000 - 37000$.",
+      "check": { "kind": "numeric", "value": 63000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$100 - 37$ тысячи."],
+      "solutionSteps": ["$63000$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь выражения по возрастанию их значений: $12000 \\cdot 2$, $50000 - 20000$, $15000 \\cdot 3$, $80000 - 20000$.",
+      "items": ["$12000 \\cdot 2$", "$50000 - 20000$", "$15000 \\cdot 3$", "$80000 - 20000$"],
+      "check": { "kind": "order", "correctOrder": ["$12000 \\cdot 2$", "$50000 - 20000$", "$15000 \\cdot 3$", "$80000 - 20000$"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Значения: 24000, 30000, 45000, 60000."],
+      "solutionSteps": ["$24000$, $30000$, $45000$, $60000$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$25000 \\cdot 4$", "right": "$100000$" },
+        { "left": "$96000 : 8$", "right": "$12000$" },
+        { "left": "$27000 + 33000$", "right": "$60000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$25000 \\cdot 4$", "$100000$"], ["$96000 : 8$", "$12000$"], ["$27000 + 33000$", "$60000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$100000$; $12000$; $60000$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные записи.",
+      "options": ["$25000 \\cdot 3 = 75000$", "$100000 - 45000 = 55000$", "$12000 \\cdot 5 = 60000$", "$84000 : 4 = 22000$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждую запись."],
+      "solutionSteps": ["Первые три верны; $84000 : 4 = 21000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $47000 + 38000$.",
+      "check": { "kind": "numeric", "value": 85000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$47 + 38$ тысячи."],
+      "solutionSteps": ["$85000$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $100000 - 48000$.",
+      "check": { "kind": "numeric", "value": 52000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$100 - 48$ тысячи."],
+      "solutionSteps": ["$52000$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$15000 \\cdot 6$", "right": "$90000$" },
+        { "left": "$72000 : 9$", "right": "$8000$" },
+        { "left": "$36000 + 24000$", "right": "$60000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$15000 \\cdot 6$", "$90000$"], ["$72000 : 9$", "$8000$"], ["$36000 + 24000$", "$60000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй обратным действием."],
+      "solutionSteps": ["$90000$; $8000$; $60000$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять разных действий с многозначными числами и проверь два из них. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй сложение, вычитание, умножение и деление."],
+      "solutionSteps": ["Например: $47000+38000=85000$, $100000-48000=52000$."]
+    }
+  ]
+}

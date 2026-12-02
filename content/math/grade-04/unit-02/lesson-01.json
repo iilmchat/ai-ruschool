@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l01",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Умножение на однозначное число",
+  "objectives": [
+    "Ученик умножает трёхзначное число на однозначное",
+    "Ученик применяет письменный приём",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение на однозначное число"
+      ],
+      "pages": "с. 47–54 (умножение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При умножении на однозначное число умножают каждую цифру, начиная с единиц, и переносят десятки в следующий разряд."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $234 \\cdot 3 = 702$: $4 \\cdot 3 = 12$ (2 пишем, 1 переносим), $3 \\cdot 3 = 9$ и ещё 1 — 10, $2 \\cdot 3 = 6$ и ещё 1 — 7."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая с отметками 234, 468 и 702.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["234", "468", "702"],
+        "domain": [0, 800],
+        "alt": "Числовая прямая с отметками 234, 468 и 702",
+        "desc": "Отметки показывают результаты умножения 234 на 1, 2 и 3."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Проверяй умножение делением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $234 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 702, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножай с единиц."],
+      "solutionSteps": ["$234 \\cdot 3 = 702$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $157 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 628, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$7 \\cdot 4 = 28$."],
+      "solutionSteps": ["$157 \\cdot 4 = 628$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $209 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 627, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Не забудь про ноль в десятках."],
+      "solutionSteps": ["$209 \\cdot 3 = 627$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$123 \\cdot 3$", "right": "$369$" },
+        { "left": "$214 \\cdot 2$", "right": "$428$" },
+        { "left": "$302 \\cdot 3$", "right": "$906$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$123 \\cdot 3$", "$369$"], ["$214 \\cdot 2$", "$428$"], ["$302 \\cdot 3$", "$906$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по разрядам."],
+      "solutionSteps": ["$369$; $428$; $906$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 848.",
+      "options": ["$212 \\cdot 4$", "$424 \\cdot 2$", "$106 \\cdot 8$", "$213 \\cdot 4$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$212 \\cdot 4 = 848$; $424 \\cdot 2 = 848$; $106 \\cdot 8 = 848$; $213 \\cdot 4 = 852$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $312 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 936, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножай с единиц."],
+      "solutionSteps": ["$936$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $148 \\cdot 5$.",
+      "check": { "kind": "numeric", "value": 740, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$8 \\cdot 5 = 40$."],
+      "solutionSteps": ["$740$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$121 \\cdot 4$", "right": "$484$" },
+        { "left": "$203 \\cdot 2$", "right": "$406$" },
+        { "left": "$152 \\cdot 3$", "right": "$456$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$121 \\cdot 4$", "$484$"], ["$203 \\cdot 2$", "$406$"], ["$152 \\cdot 3$", "$456$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по разрядам."],
+      "solutionSteps": ["$484$; $406$; $456$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на умножение трёхзначного числа на однозначное и проверь делением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: произведение разделить на множитель."],
+      "solutionSteps": ["Например: $234 \\cdot 3 = 702$, $702 : 3 = 234$."]
+    }
+  ]
+}

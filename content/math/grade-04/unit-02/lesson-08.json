@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l08",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Закрепление: умножение и деление",
+  "objectives": [
+    "Ученик обобщает приёмы умножения и деления",
+    "Ученик применяет проверку",
+    "Ученик решает задачи"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление на однозначное число"
+      ],
+      "pages": "с. 101–108 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим умножение и деление на однозначное число, проверку вычислений и задачи."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $325 \\cdot 3 = 975$; $864 : 4 = 216$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй умножение делением, деление — умножением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $325 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 975, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5 \\cdot 3 = 15$."],
+      "solutionSteps": ["$975$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $864 : 4$.",
+      "check": { "kind": "numeric", "value": 216, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$8 : 4 = 2$."],
+      "solutionSteps": ["$216$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь выражения по возрастанию их значений: $120 \\cdot 4$, $200 \\cdot 3$, $900 - 200$, $1000 - 200$.",
+      "items": ["$120 \\cdot 4$", "$200 \\cdot 3$", "$900 - 200$", "$1000 - 200$"],
+      "check": { "kind": "order", "correctOrder": ["$120 \\cdot 4$", "$200 \\cdot 3$", "$900 - 200$", "$1000 - 200$"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Значения: 480, 600, 700, 800."],
+      "solutionSteps": ["$480$, $600$, $700$, $800$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$250 \\cdot 3$", "right": "$750$" },
+        { "left": "$960 : 8$", "right": "$120$" },
+        { "left": "$175 \\cdot 4$", "right": "$700$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$250 \\cdot 3$", "$750$"], ["$960 : 8$", "$120$"], ["$175 \\cdot 4$", "$700$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$750$; $120$; $700$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 600.",
+      "options": ["$150 \\cdot 4$", "$300 \\cdot 2$", "$1200 : 2$", "$800 - 300$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое выражение."],
+      "solutionSteps": ["$150 \\cdot 4 = 600$; $300 \\cdot 2 = 600$; $1200 : 2 = 600$; $800 - 300 = 500$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $268 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 1072, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 \\cdot 4 = 32$."],
+      "solutionSteps": ["$1072$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $972 : 3$.",
+      "check": { "kind": "numeric", "value": 324, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$9 : 3 = 3$."],
+      "solutionSteps": ["$324$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$216 \\cdot 3$", "right": "$648$" },
+        { "left": "$872 : 4$", "right": "$218$" },
+        { "left": "$405 \\cdot 2$", "right": "$810$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$216 \\cdot 3$", "$648$"], ["$872 : 4$", "$218$"], ["$405 \\cdot 2$", "$810$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй обратным действием."],
+      "solutionSteps": ["$648$; $218$; $810$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на умножение и три на деление, реши и проверь. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй обратным действием."],
+      "solutionSteps": ["Например: $268 \\cdot 4 = 1072$, $1072 : 4 = 268$."]
+    }
+  ]
+}

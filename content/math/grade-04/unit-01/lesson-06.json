@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u1-l06",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-1000-review",
+  "title": "Закрепление: числа до 1000",
+  "objectives": [
+    "Ученик обобщает действия до 1000",
+    "Ученик применяет разные приёмы",
+    "Ученик проверяет результаты"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Числа от 1 до 1000. Повторение"
+      ],
+      "pages": "с. 41–46 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим: сложение и вычитание, умножение и деление, порядок действий и решение задач."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $750 + 180 = 930$; $1000 - 456 = 544$; $240 \\cdot 3 = 720$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй каждое действие обратным."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $750 + 180$.",
+      "check": { "kind": "numeric", "value": 930, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи по разрядам."],
+      "solutionSteps": ["$750 + 180 = 930$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $1000 - 456$.",
+      "check": { "kind": "numeric", "value": 544, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Занимай разряды."],
+      "solutionSteps": ["$1000 - 456 = 544$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь выражения по возрастанию их значений: $250 + 150$, $900 - 400$, $120 \\cdot 5$, $1000 - 300$.",
+      "items": ["$250 + 150$", "$900 - 400$", "$120 \\cdot 5$", "$1000 - 300$"],
+      "check": { "kind": "order", "correctOrder": ["$250 + 150$", "$900 - 400$", "$120 \\cdot 5$", "$1000 - 300$"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди значения: 400, 500, 600, 700."],
+      "solutionSteps": ["$400$, $500$, $600$, $700$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$640 + 260$", "right": "$900$" },
+        { "left": "$700 - 350$", "right": "$350$" },
+        { "left": "$240 \\cdot 3$", "right": "$720$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$640 + 260$", "$900$"], ["$700 - 350$", "$350$"], ["$240 \\cdot 3$", "$720$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$900$; $350$; $720$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные записи.",
+      "options": ["$456 + 544 = 1000$", "$800 - 350 = 450$", "$120 \\cdot 5 = 600$", "$360 : 4 = 80$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждую запись."],
+      "solutionSteps": ["Первые три верны; $360 : 4 = 90$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $860 + 140$.",
+      "check": { "kind": "numeric", "value": 1000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$800+100$ и $60+40$."],
+      "solutionSteps": ["$1000$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $1000 - 680$.",
+      "check": { "kind": "numeric", "value": 320, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1000 - 600 - 80$."],
+      "solutionSteps": ["$320$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$370 + 230$", "right": "$600$" },
+        { "left": "$900 - 450$", "right": "$450$" },
+        { "left": "$180 \\cdot 5$", "right": "$900$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$370 + 230$", "$600$"], ["$900 - 450$", "$450$"], ["$180 \\cdot 5$", "$900$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй обратным действием."],
+      "solutionSteps": ["$600$; $450$; $900$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять разных примеров в пределах 1000 и реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Включи сложение, вычитание, умножение и деление."],
+      "solutionSteps": ["Например: $465+235=700$, $1000-345=655$, $130\\cdot3=390$."]
+    }
+  ]
+}

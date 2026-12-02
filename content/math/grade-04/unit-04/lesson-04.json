@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u4-l04",
+  "subject": "math",
+  "grade": 4,
+  "unit": "quantities-geometry-4",
+  "title": "Площадь прямоугольника и квадрата",
+  "objectives": [
+    "Ученик находит площадь прямоугольника",
+    "Ученик находит площадь квадрата",
+    "Ученик применяет формулу площади"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Площадь"
+      ],
+      "pages": "с. 201–208 (площадь)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Площадь прямоугольника: $S = a \\cdot b$.\n\nПлощадь квадрата: $S = a \\cdot a$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Прямоугольник 8 см на 6 см: $S = 8 \\cdot 6 = 48$ см²."
+    },
+    {
+      "type": "figure",
+      "content": "Прямоугольник со сторонами 8 см и 6 см.",
+      "figure": {
+        "kind": "triangle",
+        "vertices": [
+          [0, 0],
+          [8, 0],
+          [8, 6],
+          [0, 6]
+        ],
+        "labels": ["A", "B", "C", "D"],
+        "marks": ["8", "6", "8", "6"],
+        "alt": "Прямоугольник со сторонами 8 и 6 сантиметров",
+        "desc": "Площадь прямоугольника 8 умножить на 6, то есть 48 квадратных сантиметров."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Площадь измеряют в квадратных единицах: см², м²."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 8 см и 6 см.",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 \\cdot 6$."],
+      "solutionSteps": ["$48$ см²."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди площадь квадрата со стороной 7 см.",
+      "check": { "kind": "numeric", "value": 49, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$7 \\cdot 7$."],
+      "solutionSteps": ["$49$ см²."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 12 см и 5 см.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$12 \\cdot 5$."],
+      "solutionSteps": ["$60$ см²."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини стороны прямоугольника и его площадь.",
+      "pairs": [
+        { "left": "5 см и 4 см", "right": "$20$ см²" },
+        { "left": "7 см и 3 см", "right": "$21$ см²" },
+        { "left": "9 см и 2 см", "right": "$18$ см²" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["5 см и 4 см", "$20$ см²"], ["7 см и 3 см", "$21$ см²"], ["9 см и 2 см", "$18$ см²"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Перемножь стороны."],
+      "solutionSteps": ["$20$; $21$; $18$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные равенства для площади.",
+      "options": ["$6 \\cdot 4 = 24$", "$8 \\cdot 5 = 40$", "$7 \\cdot 7 = 49$", "$9 \\cdot 3 = 24$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждое произведение."],
+      "solutionSteps": ["Первые три верны; $9 \\cdot 3 = 27$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 9 см и 4 см.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$9 \\cdot 4$."],
+      "solutionSteps": ["$36$ см²."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди площадь квадрата со стороной 6 см.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6 \\cdot 6$."],
+      "solutionSteps": ["$36$ см²."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини фигуру и её площадь.",
+      "pairs": [
+        { "left": "прямоугольник 7 и 8", "right": "$56$ см²" },
+        { "left": "квадрат 5", "right": "$25$ см²" },
+        { "left": "прямоугольник 9 и 3", "right": "$27$ см²" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["прямоугольник 7 и 8", "$56$ см²"], ["квадрат 5", "$25$ см²"], ["прямоугольник 9 и 3", "$27$ см²"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Перемножь стороны."],
+      "solutionSteps": ["$56$; $25$; $27$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начерти в тетради прямоугольник 7 см на 4 см и квадрат со стороной 5 см. Найди их площади. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$S = a \\cdot b$."],
+      "solutionSteps": ["Прямоугольник: $28$ см²; квадрат: $25$ см²."]
+    }
+  ]
+}

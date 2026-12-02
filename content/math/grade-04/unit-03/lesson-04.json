@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u3-l04",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-above-1000",
+  "title": "Сложение многозначных чисел",
+  "objectives": [
+    "Ученик складывает многозначные числа",
+    "Ученик применяет письменный приём",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение многозначных чисел"
+      ],
+      "pages": "с. 131–138 (сложение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Многозначные числа складывают поразрядно, начиная с единиц. Переход через десяток переносят в следующий разряд."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $24567 + 13218 = 37785$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй сложение вычитанием одного из слагаемых."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $24567 + 13218$.",
+      "check": { "kind": "numeric", "value": 37785, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Складывай по разрядам."],
+      "solutionSteps": ["$24567 + 13218 = 37785$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $40000 + 25000$.",
+      "check": { "kind": "numeric", "value": 65000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$40 + 25$ тысяч."],
+      "solutionSteps": ["$65000$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $12050 + 3400$.",
+      "check": { "kind": "numeric", "value": 15450, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложи по разрядам."],
+      "solutionSteps": ["$15450$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$32000 + 18000$", "right": "$50000$" },
+        { "left": "$45600 + 5400$", "right": "$51000$" },
+        { "left": "$12300 + 7700$", "right": "$20000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$32000 + 18000$", "$50000$"], ["$45600 + 5400$", "$51000$"], ["$12300 + 7700$", "$20000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$50000$; $51000$; $20000$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 70000.",
+      "options": ["$35000 + 35000$", "$90000 - 20000$", "$42000 + 28000$", "$80000 - 15000$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое выражение."],
+      "solutionSteps": ["$35000+35000=70000$; $90000-20000=70000$; $42000+28000=70000$; $80000-15000=65000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $36425 + 21364$.",
+      "check": { "kind": "numeric", "value": 57789, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Складывай по разрядам."],
+      "solutionSteps": ["$57789$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $50700 + 28000$.",
+      "check": { "kind": "numeric", "value": 78700, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложи тысячи и сотни."],
+      "solutionSteps": ["$78700$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$27000 + 13000$", "right": "$40000$" },
+        { "left": "$15800 + 4200$", "right": "$20000$" },
+        { "left": "$24500 + 35500$", "right": "$60000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$27000 + 13000$", "$40000$"], ["$15800 + 4200$", "$20000$"], ["$24500 + 35500$", "$60000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$40000$; $20000$; $60000$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на сложение многозначных чисел и проверь их вычитанием. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: сумма минус слагаемое."],
+      "solutionSteps": ["Например: $24567+13218=37785$, $37785-13218=24567$."]
+    }
+  ]
+}

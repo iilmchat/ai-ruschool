@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u3-l07",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-above-1000",
+  "title": "Деление многозначных чисел",
+  "objectives": [
+    "Ученик делит многозначные числа",
+    "Ученик применяет письменный приём",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Деление многозначных чисел"
+      ],
+      "pages": "с. 155–162 (деление)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Деление многозначного числа на однозначное выполняют поразрядно. Остаток предыдущего разряда переходит в следующий."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $84000 : 4 = 21000$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй деление умножением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $84000 : 4$.",
+      "check": { "kind": "numeric", "value": 21000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$84 : 4$ тысячи."],
+      "solutionSteps": ["$21000$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $96000 : 3$.",
+      "check": { "kind": "numeric", "value": 32000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$96 : 3$ тысячи."],
+      "solutionSteps": ["$32000$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $72000 : 6$.",
+      "check": { "kind": "numeric", "value": 12000, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$72 : 6$ тысячи."],
+      "solutionSteps": ["$12000$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$64000 : 2$", "right": "$32000$" },
+        { "left": "$81000 : 9$", "right": "$9000$" },
+        { "left": "$56000 : 7$", "right": "$8000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$64000 : 2$", "$32000$"], ["$81000 : 9$", "$9000$"], ["$56000 : 7$", "$8000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$32000$; $9000$; $8000$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 20000.",
+      "options": ["$40000 : 2$", "$80000 : 4$", "$60000 : 3$", "$90000 : 5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое частное."],
+      "solutionSteps": ["$40000:2=20000$; $80000:4=20000$; $60000:3=20000$; $90000:5=18000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $75000 : 3$.",
+      "check": { "kind": "numeric", "value": 25000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$75 : 3$ тысячи."],
+      "solutionSteps": ["$25000$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $96000 : 8$.",
+      "check": { "kind": "numeric", "value": 12000, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$96 : 8$ тысячи."],
+      "solutionSteps": ["$12000$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$48000 : 4$", "right": "$12000$" },
+        { "left": "$63000 : 7$", "right": "$9000$" },
+        { "left": "$72000 : 9$", "right": "$8000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$48000 : 4$", "$12000$"], ["$63000 : 7$", "$9000$"], ["$72000 : 9$", "$8000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$12000$; $9000$; $8000$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на деление многозначного числа на однозначное и проверь умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: частное умножить на делитель."],
+      "solutionSteps": ["Например: $84000 : 4 = 21000$, $21000 \\cdot 4 = 84000$."]
+    }
+  ]
+}

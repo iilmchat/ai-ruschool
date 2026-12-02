@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u1-l02",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-1000-review",
+  "title": "Сложение и вычитание в пределах 1000",
+  "objectives": [
+    "Ученик складывает и вычитает трёхзначные числа",
+    "Ученик применяет письменные приёмы",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание"
+      ],
+      "pages": "с. 11–17 (действия до 1000)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Трёхзначные числа складывают и вычитают по разрядам, начиная с единиц. Не забывай про переход через десяток и сотню."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $456 + 237 = 693$.\n\nПроверка: $693 - 237 = 456$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй сложение вычитанием, а вычитание — сложением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $456 + 237$.",
+      "check": { "kind": "numeric", "value": 693, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Складывай по разрядам."],
+      "solutionSteps": ["$456 + 237 = 693$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $802 - 359$.",
+      "check": { "kind": "numeric", "value": 443, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Занимай сотню и десяток."],
+      "solutionSteps": ["$802 - 359 = 443$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $540 + 260$.",
+      "check": { "kind": "numeric", "value": 800, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$500 + 200$ и $40 + 60$."],
+      "solutionSteps": ["$540 + 260 = 800$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$385 + 415$", "right": "$800$" },
+        { "left": "$700 - 248$", "right": "$452$" },
+        { "left": "$624 - 176$", "right": "$448$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$385 + 415$", "$800$"], ["$700 - 248$", "$452$"], ["$624 - 176$", "$448$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$800$; $452$; $448$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 600.",
+      "options": ["$350 + 250$", "$900 - 300$", "$420 + 180$", "$700 - 150$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$350+250=600$; $900-300=600$; $420+180=600$; $700-150=550$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $378 + 246$.",
+      "check": { "kind": "numeric", "value": 624, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Складывай по разрядам."],
+      "solutionSteps": ["$378 + 246 = 624$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $900 - 467$.",
+      "check": { "kind": "numeric", "value": 433, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Занимай разряды."],
+      "solutionSteps": ["$900 - 467 = 433$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$284 + 316$", "right": "$600$" },
+        { "left": "$1000 - 275$", "right": "$725$" },
+        { "left": "$512 + 188$", "right": "$700$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$284 + 316$", "$600$"], ["$1000 - 275$", "$725$"], ["$512 + 188$", "$700$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй обратным действием."],
+      "solutionSteps": ["$600$; $725$; $700$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на сложение и три на вычитание в пределах 1000. Реши и проверь. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй каждое действие обратным."],
+      "solutionSteps": ["Например: $465 + 235 = 700$, $800 - 345 = 455$."]
+    }
+  ]
+}

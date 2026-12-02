@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u4-l07",
+  "subject": "math",
+  "grade": 4,
+  "unit": "quantities-geometry-4",
+  "title": "Задачи с величинами",
+  "objectives": [
+    "Ученик переводит единицы в задачах",
+    "Ученик складывает и вычитает величины",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Задачи с величинами"
+      ],
+      "pages": "с. 223–230 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах с величинами переводи единицы в одинаковые, затем выполняй действие."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 3 м 40 см + 1 м 20 см = 340 см + 120 см = 460 см."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй, в каких единицах требуется ответ."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 3 м 40 см + 1 м 20 см. Ответ запиши в сантиметрах.",
+      "check": { "kind": "numeric", "value": 460, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Переведи метры в сантиметры."],
+      "solutionSteps": ["$340 + 120 = 460$ см."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 2 кг 300 г + 700 г. Ответ запиши в граммах.",
+      "check": { "kind": "numeric", "value": 3000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2300 + 700$."],
+      "solutionSteps": ["$3000$ г."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1 ч 20 мин + 40 мин. Ответ запиши в минутах.",
+      "check": { "kind": "numeric", "value": 120, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$80 + 40$."],
+      "solutionSteps": ["$120$ мин."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и результат.",
+      "pairs": [
+        { "left": "5 км − 2 км 300 м", "right": "$2700$ м" },
+        { "left": "4 м − 150 см", "right": "$250$ см" },
+        { "left": "3 кг − 500 г", "right": "$2500$ г" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["5 км − 2 км 300 м", "$2700$ м"], ["4 м − 150 см", "$250$ см"], ["3 кг − 500 г", "$2500$ г"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Переведи в одинаковые единицы."],
+      "solutionSteps": ["$2700$; $250$; $2500$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 2 т − 750 кг. Ответ запиши в килограммах.",
+      "check": { "kind": "numeric", "value": 1250, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2000 - 750$."],
+      "solutionSteps": ["$1250$ кг."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 2 м 30 см + 1 м 40 см. Ответ в сантиметрах.",
+      "check": { "kind": "numeric", "value": 370, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$230 + 140$."],
+      "solutionSteps": ["$370$ см."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 3 кг 200 г + 800 г. Ответ в граммах.",
+      "check": { "kind": "numeric", "value": 4000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3200 + 800$."],
+      "solutionSteps": ["$4000$ г."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Вычисли: 2 ч 15 мин + 45 мин.",
+      "options": ["180 мин", "160 мин", "200 мин", "150 мин"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$135 + 45$."],
+      "solutionSteps": ["$180$ мин."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай две задачи с величинами: на длину и на массу. Запиши решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Переводи единицы в одинаковые."],
+      "solutionSteps": ["Например: 2 м 50 см + 1 м 20 см = 370 см; 4 кг − 1 кг 500 г = 2500 г."]
+    }
+  ]
+}

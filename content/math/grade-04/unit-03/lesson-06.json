@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u3-l06",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-above-1000",
+  "title": "Умножение многозначных чисел",
+  "objectives": [
+    "Ученик умножает многозначное число на однозначное",
+    "Ученик применяет письменный приём",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение многозначных чисел"
+      ],
+      "pages": "с. 147–154 (умножение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножение многозначного числа на однозначное выполняют поразрядно, с переносом десятков."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $23000 \\cdot 3 = 69000$."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая от 0 до 100000 с шагом 25000.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["0", "25000", "50000", "75000", "100000"],
+        "domain": [0, 100000],
+        "alt": "Числовая прямая от 0 до 100000",
+        "desc": "Отметки через 25000 помогают оценивать многозначные числа."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Проверяй умножение делением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $23000 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 69000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$23 \\cdot 3$ тысячи."],
+      "solutionSteps": ["$69000$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $12050 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 48200, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножай по разрядам."],
+      "solutionSteps": ["$48200$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $30400 \\cdot 2$.",
+      "check": { "kind": "numeric", "value": 60800, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$304 \\cdot 2$ сотни."],
+      "solutionSteps": ["$60800$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$15000 \\cdot 4$", "right": "$60000$" },
+        { "left": "$21000 \\cdot 3$", "right": "$63000$" },
+        { "left": "$12300 \\cdot 2$", "right": "$24600$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$15000 \\cdot 4$", "$60000$"], ["$21000 \\cdot 3$", "$63000$"], ["$12300 \\cdot 2$", "$24600$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по разрядам."],
+      "solutionSteps": ["$60000$; $63000$; $24600$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 80000.",
+      "options": ["$20000 \\cdot 4$", "$40000 \\cdot 2$", "$16000 \\cdot 5$", "$15000 \\cdot 5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$20000 \\cdot 4 = 80000$; $40000 \\cdot 2 = 80000$; $16000 \\cdot 5 = 80000$; $15000 \\cdot 5 = 75000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $17000 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 68000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$17 \\cdot 4$ тысячи."],
+      "solutionSteps": ["$68000$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $13040 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 39120, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножай по разрядам."],
+      "solutionSteps": ["$39120$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$18000 \\cdot 3$", "right": "$54000$" },
+        { "left": "$22000 \\cdot 4$", "right": "$88000$" },
+        { "left": "$11200 \\cdot 5$", "right": "$56000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$18000 \\cdot 3$", "$54000$"], ["$22000 \\cdot 4$", "$88000$"], ["$11200 \\cdot 5$", "$56000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по разрядам."],
+      "solutionSteps": ["$54000$; $88000$; $56000$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на умножение многозначного числа на однозначное и проверь делением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: произведение разделить на множитель."],
+      "solutionSteps": ["Например: $23000 \\cdot 3 = 69000$, $69000 : 3 = 23000$."]
+    }
+  ]
+}

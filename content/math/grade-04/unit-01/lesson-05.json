@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u1-l05",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-1000-review",
+  "title": "Задачи: цена, скорость, остаток",
+  "objectives": [
+    "Ученик решает задачи с величинами",
+    "Ученик выбирает действие",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Решение задач"
+      ],
+      "pages": "с. 33–40 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Стоимость равна цене, умноженной на количество. Скорость равна пути, делённому на время."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Цена 120 рублей, купили 3 штуки: $120 \\cdot 3 = 360$ рублей."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй, подходит ли ответ по смыслу задачи."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Цена одной тетради 120 рублей. Сколько стоят 3 такие тетради?",
+      "check": { "kind": "numeric", "value": 360, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Цена умножить на количество."],
+      "solutionSteps": ["$120 \\cdot 3 = 360$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Автомобиль проехал 360 км за 4 часа. Найдите скорость.",
+      "check": { "kind": "numeric", "value": 90, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Путь разделить на время."],
+      "solutionSteps": ["$360 : 4 = 90$ км/ч."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "5 одинаковых тетрадей стоят 400 рублей. Сколько стоит одна тетрадь?",
+      "options": ["80", "100", "2000", "50"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Стоимость разделить на количество."],
+      "solutionSteps": ["$400 : 5 = 80$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "3 ручки по 150 рублей", "right": "$150 \\cdot 3$" },
+        { "left": "600 км за 5 часов", "right": "$600 : 5$" },
+        { "left": "было 800, потратили 250", "right": "$800 - 250$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["3 ручки по 150 рублей", "$150 \\cdot 3$"],
+          ["600 км за 5 часов", "$600 : 5$"],
+          ["было 800, потратили 250", "$800 - 250$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определи действие по смыслу."],
+      "solutionSteps": ["$450$; $120$; $550$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Было 900 рублей. Купили 3 книги по 150 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 450, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди стоимость книг."],
+      "solutionSteps": ["$150 \\cdot 3 = 450$; $900 - 450 = 450$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Цена блокнота 90 рублей. Сколько стоят 4 блокнота?",
+      "check": { "kind": "numeric", "value": 360, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$90 \\cdot 4$."],
+      "solutionSteps": ["$360$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Поезд прошёл 480 км за 6 часов. Найдите скорость.",
+      "check": { "kind": "numeric", "value": 80, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$480 : 6$."],
+      "solutionSteps": ["$80$ км/ч."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "6 одинаковых альбомов стоят 720 рублей. Сколько стоит один альбом?",
+      "options": ["120", "100", "130", "60"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$720 : 6$."],
+      "solutionSteps": ["$120$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на стоимость и задачу на скорость. Запиши решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй числа до 1000."],
+      "solutionSteps": ["Например: $130 \\cdot 4 = 520$; $450 : 5 = 90$."]
+    }
+  ]
+}

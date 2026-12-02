@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l05",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Проверка умножения и деления",
+  "objectives": [
+    "Ученик проверяет умножение делением",
+    "Ученик проверяет деление умножением",
+    "Ученик находит ошибки"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Проверка вычислений"
+      ],
+      "pages": "с. 79–84 (проверка)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножение проверяют делением произведения на один из множителей.\n\nДеление проверяют умножением частного на делитель."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $236 \\cdot 4 = 944$. Проверка: $944 : 4 = 236$."
+    },
+    {
+      "type": "note",
+      "content": "Если проверка не совпала, ищи ошибку в вычислении."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $236 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 944, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножай с единиц."],
+      "solutionSteps": ["$236 \\cdot 4 = 944$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $945 : 5$.",
+      "check": { "kind": "numeric", "value": 189, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$9 : 5 = 1$ и остаток 4."],
+      "solutionSteps": ["$945 : 5 = 189$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какая проверка подходит для $324 : 6 = 54$?",
+      "options": ["$54 \\cdot 6 = 324$", "$54 + 6 = 60$", "$324 \\cdot 6 = 54$", "$324 - 54 = 270$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Деление проверяют умножением."],
+      "solutionSteps": ["$54 \\cdot 6 = 324$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини вычисление и его проверку.",
+      "pairs": [
+        { "left": "$944 : 4 = 236$", "right": "$236 \\cdot 4 = 944$" },
+        { "left": "$189 \\cdot 5 = 945$", "right": "$945 : 5 = 189$" },
+        { "left": "$738 : 6 = 123$", "right": "$123 \\cdot 6 = 738$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$944 : 4 = 236$", "$236 \\cdot 4 = 944$"],
+          ["$189 \\cdot 5 = 945$", "$945 : 5 = 189$"],
+          ["$738 : 6 = 123$", "$123 \\cdot 6 = 738$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй обратное действие."],
+      "solutionSteps": ["Проверки указаны верно."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные записи.",
+      "options": ["$236 \\cdot 4 = 944$", "$945 : 5 = 189$", "$123 \\cdot 6 = 738$", "$944 : 4 = 235$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждую запись."],
+      "solutionSteps": ["Первые три верны; $944 : 4 = 236$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $318 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 954, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножай с единиц."],
+      "solutionSteps": ["$954$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $856 : 4$.",
+      "check": { "kind": "numeric", "value": 214, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$8 : 4 = 2$."],
+      "solutionSteps": ["$214$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини вычисление и проверку.",
+      "pairs": [
+        { "left": "$954 : 3 = 318$", "right": "$318 \\cdot 3 = 954$" },
+        { "left": "$214 \\cdot 4 = 856$", "right": "$856 : 4 = 214$" },
+        { "left": "$882 : 7 = 126$", "right": "$126 \\cdot 7 = 882$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$954 : 3 = 318$", "$318 \\cdot 3 = 954$"],
+          ["$214 \\cdot 4 = 856$", "$856 : 4 = 214$"],
+          ["$882 : 7 = 126$", "$126 \\cdot 7 = 882$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка — обратное действие."],
+      "solutionSteps": ["Проверки верны."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради два примера на умножение и два на деление, проверь каждый обратным действием. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй каждое вычисление."],
+      "solutionSteps": ["Например: $236 \\cdot 4 = 944$, $944 : 4 = 236$."]
+    }
+  ]
+}

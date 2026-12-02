@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u4-l03",
+  "subject": "math",
+  "grade": 4,
+  "unit": "quantities-geometry-4",
+  "title": "Единицы времени",
+  "objectives": [
+    "Ученик переводит единицы времени",
+    "Ученик сравнивает промежутки времени",
+    "Ученик решает простые задачи"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Величины. Единицы времени"
+      ],
+      "pages": "с. 193–200 (единицы времени)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Единицы времени: $1$ мин $= 60$ с, $1$ ч $= 60$ мин, $1$ сут $= 24$ ч, $1$ год $= 12$ мес."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2$ ч $= 120$ мин; $1$ сут $= 24$ ч."
+    },
+    {
+      "type": "note",
+      "content": "Секунда — самая маленькая единица времени в школьном курсе."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько минут в одном часе?",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни соотношение."],
+      "solutionSteps": ["$1$ ч $= 60$ мин."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько часов в одних сутках?",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни соотношение."],
+      "solutionSteps": ["$1$ сут $= 24$ ч."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколько секунд в одной минуте?",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни соотношение."],
+      "solutionSteps": ["$1$ мин $= 60$ с."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини единицы времени.",
+      "pairs": [
+        { "left": "$1$ ч", "right": "$60$ мин" },
+        { "left": "$1$ сут", "right": "$24$ ч" },
+        { "left": "$1$ год", "right": "$12$ мес" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$1$ ч", "$60$ мин"], ["$1$ сут", "$24$ ч"], ["$1$ год", "$12$ мес"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вспомни таблицу единиц."],
+      "solutionSteps": ["$60$; $24$; $12$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные равенства.",
+      "options": ["$1$ ч $= 60$ мин", "$1$ сут $= 24$ ч", "$1$ мин $= 60$ с", "$1$ год $= 10$ мес"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждое равенство."],
+      "solutionSteps": ["Первые три верны; в году 12 месяцев."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько минут в трёх часах?",
+      "check": { "kind": "numeric", "value": 180, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 60$."],
+      "solutionSteps": ["$180$ мин."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько часов в двух сутках?",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2 \\cdot 24$."],
+      "solutionSteps": ["$48$ ч."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини время и его запись в минутах.",
+      "pairs": [
+        { "left": "$2$ ч", "right": "$120$ мин" },
+        { "left": "$1$ ч $30$ мин", "right": "$90$ мин" },
+        { "left": "$3$ ч", "right": "$180$ мин" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$2$ ч", "$120$ мин"], ["$1$ ч $30$ мин", "$90$ мин"], ["$3$ ч", "$180$ мин"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый час — 60 минут."],
+      "solutionSteps": ["$120$; $90$; $180$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради расписание своего дня и переведи время уроков в минуты. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$1$ ч $= 60$ мин."],
+      "solutionSteps": ["Например: 2 ч = 120 мин; 1 ч 30 мин = 90 мин."]
+    }
+  ]
+}

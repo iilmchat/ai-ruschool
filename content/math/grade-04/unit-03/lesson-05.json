@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u3-l05",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-above-1000",
+  "title": "Вычитание многозначных чисел",
+  "objectives": [
+    "Ученик вычитает многозначные числа",
+    "Ученик занимает разряды",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Вычитание многозначных чисел"
+      ],
+      "pages": "с. 139–146 (вычитание)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Вычитание выполняют поразрядно. Если цифра уменьшаемого меньше, занимают единицу у старшего разряда."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $70000 - 25000 = 45000$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй вычитание сложением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $70000 - 25000$.",
+      "check": { "kind": "numeric", "value": 45000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$70 - 25$ тысяч."],
+      "solutionSteps": ["$45000$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $45600 - 12300$.",
+      "check": { "kind": "numeric", "value": 33300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычитай по разрядам."],
+      "solutionSteps": ["$33300$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $100000 - 45600$.",
+      "check": { "kind": "numeric", "value": 54400, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Занимай разряды."],
+      "solutionSteps": ["$54400$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$50000 - 12000$", "right": "$38000$" },
+        { "left": "$80000 - 25000$", "right": "$55000$" },
+        { "left": "$64000 - 14000$", "right": "$50000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$50000 - 12000$", "$38000$"], ["$80000 - 25000$", "$55000$"], ["$64000 - 14000$", "$50000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычитай по разрядам."],
+      "solutionSteps": ["$38000$; $55000$; $50000$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 30000.",
+      "options": ["$50000 - 20000$", "$12000 + 18000$", "$90000 - 60000$", "$70000 - 45000$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое выражение."],
+      "solutionSteps": ["$50000-20000=30000$; $12000+18000=30000$; $90000-60000=30000$; $70000-45000=25000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $84500 - 32700$.",
+      "check": { "kind": "numeric", "value": 51800, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычитай по разрядам."],
+      "solutionSteps": ["$51800$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $100000 - 63500$.",
+      "check": { "kind": "numeric", "value": 36500, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Занимай разряды."],
+      "solutionSteps": ["$36500$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$90000 - 27000$", "right": "$63000$" },
+        { "left": "$76000 - 34000$", "right": "$42000$" },
+        { "left": "$58000 - 19000$", "right": "$39000$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$90000 - 27000$", "$63000$"], ["$76000 - 34000$", "$42000$"], ["$58000 - 19000$", "$39000$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй сложением."],
+      "solutionSteps": ["$63000$; $42000$; $39000$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на вычитание многозначных чисел и проверь сложением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: разность плюс вычитаемое."],
+      "solutionSteps": ["Например: $70000-25000=45000$, $45000+25000=70000$."]
+    }
+  ]
+}

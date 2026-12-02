@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l03",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Деление на однозначное число",
+  "objectives": [
+    "Ученик делит трёхзначное число на однозначное",
+    "Ученик применяет письменный приём",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Деление на однозначное число"
+      ],
+      "pages": "с. 63–70 (деление)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При делении на однозначное число делят последовательно сотни, десятки и единицы. Остаток от предыдущего разряда переходит в следующий."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $876 : 3 = 292$, потому что $292 \\cdot 3 = 876$."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая: четыре раза по 238 — это 952.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["238", "476", "714", "952"],
+        "domain": [0, 1000],
+        "alt": "Числовая прямая с отметками 238, 476, 714 и 952",
+        "desc": "Отметки показывают результаты умножения 238 на 1, 2, 3 и 4."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Проверяй деление умножением частного на делитель."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $876 : 3$.",
+      "check": { "kind": "numeric", "value": 292, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 : 3 = 2$ и остаток 2."],
+      "solutionSteps": ["$876 : 3 = 292$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $952 : 4$.",
+      "check": { "kind": "numeric", "value": 238, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$9 : 4 = 2$ и остаток 1."],
+      "solutionSteps": ["$952 : 4 = 238$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $738 : 6$.",
+      "check": { "kind": "numeric", "value": 123, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$7 : 6 = 1$ и остаток 1."],
+      "solutionSteps": ["$738 : 6 = 123$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$684 : 2$", "right": "$342$" },
+        { "left": "$855 : 5$", "right": "$171$" },
+        { "left": "$936 : 3$", "right": "$312$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$684 : 2$", "$342$"], ["$855 : 5$", "$171$"], ["$936 : 3$", "$312$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$342$; $171$; $312$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 120.",
+      "options": ["$240 : 2$", "$360 : 3$", "$480 : 4$", "$600 : 4$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое частное."],
+      "solutionSteps": ["$240 : 2 = 120$; $360 : 3 = 120$; $480 : 4 = 120$; $600 : 4 = 150$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $864 : 4$.",
+      "check": { "kind": "numeric", "value": 216, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 : 4 = 2$."],
+      "solutionSteps": ["$216$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $954 : 3$.",
+      "check": { "kind": "numeric", "value": 318, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$9 : 3 = 3$."],
+      "solutionSteps": ["$318$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$488 : 4$", "right": "$122$" },
+        { "left": "$936 : 6$", "right": "$156$" },
+        { "left": "$805 : 5$", "right": "$161$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$488 : 4$", "$122$"], ["$936 : 6$", "$156$"], ["$805 : 5$", "$161$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$122$; $156$; $161$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради два примера на деление трёхзначного числа на однозначное и проверь умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: частное умножить на делитель."],
+      "solutionSteps": ["Например: $876 : 3 = 292$, $292 \\cdot 3 = 876$."]
+    }
+  ]
+}

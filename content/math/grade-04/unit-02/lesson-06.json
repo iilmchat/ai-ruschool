@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u2-l06",
+  "subject": "math",
+  "grade": 4,
+  "unit": "multiply-divide-single-digit",
+  "title": "Задачи на умножение и деление",
+  "objectives": [
+    "Ученик решает задачи на умножение и деление",
+    "Ученик выбирает действие",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Решение задач"
+      ],
+      "pages": "с. 85–92 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах на умножение ищем общее количество, в задачах на деление — количество частей или величину одной части."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 3 ящика по 240 кг: $3 \\cdot 240 = 720$ кг."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй деление умножением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В 3 ящиках по 240 кг яблок. Сколько килограммов всего?",
+      "check": { "kind": "numeric", "value": 720, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 240$."],
+      "solutionSteps": ["$720$ кг."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "960 кг картофеля разложили в 6 мешков поровну. Сколько килограммов в одном мешке?",
+      "check": { "kind": "numeric", "value": 160, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$960 : 6$."],
+      "solutionSteps": ["$160$ кг."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "4 коробки по 150 деталей. Сколько деталей всего?",
+      "options": ["600", "154", "500", "650"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 150$."],
+      "solutionSteps": ["$600$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "5 коробок по 120", "right": "$5 \\cdot 120$" },
+        { "left": "840 деталей в 7 ящиков", "right": "$840 : 7$" },
+        { "left": "было 900, убрали 240", "right": "$900 - 240$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["5 коробок по 120", "$5 \\cdot 120$"],
+          ["840 деталей в 7 ящиков", "$840 : 7$"],
+          ["было 900, убрали 240", "$900 - 240$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определи действие по смыслу."],
+      "solutionSteps": ["$600$; $120$; $660$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Было 1000 рублей. Купили 3 набора по 240 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 280, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди стоимость наборов."],
+      "solutionSteps": ["$240 \\cdot 3 = 720$; $1000 - 720 = 280$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В 4 ящиках по 130 кг груш. Сколько килограммов всего?",
+      "check": { "kind": "numeric", "value": 520, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 130$."],
+      "solutionSteps": ["$520$ кг."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "720 карандашей разложили в 6 коробок поровну. Сколько карандашей в одной коробке?",
+      "check": { "kind": "numeric", "value": 120, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$720 : 6$."],
+      "solutionSteps": ["$120$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "7 пакетов по 140 г. Сколько граммов всего?",
+      "options": ["980", "147", "840", "900"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$7 \\cdot 140$."],
+      "solutionSteps": ["$980$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на умножение и задачу на деление с числами больше 100. Запиши решение и проверку. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй числа до 1000."],
+      "solutionSteps": ["Например: $3 \\cdot 240 = 720$; $720 : 3 = 240$."]
+    }
+  ]
+}

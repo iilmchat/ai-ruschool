@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u3-l08",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-above-1000",
+  "title": "Задачи с многозначными числами",
+  "objectives": [
+    "Ученик решает задачи с многозначными числами",
+    "Ученик выбирает действие",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Решение задач"
+      ],
+      "pages": "с. 163–170 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах с многозначными числами важно правильно выбрать действие и не потерять нули."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 3 склада по 25000 кг: $3 \\cdot 25000 = 75000$ кг."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй ответ обратным действием."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "На трёх складах по 25000 кг зерна. Сколько килограммов всего?",
+      "check": { "kind": "numeric", "value": 75000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 25000$."],
+      "solutionSteps": ["$75000$ кг."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "120000 книг распределили по 4 библиотекам поровну. Сколько книг в каждой библиотеке?",
+      "check": { "kind": "numeric", "value": 30000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$120000 : 4$."],
+      "solutionSteps": ["$30000$ книг."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Из 50000 рублей потратили 18000 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 32000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$50000 - 18000$."],
+      "solutionSteps": ["$32000$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "4 склада по 15000 кг", "right": "$4 \\cdot 15000$" },
+        { "left": "90000 кг в 3 вагона", "right": "$90000 : 3$" },
+        { "left": "было 70000, убрали 25000", "right": "$70000 - 25000$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["4 склада по 15000 кг", "$4 \\cdot 15000$"],
+          ["90000 кг в 3 вагона", "$90000 : 3$"],
+          ["было 70000, убрали 25000", "$70000 - 25000$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определи действие по смыслу."],
+      "solutionSteps": ["$60000$; $30000$; $45000$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "В 6 одинаковых домах по 15000 квартир. Сколько квартир всего?",
+      "check": { "kind": "numeric", "value": 90000, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$6 \\cdot 15000$."],
+      "solutionSteps": ["$90000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В 4 хранилищах по 18000 тонн зерна. Сколько тонн всего?",
+      "check": { "kind": "numeric", "value": 72000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 18000$."],
+      "solutionSteps": ["$72000$ т."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "84000 деталей разложили в 7 ящиков поровну. Сколько деталей в одном ящике?",
+      "check": { "kind": "numeric", "value": 12000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$84000 : 7$."],
+      "solutionSteps": ["$12000$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Было 100000 рублей. Потратили 37000 рублей. Сколько осталось?",
+      "options": ["63000", "73000", "37000", "137000"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$100000 - 37000$."],
+      "solutionSteps": ["$63000$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу с многозначными числами и реши её. Запиши условие, решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй числа больше 1000."],
+      "solutionSteps": ["Например: $4 \\cdot 25000 = 100000$."]
+    }
+  ]
+}

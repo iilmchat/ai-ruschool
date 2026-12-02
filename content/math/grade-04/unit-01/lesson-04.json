@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u1-l04",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-1000-review",
+  "title": "Порядок действий",
+  "objectives": [
+    "Ученик соблюдает порядок действий",
+    "Ученик вычисляет выражения со скобками",
+    "Ученик применяет умножение и деление в выражениях"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Порядок выполнения действий"
+      ],
+      "pages": "с. 26–32 (порядок действий)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Сначала скобки, затем умножение и деление, потом сложение и вычитание."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $360 + 120 \\cdot 3 = 360 + 360 = 720$."
+    },
+    {
+      "type": "note",
+      "content": "В выражениях без скобок умножение и деление выполняют раньше сложения и вычитания."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $800 - (240 + 160)$.",
+      "check": { "kind": "numeric", "value": 400, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала скобки."],
+      "solutionSteps": ["$240 + 160 = 400$; $800 - 400 = 400$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $360 + 120 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 720, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала умножение."],
+      "solutionSteps": ["$120 \\cdot 3 = 360$; $360 + 360 = 720$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $(450 - 150) : 3$.",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала скобки."],
+      "solutionSteps": ["$450 - 150 = 300$; $300 : 3 = 100$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и ответ.",
+      "pairs": [
+        { "left": "$200 + 4 \\cdot 50$", "right": "$400$" },
+        { "left": "$900 - (300 + 250)$", "right": "$350$" },
+        { "left": "$720 : 3 + 60$", "right": "$300$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$200 + 4 \\cdot 50$", "$400$"], ["$900 - (300 + 250)$", "$350$"], ["$720 : 3 + 60$", "$300$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Скобки и умножение — первыми."],
+      "solutionSteps": ["$400$; $350$; $300$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значение которых равно 200.",
+      "options": ["$100 + 100$", "$600 : 3$", "$400 - 200$", "$300 - 150$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое выражение."],
+      "solutionSteps": ["$100+100=200$; $600:3=200$; $400-200=200$; $300-150=150$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $600 - (150 + 250)$.",
+      "check": { "kind": "numeric", "value": 200, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала скобки."],
+      "solutionSteps": ["$150+250=400$; $600-400=200$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $480 : 4 + 80$.",
+      "check": { "kind": "numeric", "value": 200, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала деление."],
+      "solutionSteps": ["$480:4=120$; $120+80=200$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини выражение и ответ.",
+      "pairs": [
+        { "left": "$300 + 2 \\cdot 100$", "right": "$500$" },
+        { "left": "$1000 - (350 + 250)$", "right": "$400$" },
+        { "left": "$900 : 3 - 100$", "right": "$200$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$300 + 2 \\cdot 100$", "$500$"], ["$1000 - (350 + 250)$", "$400$"], ["$900 : 3 - 100$", "$200$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверь порядок действий."],
+      "solutionSteps": ["$500$; $400$; $200$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради выражение $800 - (200 + 3 \\cdot 100)$ и покажи порядок действий. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала умножение в скобках."],
+      "solutionSteps": ["$3 \\cdot 100 = 300$; $200 + 300 = 500$; $800 - 500 = 300$."]
+    }
+  ]
+}

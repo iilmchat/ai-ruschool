@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g4-u1-l03",
+  "subject": "math",
+  "grade": 4,
+  "unit": "numbers-1000-review",
+  "title": "Умножение и деление в пределах 1000",
+  "objectives": [
+    "Ученик умножает и делит числа до 1000",
+    "Ученик применяет таблицу умножения",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: учебник: в 2 частях; 13-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "13-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление"
+      ],
+      "pages": "с. 18–25 (действия до 1000)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Круглые числа умножают и делят по таблице, добавляя нули: $120 \\cdot 4 = 480$, $800 : 4 = 200$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $240 \\cdot 3 = 720$, потому что $24 \\cdot 3 = 72$ десятка."
+    },
+    {
+      "type": "note",
+      "content": "Деление проверяй умножением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $120 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 480, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$12 \\cdot 4 = 48$ десятков."],
+      "solutionSteps": ["$480$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $240 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 720, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$24 \\cdot 3$ десятка."],
+      "solutionSteps": ["$720$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $800 : 4$.",
+      "check": { "kind": "numeric", "value": 200, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 : 4 = 2$ сотни."],
+      "solutionSteps": ["$200$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$150 \\cdot 2$", "right": "$300$" },
+        { "left": "$640 : 2$", "right": "$320$" },
+        { "left": "$720 : 4$", "right": "$180$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$150 \\cdot 2$", "$300$"], ["$640 : 2$", "$320$"], ["$720 : 4$", "$180$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай сотнями и десятками."],
+      "solutionSteps": ["$300$; $320$; $180$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 360.",
+      "options": ["$120 \\cdot 3$", "$90 \\cdot 4$", "$720 : 2$", "$960 : 3$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое выражение."],
+      "solutionSteps": ["$120 \\cdot 3 = 360$; $90 \\cdot 4 = 360$; $720 : 2 = 360$; $960 : 3 = 320$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $130 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 390, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$13 \\cdot 3$ десятка."],
+      "solutionSteps": ["$390$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $600 : 2$.",
+      "check": { "kind": "numeric", "value": 300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6 : 2$ сотни."],
+      "solutionSteps": ["$300$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$210 \\cdot 2$", "right": "$420$" },
+        { "left": "$840 : 4$", "right": "$210$" },
+        { "left": "$150 \\cdot 3$", "right": "$450$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$210 \\cdot 2$", "$420$"], ["$840 : 4$", "$210$"], ["$150 \\cdot 3$", "$450$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$420$; $210$; $450$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять примеров на умножение и деление круглых чисел, реши и проверь. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например: $140 \\cdot 4 = 560$, $560 : 4 = 140$."],
+      "solutionSteps": ["Например: $120 \\cdot 5 = 600$, $600 : 5 = 120$."]
+    }
+  ]
+}
