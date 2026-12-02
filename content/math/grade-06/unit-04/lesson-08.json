@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u4-l08",
+  "subject": "math",
+  "grade": 6,
+  "unit": "ratios-proportions",
+  "title": "Закрепление: отношения и пропорции",
+  "objectives": [
+    "Ученик обобщает отношения и пропорции",
+    "Ученик решает задачи на проценты",
+    "Ученик применяет прямую и обратную пропорциональность"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Отношения и пропорции"
+      ],
+      "pages": "с. 203–210 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим отношения, пропорции, прямую и обратную пропорциональность, масштаб и проценты."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $30\\%$ от $250$ равно $75$; если $\\frac{x}{6} = \\frac{5}{10}$, то $x = 3$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй, прямо или обратно пропорциональны величины в задаче."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Сократи отношение $\\frac{24}{36}$.",
+      "check": { "kind": "fraction", "numerator": 2, "denominator": 3, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели числитель и знаменатель на 12."],
+      "solutionSteps": ["$\\frac{24}{36} = \\frac{2}{3}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди x: $\\frac{x}{6} = \\frac{5}{10}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Примени основное свойство пропорции."],
+      "solutionSteps": ["$10x = 30$, значит, $x = 3$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "5 кг яблок стоят 400 рублей. Сколько стоят 8 кг?",
+      "check": { "kind": "numeric", "value": 640, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди цену 1 кг."],
+      "solutionSteps": ["$400 : 5 = 80$; $80 \\cdot 8 = 640$ рублей."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найди 30% от 250.",
+      "check": { "kind": "numeric", "value": 75, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$250 : 100 \\cdot 30$."],
+      "solutionSteps": ["$250 \\cdot 0{,}3 = 75$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "6 рабочих выполняют работу за 8 дней. За сколько дней её выполнят 4 рабочих?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$6 \\cdot 8 = 4 \\cdot x$."],
+      "solutionSteps": ["$48 = 4x$, значит, $x = 12$ дней."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Сократи дробь $\\frac{18}{27}$.",
+      "check": { "kind": "fraction", "numerator": 2, "denominator": 3, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели на 9."],
+      "solutionSteps": ["$\\frac{18}{27} = \\frac{2}{3}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(6, 10).",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Выпиши кратные 10 и проверь делимость на 6."],
+      "solutionSteps": ["НОК$(6, 10) = 30$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Товар стоил 900 рублей. Скидка 10%. Какова цена после скидки?",
+      "check": { "kind": "numeric", "value": 810, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["После скидки остаётся 90% цены."],
+      "solutionSteps": ["$900 \\cdot 0{,}9 = 810$ рублей."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь в тетради задачу на проценты и задачу на пропорцию, реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Для процентов определи, что принято за 100%."],
+      "solutionSteps": ["Например: $30\\%$ от $250$ равно $75$; $6 \\cdot 8 = 4 \\cdot 12$."]
+    }
+  ]
+}

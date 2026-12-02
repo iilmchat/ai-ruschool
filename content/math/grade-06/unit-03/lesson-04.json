@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l04",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Взаимно обратные числа",
+  "objectives": [
+    "Ученик объясняет, какие числа взаимно обратны",
+    "Ученик находит обратное число",
+    "Ученик применяет обратные числа при делении"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 127–132 (взаимно обратные числа)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Два числа называют **взаимно обратными**, если их произведение равно $1$.\n\nДля дроби $\\frac{a}{b}$ обратное число — $\\frac{b}{a}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{3}{4}$ и $\\frac{4}{3}$ взаимно обратны, потому что $\\frac{3}{4} \\cdot \\frac{4}{3} = 1$."
+    },
+    {
+      "type": "note",
+      "content": "У числа $0$ нет обратного числа: произведение с нулём не может быть равно $1$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое число обратно $\\frac{3}{4}$?",
+      "options": ["$\\frac{4}{3}$", "$\\frac{3}{4}$", "$\\frac{1}{4}$", "4"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Поменяй местами числитель и знаменатель."],
+      "solutionSteps": ["Обратное число — $\\frac{4}{3}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Найди число, обратное $\\frac{5}{7}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 5, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Поменяй числитель и знаменатель."],
+      "solutionSteps": ["$\\frac{7}{5}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какое число обратно 6?",
+      "options": ["$\\frac{1}{6}$", "6", "$-6$", "$\\frac{1}{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Представь 6 как $\\frac{6}{1}$."],
+      "solutionSteps": ["Обратное число — $\\frac{1}{6}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и обратное ему число.",
+      "pairs": [
+        { "left": "$\\frac{2}{3}$", "right": "$\\frac{3}{2}$" },
+        { "left": "4", "right": "$\\frac{1}{4}$" },
+        { "left": "$\\frac{7}{5}$", "right": "$\\frac{5}{7}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{2}{3}$", "$\\frac{3}{2}$"],
+          ["4", "$\\frac{1}{4}$"],
+          ["$\\frac{7}{5}$", "$\\frac{5}{7}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверь произведение: оно должно быть равно 1."],
+      "solutionSteps": ["$\\frac{3}{2}$; $\\frac{1}{4}$; $\\frac{5}{7}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Чему равно произведение взаимно обратных чисел?",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это следует из определения."],
+      "solutionSteps": ["Произведение равно $1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Найди число, обратное $\\frac{8}{9}$.",
+      "check": { "kind": "fraction", "numerator": 9, "denominator": 8, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Поменяй числитель и знаменатель."],
+      "solutionSteps": ["$\\frac{9}{8}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какое число обратно $\\frac{1}{5}$?",
+      "options": ["5", "$\\frac{1}{5}$", "$-5$", "0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{1}{5} \\cdot 5 = 1$."],
+      "solutionSteps": ["Обратное число — $5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У какого числа нет обратного?",
+      "options": ["0", "1", "2", "$\\frac{1}{2}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Произведение с этим числом всегда равно 0."],
+      "solutionSteps": ["У нуля нет обратного числа."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Выпиши в тетради три пары взаимно обратных чисел и проверь их умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Произведение каждой пары должно быть равно 1."],
+      "solutionSteps": ["Например: $\\frac{2}{3}$ и $\\frac{3}{2}$; $5$ и $\\frac{1}{5}$; $\\frac{4}{7}$ и $\\frac{7}{4}$."]
+    }
+  ]
+}

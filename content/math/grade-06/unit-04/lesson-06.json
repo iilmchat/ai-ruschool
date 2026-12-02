@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u4-l06",
+  "subject": "math",
+  "grade": 6,
+  "unit": "ratios-proportions",
+  "title": "Проценты",
+  "objectives": [
+    "Ученик объясняет, что такое процент",
+    "Ученик переводит проценты в дробь",
+    "Ученик находит процент от числа"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Отношения и пропорции"
+      ],
+      "pages": "с. 189–194 (проценты)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Процент** — это одна сотая часть числа: $1\\% = \\frac{1}{100}$.\n\nЧтобы найти $p\\%$ числа, умножь число на $\\frac{p}{100}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $20\\%$ от $150$: $150 \\cdot \\frac{20}{100} = 30$."
+    },
+    {
+      "type": "figure",
+      "content": "Основные проценты.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "25%", "value": 25 },
+          { "label": "50%", "value": 50 },
+          { "label": "75%", "value": 75 },
+          { "label": "100%", "value": 100 }
+        ],
+        "alt": "Столбчатая диаграмма с процентами 25, 50, 75 и 100",
+        "desc": "25% — четверть, 50% — половина, 75% — три четверти, 100% — всё целое."
+      }
+    },
+    {
+      "type": "note",
+      "content": "$50\\% = \\frac{1}{2}$, $25\\% = \\frac{1}{4}$, $10\\% = \\frac{1}{10}$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "1% числа равен 7. Чему равно само число?",
+      "check": { "kind": "numeric", "value": 700, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["1% — это одна сотая, значит, число в 100 раз больше."],
+      "solutionSteps": ["$7 \\cdot 100 = 700$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди 20% от 150.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$150 : 100 \\cdot 20$."],
+      "solutionSteps": ["$150 \\cdot \\frac{20}{100} = 30$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "50% числа — это...",
+      "options": ["половина", "четверть", "десятая часть", "само число"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$50\\% = \\frac{50}{100}$."],
+      "solutionSteps": ["$50\\% = \\frac{1}{2}$, то есть половина."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "В классе 25 учеников, 40% из них — девочки. Сколько девочек в классе?",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$25 \\cdot \\frac{40}{100}$."],
+      "solutionSteps": ["$25 : 100 \\cdot 40 = 10$ девочек."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "Запиши 25% в виде дроби.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 4, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$25\\% = \\frac{25}{100}$ и сократи."],
+      "solutionSteps": ["$\\frac{25}{100} = \\frac{1}{4}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди 10% от 80.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["10% — это десятая часть."],
+      "solutionSteps": ["$80 : 10 = 8$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "1% числа равен 4. Найди число.",
+      "check": { "kind": "numeric", "value": 400, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь на 100."],
+      "solutionSteps": ["$4 \\cdot 100 = 400$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "25% — это...",
+      "options": ["$\\frac{1}{4}$", "$\\frac{1}{2}$", "$\\frac{1}{5}$", "$\\frac{1}{10}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сократи $\\frac{25}{100}$."],
+      "solutionSteps": ["$25\\% = \\frac{1}{4}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди в тетради 15% от 200 и 30% от 150. Запиши решение. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раздели на 100 и умножь на число процентов."],
+      "solutionSteps": ["$30$; $45$."]
+    }
+  ]
+}

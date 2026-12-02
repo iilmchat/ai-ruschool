@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l02",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Нахождение дроби от числа",
+  "objectives": [
+    "Ученик находит дробь от числа",
+    "Ученик решает задачи на часть числа",
+    "Ученик объясняет два способа вычисления"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 115–120 (дробь от числа)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы найти дробь от числа, умножают число на эту дробь:\n\n$\\frac{m}{n}$ от $a$ — это $a \\cdot \\frac{m}{n}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{2}{5}$ от $30$: $30 \\cdot \\frac{2}{5} = \\frac{60}{5} = 12$."
+    },
+    {
+      "type": "note",
+      "content": "Можно сначала разделить число на знаменатель, а затем умножить на числитель."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{2}{5}$ от 30.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь 30 на $\\frac{2}{5}$."],
+      "solutionSteps": ["$30 : 5 \\cdot 2 = 12$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{3}{4}$ от 24.",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала раздели 24 на 4."],
+      "solutionSteps": ["$24 : 4 = 6$; $6 \\cdot 3 = 18$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В книге 150 страниц. Прочитали $\\frac{2}{3}$ книги. Сколько страниц прочитали?",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$150 : 3 \\cdot 2$."],
+      "solutionSteps": ["$150 : 3 = 50$; $50 \\cdot 2 = 100$ страниц."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и результат.",
+      "pairs": [
+        { "left": "$\\frac{1}{3}$ от 27", "right": "9" },
+        { "left": "$\\frac{2}{7}$ от 28", "right": "8" },
+        { "left": "$\\frac{3}{5}$ от 35", "right": "21" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{1}{3}$ от 27", "9"],
+          ["$\\frac{2}{7}$ от 28", "8"],
+          ["$\\frac{3}{5}$ от 35", "21"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раздели на знаменатель и умножь на числитель."],
+      "solutionSteps": ["$9$; $8$; $21$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "В саду 40 деревьев, $\\frac{3}{8}$ из них — вишни. Сколько вишен в саду?",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$40 : 8 \\cdot 3$."],
+      "solutionSteps": ["$40 : 8 = 5$; $5 \\cdot 3 = 15$ вишен."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{1}{6}$ от 48.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 48 на 6."],
+      "solutionSteps": ["$48 : 6 = 8$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{3}{7}$ от 49.",
+      "check": { "kind": "numeric", "value": 21, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$49 : 7 \\cdot 3$."],
+      "solutionSteps": ["$49 : 7 = 7$; $7 \\cdot 3 = 21$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "В классе 30 учеников, $\\frac{2}{5}$ из них — мальчики. Сколько мальчиков в классе?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди $\\frac{1}{5}$ от 30."],
+      "solutionSteps": ["$30 : 5 = 6$; $6 \\cdot 2 = 12$ мальчиков."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди в тетради $\\frac{3}{4}$ от 80 и $\\frac{5}{6}$ от 72. Запиши решение. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раздели на знаменатель и умножь на числитель."],
+      "solutionSteps": ["$60$; $60$."]
+    }
+  ]
+}

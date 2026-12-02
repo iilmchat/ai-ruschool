@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u2-l08",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fractions-6",
+  "title": "Задачи с дробями и закрепление",
+  "objectives": [
+    "Ученик применяет дроби в задачах",
+    "Ученик выполняет действия с разными знаменателями",
+    "Ученик сравнивает дроби"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 103–108 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим основное свойство дроби, сокращение, приведение к общему знаменателю, сравнение, сложение и вычитание дробей."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{1}{4} + \\frac{1}{6} = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$."
+    },
+    {
+      "type": "note",
+      "content": "В задачах сначала определи, что принято за целое."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В книге 120 страниц. Прочитали $\\frac{3}{8}$ книги. Сколько страниц прочитали?",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$120 : 8 \\cdot 3$."],
+      "solutionSteps": ["$120 : 8 = 15$; $15 \\cdot 3 = 45$ страниц."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В классе 28 учеников, $\\frac{3}{7}$ из них девочки. Сколько девочек в классе?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Найди $\\frac{1}{7}$ от 28."],
+      "solutionSteps": ["$28 : 7 = 4$; $4 \\cdot 3 = 12$ девочек."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{1}{4} + \\frac{1}{6}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 12, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 12."],
+      "solutionSteps": ["$\\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{6} - \\frac{1}{4}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 12, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 12."],
+      "solutionSteps": ["$\\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Сравни $\\frac{3}{5}$ и $\\frac{5}{8}$.",
+      "options": ["<", ">", "="],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий знаменатель 40."],
+      "solutionSteps": ["$\\frac{24}{40} < \\frac{25}{40}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В саду 42 дерева, $\\frac{2}{7}$ из них — яблони. Сколько яблонь в саду?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$42 : 7 \\cdot 2$."],
+      "solutionSteps": ["$42 : 7 = 6$; $6 \\cdot 2 = 12$ яблонь."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{2}{3} + \\frac{1}{6}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 6, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Приведи $\\frac{2}{3}$ к знаменателю 6."],
+      "solutionSteps": ["$\\frac{4}{6} + \\frac{1}{6} = \\frac{5}{6}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{7}{8} - \\frac{1}{2}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 8, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Приведи $\\frac{1}{2}$ к знаменателю 8."],
+      "solutionSteps": ["$\\frac{7}{8} - \\frac{4}{8} = \\frac{3}{8}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу с дробями, где нужно найти часть числа, и реши её. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Выбери целое и дробь."],
+      "solutionSteps": ["Например: $120 : 8 \\cdot 3 = 45$."]
+    }
+  ]
+}

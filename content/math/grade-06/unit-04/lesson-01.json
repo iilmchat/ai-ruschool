@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u4-l01",
+  "subject": "math",
+  "grade": 6,
+  "unit": "ratios-proportions",
+  "title": "Отношения",
+  "objectives": [
+    "Ученик объясняет, что такое отношение",
+    "Ученик находит отношение двух величин",
+    "Ученик упрощает отношение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Отношения и пропорции"
+      ],
+      "pages": "с. 159–164 (отношения)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Отношение** двух чисел показывает, во сколько раз первое число больше второго или какую часть первое составляет от второго.\n\nОтношение $a$ к $b$ записывают как $a : b$ или $\\frac{a}{b}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Отношение $12$ к $18$ равно $\\frac{12}{18} = \\frac{2}{3}$."
+    },
+    {
+      "type": "figure",
+      "content": "Отношение частей 2 : 3.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "часть 1", "value": 2 },
+          { "label": "часть 2", "value": 3 }
+        ],
+        "alt": "Столбчатая диаграмма с частями 2 и 3",
+        "desc": "Первая часть содержит 2 равные доли, вторая — 3 такие же доли. Их отношение равно 2 : 3."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Отношение не изменится, если оба числа умножить или разделить на одно и то же число."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Отношение 12 к 18 равно...",
+      "options": ["$\\frac{2}{3}$", "$\\frac{3}{2}$", "6", "30"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сократи дробь $\\frac{12}{18}$."],
+      "solutionSteps": ["$\\frac{12}{18} = \\frac{2}{3}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Найди отношение 15 к 25.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 5, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Запиши $\\frac{15}{25}$ и сократи."],
+      "solutionSteps": ["$\\frac{15}{25} = \\frac{3}{5}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "В классе 12 мальчиков и 18 девочек. Найди отношение числа мальчиков к числу девочек.",
+      "check": { "kind": "fraction", "numerator": 2, "denominator": 3, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала запиши отношение 12 : 18."],
+      "solutionSteps": ["$\\frac{12}{18} = \\frac{2}{3}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини отношение и его значение.",
+      "pairs": [
+        { "left": "10 : 15", "right": "$\\frac{2}{3}$" },
+        { "left": "8 : 20", "right": "$\\frac{2}{5}$" },
+        { "left": "9 : 12", "right": "$\\frac{3}{4}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["10 : 15", "$\\frac{2}{3}$"],
+          ["8 : 20", "$\\frac{2}{5}$"],
+          ["9 : 12", "$\\frac{3}{4}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сократи каждое отношение."],
+      "solutionSteps": ["$\\frac{2}{3}$; $\\frac{2}{5}$; $\\frac{3}{4}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди отношение 20 к 5.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 20 на 5."],
+      "solutionSteps": ["$20 : 5 = 4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Найди отношение 18 к 24.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 4, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сократи $\\frac{18}{24}$."],
+      "solutionSteps": ["$\\frac{18}{24} = \\frac{3}{4}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди отношение 45 к 9.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 45 на 9."],
+      "solutionSteps": ["$45 : 9 = 5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Отношение 7 к 14 равно...",
+      "options": ["$\\frac{1}{2}$", "2", "7", "21"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сократи дробь."],
+      "solutionSteps": ["$\\frac{7}{14} = \\frac{1}{2}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три отношения и упрости их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сокращай каждое отношение."],
+      "solutionSteps": ["Например: $12:18 = 2:3$; $15:25 = 3:5$; $9:12 = 3:4$."]
+    }
+  ]
+}

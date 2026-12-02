@@ -63,4 +63,4 @@
 | [TASK-S-16b](TASK-S-16b.md) | 3 класс, математика (Моро, база), 4 юнита ≥31 урок | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16b-2026-12-02.md](../sprint-reports/S-16b-2026-12-02.md) |
 | [TASK-S-16c](TASK-S-16c.md) | 4 класс, математика (Моро, база), 4 юнита ≥31 урок | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16c-2026-12-02.md](../sprint-reports/S-16c-2026-12-02.md) |
 | [TASK-S-16e](TASK-S-16e.md) | 5 класс, математика (Виленкин, база), 4 юнита ≥31 урок | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16e-2026-12-02.md](../sprint-reports/S-16e-2026-12-02.md) |
-| [TASK-S-16f](TASK-S-16f.md) | 6 класс, математика (Виленкин, база), 4 юнита ≥31 урок | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-S-16f](TASK-S-16f.md) | 6 класс, математика (Виленкин, база), 4 юнита ≥31 урок | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16f-2026-12-02.md](../sprint-reports/S-16f-2026-12-02.md) |

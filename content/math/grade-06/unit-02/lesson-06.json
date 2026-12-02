@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u2-l06",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fractions-6",
+  "title": "Вычитание дробей с разными знаменателями",
+  "objectives": [
+    "Ученик вычитает дроби с разными знаменателями",
+    "Ученик приводит дроби к общему знаменателю",
+    "Ученик сокращает результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 87–94 (вычитание дробей)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы вычесть дроби с разными знаменателями, приводят их к общему знаменателю, затем вычитают числители."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{3}{4} - \\frac{1}{2} = \\frac{3}{4} - \\frac{2}{4} = \\frac{1}{4}$."
+    },
+    {
+      "type": "note",
+      "content": "Если результат сократим, запиши его в несократимом виде."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{4} - \\frac{1}{2}$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 4, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Приведи $\\frac{1}{2}$ к знаменателю 4."],
+      "solutionSteps": ["$\\frac{3}{4} - \\frac{2}{4} = \\frac{1}{4}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{6} - \\frac{1}{3}$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 2, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий знаменатель 6."],
+      "solutionSteps": ["$\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{7}{10} - \\frac{2}{5}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 10, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Приведи $\\frac{2}{5}$ к знаменателю 10."],
+      "solutionSteps": ["$\\frac{7}{10} - \\frac{4}{10} = \\frac{3}{10}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и разность.",
+      "pairs": [
+        { "left": "$\\frac{7}{8} - \\frac{1}{2}$", "right": "$\\frac{3}{8}$" },
+        { "left": "$\\frac{2}{3} - \\frac{1}{6}$", "right": "$\\frac{1}{2}$" },
+        { "left": "$\\frac{3}{4} - \\frac{1}{8}$", "right": "$\\frac{5}{8}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{7}{8} - \\frac{1}{2}$", "$\\frac{3}{8}$"],
+          ["$\\frac{2}{3} - \\frac{1}{6}$", "$\\frac{1}{2}$"],
+          ["$\\frac{3}{4} - \\frac{1}{8}$", "$\\frac{5}{8}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Приведи к общему знаменателю."],
+      "solutionSteps": ["$\\frac{3}{8}$; $\\frac{1}{2}$; $\\frac{5}{8}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{6} - \\frac{3}{8}$.",
+      "check": { "kind": "fraction", "numerator": 11, "denominator": 24, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 24."],
+      "solutionSteps": ["$\\frac{20}{24} - \\frac{9}{24} = \\frac{11}{24}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{6} - \\frac{1}{2}$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 3, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий знаменатель 6."],
+      "solutionSteps": ["$\\frac{5}{6} - \\frac{3}{6} = \\frac{2}{6} = \\frac{1}{3}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{4} - \\frac{2}{5}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 20, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 20."],
+      "solutionSteps": ["$\\frac{15}{20} - \\frac{8}{20} = \\frac{7}{20}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{4}{5} - \\frac{1}{10}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 10, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Приведи $\\frac{4}{5}$ к знаменателю 10."],
+      "solutionSteps": ["$\\frac{8}{10} - \\frac{1}{10} = \\frac{7}{10}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли в тетради $\\frac{7}{8} - \\frac{1}{3}$ и $\\frac{5}{6} - \\frac{2}{5}$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Приведи дроби к общему знаменателю."],
+      "solutionSteps": ["$\\frac{13}{24}$; $\\frac{13}{30}$."]
+    }
+  ]
+}

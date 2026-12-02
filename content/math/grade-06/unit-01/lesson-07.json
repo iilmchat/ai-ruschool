@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u1-l07",
+  "subject": "math",
+  "grade": 6,
+  "unit": "divisibility",
+  "title": "Наименьшее общее кратное",
+  "objectives": [
+    "Ученик находит общие кратные чисел",
+    "Ученик вычисляет наименьшее общее кратное",
+    "Ученик решает задачи на совместные события"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Делимость чисел"
+      ],
+      "pages": "с. 45–52 (НОК)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Наименьшее общее кратное (НОК)** двух чисел — это наименьшее число, которое делится на каждое из них без остатка."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Кратные $6$: $6, 12, 18, 24, 30, \\ldots$ Кратные $8$: $8, 16, 24, 32, \\ldots$ Общее кратное $24$, значит, НОК$(6, 8) = 24$."
+    },
+    {
+      "type": "figure",
+      "content": "Кратные числа 12 на числовом луче.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["0", "12", "24", "36"],
+        "domain": [0, 36],
+        "alt": "Числовой луч с отмеченными кратными числа 12",
+        "desc": "Числа 12, 24 и 36 кратны 12. Наименьшее общее кратное нескольких чисел ищут среди таких отметок."
+      }
+    },
+    {
+      "type": "note",
+      "content": "НОК всегда не меньше большего из чисел."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(6, 8).",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Выпиши кратные каждого числа."],
+      "solutionSteps": ["Первое общее кратное — $24$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(9, 12).",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи числа на простые множители."],
+      "solutionSteps": ["$9 = 3^2$, $12 = 2^2 \\cdot 3$; НОК $= 2^2 \\cdot 3^2 = 36$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "НОК(4, 10) равен...",
+      "options": ["6", "20", "40", "10"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Ищи наименьшее общее кратное."],
+      "solutionSteps": ["НОК$(4, 10) = 20$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару чисел и их НОК.",
+      "pairs": [
+        { "left": "5 и 7", "right": "35" },
+        { "left": "8 и 12", "right": "24" },
+        { "left": "6 и 9", "right": "18" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["5 и 7", "35"],
+          ["8 и 12", "24"],
+          ["6 и 9", "18"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверь делимость на оба числа."],
+      "solutionSteps": ["$35$; $24$; $18$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Автобусы отправляются каждые 12 и 18 минут. Через сколько минут они отправятся вместе снова?",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди НОК чисел 12 и 18."],
+      "solutionSteps": ["НОК$(12, 18) = 36$ минут."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(10, 15).",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Выпиши кратные 15 и проверь делимость на 10."],
+      "solutionSteps": ["НОК$(10, 15) = 30$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(8, 20).",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи на простые множители."],
+      "solutionSteps": ["$8 = 2^3$, $20 = 2^2 \\cdot 5$; НОК $= 2^3 \\cdot 5 = 40$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "НОК(3, 5) равен...",
+      "options": ["8", "15", "30", "5"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Числа 3 и 5 не имеют общих делителей, кроме 1."],
+      "solutionSteps": ["НОК$(3, 5) = 15$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди в тетради НОК(6, 10) и НОК(12, 16). Запиши решение. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй разложение на простые множители."],
+      "solutionSteps": ["НОК$(6, 10) = 30$; НОК$(12, 16) = 48$."]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u2-l05",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fractions-6",
+  "title": "Сложение дробей с разными знаменателями",
+  "objectives": [
+    "Ученик складывает дроби с разными знаменателями",
+    "Ученик приводит дроби к общему знаменателю",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 79–86 (сложение дробей)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы сложить дроби с разными знаменателями, приводят их к общему знаменателю, а затем складывают числители."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$."
+    },
+    {
+      "type": "note",
+      "content": "После сложения проверь, можно ли сократить результат."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{1}{2} + \\frac{1}{3}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 6, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий знаменатель 6."],
+      "solutionSteps": ["$\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{2}{5} + \\frac{3}{10}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 10, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий знаменатель 10."],
+      "solutionSteps": ["$\\frac{4}{10} + \\frac{3}{10} = \\frac{7}{10}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{4} + \\frac{1}{6}$.",
+      "check": { "kind": "fraction", "numerator": 11, "denominator": 12, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 12."],
+      "solutionSteps": ["$\\frac{9}{12} + \\frac{2}{12} = \\frac{11}{12}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и сумму.",
+      "pairs": [
+        { "left": "$\\frac{1}{4} + \\frac{1}{8}$", "right": "$\\frac{3}{8}$" },
+        { "left": "$\\frac{1}{3} + \\frac{1}{6}$", "right": "$\\frac{1}{2}$" },
+        { "left": "$\\frac{1}{2} + \\frac{1}{4}$", "right": "$\\frac{3}{4}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{1}{4} + \\frac{1}{8}$", "$\\frac{3}{8}$"],
+          ["$\\frac{1}{3} + \\frac{1}{6}$", "$\\frac{1}{2}$"],
+          ["$\\frac{1}{2} + \\frac{1}{4}$", "$\\frac{3}{4}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Приведи каждую пару к общему знаменателю."],
+      "solutionSteps": ["$\\frac{3}{8}$; $\\frac{1}{2}$; $\\frac{3}{4}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{1}{6} + \\frac{2}{9}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 18, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 18."],
+      "solutionSteps": ["$\\frac{3}{18} + \\frac{4}{18} = \\frac{7}{18}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{1}{3} + \\frac{1}{4}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 12, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий знаменатель 12."],
+      "solutionSteps": ["$\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{2}{7} + \\frac{1}{14}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 14, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Общий знаменатель 14."],
+      "solutionSteps": ["$\\frac{4}{14} + \\frac{1}{14} = \\frac{5}{14}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{8} + \\frac{1}{2}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 8, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Приведи $\\frac{1}{2}$ к знаменателю 8."],
+      "solutionSteps": ["$\\frac{3}{8} + \\frac{4}{8} = \\frac{7}{8}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли в тетради $\\frac{3}{5} + \\frac{1}{4}$ и $\\frac{2}{3} + \\frac{1}{6}$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала приведи дроби к общему знаменателю."],
+      "solutionSteps": ["$\\frac{17}{20}$; $\\frac{5}{6}$."]
+    }
+  ]
+}

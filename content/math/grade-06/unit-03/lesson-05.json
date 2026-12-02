@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l05",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Деление дробей",
+  "objectives": [
+    "Ученик делит дробь на дробь",
+    "Ученик заменяет деление умножением на обратное число",
+    "Ученик проверяет деление умножением"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 133–140 (деление дробей)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы разделить дробь на дробь, нужно делимое умножить на число, обратное делителю:\n\n$\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{3}{4} : \\frac{2}{5} = \\frac{3}{4} \\cdot \\frac{5}{2} = \\frac{15}{8}$."
+    },
+    {
+      "type": "note",
+      "content": "Деление на дробь можно проверить умножением частного на делитель."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{4} : \\frac{2}{5}$.",
+      "check": { "kind": "fraction", "numerator": 15, "denominator": 8, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь на $\\frac{5}{2}$."],
+      "solutionSteps": ["$\\frac{3}{4} \\cdot \\frac{5}{2} = \\frac{15}{8}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{6} : \\frac{10}{9}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 4, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножь на $\\frac{9}{10}$ и сократи."],
+      "solutionSteps": ["$\\frac{5}{6} \\cdot \\frac{9}{10} = \\frac{3}{4}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{2}{3} : 4$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 6, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Представь 4 как $\\frac{4}{1}$."],
+      "solutionSteps": ["$\\frac{2}{3} \\cdot \\frac{1}{4} = \\frac{1}{6}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и частное.",
+      "pairs": [
+        { "left": "$\\frac{1}{2} : \\frac{1}{4}$", "right": "2" },
+        { "left": "$\\frac{3}{5} : \\frac{1}{5}$", "right": "3" },
+        { "left": "$\\frac{2}{3} : \\frac{1}{6}$", "right": "4" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{1}{2} : \\frac{1}{4}$", "2"],
+          ["$\\frac{3}{5} : \\frac{1}{5}$", "3"],
+          ["$\\frac{2}{3} : \\frac{1}{6}$", "4"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Замени деление умножением на обратное число."],
+      "solutionSteps": ["$2$; $3$; $4$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколько раз $\\frac{1}{4}$ содержится в числе 3?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Раздели 3 на $\\frac{1}{4}$."],
+      "solutionSteps": ["$3 : \\frac{1}{4} = 3 \\cdot 4 = 12$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{4}{5} : \\frac{2}{3}$.",
+      "check": { "kind": "fraction", "numerator": 6, "denominator": 5, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь на $\\frac{3}{2}$."],
+      "solutionSteps": ["$\\frac{4}{5} \\cdot \\frac{3}{2} = \\frac{6}{5}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\frac{7}{8} : \\frac{7}{16}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь на $\\frac{16}{7}$."],
+      "solutionSteps": ["$\\frac{7}{8} \\cdot \\frac{16}{7} = 2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{7} : 6$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 14, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножь на $\\frac{1}{6}$."],
+      "solutionSteps": ["$\\frac{3}{7} \\cdot \\frac{1}{6} = \\frac{1}{14}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли в тетради $\\frac{5}{6} : \\frac{10}{3}$ и $\\frac{4}{9} : \\frac{8}{15}$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай на число, обратное делителю."],
+      "solutionSteps": ["$\\frac{1}{4}$; $\\frac{5}{6}$."]
+    }
+  ]
+}

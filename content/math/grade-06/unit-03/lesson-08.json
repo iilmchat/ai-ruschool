@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l08",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Задачи и закрепление: действия с дробями",
+  "objectives": [
+    "Ученик выбирает действие с дробями",
+    "Ученик решает задачи на дроби",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 153–158 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим умножение и деление дробей, нахождение дроби от числа и числа по его дроби."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{2}{3} \\cdot \\frac{3}{8} = \\frac{1}{4}$; $\\frac{5}{6} : \\frac{5}{12} = 2$."
+    },
+    {
+      "type": "note",
+      "content": "Перед умножением сокращай, перед делением переворачивай делитель."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{2}{3} \\cdot \\frac{3}{8}$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 4, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сократи 3 и 3, затем 2 и 8."],
+      "solutionSteps": ["$\\frac{1}{4}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\frac{5}{6} : \\frac{5}{12}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь на $\\frac{12}{5}$."],
+      "solutionSteps": ["$\\frac{5}{6} \\cdot \\frac{12}{5} = 2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{3}{4}$ от 60.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$60 : 4 \\cdot 3$."],
+      "solutionSteps": ["$60 : 4 = 15$; $15 \\cdot 3 = 45$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "$\\frac{2}{5}$ числа равны 14. Найди число.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["14 раздели на 2 и умножь на 5."],
+      "solutionSteps": ["$14 : 2 = 7$; $7 \\cdot 5 = 35$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Число, обратное $\\frac{3}{7}$, — это...",
+      "options": ["$\\frac{7}{3}$", "$\\frac{3}{7}$", "$\\frac{1}{7}$", "7"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Поменяй числитель и знаменатель."],
+      "solutionSteps": ["Обратное число — $\\frac{7}{3}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{4}{9} \\cdot \\frac{3}{8}$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 6, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сократи 4 и 8, затем 3 и 9."],
+      "solutionSteps": ["$\\frac{1}{6}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{7}{10} : \\frac{14}{15}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 4, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Умножь на $\\frac{15}{14}$."],
+      "solutionSteps": ["$\\frac{7}{10} \\cdot \\frac{15}{14} = \\frac{3}{4}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "$\\frac{3}{8}$ числа равны 18. Найди число.",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["18 раздели на 3 и умножь на 8."],
+      "solutionSteps": ["$18 : 3 = 6$; $6 \\cdot 8 = 48$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на умножение дробей и задачу на число по его дроби. Запиши решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверь, что ответ соответствует смыслу задачи."],
+      "solutionSteps": ["Например: $\\frac{2}{3} \\cdot \\frac{3}{8} = \\frac{1}{4}$; если $\\frac{2}{5}$ числа равны 14, то число 35."]
+    }
+  ]
+}

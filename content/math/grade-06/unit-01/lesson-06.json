@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u1-l06",
+  "subject": "math",
+  "grade": 6,
+  "unit": "divisibility",
+  "title": "Наибольший общий делитель",
+  "objectives": [
+    "Ученик находит общие делители чисел",
+    "Ученик вычисляет наибольший общий делитель",
+    "Ученик применяет НОД при сокращении"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Делимость чисел"
+      ],
+      "pages": "с. 37–44 (НОД)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Наибольший общий делитель (НОД)** двух чисел — это наибольшее число, на которое делятся оба числа без остатка."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Делители $18$: $1, 2, 3, 6, 9, 18$. Делители $24$: $1, 2, 3, 4, 6, 8, 12, 24$. Общие: $1, 2, 3, 6$. Значит, НОД$(18, 24) = 6$."
+    },
+    {
+      "type": "note",
+      "content": "НОД используют, например, чтобы сократить дробь за один шаг."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(18, 24).",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Выпиши общие делители."],
+      "solutionSteps": ["Общие делители: $1, 2, 3, 6$; наибольший — $6$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(36, 48).",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи оба числа на простые множители."],
+      "solutionSteps": ["$36 = 2 \\cdot 2 \\cdot 3 \\cdot 3$, $48 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 3$; общие множители $2 \\cdot 2 \\cdot 3 = 12$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "НОД чисел 12 и 18 равен...",
+      "options": ["3", "6", "9", "36"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Найди наибольший общий делитель."],
+      "solutionSteps": ["НОД$(12, 18) = 6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару чисел и их НОД.",
+      "pairs": [
+        { "left": "12 и 16", "right": "4" },
+        { "left": "20 и 30", "right": "10" },
+        { "left": "14 и 21", "right": "7" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["12 и 16", "4"],
+          ["20 и 30", "10"],
+          ["14 и 21", "7"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверь, делятся ли оба числа на кандидат."],
+      "solutionSteps": ["$4$; $10$; $7$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(15, 45).",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["45 делится на 15."],
+      "solutionSteps": ["НОД$(15, 45) = 15$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(24, 36).",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Выпиши общие делители."],
+      "solutionSteps": ["НОД$(24, 36) = 12$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(16, 40).",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи на простые множители."],
+      "solutionSteps": ["$16 = 2^4$, $40 = 2^3 \\cdot 5$; НОД $= 2^3 = 8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "НОД(7, 14) равен...",
+      "options": ["1", "7", "14", "21"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["14 делится на 7."],
+      "solutionSteps": ["НОД$(7, 14) = 7$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди в тетради НОД(30, 45) и НОД(28, 42), записав разложение на простые множители. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Бери общие простые множители."],
+      "solutionSteps": ["НОД$(30, 45) = 15$; НОД$(28, 42) = 14$."]
+    }
+  ]
+}

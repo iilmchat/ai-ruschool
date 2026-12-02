@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u4-l07",
+  "subject": "math",
+  "grade": 6,
+  "unit": "ratios-proportions",
+  "title": "Задачи на проценты",
+  "objectives": [
+    "Ученик решает задачи на нахождение процента",
+    "Ученик решает задачи на повышение и понижение цены",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Отношения и пропорции"
+      ],
+      "pages": "с. 195–202 (задачи на проценты)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах на проценты сначала выясняют, какое число принимают за $100\\%$. Затем находят $1\\%$ или сразу умножают на дробь."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Товар стоил $800$ рублей. Скидка $15\\%$: $800 \\cdot \\frac{15}{100} = 120$ рублей."
+    },
+    {
+      "type": "note",
+      "content": "После повышения на $20\\%$ новая цена составляет $120\\%$ старой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Товар стоил 800 рублей. Скидка 15%. Сколько рублей составляет скидка?",
+      "check": { "kind": "numeric", "value": 120, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Найди 15% от 800."],
+      "solutionSteps": ["$800 \\cdot \\frac{15}{100} = 120$ рублей."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Товар стоил 600 рублей. Цену увеличили на 20%. Сколько стал стоить товар?",
+      "check": { "kind": "numeric", "value": 720, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Новая цена — это 120% старой."],
+      "solutionSteps": ["$600 \\cdot 1{,}2 = 720$ рублей."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В книге 200 страниц. Прочитали 35%. Сколько страниц прочитали?",
+      "check": { "kind": "numeric", "value": 70, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$200 : 100 \\cdot 35$."],
+      "solutionSteps": ["$200 \\cdot \\frac{35}{100} = 70$ страниц."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини процент от числа 200 и результат.",
+      "pairs": [
+        { "left": "10%", "right": "20" },
+        { "left": "25%", "right": "50" },
+        { "left": "50%", "right": "100" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["10%", "20"],
+          ["25%", "50"],
+          ["50%", "100"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Найди долю от 200."],
+      "solutionSteps": ["$20$; $50$; $100$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вклад 5000 рублей под 10% годовых. Сколько рублей составят проценты за год?",
+      "check": { "kind": "numeric", "value": 500, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди 10% от 5000."],
+      "solutionSteps": ["$5000 \\cdot \\frac{10}{100} = 500$ рублей."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди 15% от 200.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$200 : 100 \\cdot 15$."],
+      "solutionSteps": ["$30$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Товар стоил 400 рублей и подорожал на 25%. Какова новая цена?",
+      "check": { "kind": "numeric", "value": 500, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Новая цена — 125% старой."],
+      "solutionSteps": ["$400 \\cdot 1{,}25 = 500$ рублей."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Из 80 задач ученик решил 60%. Сколько задач он решил?",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$80 \\cdot \\frac{60}{100}$."],
+      "solutionSteps": ["$80 \\cdot 0{,}6 = 48$ задач."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Реши в тетради задачу: товар стоил 1200 рублей, его уценили на 20%. Найди новую цену и сумму скидки. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Скидка — 20% от 1200."],
+      "solutionSteps": ["Скидка $240$ рублей; новая цена $960$ рублей."]
+    }
+  ]
+}

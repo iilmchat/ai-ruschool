@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l03",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Умножение смешанных чисел",
+  "objectives": [
+    "Ученик переводит смешанное число в неправильную дробь",
+    "Ученик умножает смешанные числа",
+    "Ученик сокращает результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 121–126 (умножение смешанных чисел)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы умножить смешанные числа, сначала переводят их в неправильные дроби, затем умножают по правилу умножения дробей."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $1\\frac{1}{2} \\cdot \\frac{2}{5} = \\frac{3}{2} \\cdot \\frac{2}{5} = \\frac{3}{5}$."
+    },
+    {
+      "type": "note",
+      "content": "Не умножай отдельно целые и дробные части — это ошибка."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $1\\frac{1}{2} \\cdot \\frac{2}{5}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 5, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Переведи $1\\frac{1}{2}$ в $\\frac{3}{2}$."],
+      "solutionSteps": ["$\\frac{3}{2} \\cdot \\frac{2}{5} = \\frac{3}{5}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Вычисли: $2\\frac{1}{3} \\cdot \\frac{3}{7}$.",
+      "options": ["1", "$\\frac{7}{3}$", "$\\frac{3}{7}$", "2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2\\frac{1}{3} = \\frac{7}{3}$."],
+      "solutionSteps": ["$\\frac{7}{3} \\cdot \\frac{3}{7} = 1$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\frac{3}{4} \\cdot 2\\frac{2}{3}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2\\frac{2}{3} = \\frac{8}{3}$."],
+      "solutionSteps": ["$\\frac{3}{4} \\cdot \\frac{8}{3} = 2$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и результат.",
+      "pairs": [
+        { "left": "$1\\frac{1}{2} \\cdot \\frac{2}{5}$", "right": "$\\frac{3}{5}$" },
+        { "left": "$2\\frac{1}{2} \\cdot \\frac{2}{3}$", "right": "$\\frac{5}{3}$" },
+        { "left": "$3\\frac{1}{3} \\cdot \\frac{3}{4}$", "right": "$\\frac{5}{2}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$1\\frac{1}{2} \\cdot \\frac{2}{5}$", "$\\frac{3}{5}$"],
+          ["$2\\frac{1}{2} \\cdot \\frac{2}{3}$", "$\\frac{5}{3}$"],
+          ["$3\\frac{1}{3} \\cdot \\frac{3}{4}$", "$\\frac{5}{2}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Переведи смешанные числа в неправильные дроби."],
+      "solutionSteps": ["$\\frac{3}{5}$; $\\frac{5}{3}$; $\\frac{5}{2}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $2\\frac{2}{5} \\cdot \\frac{5}{6}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2\\frac{2}{5} = \\frac{12}{5}$."],
+      "solutionSteps": ["$\\frac{12}{5} \\cdot \\frac{5}{6} = 2$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $1\\frac{1}{3} \\cdot \\frac{3}{8}$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 2, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1\\frac{1}{3} = \\frac{4}{3}$."],
+      "solutionSteps": ["$\\frac{4}{3} \\cdot \\frac{3}{8} = \\frac{1}{2}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $2\\frac{1}{2} \\cdot \\frac{4}{5}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2\\frac{1}{2} = \\frac{5}{2}$."],
+      "solutionSteps": ["$\\frac{5}{2} \\cdot \\frac{4}{5} = 2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Вычисли: $\\frac{3}{5} \\cdot 1\\frac{2}{3}$.",
+      "options": ["1", "$\\frac{5}{3}$", "$\\frac{3}{5}$", "2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$1\\frac{2}{3} = \\frac{5}{3}$."],
+      "solutionSteps": ["$\\frac{3}{5} \\cdot \\frac{5}{3} = 1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли в тетради $1\\frac{2}{3} \\cdot \\frac{3}{10}$ и $2\\frac{1}{4} \\cdot \\frac{4}{9}$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала переведи смешанные числа в неправильные дроби."],
+      "solutionSteps": ["$\\frac{1}{2}$; $1$."]
+    }
+  ]
+}

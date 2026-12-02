@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l07",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Дробные выражения",
+  "objectives": [
+    "Ученик вычисляет дробные выражения",
+    "Ученик соблюдает порядок действий",
+    "Ученик находит значение выражения с дробями"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 147–152 (дробные выражения)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Дробное выражение** содержит числа, знаки действий и дробную черту. Сначала выполняют действия в скобках, затем умножение и деление, потом сложение и вычитание."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) \\cdot 6 = \\frac{5}{6} \\cdot 6 = 5$."
+    },
+    {
+      "type": "note",
+      "content": "Следи за порядком действий и сокращай дроби."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала сложи дроби в скобках."],
+      "solutionSteps": ["$\\frac{5}{6} \\cdot 6 = 5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\left(\\frac{3}{4} - \\frac{1}{2}\\right) \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{3}{4} - \\frac{1}{2} = \\frac{1}{4}$."],
+      "solutionSteps": ["$\\frac{1}{4} \\cdot 8 = 2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\left(\\frac{2}{3} - \\frac{1}{6}\\right) : \\frac{1}{2}$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала вычисли скобки."],
+      "solutionSteps": ["$\\frac{1}{2} : \\frac{1}{2} = 1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и его значение.",
+      "pairs": [
+        { "left": "$\\left(\\frac{1}{2} + \\frac{1}{4}\\right) : \\frac{1}{8}$", "right": "6" },
+        { "left": "$\\left(\\frac{2}{3} - \\frac{1}{6}\\right) : \\frac{1}{2}$", "right": "1" },
+        { "left": "$\\left(\\frac{3}{4} \\cdot \\frac{2}{3}\\right) : \\frac{1}{4}$", "right": "2" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\left(\\frac{1}{2} + \\frac{1}{4}\\right) : \\frac{1}{8}$", "6"],
+          ["$\\left(\\frac{2}{3} - \\frac{1}{6}\\right) : \\frac{1}{2}$", "1"],
+          ["$\\left(\\frac{3}{4} \\cdot \\frac{2}{3}\\right) : \\frac{1}{4}$", "2"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала действия в скобках."],
+      "solutionSteps": ["$6$; $1$; $2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\left(\\frac{5}{6} - \\frac{1}{3}\\right) : 2$.",
+      "check": { "kind": "fraction", "numerator": 1, "denominator": 4, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{5}{6} - \\frac{1}{3} = \\frac{1}{2}$."],
+      "solutionSteps": ["$\\frac{1}{2} : 2 = \\frac{1}{4}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\left(\\frac{1}{3} + \\frac{1}{6}\\right) \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма в скобках равна $\\frac{1}{2}$."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot 4 = 2$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $\\left(\\frac{3}{4} - \\frac{1}{3}\\right) \\cdot 12$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Приведи дроби к знаменателю 12."],
+      "solutionSteps": ["$\\frac{5}{12} \\cdot 12 = 5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\left(\\frac{2}{5} + \\frac{1}{10}\\right) : \\frac{5}{4}$.",
+      "check": { "kind": "fraction", "numerator": 2, "denominator": 5, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сумма в скобках равна $\\frac{1}{2}$."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot \\frac{4}{5} = \\frac{2}{5}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли в тетради $\\left(\\frac{1}{2} + \\frac{1}{5}\\right) \\cdot 10$ и $\\left(\\frac{2}{3} - \\frac{1}{4}\\right) \\cdot 12$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала скобки, затем умножение."],
+      "solutionSteps": ["$7$; $5$."]
+    }
+  ]
+}

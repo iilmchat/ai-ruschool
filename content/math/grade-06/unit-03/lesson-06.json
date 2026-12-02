@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u3-l06",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fraction-operations",
+  "title": "Нахождение числа по его дроби",
+  "objectives": [
+    "Ученик находит число по его дроби",
+    "Ученик различает задачи на часть и на целое",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление дробей"
+      ],
+      "pages": "с. 141–146 (число по его дроби)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы найти число по его дроби, нужно известную часть разделить на эту дробь:\n\nесли $\\frac{m}{n}$ числа равны $b$, то число равно $b : \\frac{m}{n}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{2}{3}$ числа равны $12$. Число равно $12 : \\frac{2}{3} = 12 \\cdot \\frac{3}{2} = 18$."
+    },
+    {
+      "type": "note",
+      "content": "Проверка: $\\frac{2}{3}$ от $18$ равно $12$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "$\\frac{2}{3}$ числа равны 12. Найди число.",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 12 на $\\frac{2}{3}$."],
+      "solutionSteps": ["$12 \\cdot \\frac{3}{2} = 18$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "$\\frac{3}{5}$ числа равны 30. Найди число.",
+      "check": { "kind": "numeric", "value": 50, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала найди $\\frac{1}{5}$ числа."],
+      "solutionSteps": ["$30 : 3 = 10$; $10 \\cdot 5 = 50$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В книге прочитано 60 страниц, что составляет $\\frac{3}{4}$ книги. Сколько страниц в книге?",
+      "check": { "kind": "numeric", "value": 80, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["60 — это три четверти, найди одну четверть."],
+      "solutionSteps": ["$60 : 3 = 20$; $20 \\cdot 4 = 80$ страниц."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини условие и число.",
+      "pairs": [
+        { "left": "$\\frac{1}{2}$ числа равны 9", "right": "18" },
+        { "left": "$\\frac{2}{5}$ числа равны 8", "right": "20" },
+        { "left": "$\\frac{3}{7}$ числа равны 12", "right": "28" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{1}{2}$ числа равны 9", "18"],
+          ["$\\frac{2}{5}$ числа равны 8", "20"],
+          ["$\\frac{3}{7}$ числа равны 12", "28"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раздели известную часть на дробь."],
+      "solutionSteps": ["$18$; $20$; $28$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "$\\frac{4}{9}$ числа равны 36. Найди число.",
+      "check": { "kind": "numeric", "value": 81, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["36 раздели на 4 и умножь на 9."],
+      "solutionSteps": ["$36 : 4 = 9$; $9 \\cdot 9 = 81$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "$\\frac{1}{5}$ числа равна 7. Найди число.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь 7 на 5."],
+      "solutionSteps": ["$7 \\cdot 5 = 35$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "$\\frac{3}{8}$ числа равны 24. Найди число.",
+      "check": { "kind": "numeric", "value": 64, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["24 раздели на 3 и умножь на 8."],
+      "solutionSteps": ["$24 : 3 = 8$; $8 \\cdot 8 = 64$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Турист прошёл 15 км, что составляет $\\frac{3}{5}$ маршрута. Какова длина маршрута?",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["15 км — это три пятых."],
+      "solutionSteps": ["$15 : 3 = 5$; $5 \\cdot 5 = 25$ км."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди в тетради число, если $\\frac{5}{8}$ его равны 40, и число, если $\\frac{2}{7}$ его равны 14. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раздели известную часть на дробь."],
+      "solutionSteps": ["$64$; $49$."]
+    }
+  ]
+}

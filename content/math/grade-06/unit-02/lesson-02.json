@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g6-u2-l02",
+  "subject": "math",
+  "grade": 6,
+  "unit": "fractions-6",
+  "title": "Сокращение дробей",
+  "objectives": [
+    "Ученик сокращает дроби",
+    "Ученик использует НОД для сокращения",
+    "Ученик определяет несократимую дробь"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 61–66 (сокращение дробей)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Сократить дробь** — значит разделить числитель и знаменатель на их общий делитель.\n\nДробь, у которой числитель и знаменатель взаимно простые, называется **несократимой**."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{12}{18} = \\frac{12 : 6}{18 : 6} = \\frac{2}{3}$."
+    },
+    {
+      "type": "note",
+      "content": "Сокращать можно сразу на НОД — тогда получится несократимая дробь."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Сократи дробь $\\frac{12}{18}$.",
+      "check": { "kind": "fraction", "numerator": 2, "denominator": 3, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели числитель и знаменатель на 6."],
+      "solutionSteps": ["$\\frac{12}{18} = \\frac{2}{3}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Сократи дробь $\\frac{21}{28}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 4, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий делитель — 7."],
+      "solutionSteps": ["$\\frac{21}{28} = \\frac{3}{4}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какая дробь несократима?",
+      "options": ["$\\frac{6}{8}$", "$\\frac{9}{12}$", "$\\frac{7}{9}$", "$\\frac{10}{15}$"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["У несократимой дроби нет общих делителей, кроме 1."],
+      "solutionSteps": ["$\\frac{7}{9}$ — несократимая дробь."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини дробь и её сокращение.",
+      "pairs": [
+        { "left": "$\\frac{15}{20}$", "right": "$\\frac{3}{4}$" },
+        { "left": "$\\frac{21}{35}$", "right": "$\\frac{3}{5}$" },
+        { "left": "$\\frac{16}{40}$", "right": "$\\frac{2}{5}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{15}{20}$", "$\\frac{3}{4}$"],
+          ["$\\frac{21}{35}$", "$\\frac{3}{5}$"],
+          ["$\\frac{16}{40}$", "$\\frac{2}{5}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Найди НОД числителя и знаменателя."],
+      "solutionSteps": ["$\\frac{3}{4}$; $\\frac{3}{5}$; $\\frac{2}{5}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "Сократи дробь $\\frac{36}{48}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 4, "requireSimplified": true },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Раздели на 12."],
+      "solutionSteps": ["$\\frac{36}{48} = \\frac{3}{4}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Сократи дробь $\\frac{14}{21}$.",
+      "check": { "kind": "fraction", "numerator": 2, "denominator": 3, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий делитель — 7."],
+      "solutionSteps": ["$\\frac{14}{21} = \\frac{2}{3}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Сократи дробь $\\frac{45}{60}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 4, "requireSimplified": true },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общий делитель — 15."],
+      "solutionSteps": ["$\\frac{45}{60} = \\frac{3}{4}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "На какое наибольшее число можно сократить дробь $\\frac{18}{24}$?",
+      "options": ["2", "3", "6", "9"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди НОД(18, 24)."],
+      "solutionSteps": ["НОД$(18, 24) = 6$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Сократи в тетради дроби $\\frac{18}{30}$, $\\frac{24}{32}$ и $\\frac{27}{45}$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Находи общий делитель числителя и знаменателя."],
+      "solutionSteps": ["$\\frac{3}{5}$; $\\frac{3}{4}$; $\\frac{3}{5}$."]
+    }
+  ]
+}
