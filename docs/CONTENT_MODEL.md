@@ -133,7 +133,18 @@ content/
 **Канонические slug'и юнитов математики 1 класса** (S-10; использовать в S-05 и
 импорте без переименований): `numbers-1-10`, `numbers-11-20`,
 `addition-subtraction-20`, `measurements`.
+**2 класс** (S-16a): `numbers-to-100`, `addition-subtraction-100`,
+`multiplication-division`, `measurements-geometry`.
+**3 класс** (S-16b): `numbers-100-review`, `table-multiplication`,
+`off-table-multiplication`, `numbers-to-1000`.
+**4 класс** (S-16c): `numbers-1000-review`, `multiply-divide-single-digit`,
+`numbers-above-1000`, `quantities-geometry-4`.
+**5 класс** (S-16e): `natural-numbers`, `addition-subtraction-natural`,
+`multiplication-division-natural`, `fractions`.
 **7 класс, алгебра** (S-13): `expressions`, `equations`, `linear-function`.
+**7 класс, геометрия/вероятность** (S-15a): `initial-geometry`, `triangles`,
+`parallel-lines`, `triangle-relations`, `constructions`,
+`descriptive-statistics`, `random-variability`, `probability`.
 
 ## § 6. Расширение на новые предметы
 
