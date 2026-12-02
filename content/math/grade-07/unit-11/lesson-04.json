@@ -80,13 +80,13 @@
       "pairs": [
         { "left": "$a \\parallel b$, $c \\perp a$", "right": "$c \\perp b$" },
         { "left": "$a \\parallel c$, $b \\parallel c$", "right": "$a \\parallel b$" },
-        { "left": "$a \\perp c$, $b \\perp c$", "right": "$a \\parallel b$" }
+        { "left": "$a \\perp b$, $c \\perp b$", "right": "$a \\parallel c$" }
       ],
-      "check": { "kind": "matching", "correctPairs": [["$a \\parallel b$, $c \\perp a$", "$c \\perp b$"], ["$a \\parallel c$, $b \\parallel c$", "$a \\parallel b$"], ["$a \\perp c$, $b \\perp c$", "$a \\parallel b$"]] },
+      "check": { "kind": "matching", "correctPairs": [["$a \\parallel b$, $c \\perp a$", "$c \\perp b$"], ["$a \\parallel c$, $b \\parallel c$", "$a \\parallel b$"], ["$a \\perp b$, $c \\perp b$", "$a \\parallel c$"]] },
       "points": 3,
       "difficulty": "medium",
       "hints": ["Используйте следствия из аксиомы."],
-      "solutionSteps": ["Перпендикуляр к одной параллельной перпендикулярен другой; две параллельные третьей параллельны; два перпендикуляра к одной прямой параллельны."]
+      "solutionSteps": ["Перпендикуляр к одной параллельной перпендикулярен другой; две параллельные третьей параллельны; два перпендикуляра к одной прямой параллельны между собой."]
     },
     {
       "id": "ex-05",

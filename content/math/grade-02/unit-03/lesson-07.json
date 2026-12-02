@@ -125,14 +125,14 @@
       "prompt": "Соедини пример и ответ.",
       "pairs": [
         { "left": "$6 : 2$", "right": "$3$" },
-        { "left": "$9 : 3$", "right": "$3$" },
+        { "left": "$12 : 3$", "right": "$4$" },
         { "left": "$18 : 2$", "right": "$9$" }
       ],
-      "check": { "kind": "matching", "correctPairs": [["$6 : 2$", "$3$"], ["$9 : 3$", "$3$"], ["$18 : 2$", "$9$"]] },
+      "check": { "kind": "matching", "correctPairs": [["$6 : 2$", "$3$"], ["$12 : 3$", "$4$"], ["$18 : 2$", "$9$"]] },
       "points": 3,
       "difficulty": "medium",
       "hints": ["Дели на 2 или на 3."],
-      "solutionSteps": ["$3$; $3$; $9$."]
+      "solutionSteps": ["$3$; $4$; $9$."]
     },
     {
       "id": "hw-04",

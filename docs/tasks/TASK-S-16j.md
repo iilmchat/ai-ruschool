@@ -1,9 +1,9 @@
 # TASK S-16j — Контент: уникальные правые значения в 16 legacy `matching` (KI-026)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена
 **Владелец:** контент-агент · **Зависимости:** S-16h ✅ (линт KI-023 + baseline)
-**Отчёт:** —
-**Коммит/ветка:** feat/s-16j-matching-fix (создать при старте от origin/main; worktree ai-ruschool-content)
+**Отчёт:** [S-16j-2026-12-02.md](../sprint-reports/S-16j-2026-12-02.md)
+**Коммит/ветка:** feat/s-16j-matching-fix (от origin/main; worktree ai-ruschool-content)
 **Примечание (Lead):** после твоих правок Lead удалит `MATCHING_RIGHT_DUPLICATE_BASELINE`
 из `validate.py` и закроет KI-026.
 

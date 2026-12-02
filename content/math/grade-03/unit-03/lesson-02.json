@@ -127,13 +127,13 @@
       "pairs": [
         { "left": "$12 \\cdot 5$", "right": "$60$" },
         { "left": "$24 \\cdot 3$", "right": "$72$" },
-        { "left": "$18 \\cdot 4$", "right": "$72$" }
+        { "left": "$18 \\cdot 5$", "right": "$90$" }
       ],
-      "check": { "kind": "matching", "correctPairs": [["$12 \\cdot 5$", "$60$"], ["$24 \\cdot 3$", "$72$"], ["$18 \\cdot 4$", "$72$"]] },
+      "check": { "kind": "matching", "correctPairs": [["$12 \\cdot 5$", "$60$"], ["$24 \\cdot 3$", "$72$"], ["$18 \\cdot 5$", "$90$"]] },
       "points": 3,
       "difficulty": "medium",
       "hints": ["Умножай десятки и единицы."],
-      "solutionSteps": ["$60$; $72$; $72$."]
+      "solutionSteps": ["$60$; $72$; $90$."]
     },
     {
       "id": "hw-04",

@@ -94,14 +94,14 @@
       "prompt": "Соедините два угла треугольника и третий угол.",
       "pairs": [
         { "left": "$30^\\circ$ и $60^\\circ$", "right": "$90^\\circ$" },
-        { "left": "$45^\\circ$ и $45^\\circ$", "right": "$90^\\circ$" },
+        { "left": "$45^\\circ$ и $60^\\circ$", "right": "$75^\\circ$" },
         { "left": "$70^\\circ$ и $50^\\circ$", "right": "$60^\\circ$" }
       ],
-      "check": { "kind": "matching", "correctPairs": [["$30^\\circ$ и $60^\\circ$", "$90^\\circ$"], ["$45^\\circ$ и $45^\\circ$", "$90^\\circ$"], ["$70^\\circ$ и $50^\\circ$", "$60^\\circ$"]] },
+      "check": { "kind": "matching", "correctPairs": [["$30^\\circ$ и $60^\\circ$", "$90^\\circ$"], ["$45^\\circ$ и $60^\\circ$", "$75^\\circ$"], ["$70^\\circ$ и $50^\\circ$", "$60^\\circ$"]] },
       "points": 3,
       "difficulty": "medium",
       "hints": ["Вычитайте сумму из $180^\\circ$."],
-      "solutionSteps": ["$90^\\circ$, $90^\\circ$, $60^\\circ$."]
+      "solutionSteps": ["$90^\\circ$, $75^\\circ$, $60^\\circ$."]
     },
     {
       "id": "ex-05",
@@ -142,14 +142,14 @@
       "prompt": "Соедините треугольник и его третий угол.",
       "pairs": [
         { "left": "$60^\\circ$ и $60^\\circ$", "right": "$60^\\circ$" },
-        { "left": "$90^\\circ$ и $30^\\circ$", "right": "$60^\\circ$" },
+        { "left": "$90^\\circ$ и $45^\\circ$", "right": "$45^\\circ$" },
         { "left": "$100^\\circ$ и $40^\\circ$", "right": "$40^\\circ$" }
       ],
-      "check": { "kind": "matching", "correctPairs": [["$60^\\circ$ и $60^\\circ$", "$60^\\circ$"], ["$90^\\circ$ и $30^\\circ$", "$60^\\circ$"], ["$100^\\circ$ и $40^\\circ$", "$40^\\circ$"]] },
+      "check": { "kind": "matching", "correctPairs": [["$60^\\circ$ и $60^\\circ$", "$60^\\circ$"], ["$90^\\circ$ и $45^\\circ$", "$45^\\circ$"], ["$100^\\circ$ и $40^\\circ$", "$40^\\circ$"]] },
       "points": 3,
       "difficulty": "medium",
       "hints": ["Сумма трёх углов $180^\\circ$."],
-      "solutionSteps": ["$60^\\circ$, $60^\\circ$, $40^\\circ$."]
+      "solutionSteps": ["$60^\\circ$, $45^\\circ$, $40^\\circ$."]
     },
     {
       "id": "hw-04",
