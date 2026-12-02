@@ -60,3 +60,4 @@
 | [TASK-S-16](TASK-S-16.md) | Приёмка 7 класса и релиз v0.2.0 | Lead | ✅ Выполнена | [S-16-2026-12-02.md](../sprint-reports/S-16-2026-12-02.md) |
 | [TASK-S-16d](TASK-S-16d.md) | Семантические `marks` в FigureBlock (v0.2.1, KI-022) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-16d-2026-12-02.md](../sprint-reports/S-16d-2026-12-02.md) |
 | [TASK-S-16a](TASK-S-16a.md) | 2 класс, математика (Моро, база), 4 юнита ≥30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16a-2026-12-02.md](../sprint-reports/S-16a-2026-12-02.md) |
+| [TASK-S-16b](TASK-S-16b.md) | 3 класс, математика (Моро, база), 4 юнита ≥31 урок | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
