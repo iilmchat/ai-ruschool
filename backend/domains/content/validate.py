@@ -39,29 +39,6 @@ _FIGURE_KINDS = frozenset(
 )
 _MAX_FIGURE_POINTS = 50
 
-#: KI-025: legacy matching-задания с many-to-one right; baseline до фикса контента.
-#: Удалять записи по мере исправления content/ (Grade 2/3/7).
-MATCHING_RIGHT_DUPLICATE_BASELINE: frozenset[tuple[str, str]] = frozenset(
-    {
-        ("math-g2-u2-l05", "hw-03"),
-        ("math-g2-u3-l07", "hw-03"),
-        ("math-g3-u3-l02", "hw-03"),
-        ("math-g3-u3-l05", "hw-03"),
-        ("math-g7-u10-l04", "ex-04"),
-        ("math-g7-u10-l05", "hw-03"),
-        ("math-g7-u11-l01", "ex-04"),
-        ("math-g7-u11-l02", "ex-04"),
-        ("math-g7-u11-l03", "ex-04"),
-        ("math-g7-u11-l04", "ex-04"),
-        ("math-g7-u12-l01", "ex-04"),
-        ("math-g7-u12-l01", "hw-03"),
-        ("math-g7-u12-l03", "ex-04"),
-        ("math-g7-u14-l02", "hw-03"),
-        ("math-g7-u14-l03", "hw-03"),
-        ("math-g7-u15-l03", "hw-03"),
-    }
-)
-
 
 def _is_number(value: Any) -> bool:
     """True для конечного int/float (bool не считается числом)."""
@@ -267,11 +244,10 @@ def _lint_matching(
         else:
             seen_left[left_value] = index
         if right_value in seen_right:
-            if (lesson_id, exercise_id) not in MATCHING_RIGHT_DUPLICATE_BASELINE:
-                errors.append(
-                    f"{label}: дубликат pairs[].right {right_value!r} "
-                    f"(индексы {seen_right[right_value]} и {index})"
-                )
+            errors.append(
+                f"{label}: дубликат pairs[].right {right_value!r} "
+                f"(индексы {seen_right[right_value]} и {index})"
+            )
         else:
             seen_right[right_value] = index
 
