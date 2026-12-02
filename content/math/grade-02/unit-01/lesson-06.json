@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u1-l06",
+  "subject": "math",
+  "grade": 2,
+  "unit": "numbers-to-100",
+  "title": "Сложение и вычитание на основе разрядов",
+  "objectives": [
+    "Ученик складывает и вычитает круглые десятки",
+    "Ученик прибавляет единицы к двузначному числу",
+    "Ученик применяет разрядный состав"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание на основе разрядов"
+      ],
+      "pages": "с. 39–45 (действия с десятками)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Круглые десятки складывают и вычитают как единицы: $40 + 20 = 60$, $70 - 30 = 40$.\n\nЧтобы прибавить единицы к двузначному числу, складывают только единицы: $24 + 3 = 27$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $50 + 8 = 58$: пять десятков и восемь единиц."
+    },
+    {
+      "type": "note",
+      "content": "При вычитании единиц десятки не меняются: $67 - 7 = 60$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $40 + 20$.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 4 десятка и 2 десятка."],
+      "solutionSteps": ["$4 + 2 = 6$ десятков, то есть $60$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $70 - 30$.",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 3 десятка из 7 десятков."],
+      "solutionSteps": ["$7 - 3 = 4$ десятка, то есть $40$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $24 + 3$.",
+      "check": { "kind": "numeric", "value": 27, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи только единицы."],
+      "solutionSteps": ["$4 + 3 = 7$, значит, $24 + 3 = 27$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$50 + 8$", "right": "$58$" },
+        { "left": "$67 - 7$", "right": "$60$" },
+        { "left": "$30 + 40$", "right": "$70$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$50 + 8$", "$58$"], ["$67 - 7$", "$60$"], ["$30 + 40$", "$70$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай десятки и единицы отдельно."],
+      "solutionSteps": ["$58$; $60$; $70$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 60.",
+      "options": ["$30 + 30$", "$50 + 10$", "$70 - 20$", "$90 - 30$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$30 + 30 = 60$; $50 + 10 = 60$; $70 - 20 = 50$; $90 - 30 = 60$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $20 + 50$.",
+      "check": { "kind": "numeric", "value": 70, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи десятки."],
+      "solutionSteps": ["$20 + 50 = 70$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $86 - 6$.",
+      "check": { "kind": "numeric", "value": 80, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти единицы."],
+      "solutionSteps": ["$6 - 6 = 0$, остаётся $80$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$40 + 6$", "right": "$46$" },
+        { "left": "$90 - 40$", "right": "$50$" },
+        { "left": "$35 + 4$", "right": "$39$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$40 + 6$", "$46$"], ["$90 - 40$", "$50$"], ["$35 + 4$", "$39$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по разрядам."],
+      "solutionSteps": ["$46$; $50$; $39$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять примеров с круглыми десятками и реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например, $30 + 40$ или $80 - 20$."],
+      "solutionSteps": ["Например: $30 + 40 = 70$, $80 - 20 = 60$."]
+    }
+  ]
+}

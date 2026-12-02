@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l04",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Вычитание с переходом через десяток",
+  "objectives": [
+    "Ученик вычитает с переходом через десяток",
+    "Ученик вычитает по частям",
+    "Ученик объясняет приём"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Вычитание с переходом через десяток"
+      ],
+      "pages": "с. 81–88 (вычитание по частям)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы вычислить $32 - 5$, сначала вычтем 2, чтобы получить 30: $32 - 2 = 30$. Затем вычтем остаток 3: $30 - 3 = 27$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $43 - 7 = 43 - 3 - 4 = 40 - 4 = 36$."
+    },
+    {
+      "type": "note",
+      "content": "Проверка: $27 + 5 = 32$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $32 - 5$.",
+      "check": { "kind": "numeric", "value": 27, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычти 2."],
+      "solutionSteps": ["$32 - 2 = 30$; $30 - 3 = 27$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $43 - 7$.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала вычти 3."],
+      "solutionSteps": ["$43 - 3 = 40$; $40 - 4 = 36$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Как продолжить вычисление $32 - 5$ после шага $32 - 2 = 30$?",
+      "options": ["$30 - 3$", "$30 - 5$", "$30 - 2$", "$32 - 3$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["От пятёрки осталось 3."],
+      "solutionSteps": ["$30 - 3 = 27$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$51 - 4$", "right": "$47$" },
+        { "left": "$62 - 8$", "right": "$54$" },
+        { "left": "$73 - 6$", "right": "$67$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$51 - 4$", "$47$"], ["$62 - 8$", "$54$"], ["$73 - 6$", "$67$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычитай по частям."],
+      "solutionSteps": ["$47$; $54$; $67$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 38.",
+      "options": ["$45 - 7$", "$40 - 2$", "$30 + 8$", "$49 - 10$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$45 - 7 = 38$; $40 - 2 = 38$; $30 + 8 = 38$; $49 - 10 = 39$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $41 - 6$.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$41 - 1 = 40$."],
+      "solutionSteps": ["$40 - 5 = 35$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $54 - 9$.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$54 - 4 = 50$."],
+      "solutionSteps": ["$50 - 5 = 45$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$33 - 7$", "right": "$26$" },
+        { "left": "$65 - 8$", "right": "$57$" },
+        { "left": "$82 - 9$", "right": "$73$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$33 - 7$", "$26$"], ["$65 - 8$", "$57$"], ["$82 - 9$", "$73$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала до круглого десятка."],
+      "solutionSteps": ["$26$; $57$; $73$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пример $52 - 7$ и покажи вычитание по частям. Сделай проверку сложением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$52 - 2 = 50$."],
+      "solutionSteps": ["$52 - 2 = 50$; $50 - 5 = 45$; проверка: $45 + 7 = 52$."]
+    }
+  ]
+}

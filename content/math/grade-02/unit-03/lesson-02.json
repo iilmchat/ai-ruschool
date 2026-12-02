@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u3-l02",
+  "subject": "math",
+  "grade": 2,
+  "unit": "multiplication-division",
+  "title": "Умножение на 2",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 2",
+    "Ученик находит значения произведений",
+    "Ученик применяет умножение на 2"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение на 2"
+      ],
+      "pages": "с. 129–135 (таблица на 2)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножить на 2 — значит взять число два раза: $2 \\cdot 4 = 2 + 2 + 2 + 2 = 8$.\n\nТаблица на 2: $2 \\cdot 1 = 2$, $2 \\cdot 2 = 4$, $2 \\cdot 3 = 6$ и так далее."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2 \\cdot 7 = 14$, потому что $7 + 7 = 14$."
+    },
+    {
+      "type": "note",
+      "content": "Каждое следующее произведение на 2 больше предыдущего на 2."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $2 \\cdot 7$.",
+      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 7 и 7."],
+      "solutionSteps": ["$7 + 7 = 14$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $2 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 9 и 9."],
+      "solutionSteps": ["$9 + 9 = 18$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $2 \\cdot 5$?",
+      "options": ["10", "7", "12", "25"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пять и ещё пять."],
+      "solutionSteps": ["$5 + 5 = 10$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$2 \\cdot 4$", "right": "$8$" },
+        { "left": "$2 \\cdot 6$", "right": "$12$" },
+        { "left": "$2 \\cdot 8$", "right": "$16$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$2 \\cdot 4$", "$8$"], ["$2 \\cdot 6$", "$12$"], ["$2 \\cdot 8$", "$16$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Удвой каждое число."],
+      "solutionSteps": ["$8$; $12$; $16$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 18.",
+      "options": ["$2 \\cdot 9$", "$9 \\cdot 2$", "$2 \\cdot 8$", "$3 \\cdot 6$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$2 \\cdot 9 = 18$; $9 \\cdot 2 = 18$; $2 \\cdot 8 = 16$; $3 \\cdot 6 = 18$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $2 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Шесть и шесть."],
+      "solutionSteps": ["$6 + 6 = 12$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $2 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Четыре и четыре."],
+      "solutionSteps": ["$4 + 4 = 8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$2 \\cdot 3$", "right": "$6$" },
+        { "left": "$2 \\cdot 5$", "right": "$10$" },
+        { "left": "$2 \\cdot 7$", "right": "$14$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$2 \\cdot 3$", "$6$"], ["$2 \\cdot 5$", "$10$"], ["$2 \\cdot 7$", "$14$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 2."],
+      "solutionSteps": ["$6$; $10$; $14$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 2 от $2 \\cdot 1$ до $2 \\cdot 10$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый ответ больше предыдущего на 2."],
+      "solutionSteps": ["2, 4, 6, 8, 10, 12, 14, 16, 18, 20."]
+    }
+  ]
+}

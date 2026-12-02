@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u1-l01",
+  "subject": "math",
+  "grade": 2,
+  "unit": "numbers-to-100",
+  "title": "Десяток и единицы",
+  "objectives": [
+    "Ученик понимает, что 10 единиц — это один десяток",
+    "Ученик определяет число десятков и единиц",
+    "Ученик составляет числа из десятков и единиц"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Числа от 1 до 100. Нумерация"
+      ],
+      "pages": "с. 4–10 (десяток и единицы)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Десять единиц — это **один десяток**. Десятки и единицы помогают записывать большие числа.\n\nНапример, 3 десятка и 5 единиц — это число $35$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В числе $46$ четыре десятка и шесть единиц:\n\n$$46 = 40 + 6.$$"
+    },
+    {
+      "type": "note",
+      "content": "Если единиц нет, на их месте пишут ноль: 5 десятков — это $50$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько единиц в одном десятке?",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Посчитай пальцы на двух руках."],
+      "solutionSteps": ["Один десяток — это 10 единиц."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Сколько десятков в числе $40$?",
+      "options": ["4", "0", "40", "14"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сорок — это четыре десятка."],
+      "solutionSteps": ["$40 = 4$ десятка."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $10 + 6$.",
+      "check": { "kind": "numeric", "value": 16, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Один десяток и шесть единиц."],
+      "solutionSteps": ["$10 + 6 = 16$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини запись и число.",
+      "pairs": [
+        { "left": "$3$ дес.", "right": "$30$" },
+        { "left": "$5$ дес. $2$ ед.", "right": "$52$" },
+        { "left": "$7$ ед.", "right": "$7$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$3$ дес.", "$30$"], ["$5$ дес. $2$ ед.", "$52$"], ["$7$ ед.", "$7$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Один десяток — это 10."],
+      "solutionSteps": ["$30$; $52$; $7$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все числа, в которых 4 десятка.",
+      "options": ["$40$", "$43$", "$34$", "$49$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Смотри на первую цифру числа."],
+      "solutionSteps": ["$40$, $43$, $49$ начинаются с 4 десятков; в $34$ — 3 десятка."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько десятков в числе $70$?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Семьдесят — это семь десятков."],
+      "solutionSteps": ["$70 = 7$ десятков."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какое число получится из 6 десятков и 3 единиц?",
+      "options": ["63", "36", "60", "9"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала десятки, потом единицы."],
+      "solutionSteps": ["$60 + 3 = 63$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $50 + 8$.",
+      "check": { "kind": "numeric", "value": 58, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пять десятков и восемь единиц."],
+      "solutionSteps": ["$50 + 8 = 58$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради числа 24, 61 и 90. Подчеркни десятки и обведи единицы. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Первая цифра — десятки, вторая — единицы."],
+      "solutionSteps": ["$24$: 2 дес. 4 ед.; $61$: 6 дес. 1 ед.; $90$: 9 дес. 0 ед."]
+    }
+  ]
+}

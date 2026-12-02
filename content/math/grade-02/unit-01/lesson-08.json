@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u1-l08",
+  "subject": "math",
+  "grade": 2,
+  "unit": "numbers-to-100",
+  "title": "Закрепление: числа от 1 до 100",
+  "objectives": [
+    "Ученик повторяет нумерацию до 100",
+    "Ученик сравнивает и раскладывает числа",
+    "Ученик выполняет действия на основе разрядов"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Числа от 1 до 100. Нумерация"
+      ],
+      "pages": "с. 53–58 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим: числа до 100 состоят из десятков и единиц; их сравнивают по десяткам, а затем по единицам."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $40 + 50 = 90$; $80 - 20 = 60$; $65 > 56$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй себя: сумма десятков и единиц должна давать исходное число."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $40 + 50$.",
+      "check": { "kind": "numeric", "value": 90, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи десятки."],
+      "solutionSteps": ["$40 + 50 = 90$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Чему равно $80 - 20$?",
+      "options": ["60", "100", "50", "70"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 2 десятка из 8."],
+      "solutionSteps": ["$8 - 2 = 6$ десятков, то есть $60$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь числа по порядку от меньшего к большему: 65, 56, 60, 70, 59.",
+      "items": ["65", "56", "60", "70", "59"],
+      "check": { "kind": "order", "correctOrder": ["56", "59", "60", "65", "70"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сравни десятки, затем единицы."],
+      "solutionSteps": ["Порядок: 56, 59, 60, 65, 70."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и его разложение.",
+      "pairs": [
+        { "left": "$36$", "right": "$30 + 6$" },
+        { "left": "$90$", "right": "$80 + 10$" },
+        { "left": "$48$", "right": "$40 + 8$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$36$", "$30 + 6$"], ["$90$", "$80 + 10$"], ["$48$", "$40 + 8$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сумма должна быть равна числу."],
+      "solutionSteps": ["$36$; $90$; $48$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные записи.",
+      "options": ["$57 > 54$", "$30 + 30 = 60$", "$99 < 100$", "$40 > 50$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждую запись."],
+      "solutionSteps": ["$57 > 54$ — верно.", "$30 + 30 = 60$ — верно.", "$99 < 100$ — верно.", "$40 > 50$ — неверно."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $70 - 40$.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти десятки."],
+      "solutionSteps": ["$70 - 40 = 30$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какое число больше 59, но меньше 61?",
+      "options": ["58", "60", "62", "61"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Назови числа между 59 и 61."],
+      "solutionSteps": ["Между $59$ и $61$ стоит $60$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $34 + 6$.",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 + 6 = 10$."],
+      "solutionSteps": ["$34 + 6 = 40$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради числа 27, 72, 70 и 20. Сравни их и расположи по порядку. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала сравни десятки."],
+      "solutionSteps": ["Порядок: 20, 27, 70, 72."]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u3-l06",
+  "subject": "math",
+  "grade": 2,
+  "unit": "multiplication-division",
+  "title": "Связь умножения и деления",
+  "objectives": [
+    "Ученик видит связь умножения и деления",
+    "Ученик составляет обратные примеры",
+    "Ученик проверяет деление умножением"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Связь умножения и деления"
+      ],
+      "pages": "с. 159–166 (связь действий)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножение и деление связаны. Если $3 \\cdot 4 = 12$, то $12 : 3 = 4$ и $12 : 4 = 3$.\n\nДеление можно проверить умножением."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2 \\cdot 7 = 14$, поэтому $14 : 2 = 7$ и $14 : 7 = 2$."
+    },
+    {
+      "type": "note",
+      "content": "Одно равенство с умножением даёт два равенства с делением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Известно, что $3 \\cdot 4 = 12$. Найдите $12 : 3$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Какое число умножили на 3?"],
+      "solutionSteps": ["$12 : 3 = 4$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Известно, что $2 \\cdot 7 = 14$. Найдите $14 : 2$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Убери множитель 2."],
+      "solutionSteps": ["$14 : 2 = 7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какое равенство связано с $5 \\cdot 3 = 15$?",
+      "options": ["$15 : 3 = 5$", "$15 : 5 = 4$", "$15 - 3 = 12$", "$15 + 3 = 18$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели произведение на множитель."],
+      "solutionSteps": ["$15 : 3 = 5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример умножения и пример деления.",
+      "pairs": [
+        { "left": "$4 \\cdot 2 = 8$", "right": "$8 : 2 = 4$" },
+        { "left": "$3 \\cdot 5 = 15$", "right": "$15 : 5 = 3$" },
+        { "left": "$2 \\cdot 6 = 12$", "right": "$12 : 6 = 2$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$4 \\cdot 2 = 8$", "$8 : 2 = 4$"],
+          ["$3 \\cdot 5 = 15$", "$15 : 5 = 3$"],
+          ["$2 \\cdot 6 = 12$", "$12 : 6 = 2$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Произведение дели на один из множителей."],
+      "solutionSteps": ["$8 : 2 = 4$; $15 : 5 = 3$; $12 : 6 = 2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные равенства.",
+      "options": ["$6 \\cdot 2 = 12$ и $12 : 2 = 6$", "$3 \\cdot 4 = 12$ и $12 : 4 = 3$", "$5 \\cdot 2 = 10$ и $10 : 5 = 2$", "$4 \\cdot 3 = 12$ и $12 : 3 = 5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждую пару."],
+      "solutionSteps": ["Первые три пары верны; $12 : 3 = 4$, а не 5."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Известно, что $3 \\cdot 6 = 18$. Найдите $18 : 6$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Второй множитель — 3."],
+      "solutionSteps": ["$18 : 6 = 3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Известно, что $2 \\cdot 8 = 16$. Найдите $16 : 2$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["16 — это 8 и 8."],
+      "solutionSteps": ["$16 : 2 = 8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини произведение и частное.",
+      "pairs": [
+        { "left": "$2 \\cdot 5 = 10$", "right": "$10 : 5 = 2$" },
+        { "left": "$3 \\cdot 4 = 12$", "right": "$12 : 4 = 3$" },
+        { "left": "$2 \\cdot 4 = 8$", "right": "$8 : 2 = 4$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$2 \\cdot 5 = 10$", "$10 : 5 = 2$"],
+          ["$3 \\cdot 4 = 12$", "$12 : 4 = 3$"],
+          ["$2 \\cdot 4 = 8$", "$8 : 2 = 4$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Деление проверяет умножение."],
+      "solutionSteps": ["$10 : 5 = 2$; $12 : 4 = 3$; $8 : 4 = 2$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради равенство $4 \\cdot 5 = 20$ и составь по нему два примера на деление. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дели произведение на каждый множитель."],
+      "solutionSteps": ["$20 : 4 = 5$ и $20 : 5 = 4$."]
+    }
+  ]
+}

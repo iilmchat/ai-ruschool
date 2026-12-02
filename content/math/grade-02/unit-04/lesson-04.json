@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u4-l04",
+  "subject": "math",
+  "grade": 2,
+  "unit": "measurements-geometry",
+  "title": "Время. Час и минута",
+  "objectives": [
+    "Ученик знает соотношение часа и минуты",
+    "Ученик переводит часы в минуты",
+    "Ученик определяет половину часа"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Время"
+      ],
+      "pages": "с. 215–222 (час и минута)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Время измеряют часами и минутами.\n\n$$1 \\text{ ч} = 60 \\text{ мин}.$$\n\nПоловина часа — это 30 минут."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Урок длится 45 минут, а перемена — 10 минут. Вместе $45 + 10 = 55$ минут."
+    },
+    {
+      "type": "note",
+      "content": "В сутках 24 часа."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько минут в одном часе?",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни соотношение часа и минуты."],
+      "solutionSteps": ["$1$ ч $= 60$ мин."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько минут в половине часа?",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 60 пополам."],
+      "solutionSteps": ["$60 : 2 = 30$ мин."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Сколько минут в двух часах?",
+      "options": ["120", "60", "100", "200"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Два раза по 60 минут."],
+      "solutionSteps": ["$60 + 60 = 120$ мин."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини время и число минут.",
+      "pairs": [
+        { "left": "$1$ ч", "right": "$60$ мин" },
+        { "left": "$1$ ч $30$ мин", "right": "$90$ мин" },
+        { "left": "$2$ ч", "right": "$120$ мин" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$1$ ч", "$60$ мин"], ["$1$ ч $30$ мин", "$90$ мин"], ["$2$ ч", "$120$ мин"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 60 минут за каждый час."],
+      "solutionSteps": ["$60$; $90$; $120$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные утверждения.",
+      "options": ["В сутках 24 часа", "В часе 60 минут", "В минуте 100 секунд", "Полчаса — это 30 минут"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждое утверждение."],
+      "solutionSteps": ["Первое, второе и четвёртое верны; в минуте 60 секунд."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько минут в трёх часах?",
+      "check": { "kind": "numeric", "value": 180, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Три раза по 60."],
+      "solutionSteps": ["$60 \\cdot 3 = 180$ мин."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько минут в 1 часе 15 минутах?",
+      "check": { "kind": "numeric", "value": 75, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$60 + 15$."],
+      "solutionSteps": ["$75$ мин."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини время и число минут.",
+      "pairs": [
+        { "left": "полчаса", "right": "$30$ мин" },
+        { "left": "$1$ ч $20$ мин", "right": "$80$ мин" },
+        { "left": "$2$ ч $30$ мин", "right": "$150$ мин" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["полчаса", "$30$ мин"], ["$1$ ч $20$ мин", "$80$ мин"], ["$2$ ч $30$ мин", "$150$ мин"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый час — 60 минут."],
+      "solutionSteps": ["$30$; $80$; $150$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради, сколько минут длятся твой сон (например, 9 часов) и дорога в школу. Переведи в минуты. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножь число часов на 60."],
+      "solutionSteps": ["Например: 9 ч = 540 мин; 20 мин = 20 мин."]
+    }
+  ]
+}

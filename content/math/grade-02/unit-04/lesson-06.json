@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u4-l06",
+  "subject": "math",
+  "grade": 2,
+  "unit": "measurements-geometry",
+  "title": "Задачи с величинами",
+  "objectives": [
+    "Ученик решает задачи с длиной и временем",
+    "Ученик переводит единицы",
+    "Ученик применяет периметр"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Задачи с величинами"
+      ],
+      "pages": "с. 231–238 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах с величинами важно следить за единицами: метры, сантиметры, часы и минуты.\n\nСкладывать можно только одинаковые единицы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Купили 3 м ленты и 2 м тесьмы: $3 + 2 = 5$ м вместе."
+    },
+    {
+      "type": "figure",
+      "content": "Шкала часов: отметки 1, 2, 3 и 4.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["1", "2", "3", "4"],
+        "domain": [0, 5],
+        "alt": "Шкала с отметками 1, 2, 3 и 4 часа",
+        "desc": "Каждая отметка — один час; между соседними отметками проходит 60 минут."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Перед вычислением проверь, что единицы одинаковые."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Купили 3 м ленты и 2 м тесьмы. Сколько метров всего?",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Единицы одинаковые — складывай."],
+      "solutionSteps": ["$3 + 2 = 5$ м."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Отрезок длиной 12 см уменьшили на 4 см. Какой длины стал отрезок?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Отрезок стал короче."],
+      "solutionSteps": ["$12 - 4 = 8$ см."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Фильм начался в 15:00 и длился 1 час. Когда он закончился?",
+      "options": ["16:00", "15:01", "14:00", "17:00"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Прибавь один час."],
+      "solutionSteps": ["$15 + 1 = 16$, значит, в 16:00."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини величину и её значение.",
+      "pairs": [
+        { "left": "периметр квадрата со стороной 3", "right": "12" },
+        { "left": "1 м", "right": "100 см" },
+        { "left": "полчаса", "right": "30 мин" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["периметр квадрата со стороной 3", "12"], ["1 м", "100 см"], ["полчаса", "30 мин"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вспомни соотношения единиц."],
+      "solutionSteps": ["$12$; $100$; $30$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди периметр прямоугольника со сторонами 7 см и 2 см.",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложи все четыре стороны."],
+      "solutionSteps": ["$7 + 2 + 7 + 2 = 18$ см."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Купили 4 м провода и 3 м шнура. Сколько метров всего?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи метры."],
+      "solutionSteps": ["$4 + 3 = 7$ м."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Урок начался в 9:00 и длился 45 минут. Сколько минут прошло?",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Длительность уже дана в минутах."],
+      "solutionSteps": ["Прошло 45 минут."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини задачу и ответ.",
+      "pairs": [
+        { "left": "2 м + 5 м", "right": "7 м" },
+        { "left": "20 см − 5 см", "right": "15 см" },
+        { "left": "1 ч + 30 мин", "right": "90 мин" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["2 м + 5 м", "7 м"], ["20 см − 5 см", "15 см"], ["1 ч + 30 мин", "90 мин"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Следи за единицами."],
+      "solutionSteps": ["$7$ м; $15$ см; $90$ мин."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу с метрами и задачу со временем. Запиши условие, решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например, про ткань и про уроки."],
+      "solutionSteps": ["Например: 2 м + 4 м = 6 м; 1 ч + 20 мин = 80 мин."]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l06",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Задачи на нахождение суммы и остатка",
+  "objectives": [
+    "Ученик решает задачи на сложение",
+    "Ученик решает задачи на вычитание",
+    "Ученик выбирает действие по смыслу"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Решение задач"
+      ],
+      "pages": "с. 97–104 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если предметы объединяют, выбираем сложение. Если часть забирают или увозят, выбираем вычитание.\n\nВ задаче есть условие и вопрос."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Было 28 яблок и 15 груш. Сколько всего? $28 + 15 = 43$ фрукта."
+    },
+    {
+      "type": "note",
+      "content": "Слова «всего», «вместе» подсказывают сложение; «осталось», «уехали» — вычитание."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В корзине 28 яблок и 15 груш. Сколько всего фруктов?",
+      "check": { "kind": "numeric", "value": 43, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Фруктов стало больше."],
+      "solutionSteps": ["$28 + 15 = 43$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Было 60 рублей. Потратили 25 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Денег стало меньше."],
+      "solutionSteps": ["$60 - 25 = 35$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "На стоянке было 40 машин. 12 машин уехали. Сколько машин осталось?",
+      "options": ["28", "52", "18", "30"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Машин стало меньше."],
+      "solutionSteps": ["$40 - 12 = 28$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "Было 50, убрали 20.", "right": "$50 - 20$" },
+        { "left": "Купили 30 и 15.", "right": "$30 + 15$" },
+        { "left": "Было 70, добавили 8.", "right": "$70 + 8$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["Было 50, убрали 20.", "$50 - 20$"],
+          ["Купили 30 и 15.", "$30 + 15$"],
+          ["Было 70, добавили 8.", "$70 + 8$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Смотри на слова-подсказки."],
+      "solutionSteps": ["$50 - 20 = 30$; $30 + 15 = 45$; $70 + 8 = 78$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "В классе 24 девочки и 20 мальчиков. На сколько девочек больше, чем мальчиков?",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Из большего числа вычти меньшее."],
+      "solutionSteps": ["$24 - 20 = 4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "На полке 35 книг, а в шкафу 24 книги. Сколько книг всего?",
+      "check": { "kind": "numeric", "value": 59, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Книг стало больше."],
+      "solutionSteps": ["$35 + 24 = 59$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В вазе было 42 конфеты. Съели 8 конфет. Сколько осталось?",
+      "check": { "kind": "numeric", "value": 34, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Конфет стало меньше."],
+      "solutionSteps": ["$42 - 8 = 34$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "В первом ряду 30 стульев, во втором 27. Сколько стульев в двух рядах?",
+      "options": ["57", "3", "67", "47"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи оба ряда."],
+      "solutionSteps": ["$30 + 27 = 57$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на сложение и задачу на вычитание в пределах 100. Запиши условие, решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй слова «всего» и «осталось»."],
+      "solutionSteps": ["Например: 25 + 14 = 39; 60 − 23 = 37."]
+    }
+  ]
+}

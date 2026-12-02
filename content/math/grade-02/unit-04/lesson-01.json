@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u4-l01",
+  "subject": "math",
+  "grade": 2,
+  "unit": "measurements-geometry",
+  "title": "Метр",
+  "objectives": [
+    "Ученик знает соотношение метра и сантиметра",
+    "Ученик переводит метры в сантиметры",
+    "Ученик сравнивает длины"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Метр"
+      ],
+      "pages": "с. 191–198 (метр)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Для больших длин используют **метр** (м).\n\n$$1 \\text{ м} = 100 \\text{ см}.$$\n\nОдин метр — это 10 дециметров, или 100 сантиметров."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Длина класса 6 метров. Это $6 \\cdot 100 = 600$ сантиметров."
+    },
+    {
+      "type": "note",
+      "content": "Метр удобно использовать для длины комнаты, забора, ткани."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько сантиметров в одном метре?",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни соотношение метра и сантиметра."],
+      "solutionSteps": ["$1$ м $= 100$ см."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько сантиметров в двух метрах?",
+      "check": { "kind": "numeric", "value": 200, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Каждый метр — 100 см."],
+      "solutionSteps": ["$2 \\cdot 100 = 200$ см."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Что длиннее: $1$ м или $90$ см?",
+      "options": ["1 м", "90 см", "они равны", "нельзя сравнить"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Переведи метр в сантиметры."],
+      "solutionSteps": ["$1$ м $= 100$ см, а $100 > 90$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини длину и её запись в сантиметрах.",
+      "pairs": [
+        { "left": "$1$ м", "right": "$100$ см" },
+        { "left": "$3$ м", "right": "$300$ см" },
+        { "left": "$5$ дм", "right": "$50$ см" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$1$ м", "$100$ см"], ["$3$ м", "$300$ см"], ["$5$ дм", "$50$ см"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["В метре 100 см, в дециметре 10 см."],
+      "solutionSteps": ["$100$ см; $300$ см; $50$ см."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные равенства.",
+      "options": ["$1$ м $= 100$ см", "$2$ м $= 200$ см", "$1$ м $= 10$ см", "$4$ м $= 400$ см"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["В метре 100 сантиметров."],
+      "solutionSteps": ["Первое, второе и четвёртое верны; $1$ м $= 100$ см, а не $10$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько сантиметров в пяти метрах?",
+      "check": { "kind": "numeric", "value": 500, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5 \\cdot 100$."],
+      "solutionSteps": ["$500$ см."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Что короче: $2$ м или $150$ см?",
+      "options": ["2 м", "150 см", "они равны", "нельзя сравнить"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2$ м — это 200 см."],
+      "solutionSteps": ["$150$ см $< 200$ см."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини длину и её запись в сантиметрах.",
+      "pairs": [
+        { "left": "$2$ м", "right": "$200$ см" },
+        { "left": "$7$ м", "right": "$700$ см" },
+        { "left": "$8$ дм", "right": "$80$ см" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$2$ м", "$200$ см"], ["$7$ м", "$700$ см"], ["$8$ дм", "$80$ см"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Метр — 100 см, дециметр — 10 см."],
+      "solutionSteps": ["$200$; $700$; $80$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Измерь дома длину стола или шкафа в метрах и сантиметрах. Запиши результат. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Если длина больше метра, используй метры и сантиметры."],
+      "solutionSteps": ["Например: длина стола 1 м 20 см = 120 см."]
+    }
+  ]
+}

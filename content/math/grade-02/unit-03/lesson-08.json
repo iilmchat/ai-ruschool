@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u3-l08",
+  "subject": "math",
+  "grade": 2,
+  "unit": "multiplication-division",
+  "title": "Задачи на умножение",
+  "objectives": [
+    "Ученик решает задачи на умножение",
+    "Ученик выбирает умножение по смыслу",
+    "Ученик записывает решение и ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Задачи на умножение"
+      ],
+      "pages": "с. 175–182 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если есть несколько одинаковых групп, удобно умножать: количество групп умножаем на число предметов в каждой группе."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В 3 коробках по 6 карандашей: $3 \\cdot 6 = 18$ карандашей."
+    },
+    {
+      "type": "note",
+      "content": "В ответе указывай, что именно посчитали."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В 3 коробках по 6 карандашей. Сколько всего карандашей?",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Три группы по 6."],
+      "solutionSteps": ["$3 \\cdot 6 = 18$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В 4 пакетах по 2 кг крупы. Сколько всего килограммов?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Четыре группы по 2."],
+      "solutionSteps": ["$4 \\cdot 2 = 8$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "На 5 тарелках по 3 яблока. Сколько яблок всего?",
+      "options": ["15", "8", "10", "18"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пять раз по три."],
+      "solutionSteps": ["$5 \\cdot 3 = 15$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "3 коробки по 5", "right": "$3 \\cdot 5$" },
+        { "left": "2 ряда по 8", "right": "$2 \\cdot 8$" },
+        { "left": "4 пакета по 3", "right": "$4 \\cdot 3$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["3 коробки по 5", "$3 \\cdot 5$"],
+          ["2 ряда по 8", "$2 \\cdot 8$"],
+          ["4 пакета по 3", "$4 \\cdot 3$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала число групп, потом число предметов."],
+      "solutionSteps": ["$3 \\cdot 5 = 15$; $2 \\cdot 8 = 16$; $4 \\cdot 3 = 12$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "В 2 вазах по 7 цветов. Сколько всего цветов?",
+      "check": { "kind": "numeric", "value": 14, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Две группы по 7."],
+      "solutionSteps": ["$2 \\cdot 7 = 14$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В 3 пакетах по 4 яблока. Сколько всего яблок?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 4$."],
+      "solutionSteps": ["$3 \\cdot 4 = 12$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "6 ребят взяли по 2 книги. Сколько книг взяли всего?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Шесть раз по две."],
+      "solutionSteps": ["$6 \\cdot 2 = 12$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "В 4 рядах по 5 стульев. Сколько стульев всего?",
+      "options": ["20", "9", "16", "24"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 5$."],
+      "solutionSteps": ["$4 \\cdot 5 = 20$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на умножение про коробки или пакеты. Запиши условие, решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй умножение на 2 или 3."],
+      "solutionSteps": ["Например: 3 коробки по 5 карандашей, $3 \\cdot 5 = 15$."]
+    }
+  ]
+}

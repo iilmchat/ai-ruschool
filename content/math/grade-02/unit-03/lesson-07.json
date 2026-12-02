@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u3-l07",
+  "subject": "math",
+  "grade": 2,
+  "unit": "multiplication-division",
+  "title": "Деление на 2 и 3",
+  "objectives": [
+    "Ученик делит на 2 и 3",
+    "Ученик применяет таблицу умножения",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Деление на 2 и 3"
+      ],
+      "pages": "с. 167–174 (табличное деление)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Деление на 2 и 3 проверяют умножением: $14 : 2 = 7$, потому что $7 \\cdot 2 = 14$.\n\n$18 : 3 = 6$, потому что $6 \\cdot 3 = 18$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $24 : 3 = 8$, так как $8 \\cdot 3 = 24$."
+    },
+    {
+      "type": "note",
+      "content": "Если забыл ответ, вспомни подходящий пример из таблицы умножения."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $14 : 2$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Семь умножить на 2 — четырнадцать."],
+      "solutionSteps": ["$14 : 2 = 7$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $18 : 3$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Шесть умножить на 3 — восемнадцать."],
+      "solutionSteps": ["$18 : 3 = 6$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $24 : 3$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Какое число при умножении на 3 даёт 24?"],
+      "solutionSteps": ["$24 : 3 = 8$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$16 : 2$", "right": "$8$" },
+        { "left": "$15 : 3$", "right": "$5$" },
+        { "left": "$21 : 3$", "right": "$7$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$16 : 2$", "$8$"], ["$15 : 3$", "$5$"], ["$21 : 3$", "$7$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$8$; $5$; $7$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 6.",
+      "options": ["$12 : 2$", "$18 : 3$", "$16 : 2$", "$15 : 3$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое частное."],
+      "solutionSteps": ["$12 : 2 = 6$; $18 : 3 = 6$; $16 : 2 = 8$; $15 : 3 = 5$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $10 : 2$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пять умножить на 2 — десять."],
+      "solutionSteps": ["$10 : 2 = 5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $12 : 3$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Четыре умножить на 3 — двенадцать."],
+      "solutionSteps": ["$12 : 3 = 4$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$6 : 2$", "right": "$3$" },
+        { "left": "$9 : 3$", "right": "$3$" },
+        { "left": "$18 : 2$", "right": "$9$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$6 : 2$", "$3$"], ["$9 : 3$", "$3$"], ["$18 : 2$", "$9$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дели на 2 или на 3."],
+      "solutionSteps": ["$3$; $3$; $9$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять примеров на деление на 2 и пять на деление на 3. Реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй каждый ответ умножением."],
+      "solutionSteps": ["Например: $16 : 2 = 8$, $27 : 3 = 9$."]
+    }
+  ]
+}

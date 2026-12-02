@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l03",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Сложение с переходом через десяток",
+  "objectives": [
+    "Ученик складывает с переходом через десяток",
+    "Ученик дополняет число до круглого десятка",
+    "Ученик объясняет приём по шагам"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение с переходом через десяток"
+      ],
+      "pages": "с. 73–80 (переход через десяток)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы сложить $27 + 5$, сначала дополним 27 до 30: $27 + 3 = 30$. Осталось прибавить 2: $30 + 2 = 32$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $36 + 7 = 36 + 4 + 3 = 40 + 3 = 43$."
+    },
+    {
+      "type": "note",
+      "content": "Сначала до круглого десятка, потом остаток — так считать удобнее."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $27 + 5$.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Дополни 27 до 30."],
+      "solutionSteps": ["$27 + 3 = 30$; $30 + 2 = 32$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $36 + 7$.",
+      "check": { "kind": "numeric", "value": 43, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Дополни 36 до 40."],
+      "solutionSteps": ["$36 + 4 = 40$; $40 + 3 = 43$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Как продолжить вычисление $27 + 5$ после шага $27 + 3 = 30$?",
+      "options": ["$30 + 2$", "$30 + 5$", "$30 + 3$", "$27 + 2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["От пятёрки осталось 2."],
+      "solutionSteps": ["$30 + 2 = 32$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$48 + 4$", "right": "$52$" },
+        { "left": "$59 + 6$", "right": "$65$" },
+        { "left": "$38 + 9$", "right": "$47$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$48 + 4$", "$52$"], ["$59 + 6$", "$65$"], ["$38 + 9$", "$47$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дополняй до круглого десятка."],
+      "solutionSteps": ["$52$; $65$; $47$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 41.",
+      "options": ["$36 + 5$", "$40 + 1$", "$45 - 4$", "$50 - 8$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$36 + 5 = 41$; $40 + 1 = 41$; $45 - 4 = 41$; $50 - 8 = 42$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $28 + 6$.",
+      "check": { "kind": "numeric", "value": 34, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$28 + 2 = 30$."],
+      "solutionSteps": ["$30 + 4 = 34$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $47 + 8$.",
+      "check": { "kind": "numeric", "value": 55, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$47 + 3 = 50$."],
+      "solutionSteps": ["$50 + 5 = 55$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$29 + 4$", "right": "$33$" },
+        { "left": "$58 + 7$", "right": "$65$" },
+        { "left": "$46 + 9$", "right": "$55$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$29 + 4$", "$33$"], ["$58 + 7$", "$65$"], ["$46 + 9$", "$55$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дополняй до десятка."],
+      "solutionSteps": ["$33$; $65$; $55$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пример $38 + 7$ и покажи каждый шаг: дополнение до десятка и остаток. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала $38 + 2 = 40$."],
+      "solutionSteps": ["$38 + 2 = 40$; $40 + 5 = 45$."]
+    }
+  ]
+}

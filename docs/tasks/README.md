@@ -59,4 +59,4 @@
 | [TASK-S-15b](TASK-S-15b.md) | CAS `expression` + линты валидатора (KI-020) | BackEnd | ✅ Выполнена (основной worktree) | [S-15b-2026-12-01.md](../sprint-reports/S-15b-2026-12-01.md) |
 | [TASK-S-16](TASK-S-16.md) | Приёмка 7 класса и релиз v0.2.0 | Lead | ✅ Выполнена | [S-16-2026-12-02.md](../sprint-reports/S-16-2026-12-02.md) |
 | [TASK-S-16d](TASK-S-16d.md) | Семантические `marks` в FigureBlock (v0.2.1, KI-022) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-16d-2026-12-02.md](../sprint-reports/S-16d-2026-12-02.md) |
-| [TASK-S-16a](TASK-S-16a.md) | 2 класс, математика (Моро, база), 4 юнита ≥30 уроков | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-S-16a](TASK-S-16a.md) | 2 класс, математика (Моро, база), 4 юнита ≥30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16a-2026-12-02.md](../sprint-reports/S-16a-2026-12-02.md) |

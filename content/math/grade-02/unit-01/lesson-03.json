@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u1-l03",
+  "subject": "math",
+  "grade": 2,
+  "unit": "numbers-to-100",
+  "title": "Разрядный состав чисел",
+  "objectives": [
+    "Ученик раскладывает число на десятки и единицы",
+    "Ученик составляет число по разрядам",
+    "Ученик находит число единиц и десятков"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Разрядный состав чисел"
+      ],
+      "pages": "с. 19–25 (десятки и единицы)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В двузначном числе первая цифра показывает **десятки**, вторая — **единицы**.\n\nНапример, $73 = 70 + 3$: 7 десятков и 3 единицы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Число $58$ — это 5 десятков и 8 единиц:\n\n$$58 = 50 + 8.$$"
+    },
+    {
+      "type": "note",
+      "content": "В числе $90$ девять десятков и ноль единиц."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколько единиц в числе $68$?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Единицы — вторая цифра."],
+      "solutionSteps": ["В числе $68$ восемь единиц."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Сколько десятков в числе $73$?",
+      "options": ["7", "3", "70", "10"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Десятки — первая цифра."],
+      "solutionSteps": ["В числе $73$ семь десятков."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Запиши число: 5 десятков и 6 единиц.",
+      "check": { "kind": "numeric", "value": 56, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала десятки, потом единицы."],
+      "solutionSteps": ["$50 + 6 = 56$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и его разрядный состав.",
+      "pairs": [
+        { "left": "$47$", "right": "4 дес. 7 ед." },
+        { "left": "$90$", "right": "9 дес. 0 ед." },
+        { "left": "$25$", "right": "2 дес. 5 ед." }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$47$", "4 дес. 7 ед."], ["$90$", "9 дес. 0 ед."], ["$25$", "2 дес. 5 ед."]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Первая цифра — десятки, вторая — единицы."],
+      "solutionSteps": ["$47$; $90$; $25$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все числа, в которых 6 единиц.",
+      "options": ["$16$", "$26$", "$60$", "$64$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Смотри на вторую цифру."],
+      "solutionSteps": ["$16$, $26$, $64$ оканчиваются на 6; $60$ — на 0."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколько десятков в числе $85$?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Первая цифра числа."],
+      "solutionSteps": ["$8$ десятков."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какое число состоит из 7 десятков и 2 единиц?",
+      "options": ["72", "27", "70", "9"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала 70, потом 2."],
+      "solutionSteps": ["$70 + 2 = 72$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $60 + 9$.",
+      "check": { "kind": "numeric", "value": 69, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Шесть десятков и девять единиц."],
+      "solutionSteps": ["$60 + 9 = 69$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради числа 31, 58 и 76. Разложи каждое на десятки и единицы. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй запись вида $30 + 1$."],
+      "solutionSteps": ["$31 = 30 + 1$; $58 = 50 + 8$; $76 = 70 + 6$."]
+    }
+  ]
+}

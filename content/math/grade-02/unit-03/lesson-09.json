@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u3-l09",
+  "subject": "math",
+  "grade": 2,
+  "unit": "multiplication-division",
+  "title": "Задачи на деление",
+  "objectives": [
+    "Ученик решает задачи на деление",
+    "Ученик делит на равные части",
+    "Ученик проверяет ответ умножением"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Задачи на деление"
+      ],
+      "pages": "с. 183–190 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах на деление предметы раскладывают поровну или делят на одинаковые части.\n\nЧтобы найти число предметов в одной части, делят всего на число частей."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 12 конфет разделили на 3 равные части: $12 : 3 = 4$ конфеты в каждой."
+    },
+    {
+      "type": "note",
+      "content": "Проверка: $4 \\cdot 3 = 12$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "12 конфет разделили на 3 равные части. Сколько конфет в каждой части?",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$12 : 3$."],
+      "solutionSteps": ["$12 : 3 = 4$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "18 яблок разложили по 2 в пакеты. Сколько пакетов получилось?",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сколько раз по 2 в 18?"],
+      "solutionSteps": ["$18 : 2 = 9$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "15 цветов поставили в 3 вазы поровну. Сколько цветов в одной вазе?",
+      "options": ["5", "12", "3", "18"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$15 : 3$."],
+      "solutionSteps": ["$15 : 3 = 5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$12 : 3$", "right": "$4$" },
+        { "left": "$10 : 2$", "right": "$5$" },
+        { "left": "$18 : 3$", "right": "$6$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$12 : 3$", "$4$"], ["$10 : 2$", "$5$"], ["$18 : 3$", "$6$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дели на равные части."],
+      "solutionSteps": ["$4$; $5$; $6$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "8 ребят разделились на 2 команды поровну. Сколько ребят в каждой команде?",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 : 2$."],
+      "solutionSteps": ["$8 : 2 = 4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "16 марок разложили на 2 страницы поровну. Сколько марок на каждой странице?",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$16 : 2$."],
+      "solutionSteps": ["$16 : 2 = 8$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "9 ручек разложили по 3 в коробки. Сколько коробок понадобилось?",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сколько раз по 3 в 9?"],
+      "solutionSteps": ["$9 : 3 = 3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "20 конфет разделили на 2 равные части. Сколько конфет в каждой части?",
+      "options": ["10", "18", "5", "22"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$20 : 2$."],
+      "solutionSteps": ["$20 : 2 = 10$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на деление про конфеты или яблоки. Запиши условие, решение, ответ и проверку умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: частное умножить на делитель."],
+      "solutionSteps": ["Например: 12 : 3 = 4, проверка 4 · 3 = 12."]
+    }
+  ]
+}

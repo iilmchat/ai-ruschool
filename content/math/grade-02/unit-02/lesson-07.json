@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l07",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Задачи на увеличение и уменьшение",
+  "objectives": [
+    "Ученик понимает «на несколько больше»",
+    "Ученик понимает «на несколько меньше»",
+    "Ученик решает задачи с разностным сравнением"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Задачи на увеличение и уменьшение"
+      ],
+      "pages": "с. 105–112 (сравнение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "«На 7 больше» — прибавляем 7. «На 6 меньше» — вычитаем 6.\n\n«На сколько больше?» — вычитаем из большего меньшее."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** У Кати 35 наклеек, у Оли на 7 больше: $35 + 7 = 42$."
+    },
+    {
+      "type": "figure",
+      "content": "Сравнение числа наклеек у Кати и Оли.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "Катя", "value": 35 },
+          { "label": "Оля", "value": 42 }
+        ],
+        "alt": "Столбчатая диаграмма: у Кати 35 наклеек, у Оли 42",
+        "desc": "У Оли столбец выше: её наклеек больше на 7."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Проверяй: если прибавили, число должно стать больше."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "У Кати 35 наклеек, у Оли на 7 больше. Сколько наклеек у Оли?",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["«На 7 больше» — прибавь 7."],
+      "solutionSteps": ["$35 + 7 = 42$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В первом ряду 48 стульев, во втором на 6 меньше. Сколько стульев во втором ряду?",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["«На 6 меньше» — вычти 6."],
+      "solutionSteps": ["$48 - 6 = 42$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Число 54 увеличили на 8. Какое число получилось?",
+      "options": ["62", "46", "52", "60"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Увеличить — значит прибавить."],
+      "solutionSteps": ["$54 + 8 = 62$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини слова и действие.",
+      "pairs": [
+        { "left": "увеличить на 5", "right": "прибавить 5" },
+        { "left": "уменьшить на 5", "right": "вычесть 5" },
+        { "left": "на сколько больше", "right": "вычитание" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["увеличить на 5", "прибавить 5"], ["уменьшить на 5", "вычесть 5"], ["на сколько больше", "вычитание"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вспомни смысл слов."],
+      "solutionSteps": ["Прибавить, вычесть, вычитание."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "На сколько 70 больше 46?",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычти меньшее из большего."],
+      "solutionSteps": ["$70 - 46 = 24$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "У Пети 26 марок, у Вити на 9 больше. Сколько марок у Вити?",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 9."],
+      "solutionSteps": ["$26 + 9 = 35$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В саду 52 яблони, а груш на 7 меньше. Сколько груш?",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 7."],
+      "solutionSteps": ["$52 - 7 = 45$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Число 63 уменьшили на 9. Какое число получилось?",
+      "options": ["54", "72", "52", "60"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Уменьшить — значит вычесть."],
+      "solutionSteps": ["$63 - 9 = 54$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу со словами «на 8 больше» и задачу со словами «на 5 меньше». Реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Выбери числа в пределах 100."],
+      "solutionSteps": ["Например: 34 + 8 = 42; 60 − 5 = 55."]
+    }
+  ]
+}

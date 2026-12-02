@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l08",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Закрепление: устные приёмы",
+  "objectives": [
+    "Ученик применяет изученные приёмы",
+    "Ученик выполняет действия в пределах 100",
+    "Ученик выбирает удобный способ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Устные приёмы сложения и вычитания"
+      ],
+      "pages": "с. 113–120 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим приёмы: прибавляй и вычитай по частям, дополняй до круглого десятка, следи за скобками."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $38 + 7 = 38 + 2 + 5 = 40 + 5 = 45$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй вычитание сложением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $38 + 7$.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Дополни 38 до 40."],
+      "solutionSteps": ["$38 + 2 = 40$; $40 + 5 = 45$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $82 - 6$.",
+      "check": { "kind": "numeric", "value": 76, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$82 - 2 = 80$."],
+      "solutionSteps": ["$80 - 4 = 76$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь выражения по возрастанию их значений: $30 + 5$, $50 - 10$, $20 + 25$, $60 - 5$.",
+      "items": ["$30 + 5$", "$50 - 10$", "$20 + 25$", "$60 - 5$"],
+      "check": { "kind": "order", "correctOrder": ["$30 + 5$", "$50 - 10$", "$20 + 25$", "$60 - 5$"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди значения: 35, 40, 45, 55."],
+      "solutionSteps": ["$30 + 5 = 35$; $50 - 10 = 40$; $20 + 25 = 45$; $60 - 5 = 55$.", "Порядок: $30 + 5$, $50 - 10$, $20 + 25$, $60 - 5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$47 + 8$", "right": "$55$" },
+        { "left": "$90 - 7$", "right": "$83$" },
+        { "left": "$56 + 30$", "right": "$86$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$47 + 8$", "$55$"], ["$90 - 7$", "$83$"], ["$56 + 30$", "$86$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй разные приёмы."],
+      "solutionSteps": ["$55$; $83$; $86$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 60.",
+      "options": ["$52 + 8$", "$70 - 10$", "$45 + 15$", "$30 + 20$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$52 + 8 = 60$; $70 - 10 = 60$; $45 + 15 = 60$; $30 + 20 = 50$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $46 + 9$.",
+      "check": { "kind": "numeric", "value": 55, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$46 + 4 = 50$."],
+      "solutionSteps": ["$50 + 5 = 55$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $74 - 8$.",
+      "check": { "kind": "numeric", "value": 66, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$74 - 4 = 70$."],
+      "solutionSteps": ["$70 - 4 = 66$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$39 + 6$", "right": "$45$" },
+        { "left": "$80 - 5$", "right": "$75$" },
+        { "left": "$58 + 20$", "right": "$78$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$39 + 6$", "$45$"], ["$80 - 5$", "$75$"], ["$58 + 20$", "$78$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй удобный приём."],
+      "solutionSteps": ["$45$; $75$; $78$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять примеров в пределах 100 и реши их. Подчеркни примеры с переходом через десяток. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например, $37 + 6$ или $52 - 8$."],
+      "solutionSteps": ["Например: $37 + 6 = 43$, $52 - 8 = 44$."]
+    }
+  ]
+}

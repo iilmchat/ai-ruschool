@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l02",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Вычитание вида 49 − 3 и 49 − 30",
+  "objectives": [
+    "Ученик вычитает единицы из двузначного числа",
+    "Ученик вычитает десятки",
+    "Ученик выбирает удобный способ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Устные приёмы вычитания"
+      ],
+      "pages": "с. 66–72 (вычитание)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы вычесть единицы, вычитают только единицы: $49 - 3 = 46$.\n\nЧтобы вычесть десятки, вычитают только десятки: $49 - 30 = 19$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $76 - 40$: вычитаем $70 - 40 = 30$, затем прибавляем 6. Получаем $36$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй сложением: $46 + 3 = 49$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $49 - 3$.",
+      "check": { "kind": "numeric", "value": 46, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти единицы."],
+      "solutionSteps": ["$9 - 3 = 6$, значит, $46$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $49 - 30$.",
+      "check": { "kind": "numeric", "value": 19, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти десятки."],
+      "solutionSteps": ["$40 - 30 = 10$, затем $10 + 9 = 19$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $76 - 40$.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 4 десятка из 7."],
+      "solutionSteps": ["$70 - 40 = 30$, затем $30 + 6 = 36$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$58 - 6$", "right": "$52$" },
+        { "left": "$58 - 50$", "right": "$8$" },
+        { "left": "$90 - 30$", "right": "$60$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$58 - 6$", "$52$"], ["$58 - 50$", "$8$"], ["$90 - 30$", "$60$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Смотри, что вычитаешь."],
+      "solutionSteps": ["$52$; $8$; $60$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 30.",
+      "options": ["$36 - 6$", "$40 - 10$", "$25 + 5$", "$50 - 30$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$36 - 6 = 30$; $40 - 10 = 30$; $25 + 5 = 30$; $50 - 30 = 20$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $67 - 4$.",
+      "check": { "kind": "numeric", "value": 63, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти единицы."],
+      "solutionSteps": ["$7 - 4 = 3$, значит, $63$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $67 - 40$.",
+      "check": { "kind": "numeric", "value": 27, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти десятки."],
+      "solutionSteps": ["$60 - 40 = 20$, затем $20 + 7 = 27$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$85 - 5$", "right": "$80$" },
+        { "left": "$85 - 50$", "right": "$35$" },
+        { "left": "$70 - 20$", "right": "$50$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$85 - 5$", "$80$"], ["$85 - 50$", "$35$"], ["$70 - 20$", "$50$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычитай единицы или десятки."],
+      "solutionSteps": ["$80$; $35$; $50$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради примеры $74 - 2$, $74 - 20$ и $90 - 60$. Реши их и сделай проверку сложением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: результат плюс вычитаемое."],
+      "solutionSteps": ["$72$; $54$; $30$."]
+    }
+  ]
+}

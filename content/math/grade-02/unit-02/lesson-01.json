@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u2-l01",
+  "subject": "math",
+  "grade": 2,
+  "unit": "addition-subtraction-100",
+  "title": "Сложение вида 26 + 3 и 26 + 30",
+  "objectives": [
+    "Ученик прибавляет единицы к двузначному числу",
+    "Ученик прибавляет десятки к двузначному числу",
+    "Ученик выбирает удобный способ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Устные приёмы сложения"
+      ],
+      "pages": "с. 59–65 (сложение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы прибавить единицы, складывают только единицы: $26 + 3 = 29$.\n\nЧтобы прибавить десятки, складывают только десятки: $26 + 30 = 56$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $47 + 20$: складываем $40 + 20 = 60$, затем прибавляем 7. Получаем $67$."
+    },
+    {
+      "type": "note",
+      "content": "Смотри, что прибавляешь: единицы или десятки."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $26 + 3$.",
+      "check": { "kind": "numeric", "value": 29, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи единицы."],
+      "solutionSteps": ["$6 + 3 = 9$, значит, $26 + 3 = 29$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $26 + 30$.",
+      "check": { "kind": "numeric", "value": 56, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи десятки."],
+      "solutionSteps": ["$20 + 30 = 50$, затем $50 + 6 = 56$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Как удобнее вычислить $47 + 20$?",
+      "options": ["$40 + 20 = 60$, затем $60 + 7$", "$7 + 20 = 27$", "$47 + 2 = 49$", "$40 + 7 = 47$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Прибавляем два десятка."],
+      "solutionSteps": ["$40 + 20 = 60$, $60 + 7 = 67$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$34 + 2$", "right": "$36$" },
+        { "left": "$34 + 20$", "right": "$54$" },
+        { "left": "$50 + 34$", "right": "$84$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$34 + 2$", "$36$"], ["$34 + 20$", "$54$"], ["$50 + 34$", "$84$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Складывай единицы с единицами, десятки с десятками."],
+      "solutionSteps": ["$36$; $54$; $84$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все примеры, в которых получится 68.",
+      "options": ["$65 + 3$", "$60 + 8$", "$70 - 2$", "$60 + 18$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждый пример."],
+      "solutionSteps": ["$65 + 3 = 68$; $60 + 8 = 68$; $70 - 2 = 68$; $60 + 18 = 78$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $43 + 5$.",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи единицы."],
+      "solutionSteps": ["$3 + 5 = 8$, значит, $48$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $43 + 50$.",
+      "check": { "kind": "numeric", "value": 93, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи десятки."],
+      "solutionSteps": ["$40 + 50 = 90$, затем $90 + 3 = 93$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$52 + 6$", "right": "$58$" },
+        { "left": "$52 + 30$", "right": "$82$" },
+        { "left": "$20 + 52$", "right": "$72$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$52 + 6$", "$58$"], ["$52 + 30$", "$82$"], ["$20 + 52$", "$72$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Смотри на разряд прибавляемого числа."],
+      "solutionSteps": ["$58$; $82$; $72$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради примеры $35 + 4$, $35 + 40$ и $60 + 27$. Реши их и объясни, как считал. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Отдельно складывай единицы и десятки."],
+      "solutionSteps": ["$39$; $75$; $87$."]
+    }
+  ]
+}

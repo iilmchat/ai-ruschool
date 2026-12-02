@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g2-u3-l03",
+  "subject": "math",
+  "grade": 2,
+  "unit": "multiplication-division",
+  "title": "Умножение на 3",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 3",
+    "Ученик находит значения произведений",
+    "Ученик применяет умножение на 3"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение на 3"
+      ],
+      "pages": "с. 136–142 (таблица на 3)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножить на 3 — значит взять число три раза: $3 \\cdot 6 = 3 + 3 + 3 + 3 + 3 + 3 = 18$.\n\nТаблица на 3: $3 \\cdot 1 = 3$, $3 \\cdot 2 = 6$, $3 \\cdot 3 = 9$ и так далее."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $3 \\cdot 7 = 21$, потому что $7 + 7 + 7 = 21$."
+    },
+    {
+      "type": "note",
+      "content": "Результат умножения на 3 на 3 больше предыдущего."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $3 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи три шестёрки."],
+      "solutionSteps": ["$6 + 6 + 6 = 18$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $3 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи три восьмёрки."],
+      "solutionSteps": ["$8 + 8 + 8 = 24$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $3 \\cdot 7$?",
+      "options": ["21", "10", "24", "14"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Семь, ещё семь и ещё семь."],
+      "solutionSteps": ["$7 + 7 + 7 = 21$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$3 \\cdot 4$", "right": "$12$" },
+        { "left": "$3 \\cdot 5$", "right": "$15$" },
+        { "left": "$3 \\cdot 9$", "right": "$27$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$3 \\cdot 4$", "$12$"], ["$3 \\cdot 5$", "$15$"], ["$3 \\cdot 9$", "$27$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 3."],
+      "solutionSteps": ["$12$; $15$; $27$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 12.",
+      "options": ["$3 \\cdot 4$", "$2 \\cdot 6$", "$3 \\cdot 5$", "$6 \\cdot 2$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$3 \\cdot 4 = 12$; $2 \\cdot 6 = 12$; $3 \\cdot 5 = 15$; $6 \\cdot 2 = 12$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $3 \\cdot 5$.",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пять, ещё пять и ещё пять."],
+      "solutionSteps": ["$5 + 5 + 5 = 15$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $3 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 27, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 9 три раза."],
+      "solutionSteps": ["$9 + 9 + 9 = 27$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$3 \\cdot 2$", "right": "$6$" },
+        { "left": "$3 \\cdot 6$", "right": "$18$" },
+        { "left": "$3 \\cdot 8$", "right": "$24$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$3 \\cdot 2$", "$6$"], ["$3 \\cdot 6$", "$18$"], ["$3 \\cdot 8$", "$24$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по таблице на 3."],
+      "solutionSteps": ["$6$; $18$; $24$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 3 от $3 \\cdot 1$ до $3 \\cdot 10$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый ответ больше предыдущего на 3."],
+      "solutionSteps": ["3, 6, 9, 12, 15, 18, 21, 24, 27, 30."]
+    }
+  ]
+}
