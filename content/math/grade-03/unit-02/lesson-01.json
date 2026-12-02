@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l01",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Умножение на 4",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 4",
+    "Ученик находит значения произведений",
+    "Ученик применяет таблицу на 4"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное умножение"
+      ],
+      "pages": "с. 47–53 (умножение на 4)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножение на 4 — это четыре одинаковых слагаемых: $4 \\cdot 6 = 4 + 4 + 4 + 4 + 4 + 4 = 24$.\n\nКаждый следующий результат больше предыдущего на 4."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $4 \\cdot 7 = 28$, потому что $7 + 7 + 7 + 7 = 28$."
+    },
+    {
+      "type": "figure",
+      "content": "График зависимости $y = 4x$ при $x$ от 0 до 10.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "4*x",
+        "domain": [0, 10],
+        "grid": true,
+        "label": "y = 4x",
+        "alt": "Прямая игрек равно четыре икс",
+        "desc": "При увеличении x на 1 значение y увеличивается на 4 — так устроена таблица умножения на 4."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Если забыл ответ, прибавь или вычти 4."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $4 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи шесть четвёрок."],
+      "solutionSteps": ["$4 + 4 + 4 + 4 + 4 + 4 = 24$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $4 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 4 к 28."],
+      "solutionSteps": ["$4 \\cdot 7 = 28$, значит, $4 \\cdot 8 = 32$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $4 \\cdot 7$?",
+      "options": ["28", "24", "32", "21"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Семь раз по четыре."],
+      "solutionSteps": ["$4 \\cdot 7 = 28$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$4 \\cdot 3$", "right": "$12$" },
+        { "left": "$4 \\cdot 5$", "right": "$20$" },
+        { "left": "$4 \\cdot 9$", "right": "$36$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$4 \\cdot 3$", "$12$"], ["$4 \\cdot 5$", "$20$"], ["$4 \\cdot 9$", "$36$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 4."],
+      "solutionSteps": ["$12$; $20$; $36$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 24.",
+      "options": ["$4 \\cdot 6$", "$6 \\cdot 4$", "$3 \\cdot 8$", "$4 \\cdot 5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$4 \\cdot 6 = 24$; $6 \\cdot 4 = 24$; $3 \\cdot 8 = 24$; $4 \\cdot 5 = 20$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $4 \\cdot 7$.",
+      "check": { "kind": "numeric", "value": 28, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 4 к 24."],
+      "solutionSteps": ["$28$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $4 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 4 к 32."],
+      "solutionSteps": ["$36$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$4 \\cdot 2$", "right": "$8$" },
+        { "left": "$4 \\cdot 4$", "right": "$16$" },
+        { "left": "$4 \\cdot 8$", "right": "$32$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$4 \\cdot 2$", "$8$"], ["$4 \\cdot 4$", "$16$"], ["$4 \\cdot 8$", "$32$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй таблицу на 4."],
+      "solutionSteps": ["$8$; $16$; $32$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 4 от $4 \\cdot 1$ до $4 \\cdot 10$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый ответ больше предыдущего на 4."],
+      "solutionSteps": ["4, 8, 12, 16, 20, 24, 28, 32, 36, 40."]
+    }
+  ]
+}

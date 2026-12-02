@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l07",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Деление. Связь с умножением",
+  "objectives": [
+    "Ученик делит по таблице умножения",
+    "Ученик применяет связь умножения и деления",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное деление"
+      ],
+      "pages": "с. 89–95 (деление)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Деление проверяют умножением. Если $6 \\cdot 7 = 42$, то $42 : 6 = 7$ и $42 : 7 = 6$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $56 : 8 = 7$, потому что $7 \\cdot 8 = 56$."
+    },
+    {
+      "type": "note",
+      "content": "Одно произведение даёт два примера на деление."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $36 : 6$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6 \\cdot 6 = 36$."],
+      "solutionSteps": ["$36 : 6 = 6$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $42 : 7$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6 \\cdot 7 = 42$."],
+      "solutionSteps": ["$42 : 7 = 6$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $63 : 9$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$7 \\cdot 9 = 63$."],
+      "solutionSteps": ["$63 : 9 = 7$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$48 : 8$", "right": "$6$" },
+        { "left": "$56 : 7$", "right": "$8$" },
+        { "left": "$45 : 5$", "right": "$9$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$48 : 8$", "$6$"], ["$56 : 7$", "$8$"], ["$45 : 5$", "$9$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$6$; $8$; $9$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все верные пары равенств.",
+      "options": ["$6 \\cdot 7 = 42$ и $42 : 7 = 6$", "$8 \\cdot 9 = 72$ и $72 : 8 = 9$", "$9 \\cdot 4 = 36$ и $36 : 9 = 4$", "$7 \\cdot 8 = 56$ и $56 : 7 = 9$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждую пару."],
+      "solutionSteps": ["Первые три пары верны; $56 : 7 = 8$, а не 9."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $54 : 6$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$9 \\cdot 6 = 54$."],
+      "solutionSteps": ["$54 : 6 = 9$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $72 : 8$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$9 \\cdot 8 = 72$."],
+      "solutionSteps": ["$72 : 8 = 9$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$40 : 5$", "right": "$8$" },
+        { "left": "$49 : 7$", "right": "$7$" },
+        { "left": "$36 : 4$", "right": "$9$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$40 : 5$", "$8$"], ["$49 : 7$", "$7$"], ["$36 : 4$", "$9$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вспомни таблицу умножения."],
+      "solutionSteps": ["$8$; $7$; $9$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пять примеров на деление по таблице умножения и проверь каждый умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: частное умножить на делитель."],
+      "solutionSteps": ["Например: $54 : 9 = 6$, проверка $6 \\cdot 9 = 54$."]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l03",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Умножение на 6",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 6",
+    "Ученик находит значения произведений",
+    "Ученик применяет таблицу на 6"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное умножение"
+      ],
+      "pages": "с. 61–67 (умножение на 6)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Таблица на 6: $6 \\cdot 1 = 6$, $6 \\cdot 2 = 12$, $6 \\cdot 3 = 18$, $6 \\cdot 4 = 24$ и так далее.\n\nКаждый следующий результат больше на 6."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $6 \\cdot 7 = 42$, потому что $42 : 6 = 7$."
+    },
+    {
+      "type": "figure",
+      "content": "График зависимости $y = 6x$ при $x$ от 0 до 10.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "6*x",
+        "domain": [0, 10],
+        "grid": true,
+        "label": "y = 6x",
+        "alt": "Прямая игрек равно шесть икс",
+        "desc": "При увеличении x на 1 значение y увеличивается на 6."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Проверяй умножение делением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $6 \\cdot 7$.",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 6 к 36."],
+      "solutionSteps": ["$6 \\cdot 6 = 36$, значит, $6 \\cdot 7 = 42$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $6 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 6 к 42."],
+      "solutionSteps": ["$48$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $6 \\cdot 9$?",
+      "options": ["54", "48", "56", "45"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 6 к 48."],
+      "solutionSteps": ["$6 \\cdot 9 = 54$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$6 \\cdot 4$", "right": "$24$" },
+        { "left": "$6 \\cdot 6$", "right": "$36$" },
+        { "left": "$6 \\cdot 3$", "right": "$18$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$6 \\cdot 4$", "$24$"], ["$6 \\cdot 6$", "$36$"], ["$6 \\cdot 3$", "$18$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 6."],
+      "solutionSteps": ["$24$; $36$; $18$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 36.",
+      "options": ["$6 \\cdot 6$", "$4 \\cdot 9$", "$9 \\cdot 4$", "$6 \\cdot 5$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$6 \\cdot 6 = 36$; $4 \\cdot 9 = 36$; $9 \\cdot 4 = 36$; $6 \\cdot 5 = 30$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $6 \\cdot 5$.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 6 к 24."],
+      "solutionSteps": ["$30$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $6 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 54, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 6 к 48."],
+      "solutionSteps": ["$54$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$6 \\cdot 2$", "right": "$12$" },
+        { "left": "$6 \\cdot 7$", "right": "$42$" },
+        { "left": "$6 \\cdot 8$", "right": "$48$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$6 \\cdot 2$", "$12$"], ["$6 \\cdot 7$", "$42$"], ["$6 \\cdot 8$", "$48$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй таблицу на 6."],
+      "solutionSteps": ["$12$; $42$; $48$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 6 от $6 \\cdot 1$ до $6 \\cdot 10$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый ответ больше предыдущего на 6."],
+      "solutionSteps": ["6, 12, 18, 24, 30, 36, 42, 48, 54, 60."]
+    }
+  ]
+}

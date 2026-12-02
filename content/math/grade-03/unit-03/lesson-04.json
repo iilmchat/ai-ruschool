@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u3-l04",
+  "subject": "math",
+  "grade": 3,
+  "unit": "off-table-multiplication",
+  "title": "Деление двузначного числа на однозначное",
+  "objectives": [
+    "Ученик делит двузначное число на однозначное",
+    "Ученик раскладывает делимое на удобные части",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Внетабличное деление"
+      ],
+      "pages": "с. 132–138 (деление суммы на число)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы разделить $48 : 4$, представим 48 как $40 + 8$ и разделим каждую часть:\n\n$$48 : 4 = (40 + 8) : 4 = 10 + 2 = 12.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $84 : 4 = (80 + 4) : 4 = 20 + 1 = 21$."
+    },
+    {
+      "type": "note",
+      "content": "Проверка: $12 \\cdot 4 = 48$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $48 : 4$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разложи 48 на 40 и 8."],
+      "solutionSteps": ["$40 : 4 = 10$; $8 : 4 = 2$; $10 + 2 = 12$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $84 : 4$.",
+      "check": { "kind": "numeric", "value": 21, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи 84 на 80 и 4."],
+      "solutionSteps": ["$80 : 4 = 20$; $4 : 4 = 1$; $20 + 1 = 21$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $96 : 3$.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи 96 на 90 и 6."],
+      "solutionSteps": ["$90 : 3 = 30$; $6 : 3 = 2$; $30 + 2 = 32$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$68 : 2$", "right": "$34$" },
+        { "left": "$72 : 3$", "right": "$24$" },
+        { "left": "$84 : 4$", "right": "$21$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$68 : 2$", "$34$"], ["$72 : 3$", "$24$"], ["$84 : 4$", "$21$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дели по частям."],
+      "solutionSteps": ["$34$; $24$; $21$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 24.",
+      "options": ["$48 : 2$", "$72 : 3$", "$96 : 4$", "$60 : 3$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое частное."],
+      "solutionSteps": ["$48 : 2 = 24$; $72 : 3 = 24$; $96 : 4 = 24$; $60 : 3 = 20$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $36 : 3$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$30 : 3 + 6 : 3$."],
+      "solutionSteps": ["$10 + 2 = 12$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $52 : 4$.",
+      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$40 : 4 + 12 : 4$."],
+      "solutionSteps": ["$10 + 3 = 13$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$44 : 4$", "right": "$11$" },
+        { "left": "$69 : 3$", "right": "$23$" },
+        { "left": "$88 : 4$", "right": "$22$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$44 : 4$", "$11$"], ["$69 : 3$", "$23$"], ["$88 : 4$", "$22$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дели по частям."],
+      "solutionSteps": ["$11$; $23$; $22$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пример $56 : 4$ и покажи деление по частям. Сделай проверку умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$40 : 4 + 16 : 4$."],
+      "solutionSteps": ["$10 + 4 = 14$; проверка $14 \\cdot 4 = 56$."]
+    }
+  ]
+}

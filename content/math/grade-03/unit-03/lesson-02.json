@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u3-l02",
+  "subject": "math",
+  "grade": 3,
+  "unit": "off-table-multiplication",
+  "title": "Умножение двузначного числа на однозначное",
+  "objectives": [
+    "Ученик умножает по частям",
+    "Ученик применяет приём к разным числам",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Внетабличное умножение"
+      ],
+      "pages": "с. 118–124 (приёмы умножения)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Приём тот же: раскладываем двузначное число на десятки и единицы, умножаем каждую часть и складываем результаты."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $17 \\cdot 4 = (10 + 7) \\cdot 4 = 40 + 28 = 68$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй: результат должен быть больше каждого множителя."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $17 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 68, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$10 \\cdot 4 + 7 \\cdot 4$."],
+      "solutionSteps": ["$40 + 28 = 68$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $25 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 75, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$20 \\cdot 3 + 5 \\cdot 3$."],
+      "solutionSteps": ["$60 + 15 = 75$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какое разложение удобно для $17 \\cdot 4$?",
+      "options": ["$10 \\cdot 4 + 7 \\cdot 4$", "$17 + 4$", "$10 + 7 \\cdot 4$", "$17 \\cdot 2 + 2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разложи 17 на 10 и 7."],
+      "solutionSteps": ["$10 \\cdot 4 + 7 \\cdot 4 = 40 + 28 = 68$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$18 \\cdot 3$", "right": "$54$" },
+        { "left": "$16 \\cdot 4$", "right": "$64$" },
+        { "left": "$23 \\cdot 3$", "right": "$69$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$18 \\cdot 3$", "$54$"], ["$16 \\cdot 4$", "$64$"], ["$23 \\cdot 3$", "$69$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по частям."],
+      "solutionSteps": ["$54$; $64$; $69$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 75.",
+      "options": ["$25 \\cdot 3$", "$3 \\cdot 25$", "$15 \\cdot 5$", "$35 \\cdot 2$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$25 \\cdot 3 = 75$; $3 \\cdot 25 = 75$; $15 \\cdot 5 = 75$; $35 \\cdot 2 = 70$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $14 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 84, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$10 \\cdot 6 + 4 \\cdot 6$."],
+      "solutionSteps": ["$60 + 24 = 84$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $19 \\cdot 4$.",
+      "check": { "kind": "numeric", "value": 76, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$10 \\cdot 4 + 9 \\cdot 4$."],
+      "solutionSteps": ["$40 + 36 = 76$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$12 \\cdot 5$", "right": "$60$" },
+        { "left": "$24 \\cdot 3$", "right": "$72$" },
+        { "left": "$18 \\cdot 4$", "right": "$72$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$12 \\cdot 5$", "$60$"], ["$24 \\cdot 3$", "$72$"], ["$18 \\cdot 4$", "$72$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай десятки и единицы."],
+      "solutionSteps": ["$60$; $72$; $72$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пример $27 \\cdot 3$ и покажи умножение по частям. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$20 \\cdot 3 + 7 \\cdot 3$."],
+      "solutionSteps": ["$60 + 21 = 81$."]
+    }
+  ]
+}

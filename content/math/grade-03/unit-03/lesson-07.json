@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u3-l07",
+  "subject": "math",
+  "grade": 3,
+  "unit": "off-table-multiplication",
+  "title": "Задачи на внетабличное умножение и деление",
+  "objectives": [
+    "Ученик решает задачи с внетабличными действиями",
+    "Ученик выбирает действие",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Внетабличное умножение и деление"
+      ],
+      "pages": "с. 153–160 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задачах на умножение ищем общее количество, в задачах на деление — количество частей или предметов в одной части."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В 3 пакетах по 14 кг крупы: $3 \\cdot 14 = 42$ кг."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй деление умножением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В 3 пакетах по 14 кг крупы. Сколько килограммов всего?",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Три раза по 14."],
+      "solutionSteps": ["$3 \\cdot 14 = 42$ кг."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "48 конфет разложили в 4 пакета поровну. Сколько конфет в каждом пакете?",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$48 : 4$."],
+      "solutionSteps": ["$48 : 4 = 12$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $64 : 4$?",
+      "options": ["16", "20", "14", "18"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$40 : 4 + 24 : 4$."],
+      "solutionSteps": ["$10 + 6 = 16$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "4 коробки по 12", "right": "$4 \\cdot 12$" },
+        { "left": "60 яблок в 3 корзины", "right": "$60 : 3$" },
+        { "left": "72 конфеты в 4 пакета", "right": "$72 : 4$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["4 коробки по 12", "$4 \\cdot 12$"],
+          ["60 яблок в 3 корзины", "$60 : 3$"],
+          ["72 конфеты в 4 пакета", "$72 : 4$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Где «по», там умножение; где «поровну», там деление."],
+      "solutionSteps": ["$48$; $20$; $18$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Было 90 рублей. Купили 3 тетради по 15 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди стоимость трёх тетрадей."],
+      "solutionSteps": ["$3 \\cdot 15 = 45$; $90 - 45 = 45$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В 4 коробках по 16 карандашей. Сколько карандашей всего?",
+      "check": { "kind": "numeric", "value": 64, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 16$."],
+      "solutionSteps": ["$64$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "84 яблока разложили в 4 ящика поровну. Сколько яблок в каждом ящике?",
+      "check": { "kind": "numeric", "value": 21, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$84 : 4$."],
+      "solutionSteps": ["$21$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "В 5 пакетах по 13 кг. Сколько килограммов всего?",
+      "options": ["65", "18", "55", "68"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$5 \\cdot 13$."],
+      "solutionSteps": ["$65$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на внетабличное умножение и задачу на деление. Запиши решение и проверку. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй числа больше 10."],
+      "solutionSteps": ["Например: $3 \\cdot 14 = 42$; $48 : 4 = 12$."]
+    }
+  ]
+}

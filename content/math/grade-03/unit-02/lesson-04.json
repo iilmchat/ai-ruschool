@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l04",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Умножение на 7",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 7",
+    "Ученик находит значения произведений",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное умножение"
+      ],
+      "pages": "с. 68–74 (умножение на 7)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Таблица на 7: $7 \\cdot 1 = 7$, $7 \\cdot 2 = 14$, $7 \\cdot 3 = 21$, $7 \\cdot 4 = 28$ и так далее.\n\nКаждый следующий результат больше на 7."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $7 \\cdot 6 = 42$, потому что $42 : 7 = 6$."
+    },
+    {
+      "type": "note",
+      "content": "Трудные случаи: $7 \\cdot 7 = 49$, $7 \\cdot 8 = 56$, $7 \\cdot 9 = 63$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $7 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 7 к 35."],
+      "solutionSteps": ["$7 \\cdot 6 = 42$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $7 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 56, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 7 к 49."],
+      "solutionSteps": ["$56$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $7 \\cdot 9$?",
+      "options": ["63", "56", "72", "54"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 7 к 56."],
+      "solutionSteps": ["$63$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$7 \\cdot 4$", "right": "$28$" },
+        { "left": "$7 \\cdot 5$", "right": "$35$" },
+        { "left": "$7 \\cdot 7$", "right": "$49$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$7 \\cdot 4$", "$28$"], ["$7 \\cdot 5$", "$35$"], ["$7 \\cdot 7$", "$49$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 7."],
+      "solutionSteps": ["$28$; $35$; $49$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 42.",
+      "options": ["$7 \\cdot 6$", "$6 \\cdot 7$", "$5 \\cdot 8$", "$3 \\cdot 9$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$7 \\cdot 6 = 42$; $6 \\cdot 7 = 42$; $5 \\cdot 8 = 40$; $3 \\cdot 9 = 27$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $7 \\cdot 7$.",
+      "check": { "kind": "numeric", "value": 49, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Семь раз по семь."],
+      "solutionSteps": ["$49$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $7 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 63, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 7 к 56."],
+      "solutionSteps": ["$63$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$7 \\cdot 2$", "right": "$14$" },
+        { "left": "$7 \\cdot 5$", "right": "$35$" },
+        { "left": "$7 \\cdot 8$", "right": "$56$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$7 \\cdot 2$", "$14$"], ["$7 \\cdot 5$", "$35$"], ["$7 \\cdot 8$", "$56$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй таблицу на 7."],
+      "solutionSteps": ["$14$; $35$; $56$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 7 от $7 \\cdot 1$ до $7 \\cdot 10$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый ответ больше предыдущего на 7."],
+      "solutionSteps": ["7, 14, 21, 28, 35, 42, 49, 56, 63, 70."]
+    }
+  ]
+}

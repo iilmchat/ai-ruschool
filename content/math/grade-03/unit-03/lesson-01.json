@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u3-l01",
+  "subject": "math",
+  "grade": 3,
+  "unit": "off-table-multiplication",
+  "title": "Умножение вида 24 · 3",
+  "objectives": [
+    "Ученик умножает двузначное число на однозначное",
+    "Ученик раскладывает число на десятки и единицы",
+    "Ученик объясняет приём"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Внетабличное умножение"
+      ],
+      "pages": "с. 111–117 (умножение суммы на число)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы умножить $24 \\cdot 3$, представим 24 как $20 + 4$ и умножим каждое слагаемое:\n\n$$24 \\cdot 3 = (20 + 4) \\cdot 3 = 60 + 12 = 72.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $32 \\cdot 3 = (30 + 2) \\cdot 3 = 90 + 6 = 96$."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая: три раза по 24 — это 72.",
+      "figure": {
+        "kind": "number_line",
+        "marks": ["0", "24", "48", "72"],
+        "domain": [0, 80],
+        "alt": "Числовая прямая с отметками 0, 24, 48 и 72",
+        "desc": "Отметки показывают результаты умножения 24 на 1, 2 и 3."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Сначала умножаем десятки, затем единицы, результаты складываем."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $24 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 72, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разложи 24 на 20 и 4."],
+      "solutionSteps": ["$20 \\cdot 3 = 60$; $4 \\cdot 3 = 12$; $60 + 12 = 72$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $32 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 96, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разложи 32 на 30 и 2."],
+      "solutionSteps": ["$30 \\cdot 3 = 90$; $2 \\cdot 3 = 6$; $90 + 6 = 96$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Как вычислить $24 \\cdot 3$ по частям?",
+      "options": ["$20 \\cdot 3 + 4 \\cdot 3$", "$24 + 3$", "$20 + 4 \\cdot 3$", "$24 \\cdot 2 + 1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножить нужно каждую часть."],
+      "solutionSteps": ["$24 \\cdot 3 = 20 \\cdot 3 + 4 \\cdot 3 = 60 + 12 = 72$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$21 \\cdot 4$", "right": "$84$" },
+        { "left": "$13 \\cdot 3$", "right": "$39$" },
+        { "left": "$31 \\cdot 2$", "right": "$62$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$21 \\cdot 4$", "$84$"], ["$13 \\cdot 3$", "$39$"], ["$31 \\cdot 2$", "$62$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай десятки и единицы отдельно."],
+      "solutionSteps": ["$84$; $39$; $62$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 96.",
+      "options": ["$32 \\cdot 3$", "$3 \\cdot 32$", "$48 \\cdot 2$", "$24 \\cdot 3$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$32 \\cdot 3 = 96$; $3 \\cdot 32 = 96$; $48 \\cdot 2 = 96$; $24 \\cdot 3 = 72$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $23 \\cdot 3$.",
+      "check": { "kind": "numeric", "value": 69, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$20 \\cdot 3 + 3 \\cdot 3$."],
+      "solutionSteps": ["$60 + 9 = 69$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $42 \\cdot 2$.",
+      "check": { "kind": "numeric", "value": 84, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$40 \\cdot 2 + 2 \\cdot 2$."],
+      "solutionSteps": ["$80 + 4 = 84$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$11 \\cdot 5$", "right": "$55$" },
+        { "left": "$22 \\cdot 4$", "right": "$88$" },
+        { "left": "$34 \\cdot 2$", "right": "$68$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$11 \\cdot 5$", "$55$"], ["$22 \\cdot 4$", "$88$"], ["$34 \\cdot 2$", "$68$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножай по частям."],
+      "solutionSteps": ["$55$; $88$; $68$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради пример $26 \\cdot 3$ и покажи умножение по частям. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$20 \\cdot 3$ и $6 \\cdot 3$."],
+      "solutionSteps": ["$60 + 18 = 78$."]
+    }
+  ]
+}

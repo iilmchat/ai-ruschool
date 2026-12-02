@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u1-l05",
+  "subject": "math",
+  "grade": 3,
+  "unit": "numbers-100-review",
+  "title": "Задачи: сумма, остаток, сравнение",
+  "objectives": [
+    "Ученик решает задачи в пределах 100",
+    "Ученик выбирает действие",
+    "Ученик сравнивает величины"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Решение задач"
+      ],
+      "pages": "с. 32–39 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В задаче сначала читаем условие, затем вопрос. По словам «всего», «осталось», «на сколько больше» выбираем действие."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Было 46 яблок и 28 груш. Сколько фруктов всего? $46 + 28 = 74$ фрукта."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй, подходит ли ответ по смыслу задачи."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В магазине 46 яблок и 28 груш. Сколько всего фруктов?",
+      "check": { "kind": "numeric", "value": 74, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Фруктов стало больше."],
+      "solutionSteps": ["$46 + 28 = 74$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Было 90 рублей. Потратили 37 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 53, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Денег стало меньше."],
+      "solutionSteps": ["$90 - 37 = 53$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "На сколько 64 больше 28?",
+      "options": ["36", "92", "46", "26"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти меньшее из большего."],
+      "solutionSteps": ["$64 - 28 = 36$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "Было 50, убрали 18.", "right": "$50 - 18$" },
+        { "left": "Купили 34 и 26.", "right": "$34 + 26$" },
+        { "left": "Было 70, добавили 9.", "right": "$70 + 9$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["Было 50, убрали 18.", "$50 - 18$"],
+          ["Купили 34 и 26.", "$34 + 26$"],
+          ["Было 70, добавили 9.", "$70 + 9$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Смотри на слова-подсказки."],
+      "solutionSteps": ["$50 - 18 = 32$; $34 + 26 = 60$; $70 + 9 = 79$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "В 3 коробках по 6 карандашей. Сколько карандашей всего?",
+      "check": { "kind": "numeric", "value": 18, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Три группы по 6."],
+      "solutionSteps": ["$3 \\cdot 6 = 18$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "На первой полке 38 книг, на второй 27. Сколько книг на двух полках?",
+      "check": { "kind": "numeric", "value": 65, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Книг стало больше."],
+      "solutionSteps": ["$38 + 27 = 65$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В бочке было 80 литров воды. Израсходовали 36 литров. Сколько осталось?",
+      "check": { "kind": "numeric", "value": 44, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Воды стало меньше."],
+      "solutionSteps": ["$80 - 36 = 44$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "В классе 29 мальчиков и 24 девочки. На сколько мальчиков больше?",
+      "options": ["5", "53", "4", "6"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сравни числа вычитанием."],
+      "solutionSteps": ["$29 - 24 = 5$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на сложение и задачу на вычитание в пределах 100. Запиши решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй слова «всего» и «осталось»."],
+      "solutionSteps": ["Например: $36 + 27 = 63$; $90 - 45 = 45$."]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u4-l03",
+  "subject": "math",
+  "grade": 3,
+  "unit": "numbers-to-1000",
+  "title": "Сравнение чисел до 1000",
+  "objectives": [
+    "Ученик сравнивает трёхзначные числа",
+    "Ученик ставит знаки сравнения",
+    "Ученик находит разность чисел"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сравнение чисел"
+      ],
+      "pages": "с. 176–182 (сравнение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Сначала сравнивают число сотен, затем десятков, затем единиц.\n\nНапример, $480 < 840$, потому что 4 сотни меньше 8 сотен."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $700 > 699$: 7 сотен больше 6 сотен."
+    },
+    {
+      "type": "note",
+      "content": "Если сотни равны, переходи к десяткам."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое число больше: $480$ или $840$?",
+      "options": ["480", "840", "они равны", "нельзя сравнить"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сравни сотни."],
+      "solutionSteps": ["$840 > 480$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Сравни $700$ и $699$. Какой знак подходит?",
+      "options": [">", "<", "="],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["7 сотен больше 6 сотен."],
+      "solutionSteps": ["$700 > 699$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь числа по порядку от меньшего к большему: 305, 350, 503, 530.",
+      "items": ["305", "350", "503", "530"],
+      "check": { "kind": "order", "correctOrder": ["305", "350", "503", "530"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала числа с 3 сотнями."],
+      "solutionSteps": ["Порядок: 305, 350, 503, 530."]
+    },
+    {
+      "id": "ex-04",
+      "type": "multi_choice",
+      "prompt": "Отметь все числа, которые больше 500.",
+      "options": ["$490$", "$505$", "$500$", "$530$"],
+      "check": { "kind": "choice_set", "correctIndexes": [1, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["500 не больше самого себя."],
+      "solutionSteps": ["$505$ и $530$ больше 500."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "На сколько $800$ больше $300$?",
+      "check": { "kind": "numeric", "value": 500, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 300 из 800."],
+      "solutionSteps": ["$800 - 300 = 500$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какое число меньше: $620$ или $260$?",
+      "options": ["620", "260", "они равны", "нельзя сравнить"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сравни сотни."],
+      "solutionSteps": ["$260 < 620$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "На сколько $900$ больше $400$?",
+      "check": { "kind": "numeric", "value": 500, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$900 - 400$."],
+      "solutionSteps": ["$500$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "ordering",
+      "prompt": "Расставь числа от большего к меньшему: 750, 570, 705, 507.",
+      "items": ["750", "570", "705", "507"],
+      "check": { "kind": "order", "correctOrder": ["750", "705", "570", "507"] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала наибольшие сотни."],
+      "solutionSteps": ["Порядок: 750, 705, 570, 507."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три пары чисел до 1000 и сравни их знаками. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала сравни сотни."],
+      "solutionSteps": ["Например: $340 < 430$, $700 > 699$, $250 = 250$."]
+    }
+  ]
+}

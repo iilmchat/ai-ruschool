@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l05",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Умножение на 8",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 8",
+    "Ученик находит значения произведений",
+    "Ученик применяет таблицу на 8"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное умножение"
+      ],
+      "pages": "с. 75–81 (умножение на 8)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Таблица на 8: $8 \\cdot 1 = 8$, $8 \\cdot 2 = 16$, $8 \\cdot 3 = 24$, $8 \\cdot 4 = 32$ и так далее.\n\nКаждый следующий результат больше на 8."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $8 \\cdot 6 = 48$, потому что $8 \\cdot 5 = 40$, а $40 + 8 = 48$."
+    },
+    {
+      "type": "note",
+      "content": "Трудные случаи: $8 \\cdot 7 = 56$, $8 \\cdot 8 = 64$, $8 \\cdot 9 = 72$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $8 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 48, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 8 к 40."],
+      "solutionSteps": ["$48$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $8 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 72, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 8 к 64."],
+      "solutionSteps": ["$72$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $8 \\cdot 7$?",
+      "options": ["56", "48", "64", "54"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 8 к 48."],
+      "solutionSteps": ["$56$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$8 \\cdot 4$", "right": "$32$" },
+        { "left": "$8 \\cdot 5$", "right": "$40$" },
+        { "left": "$8 \\cdot 8$", "right": "$64$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$8 \\cdot 4$", "$32$"], ["$8 \\cdot 5$", "$40$"], ["$8 \\cdot 8$", "$64$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 8."],
+      "solutionSteps": ["$32$; $40$; $64$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 48.",
+      "options": ["$8 \\cdot 6$", "$6 \\cdot 8$", "$4 \\cdot 12$", "$8 \\cdot 7$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$8 \\cdot 6 = 48$; $6 \\cdot 8 = 48$; $4 \\cdot 12 = 48$; $8 \\cdot 7 = 56$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $8 \\cdot 7$.",
+      "check": { "kind": "numeric", "value": 56, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 8 к 48."],
+      "solutionSteps": ["$56$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $8 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 64, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Восемь раз по восемь."],
+      "solutionSteps": ["$64$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$8 \\cdot 2$", "right": "$16$" },
+        { "left": "$8 \\cdot 5$", "right": "$40$" },
+        { "left": "$8 \\cdot 9$", "right": "$72$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$8 \\cdot 2$", "$16$"], ["$8 \\cdot 5$", "$40$"], ["$8 \\cdot 9$", "$72$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй таблицу на 8."],
+      "solutionSteps": ["$16$; $40$; $72$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 8 от $8 \\cdot 1$ до $8 \\cdot 10$. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Каждый ответ больше предыдущего на 8."],
+      "solutionSteps": ["8, 16, 24, 32, 40, 48, 56, 64, 72, 80."]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l02",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Умножение на 5",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 5",
+    "Ученик находит значения произведений",
+    "Ученик замечает закономерность"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное умножение"
+      ],
+      "pages": "с. 54–60 (умножение на 5)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При умножении на 5 результат оканчивается на 0 или 5:\n\n$5 \\cdot 1 = 5$, $5 \\cdot 2 = 10$, $5 \\cdot 3 = 15$, $5 \\cdot 4 = 20$ и так далее."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $5 \\cdot 7 = 35$, потому что $7 + 7 + 7 + 7 + 7 = 35$."
+    },
+    {
+      "type": "note",
+      "content": "Каждые два результата отличаются на 10: $5 \\cdot 2 = 10$, $5 \\cdot 4 = 20$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $5 \\cdot 7$.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пять раз по семь."],
+      "solutionSteps": ["$7 + 7 + 7 + 7 + 7 = 35$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $5 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["На 5 больше, чем 40."],
+      "solutionSteps": ["$5 \\cdot 9 = 45$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $5 \\cdot 6$?",
+      "options": ["30", "25", "35", "36"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Шесть раз по пять."],
+      "solutionSteps": ["$5 \\cdot 6 = 30$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$5 \\cdot 4$", "right": "$20$" },
+        { "left": "$5 \\cdot 8$", "right": "$40$" },
+        { "left": "$5 \\cdot 3$", "right": "$15$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$5 \\cdot 4$", "$20$"], ["$5 \\cdot 8$", "$40$"], ["$5 \\cdot 3$", "$15$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляй по 5."],
+      "solutionSteps": ["$20$; $40$; $15$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 40.",
+      "options": ["$5 \\cdot 8$", "$8 \\cdot 5$", "$4 \\cdot 10$", "$5 \\cdot 7$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$5 \\cdot 8 = 40$; $8 \\cdot 5 = 40$; $4 \\cdot 10 = 40$; $5 \\cdot 7 = 35$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $5 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавь 5 к 25."],
+      "solutionSteps": ["$30$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $5 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Восемь раз по пять."],
+      "solutionSteps": ["$40$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$5 \\cdot 2$", "right": "$10$" },
+        { "left": "$5 \\cdot 5$", "right": "$25$" },
+        { "left": "$5 \\cdot 9$", "right": "$45$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$5 \\cdot 2$", "$10$"], ["$5 \\cdot 5$", "$25$"], ["$5 \\cdot 9$", "$45$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Результат оканчивается на 0 или 5."],
+      "solutionSteps": ["$10$; $25$; $45$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 5 от $5 \\cdot 1$ до $5 \\cdot 10$. Подчеркни результаты, оканчивающиеся на 0. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Через один результат оканчивается на 0."],
+      "solutionSteps": ["5, 10, 15, 20, 25, 30, 35, 40, 45, 50."]
+    }
+  ]
+}

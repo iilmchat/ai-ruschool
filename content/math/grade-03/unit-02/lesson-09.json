@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l09",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Периметр и площадь: задачи",
+  "objectives": [
+    "Ученик различает периметр и площадь",
+    "Ученик находит периметр и площадь",
+    "Ученик решает задачи с прямоугольником"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Периметр и площадь"
+      ],
+      "pages": "с. 103–110 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Периметр** — сумма длин сторон. **Площадь** — произведение длины и ширины.\n\nУ квадрата все стороны равны."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Прямоугольник 6 см на 4 см:\n\n$$P = 6 + 4 + 6 + 4 = 20 \\text{ см}, \\qquad S = 6 \\cdot 4 = 24 \\text{ см}^2.$$"
+    },
+    {
+      "type": "figure",
+      "content": "Прямоугольник со сторонами 6 см и 4 см.",
+      "figure": {
+        "kind": "triangle",
+        "vertices": [
+          [0, 0],
+          [6, 0],
+          [6, 4],
+          [0, 4]
+        ],
+        "labels": ["A", "B", "C", "D"],
+        "marks": ["6", "4", "6", "4"],
+        "alt": "Прямоугольник со сторонами 6 и 4 сантиметра",
+        "desc": "Периметр прямоугольника 20 см, площадь 24 квадратных сантиметра."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Периметр измеряется в сантиметрах, площадь — в квадратных сантиметрах."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди периметр прямоугольника со сторонами 6 см и 4 см.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи все четыре стороны."],
+      "solutionSteps": ["$6 + 4 + 6 + 4 = 20$ см."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 6 см и 4 см.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь длину на ширину."],
+      "solutionSteps": ["$6 \\cdot 4 = 24$ см²."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Найди периметр квадрата со стороной 5 см.",
+      "options": ["20 см", "25 см", "10 см", "15 см"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["У квадрата четыре равные стороны."],
+      "solutionSteps": ["$5 \\cdot 4 = 20$ см."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задание и результат.",
+      "pairs": [
+        { "left": "периметр прямоугольника 6 и 4", "right": "$20$ см" },
+        { "left": "площадь прямоугольника 6 и 4", "right": "$24$ см²" },
+        { "left": "площадь квадрата со стороной 5", "right": "$25$ см²" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["периметр прямоугольника 6 и 4", "$20$ см"], ["площадь прямоугольника 6 и 4", "$24$ см²"], ["площадь квадрата со стороной 5", "$25$ см²"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Периметр — сумма, площадь — произведение."],
+      "solutionSteps": ["$20$ см; $24$ см²; $25$ см²."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди площадь квадрата со стороной 5 см.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$5 \\cdot 5$."],
+      "solutionSteps": ["$25$ см²."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди периметр прямоугольника со сторонами 8 см и 3 см.",
+      "check": { "kind": "numeric", "value": 22, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи все стороны."],
+      "solutionSteps": ["$8 + 3 + 8 + 3 = 22$ см."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 8 см и 3 см.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8 \\cdot 3$."],
+      "solutionSteps": ["$24$ см²."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Найди площадь квадрата со стороной 7 см.",
+      "options": ["49 см²", "28 см²", "14 см²", "21 см²"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$7 \\cdot 7$."],
+      "solutionSteps": ["$49$ см²."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начерти в тетради квадрат со стороной 4 см. Найди его периметр и площадь, подпиши результаты. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Периметр — $4 \\cdot 4$, площадь — тоже $4 \\cdot 4$, но единицы разные."],
+      "solutionSteps": ["$P = 16$ см; $S = 16$ см²."]
+    }
+  ]
+}

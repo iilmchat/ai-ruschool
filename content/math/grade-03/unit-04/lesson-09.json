@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u4-l09",
+  "subject": "math",
+  "grade": 3,
+  "unit": "numbers-to-1000",
+  "title": "Задачи и закрепление: числа до 1000",
+  "objectives": [
+    "Ученик применяет действия в пределах 1000",
+    "Ученик решает задачи с величинами",
+    "Ученик проверяет результаты"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Числа от 1 до 1000"
+      ],
+      "pages": "с. 221–228 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим действия в пределах 1000 и решение задач с величинами. Следи за единицами измерения."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В 4 коробках по 120 деталей: $4 \\cdot 120 = 480$ деталей."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй деление умножением, сложение — вычитанием."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В 4 коробках по 120 деталей. Сколько деталей всего?",
+      "check": { "kind": "numeric", "value": 480, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 120$."],
+      "solutionSteps": ["$480$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "600 кг крупы разложили в 3 мешка поровну. Сколько килограммов в каждом мешке?",
+      "check": { "kind": "numeric", "value": 200, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$600 : 3$."],
+      "solutionSteps": ["$200$ кг."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Было 800 рублей. Потратили 350 рублей. Сколько рублей осталось?",
+      "check": { "kind": "numeric", "value": 450, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$800 - 350$."],
+      "solutionSteps": ["$450$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        { "left": "5 коробок по 130", "right": "$5 \\cdot 130$" },
+        { "left": "800 кг в 4 мешка", "right": "$800 : 4$" },
+        { "left": "было 900, убрали 240", "right": "$900 - 240$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["5 коробок по 130", "$5 \\cdot 130$"],
+          ["800 кг в 4 мешка", "$800 : 4$"],
+          ["было 900, убрали 240", "$900 - 240$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определи действие по смыслу."],
+      "solutionSteps": ["$650$; $200$; $660$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди периметр квадрата со стороной 120 см.",
+      "check": { "kind": "numeric", "value": 480, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["У квадрата четыре равные стороны."],
+      "solutionSteps": ["$120 \\cdot 4 = 480$ см."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В 3 ящиках по 140 кг яблок. Сколько килограммов всего?",
+      "check": { "kind": "numeric", "value": 420, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 140$."],
+      "solutionSteps": ["$420$ кг."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "900 рублей разделили на 3 равные части. Сколько рублей в каждой части?",
+      "check": { "kind": "numeric", "value": 300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$900 : 3$."],
+      "solutionSteps": ["$300$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Найди площадь прямоугольника со сторонами 20 см и 30 см.",
+      "options": ["600 см²", "100 см²", "500 см²", "50 см²"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$20 \\cdot 30$."],
+      "solutionSteps": ["$600$ см²."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу с числами до 1000 и величинами. Запиши условие, решение и ответ. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например, про килограммы или метры."],
+      "solutionSteps": ["Например: 3 мешка по 150 кг, $3 \\cdot 150 = 450$ кг."]
+    }
+  ]
+}

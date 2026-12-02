@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g3-u2-l06",
+  "subject": "math",
+  "grade": 3,
+  "unit": "table-multiplication",
+  "title": "Умножение на 9",
+  "objectives": [
+    "Ученик составляет таблицу умножения на 9",
+    "Ученик находит значения произведений",
+    "Ученик замечает приём с числом 10"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Моро М.И., Бантова М.А., Бельтюкова Г.В. и другие",
+      "publisher": "Просвещение",
+      "line": "moro",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Табличное умножение"
+      ],
+      "pages": "с. 82–88 (умножение на 9)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Умножить на 9 можно так: умножить на 10 и вычесть само число. Например, $9 \\cdot 6 = 10 \\cdot 6 - 6 = 60 - 6 = 54$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $9 \\cdot 8 = 80 - 8 = 72$."
+    },
+    {
+      "type": "note",
+      "content": "В таблице на 9 сумма цифр результата равна 9: $9 \\cdot 7 = 63$, $6 + 3 = 9$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $9 \\cdot 6$.",
+      "check": { "kind": "numeric", "value": 54, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$10 \\cdot 6 - 6$."],
+      "solutionSteps": ["$60 - 6 = 54$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $9 \\cdot 8$.",
+      "check": { "kind": "numeric", "value": 72, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$10 \\cdot 8 - 8$."],
+      "solutionSteps": ["$80 - 8 = 72$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $9 \\cdot 7$?",
+      "options": ["63", "56", "72", "54"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$70 - 7$."],
+      "solutionSteps": ["$63$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$9 \\cdot 4$", "right": "$36$" },
+        { "left": "$9 \\cdot 5$", "right": "$45$" },
+        { "left": "$9 \\cdot 9$", "right": "$81$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$9 \\cdot 4$", "$36$"], ["$9 \\cdot 5$", "$45$"], ["$9 \\cdot 9$", "$81$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй приём с 10."],
+      "solutionSteps": ["$36$; $45$; $81$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значения которых равны 72.",
+      "options": ["$9 \\cdot 8$", "$8 \\cdot 9$", "$6 \\cdot 12$", "$9 \\cdot 7$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Посчитай каждое произведение."],
+      "solutionSteps": ["$9 \\cdot 8 = 72$; $8 \\cdot 9 = 72$; $6 \\cdot 12 = 72$; $9 \\cdot 7 = 63$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $9 \\cdot 9$.",
+      "check": { "kind": "numeric", "value": 81, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$90 - 9$."],
+      "solutionSteps": ["$81$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: $9 \\cdot 5$.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$50 - 5$."],
+      "solutionSteps": ["$45$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$9 \\cdot 2$", "right": "$18$" },
+        { "left": "$9 \\cdot 6$", "right": "$54$" },
+        { "left": "$9 \\cdot 8$", "right": "$72$" }
+      ],
+      "check": { "kind": "matching", "correctPairs": [["$9 \\cdot 2$", "$18$"], ["$9 \\cdot 6$", "$54$"], ["$9 \\cdot 8$", "$72$"]] },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй таблицу на 9."],
+      "solutionSteps": ["$18$; $54$; $72$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради таблицу умножения на 9 от $9 \\cdot 1$ до $9 \\cdot 10$. Проверь сумму цифр каждого ответа. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сумма цифр ответа равна 9."],
+      "solutionSteps": ["9, 18, 27, 36, 45, 54, 63, 72, 81, 90."]
+    }
+  ]
+}
