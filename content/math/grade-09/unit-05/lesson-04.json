@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u5-l04",
+  "subject": "math",
+  "grade": 9,
+  "unit": "vectors",
+  "title": "Применение векторов",
+  "objectives": [
+    "Ученик находит координаты вектора по точкам",
+    "Ученик вычисляет длину вектора",
+    "Ученик применяет векторы к геометрическим задачам"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Векторы"
+      ],
+      "pages": "с. 203–210 (применение векторов)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Координаты вектора $AB$: $\\overrightarrow{AB}=(x_B-x_A;y_B-y_A)$.\n\nДлина вектора вычисляется по формуле $|\\overrightarrow{AB}|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $A(1;2)$, $B(4;6)$: $\\overrightarrow{AB}=(3;4)$, длина равна $5$."
+    },
+    {
+      "type": "note",
+      "content": "Скалярное произведение помогает находить углы между векторами."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Даны точки $A(1;2)$ и $B(4;6)$. Найдите координату $x$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4-1$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для $A(1;2)$ и $B(4;6)$ найдите координату $y$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6-2$."],
+      "solutionSteps": ["$y=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $\\overrightarrow{AB}$, если $A(1;2)$, $B(4;6)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{3^2+4^2}$."],
+      "solutionSteps": ["Длина равна 5."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Для чего используют скалярное произведение векторов?",
+      "options": ["для нахождения угла между векторами", "для нахождения суммы", "для нахождения разности", "для удвоения длины"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Оно связано с косинусом угла."],
+      "solutionSteps": ["Скалярное произведение используют для угла."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Векторы $\\vec{a}(2;4)$ и $\\vec{b}(1;2)$ коллинеарны. Найдите коэффициент $k$, при котором $\\vec{a}=k\\vec{b}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сравните первые координаты."],
+      "solutionSteps": ["$2 = k \\cdot 1$, значит, $k=2$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Даны точки $A(2;1)$ и $B(5;5)$. Найдите координату $x$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5-2$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $\\overrightarrow{AB}$, если $A(2;1)$, $B(5;5)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Координаты вектора $(3;4)$."],
+      "solutionSteps": ["$\\sqrt{9+16}=5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Векторы $\\vec{a}(6;3)$ и $\\vec{b}(2;1)$ коллинеарны. Найдите $k$, при котором $\\vec{a}=k\\vec{b}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6:k=2$."],
+      "solutionSteps": ["$k=3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради координаты и длину вектора $\\overrightarrow{MN}$ для $M(-1;2)$ и $N(3;5)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычтите координаты начала из координат конца."],
+      "solutionSteps": ["$\\overrightarrow{MN}=(4;3)$, длина 5."]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u2-l04",
+  "subject": "math",
+  "grade": 9,
+  "unit": "equations-inequalities",
+  "title": "Задачи с неравенствами",
+  "objectives": [
+    "Ученик составляет неравенство по условию",
+    "Ученик находит область допустимых значений",
+    "Ученик считает целые решения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Уравнения и неравенства с одной переменной"
+      ],
+      "pages": "с. 71–78 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Неравенства помогают описывать ограничения: длина неотрицательна, подкоренное выражение неотрицательно, знаменатель не равен нулю."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Выражение $\\sqrt{x-3}$ имеет смысл при $x-3\\ge 0$, то есть при $x\\ge 3$."
+    },
+    {
+      "type": "note",
+      "content": "Целые решения можно перечислить по промежутку."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "При каких $x$ выражение $\\sqrt{x-3}$ имеет смысл? Запишите наименьшее целое $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подкоренное выражение неотрицательно."],
+      "solutionSteps": ["$x\\ge 3$; наименьшее целое 3."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "При каком значении $x$ дробь $\\frac{5}{x-2}$ не имеет смысла?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знаменатель не равен нулю."],
+      "solutionSteps": ["$x-2=0$, значит, $x=2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Сторона квадрата равна $x$, его площадь меньше 25. Какое неравенство подходит?",
+      "options": ["$x^2<25$", "$2x<25$", "$4x<25$", "$x+4<25$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Площадь квадрата равна $x^2$."],
+      "solutionSteps": ["$x^2<25$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $x^2<16$?",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Решение: $(-4;4)$."],
+      "solutionSteps": ["Целые: $-3,-2,-1,0,1,2,3$ — семь."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "При каких $x$ верно неравенство $x^2\\ge 0$?",
+      "options": ["при всех $x$", "только при $x\\ge 0$", "только при $x\\le 0$", "ни при каких"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Квадрат любого числа неотрицателен."],
+      "solutionSteps": ["Неравенство верно при всех $x$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "При каких $x$ выражение $\\sqrt{x-5}$ имеет смысл? Запишите наименьшее целое $x$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x-5\\ge 0$."],
+      "solutionSteps": ["Наименьшее целое 5."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "При каком значении $x$ дробь $\\frac{7}{x+1}$ не имеет смысла?",
+      "check": { "kind": "numeric", "value": -1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x+1=0$."],
+      "solutionSteps": ["$x=-1$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $x^2<9$?",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Решение: $(-3;3)$."],
+      "solutionSteps": ["Целые: $-2,-1,0,1,2$ — пять."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составьте в тетради задачу с ограничением-неравенством и решите её. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например, ограничение на длину или площадь."],
+      "solutionSteps": ["Ответ должен быть промежутком или числом целых решений."]
+    }
+  ]
+}

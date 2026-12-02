@@ -19,8 +19,25 @@
 ## [Unreleased]
 
 ### Added
-- **Sprint S-16g1 (контент: математика 8 класс — алгебра, геометрия,
-  вероятность; база, 32 урока):**
+- **Sprint S-16g2 (контент: математика 9 класс — алгебра, геометрия,
+  вероятность; база, 33 урока):**
+  - **Алгебра** (`line: makarychev`, 16 уроков):
+    `content/math/grade-09/unit-01/` — «Квадратичная функция»
+    (`quadratic-function`, 5); `unit-02/` — «Уравнения и неравенства»
+    (`equations-inequalities`, 5); `unit-03/` — «Системы уравнений»
+    (`systems-equations`, 3); `unit-04/` — «Прогрессии» (`progressions`, 3);
+  - **Геометрия** (`line: atanasyan`, 11 уроков): `unit-05/` — «Векторы»
+    (`vectors`, 4); `unit-06/` — «Метод координат» (`coordinate-method`, 3);
+    `unit-07/` — «Теоремы синусов и косинусов» (`sine-cosine-rules`, 4);
+  - **Вероятность и статистика** (`line: vysotsky`, 6 уроков):
+    `unit-08/` — «Статистика» (`statistics-9`, 3); `unit-09/` —
+    «Вероятность» (`probability-9`, 3);
+  - 13 figure-блоков (`function_plot` — 4, `coordinate_points` — 4,
+    `triangle` — 2, `bar_chart` — 2, `histogram` — 1) с `alt`/`desc`;
+    формулы KaTeX, тригонометрия в градусах; 5 классных + 4 домашних
+    задания, ровно один `manual_review` в ДЗ;
+  - Итог S-16g2: **33 урока**, всего в content/ — **339 уроков**; валидатор
+    `domains.content.validate` — зелёный.
   - **Алгебра** (`line: makarychev`, 16 уроков):
     `content/math/grade-08/unit-01/` — «Рациональные дроби»
     (`rational-fractions`, 6 уроков); `unit-02/` — «Квадратные корни»

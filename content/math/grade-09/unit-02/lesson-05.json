@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u2-l05",
+  "subject": "math",
+  "grade": 9,
+  "unit": "equations-inequalities",
+  "title": "Закрепление: уравнения и неравенства",
+  "objectives": [
+    "Ученик обобщает решение неравенств",
+    "Ученик применяет метод интервалов",
+    "Ученик решает системы неравенств"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Уравнения и неравенства с одной переменной"
+      ],
+      "pages": "с. 79–84 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим квадратные неравенства, метод интервалов и системы неравенств."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $x^2-5x+6<0$: нули 2 и 3, ветви вверх, ответ $(2;3)$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте знак на контрольной точке из промежутка."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $x^2-5x+6<0$.",
+      "options": ["$(2;3)$", "$(-\\infty;2)\\cup(3;+\\infty)$", "$[2;3]$", "$(3;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Нули 2 и 3."],
+      "solutionSteps": ["Ответ: $(2;3)$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $x^2-5x+6>0$.",
+      "options": ["$(-\\infty;2)\\cup(3;+\\infty)$", "$(2;3)$", "$[2;3]$", "$(-\\infty;3)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вне промежутка между корнями."],
+      "solutionSteps": ["Ответ: $(-\\infty;2)\\cup(3;+\\infty)$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $x^2-5x+6\\le 0$?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Решение: $[2;3]$."],
+      "solutionSteps": ["Целые: 2 и 3 — два."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x-2)(x+3)\\ge 0$.",
+      "options": [
+        "$(-\\infty;-3]\\cup[2;+\\infty)$",
+        "$[-3;2]$",
+        "$(-3;2)$",
+        "$[2;+\\infty)$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Нули $-3$ и $2$."],
+      "solutionSteps": ["Ответ: $(-\\infty;-3]\\cup[2;+\\infty)$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Решите систему $x>2$, $x<5$.",
+      "options": ["$(2;5)$", "$[2;5]$", "$(-\\infty;5)$", "$(2;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Пересечение промежутков."],
+      "solutionSteps": ["Ответ: $(2;5)$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $x^2-4\\le 0$.",
+      "options": ["$[-2;2]$", "$(-2;2)$", "$(-\\infty;-2]\\cup[2;+\\infty)$", "$[2;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Нули $-2$ и $2$, концы включены."],
+      "solutionSteps": ["Ответ: $[-2;2]$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $x^2-4<0$?",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Решение: $(-2;2)$."],
+      "solutionSteps": ["Целые: $-1,0,1$ — три."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x+1)(x-2)>0$.",
+      "options": ["$(-\\infty;-1)\\cup(2;+\\infty)$", "$(-1;2)$", "$[-1;2]$", "$(2;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Нули $-1$ и $2$."],
+      "solutionSteps": ["Ответ: $(-\\infty;-1)\\cup(2;+\\infty)$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради систему $x^2-9<0$, $x\\ge 0$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала решите квадратное неравенство."],
+      "solutionSteps": ["$x^2-9<0$ даёт $(-3;3)$; вместе с $x\\ge 0$ получаем $[0;3)$."]
+    }
+  ]
+}

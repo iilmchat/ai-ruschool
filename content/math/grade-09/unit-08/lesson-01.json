@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u8-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "statistics-9",
+  "title": "Выборка и средние значения",
+  "objectives": [
+    "Ученик находит среднее арифметическое",
+    "Ученик находит медиану и моду",
+    "Ученик определяет размах"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 53–60 (выборка и средние)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Среднее арифметическое** — сумма значений, делённая на их количество.\n\n**Медиана** — середина упорядоченного ряда. **Мода** — самое частое значение. **Размах** — разность наибольшего и наименьшего значений."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для ряда $5,7,9,11$ среднее равно $8$, медиана равна $8$, размах равен $6$."
+    },
+    {
+      "type": "figure",
+      "content": "Частоты значений выборки.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "5", "value": 2 },
+          { "label": "7", "value": 3 },
+          { "label": "9", "value": 4 },
+          { "label": "11", "value": 1 }
+        ],
+        "alt": "Столбчатая диаграмма частот значений выборки",
+        "desc": "Значение 5 встретилось 2 раза, 7 — 3 раза, 9 — 4 раза, 11 — 1 раз."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Среднее может быть дробным числом."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 5, 7, 9, 11.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 32."],
+      "solutionSteps": ["$\\frac{32}{4}=8$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 5, 7, 9, 11.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Среднее двух средних чисел."],
+      "solutionSteps": ["$\\frac{7+9}{2}=8$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите моду ряда 4, 5, 5, 7.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Чаще всего встречается 5."],
+      "solutionSteps": ["Мода равна 5."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 12, 15, 20, 8.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$20-8$."],
+      "solutionSteps": ["Размах равен 12."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Что называют средним арифметическим?",
+      "options": [
+        "сумму значений, делённую на их количество",
+        "наибольшее значение",
+        "наименьшее значение",
+        "середину ряда"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомните определение."],
+      "solutionSteps": ["Сумма, делённая на количество."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 2, 4, 6, 8, 10.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 30."],
+      "solutionSteps": ["$\\frac{30}{5}=6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 3, 5, 7, 9.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Среднее чисел 5 и 7."],
+      "solutionSteps": ["$\\frac{5+7}{2}=6$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 7, 10, 15.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$15-7$."],
+      "solutionSteps": ["Размах равен 8."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Соберите в тетради небольшой набор данных и найдите его среднее, медиану, моду и размах. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Упорядочьте ряд перед поиском медианы."],
+      "solutionSteps": ["Проверьте каждую характеристику по определению."]
+    }
+  ]
+}

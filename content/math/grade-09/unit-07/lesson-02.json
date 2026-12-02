@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u7-l02",
+  "subject": "math",
+  "grade": 9,
+  "unit": "sine-cosine-rules",
+  "title": "Теорема синусов",
+  "objectives": [
+    "Ученик формулирует теорему синусов",
+    "Ученик находит сторону треугольника",
+    "Ученик находит радиус описанной окружности"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Соотношения между сторонами и углами треугольника"
+      ],
+      "pages": "с. 243–250 (теорема синусов)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Теорема синусов:** стороны треугольника пропорциональны синусам противолежащих углов:\n\n$$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $a=8$, $\\sin A=0,5$: $\\frac{8}{0,5}=16=2R$, значит, $R=8$."
+    },
+    {
+      "type": "note",
+      "content": "Формулу удобно использовать, когда известны сторона и противолежащий угол."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $a=12$, $\\sin A=0,6$. Найдите радиус описанной окружности $R$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{a}{\\sin A}=2R$."],
+      "solutionSteps": ["$2R=20$, значит, $R=10$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "В треугольнике $a=6$, $\\angle A=30^\\circ$, $\\angle B=45^\\circ$. Найдите $b$.",
+      "options": ["$6\\sqrt{2}$", "6", "$3\\sqrt{2}$", "12"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$b=\\frac{a\\sin B}{\\sin A}$."],
+      "solutionSteps": ["$b=\\frac{6 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{1}{2}}=6\\sqrt{2}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $a=10$, $\\sin A=0,5$, $\\sin B=0,3$. Найдите $b$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}$."],
+      "solutionSteps": ["$\\frac{10}{0,5}=20$, значит, $b=20 \\cdot 0,3=6$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $a=7$, радиус описанной окружности $R=7$. Найдите $\\sin A$.",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$a=2R\\sin A$."],
+      "solutionSteps": ["$7=14\\sin A$, значит, $\\sin A=0,5$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Как записывают теорему синусов?",
+      "options": [
+        "$\\frac{a}{\\sin A}=2R$",
+        "$\\frac{a}{\\sin A}=R$",
+        "$a\\sin A=2R$",
+        "$a+R=\\sin A$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Отношение стороны к синусу равно $2R$."],
+      "solutionSteps": ["$\\frac{a}{\\sin A}=2R$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $b=14$, $\\sin B=0,7$. Найдите радиус описанной окружности $R$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2R=\\frac{14}{0,7}$."],
+      "solutionSteps": ["$2R=20$, значит, $R=10$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $b=8$, $\\sin B=0,4$, $\\sin A=0,5$. Найдите $a$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}$."],
+      "solutionSteps": ["$\\frac{8}{0,4}=20$, значит, $a=20 \\cdot 0,5=10$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $a=6$, $R=6$. Найдите $\\sin A$.",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$6=12\\sin A$."],
+      "solutionSteps": ["$\\sin A=0,5$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради треугольник: $a=10$, $\\angle A=30^\\circ$, $\\angle B=45^\\circ$, найдите $b$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Примените теорему синусов."],
+      "solutionSteps": ["$b=\\frac{10 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{1}{2}}=10\\sqrt{2}$."]
+    }
+  ]
+}

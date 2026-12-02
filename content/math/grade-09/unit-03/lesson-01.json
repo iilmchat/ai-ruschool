@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u3-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "systems-equations",
+  "title": "Системы уравнений. Графический метод",
+  "objectives": [
+    "Ученик объясняет, что такое решение системы",
+    "Ученик решает систему графически",
+    "Ученик определяет число решений"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Уравнения и неравенства с двумя переменными"
+      ],
+      "pages": "с. 85–92 (системы уравнений)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Решение системы уравнений** — пара значений $(x;y)$, удовлетворяющая обоим уравнениям.\n\nГрафически решение — точки пересечения графиков уравнений."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Прямые $y=x+1$ и $y=-x+3$ пересекаются в точке $(1;2)$."
+    },
+    {
+      "type": "figure",
+      "content": "Точка пересечения графиков.",
+      "figure": {
+        "kind": "coordinate_points",
+        "points": [
+          { "x": 1, "y": 2, "label": "A(1; 2)" }
+        ],
+        "grid": true,
+        "alt": "Координатная плоскость с точкой пересечения A(1; 2)",
+        "desc": "Прямые y = x + 1 и y = -x + 3 пересекаются в точке A(1; 2)."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Две прямые могут пересекаться в одной точке, быть параллельными или совпадать."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько решений может иметь система двух линейных уравнений?",
+      "options": ["0, 1 или бесконечно много", "только 1", "только 2", "всегда 0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прямые могут пересекаться, быть параллельными или совпадать."],
+      "solutionSteps": ["Возможны 0, 1 или бесконечно много решений."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите систему $y=x+1$, $y=-x+3$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Приравняйте правые части."],
+      "solutionSteps": ["$x+1=-x+3$, значит, $x=1$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Для системы $y=x+1$, $y=-x+3$ найдите $y$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте $x=1$."],
+      "solutionSteps": ["$y=1+1=2$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Что является графическим решением системы?",
+      "options": ["точки пересечения графиков", "сумма графиков", "площадь под графиком", "начало координат"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Решение удовлетворяет обоим уравнениям."],
+      "solutionSteps": ["Это точки пересечения графиков."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколько решений имеет система $y=x^2$, $y=-1$?",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Квадрат не может быть равен $-1$."],
+      "solutionSteps": ["Решений нет."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $y=x$, $y=2x-3$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=2x-3$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите систему $y=x+2$, $y=4$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Приравняйте $x+2$ и 4."],
+      "solutionSteps": ["$x=2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Сколько решений имеет система двух параллельных прямых?",
+      "options": ["0", "1", "2", "бесконечно много"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Параллельные прямые не пересекаются."],
+      "solutionSteps": ["Решений нет."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради графически систему $y=x+1$, $y=2x-1$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Постройте две прямые по точкам."],
+      "solutionSteps": ["Точка пересечения $(2;3)$."]
+    }
+  ]
+}

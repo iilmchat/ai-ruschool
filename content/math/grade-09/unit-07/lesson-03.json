@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u7-l03",
+  "subject": "math",
+  "grade": 9,
+  "unit": "sine-cosine-rules",
+  "title": "Теорема косинусов",
+  "objectives": [
+    "Ученик формулирует теорему косинусов",
+    "Ученик находит сторону треугольника",
+    "Ученик находит косинус угла"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Соотношения между сторонами и углами треугольника"
+      ],
+      "pages": "с. 251–258 (теорема косинусов)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Теорема косинусов:**\n\n$$a^2=b^2+c^2-2bc\\cos A.$$\n\nОна обобщает теорему Пифагора на любой треугольник."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $b=3$, $c=4$, $A=90^\\circ$: $a^2=9+16-0=25$, значит, $a=5$."
+    },
+    {
+      "type": "figure",
+      "content": "Треугольник со сторонами 7, 8 и 9.",
+      "figure": {
+        "kind": "triangle",
+        "vertices": [
+          [0, 0],
+          [8, 0],
+          [3, 6]
+        ],
+        "labels": ["A", "B", "C"],
+        "marks": ["8", "9", "7"],
+        "alt": "Треугольник со сторонами 7, 8 и 9",
+        "desc": "Для нахождения угла между сторонами 7 и 8 используют теорему косинусов."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Из теоремы косинусов можно выразить косинус угла."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $b=5$, $c=8$, $\\angle A=60^\\circ$. Найдите $a$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$a^2=25+64-2 \\cdot 5 \\cdot 8 \\cdot 0,5$."],
+      "solutionSteps": ["$a^2=49$, значит, $a=7$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $b=3$, $c=4$, $\\angle A=90^\\circ$. Найдите $a$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["При $\\cos 90^\\circ=0$ остаётся теорема Пифагора."],
+      "solutionSteps": ["$a^2=9+16=25$, значит, $a=5$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В треугольнике стороны $a=7$, $b=5$, $c=8$. Найдите $\\cos A$.",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\cos A=\\frac{b^2+c^2-a^2}{2bc}$."],
+      "solutionSteps": ["$\\frac{25+64-49}{80}=0,5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Как записывают теорему косинусов для стороны $a$?",
+      "options": [
+        "$a^2=b^2+c^2-2bc\\cos A$",
+        "$a^2=b^2+c^2+2bc\\cos A$",
+        "$a=b+c-2\\cos A$",
+        "$a^2=b^2-c^2$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перед произведением стоит минус."],
+      "solutionSteps": ["$a^2=b^2+c^2-2bc\\cos A$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Стороны треугольника 6, 8 и 10. Найдите косинус угла между сторонами 6 и 8.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Противолежащая сторона равна 10."],
+      "solutionSteps": ["$\\frac{36+64-100}{96}=0$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $b=4$, $c=5$, $\\angle A=60^\\circ$. Найдите $a^2$.",
+      "check": { "kind": "numeric", "value": 21, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a^2=16+25-2 \\cdot 4 \\cdot 5 \\cdot 0,5$."],
+      "solutionSteps": ["$a^2=21$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В треугольнике $b=6$, $c=8$, $\\angle A=90^\\circ$. Найдите $a$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Теорема Пифагора."],
+      "solutionSteps": ["$a=10$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "В равнобедренном треугольнике боковые стороны 5 и 5, основание 6. Найдите косинус угла при вершине между боковыми сторонами.",
+      "check": { "kind": "numeric", "value": 0.28, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\cos A=\\frac{25+25-36}{2 \\cdot 5 \\cdot 5}$."],
+      "solutionSteps": ["$\\frac{14}{50}=0,28$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради треугольник: $b=7$, $c=9$, $\\angle A=60^\\circ$, найдите $a$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Примените теорему косинусов."],
+      "solutionSteps": ["$a^2=49+81-63=67$, значит, $a=\\sqrt{67}$."]
+    }
+  ]
+}

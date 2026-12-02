@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u2-l02",
+  "subject": "math",
+  "grade": 9,
+  "unit": "equations-inequalities",
+  "title": "Метод интервалов",
+  "objectives": [
+    "Ученик применяет метод интервалов",
+    "Ученик определяет знак произведения на промежутках",
+    "Ученик записывает решение неравенства"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Уравнения и неравенства с одной переменной"
+      ],
+      "pages": "с. 55–62 (метод интервалов)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Метод интервалов:** находят нули выражения, отмечают их на числовой прямой и определяют знак на каждом промежутке."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(x-1)(x+2)<0$: нули $-2$ и $1$. Между ними произведение отрицательно, ответ $(-2;1)$."
+    },
+    {
+      "type": "note",
+      "content": "При переходе через простой нуль знак меняется."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x-1)(x+2)<0$.",
+      "options": ["$(-2;1)$", "$(-\\infty;-2)\\cup(1;+\\infty)$", "$[-2;1]$", "$(1;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Нули $-2$ и $1$."],
+      "solutionSteps": ["Ответ: $(-2;1)$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x-3)(x+1)>0$.",
+      "options": ["$(-\\infty;-1)\\cup(3;+\\infty)$", "$(-1;3)$", "$[-1;3]$", "$(3;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Нули $-1$ и $3$, ветви вверх."],
+      "solutionSteps": ["Ответ: $(-\\infty;-1)\\cup(3;+\\infty)$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $x(x-4)\\le 0$.",
+      "options": ["$[0;4]$", "$(-\\infty;0]\\cup[4;+\\infty)$", "$(0;4)$", "$[4;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Нули 0 и 4, неравенство нестрогое."],
+      "solutionSteps": ["Ответ: $[0;4]$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $(x-1)(x-4)<0$?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Решение: $(1;4)$."],
+      "solutionSteps": ["Целые решения: 2 и 3 — два."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x+3)^2>0$.",
+      "options": ["$x\\ne -3$", "$x>-3$", "$x<-3$", "нет решений"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Квадрат положителен, кроме случая равенства нулю."],
+      "solutionSteps": ["$x+3\\ne 0$, значит, $x\\ne -3$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x-2)(x+5)<0$.",
+      "options": ["$(-5;2)$", "$(-\\infty;-5)\\cup(2;+\\infty)$", "$[-5;2]$", "$(2;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Нули $-5$ и $2$."],
+      "solutionSteps": ["Ответ: $(-5;2)$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $(x-1)(x-3)>0$.",
+      "options": ["$(-\\infty;1)\\cup(3;+\\infty)$", "$(1;3)$", "$[1;3]$", "$(3;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знак плюс вне промежутка между корнями."],
+      "solutionSteps": ["Ответ: $(-\\infty;1)\\cup(3;+\\infty)$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $x(x+2)\\ge 0$.",
+      "options": ["$(-\\infty;-2]\\cup[0;+\\infty)$", "$[-2;0]$", "$(-2;0)$", "$[0;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Нули $-2$ и $0$."],
+      "solutionSteps": ["Ответ: $(-\\infty;-2]\\cup[0;+\\infty)$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради методом интервалов неравенство $(x+1)(x-2)(x-4)<0$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Отметьте три нуля и расставьте знаки."],
+      "solutionSteps": ["Ответ: $(-\\infty;-1)\\cup(2;4)$."]
+    }
+  ]
+}

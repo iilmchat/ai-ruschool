@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u4-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "progressions",
+  "title": "Арифметическая прогрессия",
+  "objectives": [
+    "Ученик распознаёт арифметическую прогрессию",
+    "Ученик находит разность прогрессии",
+    "Ученик применяет формулу n-го члена"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Арифметическая и геометрическая прогрессии"
+      ],
+      "pages": "с. 109–118 (арифметическая прогрессия)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Арифметическая прогрессия** — последовательность, каждый член которой, начиная со второго, получается из предыдущего прибавлением одного и того же числа $d$.\n\nФормула n-го члена: $a_n = a_1 + (n-1)d$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $a_1=3$, $d=2$. Тогда $a_5 = 3 + 4 \\cdot 2 = 11$."
+    },
+    {
+      "type": "figure",
+      "content": "Члены арифметической прогрессии на графике.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "2*x+1",
+        "domain": [1, 8],
+        "grid": true,
+        "label": "y = 2x + 1",
+        "points": [
+          { "x": 1, "y": 3, "label": "(1; 3)" },
+          { "x": 2, "y": 5, "label": "(2; 5)" }
+        ],
+        "alt": "Точки, лежащие на прямой, соответствуют членам прогрессии",
+        "desc": "Членам 3, 5, 7, 9, ... соответствуют точки с координатами (1; 3), (2; 5), (3; 7). Они лежат на одной прямой."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Разность прогрессии: $d = a_{n+1} - a_n$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В арифметической прогрессии $a_1=3$, $d=2$. Найдите $a_5$.",
+      "check": { "kind": "numeric", "value": 11, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a_n=a_1+(n-1)d$."],
+      "solutionSteps": ["$a_5 = 3+4 \\cdot 2 = 11$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В арифметической прогрессии $a_1=5$, $d=-2$. Найдите $a_4$.",
+      "check": { "kind": "numeric", "value": -1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a_4 = 5+3 \\cdot (-2)$."],
+      "solutionSteps": ["$a_4 = -1$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В арифметической прогрессии $a_1=2$, $d=3$. Найдите $a_{10}$.",
+      "check": { "kind": "numeric", "value": 29, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$n-1=9$."],
+      "solutionSteps": ["$a_{10} = 2+9 \\cdot 3 = 29$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Формула n-го члена арифметической прогрессии:",
+      "options": [
+        "$a_n=a_1+(n-1)d$",
+        "$a_n=a_1+nd$",
+        "$a_n=a_1 \\cdot d$",
+        "$a_n=a_1-(n-1)d$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["К первому члену прибавляют $d$ ровно $n-1$ раз."],
+      "solutionSteps": ["$a_n=a_1+(n-1)d$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "В прогрессии 4, 7, 10, ... найдите разность $d$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$d=a_2-a_1$."],
+      "solutionSteps": ["$7-4=3$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В арифметической прогрессии $a_1=1$, $d=4$. Найдите $a_6$.",
+      "check": { "kind": "numeric", "value": 21, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a_6=1+5 \\cdot 4$."],
+      "solutionSteps": ["$a_6=21$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В арифметической прогрессии $a_1=10$, $d=-3$. Найдите $a_5$.",
+      "check": { "kind": "numeric", "value": -2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a_5=10+4 \\cdot (-3)$."],
+      "solutionSteps": ["$a_5=-2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "В прогрессии 5, 9, 13, ... найдите разность $d$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычтите первый член из второго."],
+      "solutionSteps": ["$9-5=4$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Выпишите в тетради первые пять членов арифметической прогрессии с $a_1=2$, $d=3$ и постройте её график. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Прибавляйте $d$ к каждому члену."],
+      "solutionSteps": ["2, 5, 8, 11, 14."]
+    }
+  ]
+}

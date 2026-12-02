@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u4-l02",
+  "subject": "math",
+  "grade": 9,
+  "unit": "progressions",
+  "title": "Сумма арифметической прогрессии",
+  "objectives": [
+    "Ученик применяет формулу суммы",
+    "Ученик находит сумму первых n членов",
+    "Ученик решает задачи на прогрессию"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Арифметическая и геометрическая прогрессии"
+      ],
+      "pages": "с. 119–126 (сумма прогрессии)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Сумма первых $n$ членов арифметической прогрессии:\n\n$$S_n = \\frac{a_1+a_n}{2} \\cdot n.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $a_1=2$, $a_{10}=20$: $S_{10} = \\frac{2+20}{2} \\cdot 10 = 110$."
+    },
+    {
+      "type": "note",
+      "content": "Если известны $a_1$ и $d$, сначала находят $a_n$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму первых 10 членов прогрессии, если $a_1=2$, $a_{10}=20$.",
+      "check": { "kind": "numeric", "value": 110, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S_n=\\frac{a_1+a_n}{2}n$."],
+      "solutionSteps": ["$\\frac{2+20}{2} \\cdot 10 = 110$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму первых 5 членов прогрессии $a_1=1$, $d=2$.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Члены: 1, 3, 5, 7, 9."],
+      "solutionSteps": ["$1+3+5+7+9 = 25$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму $2+4+6+8$.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это сумма первых четырёх членов прогрессии."],
+      "solutionSteps": ["$2+4+6+8=20$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Формула суммы первых $n$ членов арифметической прогрессии:",
+      "options": [
+        "$S_n=\\frac{a_1+a_n}{2}n$",
+        "$S_n=\\frac{a_1+a_n}{2}$",
+        "$S_n=a_1 n$",
+        "$S_n=\\frac{a_1-a_n}{2}n$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Среднее арифметическое первого и последнего членов, умноженное на $n$."],
+      "solutionSteps": ["$S_n=\\frac{a_1+a_n}{2}n$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму первых 4 членов прогрессии $a_1=5$, $d=3$.",
+      "check": { "kind": "numeric", "value": 38, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Члены: 5, 8, 11, 14."],
+      "solutionSteps": ["$5+8+11+14 = 38$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму натуральных чисел от 1 до 10.",
+      "check": { "kind": "numeric", "value": 55, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a_1=1$, $a_{10}=10$."],
+      "solutionSteps": ["$\\frac{1+10}{2} \\cdot 10 = 55$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму первых 5 членов прогрессии $a_1=3$, $d=2$.",
+      "check": { "kind": "numeric", "value": 35, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Члены: 3, 5, 7, 9, 11."],
+      "solutionSteps": ["$3+5+7+9+11 = 35$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите сумму первых 5 членов прогрессии, если $a_1=10$, $a_5=2$.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$S_5=\\frac{10+2}{2} \\cdot 5$."],
+      "solutionSteps": ["$\\frac{12}{2} \\cdot 5 = 30$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради сумму первых 20 натуральных чисел, используя формулу прогрессии. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$a_1=1$, $a_{20}=20$."],
+      "solutionSteps": ["$\\frac{1+20}{2} \\cdot 20 = 210$."]
+    }
+  ]
+}

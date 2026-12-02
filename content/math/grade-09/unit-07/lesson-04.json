@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u7-l04",
+  "subject": "math",
+  "grade": 9,
+  "unit": "sine-cosine-rules",
+  "title": "Площадь треугольника. Решение задач",
+  "objectives": [
+    "Ученик применяет формулу площади через синус",
+    "Ученик решает треугольники",
+    "Ученик выбирает подходящую формулу"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Соотношения между сторонами и углами треугольника"
+      ],
+      "pages": "с. 259–266 (площадь треугольника)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Площадь треугольника через две стороны и угол между ними:\n\n$$S=\\frac{1}{2}ab\\sin C.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $a=6$, $b=8$, $C=30^\\circ$: $S=\\frac{1}{2} \\cdot 6 \\cdot 8 \\cdot 0,5=12$."
+    },
+    {
+      "type": "note",
+      "content": "Если угол прямой, формула превращается в $S=\\frac{1}{2}ab$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь треугольника, если $a=6$, $b=8$, $\\angle C=30^\\circ$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S=\\frac{1}{2}ab\\sin C$."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot 6 \\cdot 8 \\cdot 0,5=12$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Найдите площадь треугольника, если $a=10$, $b=10$, $\\angle C=60^\\circ$.",
+      "options": ["$25\\sqrt{3}$", "50", "25", "$50\\sqrt{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\sin 60^\\circ=\\frac{\\sqrt{3}}{2}$."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot 10 \\cdot 10 \\cdot \\frac{\\sqrt{3}}{2}=25\\sqrt{3}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь прямоугольного треугольника с катетами 5 и 12.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S=\\frac{1}{2}ab$."],
+      "solutionSteps": ["$\\frac{1}{2} \\cdot 5 \\cdot 12=30$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Формула площади треугольника через две стороны и угол между ними:",
+      "options": [
+        "$S=\\frac{1}{2}ab\\sin C$",
+        "$S=ab\\sin C$",
+        "$S=\\frac{1}{2}ab\\cos C$",
+        "$S=a+b\\sin C$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Половина произведения сторон на синус угла."],
+      "solutionSteps": ["$S=\\frac{1}{2}ab\\sin C$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Площадь треугольника равна 24, стороны $a=8$, $b=6$. Найдите $\\sin C$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$24=\\frac{1}{2} \\cdot 8 \\cdot 6 \\cdot \\sin C$."],
+      "solutionSteps": ["$24=24\\sin C$, значит, $\\sin C=1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь треугольника, если $a=5$, $b=8$, $\\angle C=30^\\circ$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{1}{2} \\cdot 5 \\cdot 8 \\cdot 0,5$."],
+      "solutionSteps": ["Площадь равна 10."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Найдите площадь треугольника, если $a=8$, $b=8$, $\\angle C=60^\\circ$.",
+      "options": ["$16\\sqrt{3}$", "32", "16", "$32\\sqrt{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{1}{2} \\cdot 8 \\cdot 8 \\cdot \\frac{\\sqrt{3}}{2}$."],
+      "solutionSteps": ["$16\\sqrt{3}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь прямоугольного треугольника с катетами 3 и 4.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{1}{2} \\cdot 3 \\cdot 4$."],
+      "solutionSteps": ["Площадь равна 6."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради треугольник: $a=7$, $b=8$, $\\angle C=30^\\circ$, найдите площадь. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Примените формулу площади через синус."],
+      "solutionSteps": ["$S=\\frac{1}{2} \\cdot 7 \\cdot 8 \\cdot 0,5=14$."]
+    }
+  ]
+}

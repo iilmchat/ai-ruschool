@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u6-l02",
+  "subject": "math",
+  "grade": 9,
+  "unit": "coordinate-method",
+  "title": "Расстояние между точками",
+  "objectives": [
+    "Ученик применяет формулу расстояния",
+    "Ученик находит расстояние по координатам",
+    "Ученик проверяет вычисления"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Метод координат"
+      ],
+      "pages": "с. 219–226 (расстояние между точками)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Расстояние между точками $A(x_1;y_1)$ и $B(x_2;y_2)$:\n\n$$AB = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $A(1;2)$, $B(4;6)$: $AB=\\sqrt{3^2+4^2}=5$."
+    },
+    {
+      "type": "note",
+      "content": "Формула расстояния — это теорема Пифагора на координатной плоскости."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $A(1;2)$ и $B(4;6)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разности координат: 3 и 4."],
+      "solutionSteps": ["$\\sqrt{9+16}=5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $A(-1;3)$ и $B(2;-1)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разности координат: 3 и $-4$."],
+      "solutionSteps": ["$\\sqrt{9+16}=5$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние от начала координат до точки $B(6;8)$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{6^2+8^2}$."],
+      "solutionSteps": ["Расстояние равно 10."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $A(1;1)$ и $B(4;5)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разности координат: 3 и 4."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какая формула выражает расстояние между точками?",
+      "options": [
+        "$\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$",
+        "$|x_2-x_1|+|y_2-y_1|$",
+        "$(x_2-x_1)+(y_2-y_1)$",
+        "$\\sqrt{(x_2+x_1)^2+(y_2+y_1)^2}$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это теорема Пифагора."],
+      "solutionSteps": ["$AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $A(2;3)$ и $B(5;7)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разности координат: 3 и 4."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние от начала координат до точки $(3;4)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{9+16}$."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $A(-2;1)$ и $B(1;5)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разности координат: 3 и 4."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради расстояние между точками $A(-1;-2)$ и $B(5;6)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Разности координат: 6 и 8."],
+      "solutionSteps": ["$\\sqrt{36+64}=10$."]
+    }
+  ]
+}

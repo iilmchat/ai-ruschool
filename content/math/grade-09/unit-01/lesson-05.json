@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u1-l05",
+  "subject": "math",
+  "grade": 9,
+  "unit": "quadratic-function",
+  "title": "Задачи с квадратичной функцией",
+  "objectives": [
+    "Ученик применяет квадратичную функцию к задачам",
+    "Ученик находит максимум или минимум",
+    "Ученик интерпретирует результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадратичная функция"
+      ],
+      "pages": "с. 37–44 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Многие задачи на наибольшее и наименьшее значение сводятся к нахождению вершины параболы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Высота мяча $h=-5t^2+20t$. Вершина при $t=2$, максимальная высота $h(2)=20$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте, подходит ли найденное значение по смыслу задачи."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Высота мяча меняется по закону $h=-5t^2+20t$. Найдите максимальную высоту.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вершина при $t=2$."],
+      "solutionSteps": ["$h(2) = -20+40 = 20$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Мяч движется по закону $h=-5t^2+20t$. Через сколько секунд он упадёт на землю?",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Решите $h=0$ при $t>0$."],
+      "solutionSteps": ["$-5t(t-4)=0$, значит, $t=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Периметр прямоугольника 20. Какая наибольшая площадь возможна?",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Если стороны $x$ и $10-x$, площадь $x(10-x)$."],
+      "solutionSteps": ["Максимум при $x=5$, площадь 25."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Если $a<0$, то наибольшее значение квадратичной функции достигается...",
+      "options": ["в вершине параболы", "в нуле", "на бесконечности", "не достигается"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Ветви направлены вниз."],
+      "solutionSteps": ["Наибольшее значение — в вершине."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите наибольшее значение функции $y=-x^2+6x-5$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вершина при $x=3$."],
+      "solutionSteps": ["$y(3) = -9+18-5 = 4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Высота мяча $h=-5t^2+10t$. Найдите максимальную высоту.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вершина при $t=1$."],
+      "solutionSteps": ["$h(1) = -5+10 = 5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Мяч движется по закону $h=-5t^2+10t$. Через сколько секунд он упадёт на землю?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Решите $-5t^2+10t=0$."],
+      "solutionSteps": ["$t=0$ или $t=2$; падение при $t=2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите наибольшее значение функции $y=-x^2+4x$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вершина при $x=2$."],
+      "solutionSteps": ["$y(2) = -4+8 = 4$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради задачу, которая сводится к нахождению вершины параболы, и решите её. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Например, задача о площади при заданном периметре."],
+      "solutionSteps": ["Ответ должен соответствовать вершине параболы."]
+    }
+  ]
+}

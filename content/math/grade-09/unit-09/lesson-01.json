@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u9-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "probability-9",
+  "title": "Классическая вероятность",
+  "objectives": [
+    "Ученик применяет классическое определение вероятности",
+    "Ученик находит вероятность события",
+    "Ученик различает достоверные и невозможные события"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Вероятность"
+      ],
+      "pages": "с. 77–84 (классическая вероятность)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если все исходы равновозможны, вероятность события равна\n\n$$P=\\frac{m}{n},$$\n\nгде $m$ — число благоприятных исходов, $n$ — число всех исходов."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** При броске монеты вероятность орла равна $\\frac{1}{2}=0{,}5$."
+    },
+    {
+      "type": "figure",
+      "content": "Значения вероятности.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "невозможное", "value": 0 },
+          { "label": "равновероятное", "value": 0.5 },
+          { "label": "достоверное", "value": 1 }
+        ],
+        "alt": "Столбчатая диаграмма значений вероятности",
+        "desc": "Вероятность невозможного события 0, достоверного 1, равновероятного 0,5."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Вероятность всегда лежит от 0 до 1."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Какова вероятность выпадения орла при одном броске монеты?",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Два равновозможных исхода."],
+      "solutionSteps": ["$P=0{,}5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Какова вероятность выпадения тройки при броске кубика?",
+      "options": ["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "1"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Один благоприятный исход из шести."],
+      "solutionSteps": ["$P=\\frac{1}{6}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "В урне 4 красных и 6 синих шаров. Какова вероятность вынуть красный шар?",
+      "check": { "kind": "numeric", "value": 0.4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Всего 10 шаров."],
+      "solutionSteps": ["$P=\\frac{4}{10}=0{,}4$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Чему равна вероятность достоверного события?",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Оно происходит всегда."],
+      "solutionSteps": ["Вероятность равна 1."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Чему равна вероятность невозможного события?",
+      "options": ["0", "1", "0,5", "2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Оно никогда не происходит."],
+      "solutionSteps": ["Вероятность равна 0."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Какова вероятность выпадения решки при одном броске монеты?",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Два равновозможных исхода."],
+      "solutionSteps": ["$P=0{,}5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какова вероятность выпадения чётного числа при броске кубика?",
+      "options": ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{6}$", "$\\frac{2}{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Чётные числа: 2, 4, 6."],
+      "solutionSteps": ["$P=\\frac{3}{6}=\\frac{1}{2}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "В коробке 3 красных и 7 синих карандашей. Какова вероятность вынуть красный?",
+      "check": { "kind": "numeric", "value": 0.3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Всего 10 карандашей."],
+      "solutionSteps": ["$P=0{,}3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради три события с разными вероятностями и запишите их. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте значения 0, 0,5 и 1."],
+      "solutionSteps": ["Например: 0 — невозможное, 0,5 — равновероятное, 1 — достоверное."]
+    }
+  ]
+}

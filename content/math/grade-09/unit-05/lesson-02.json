@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u5-l02",
+  "subject": "math",
+  "grade": 9,
+  "unit": "vectors",
+  "title": "Умножение вектора на число",
+  "objectives": [
+    "Ученик умножает вектор на число",
+    "Ученик находит координаты суммы векторов",
+    "Ученик распознаёт коллинеарные векторы"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Векторы"
+      ],
+      "pages": "с. 187–194 (умножение вектора на число)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При умножении вектора на число каждая координата умножается на это число:\n\n$k\\vec{a}(x;y) = (kx;ky)$.\n\nВекторы коллинеарны, если их координаты пропорциональны."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\vec{a}(2;-3)$, тогда $4\\vec{a}=(8;-12)$."
+    },
+    {
+      "type": "note",
+      "content": "Коллинеарные векторы лежат на параллельных прямых или на одной прямой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Дан вектор $\\vec{a}(2;-3)$. Найдите координату $x$ вектора $4\\vec{a}$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножьте 2 на 4."],
+      "solutionSteps": ["$x=8$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для $\\vec{a}(2;-3)$ найдите координату $y$ вектора $4\\vec{a}$.",
+      "check": { "kind": "numeric", "value": -12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножьте $-3$ на 4."],
+      "solutionSteps": ["$y=-12$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Даны $\\vec{a}(1;2)$ и $\\vec{b}(3;4)$. Найдите координату $x$ вектора $2\\vec{a}+\\vec{b}$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2\\vec{a}=(2;4)$."],
+      "solutionSteps": ["$2+3=5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Для $\\vec{a}(1;2)$ и $\\vec{b}(3;4)$ найдите координату $y$ вектора $2\\vec{a}+\\vec{b}$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2\\vec{a}=(2;4)$."],
+      "solutionSteps": ["$4+4=8$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "При каком условии векторы коллинеарны?",
+      "options": ["они параллельны", "они равны", "они перпендикулярны", "у них равные длины"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Коллинеарность — это параллельность."],
+      "solutionSteps": ["Коллинеарные векторы параллельны."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Дан вектор $\\vec{a}(2;1)$. Найдите координату $x$ вектора $3\\vec{a}$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2 \\cdot 3$."],
+      "solutionSteps": ["$x=6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Для $\\vec{a}(2;1)$ найдите координату $y$ вектора $3\\vec{a}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1 \\cdot 3$."],
+      "solutionSteps": ["$y=3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Для $\\vec{a}(4;2)$ и $\\vec{b}(1;1)$ найдите координату $y$ вектора $2\\vec{a}-\\vec{b}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2\\vec{a}=(8;4)$."],
+      "solutionSteps": ["$4-1=3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради вектор $\\vec{a}(2;1)$ и вектор $3\\vec{a}$, проверьте коллинеарность. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножьте каждую координату на 3."],
+      "solutionSteps": ["$3\\vec{a}=(6;3)$; векторы коллинеарны."]
+    }
+  ]
+}

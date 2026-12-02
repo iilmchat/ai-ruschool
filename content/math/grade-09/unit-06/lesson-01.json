@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u6-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "coordinate-method",
+  "title": "Координаты вектора",
+  "objectives": [
+    "Ученик находит координаты вектора по точкам",
+    "Ученик вычисляет длину вектора",
+    "Ученик находит середину отрезка"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Метод координат"
+      ],
+      "pages": "с. 211–218 (координаты вектора)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если $A(x_A;y_A)$ и $B(x_B;y_B)$, то\n\n$$\\overrightarrow{AB}=(x_B-x_A;y_B-y_A).$$\n\nКоординаты середины отрезка — средние арифметические координат концов."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $A(2;3)$, $B(5;7)$: $\\overrightarrow{AB}=(3;4)$, длина $5$."
+    },
+    {
+      "type": "figure",
+      "content": "Точки A и B на координатной плоскости.",
+      "figure": {
+        "kind": "coordinate_points",
+        "points": [
+          { "x": -1, "y": 2, "label": "A(-1; 2)" },
+          { "x": 3, "y": 5, "label": "B(3; 5)" }
+        ],
+        "grid": true,
+        "alt": "Точки A(-1; 2) и B(3; 5)",
+        "desc": "Вектор AB имеет координаты (4; 3), его длина равна 5."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Длина вектора $(x;y)$ равна $\\sqrt{x^2+y^2}$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Даны точки $A(2;3)$ и $B(5;7)$. Найдите координату $x$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5-2$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для $A(2;3)$ и $B(5;7)$ найдите координату $y$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$7-3$."],
+      "solutionSteps": ["$y=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $(3;4)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{9+16}$."],
+      "solutionSteps": ["Длина равна 5."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $\\overrightarrow{MN}$, если $M(-1;2)$ и $N(2;6)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Координаты вектора $(3;4)$."],
+      "solutionSteps": ["$\\sqrt{9+16}=5$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Как находят координаты середины отрезка?",
+      "options": [
+        "как среднее арифметическое координат концов",
+        "как разность координат",
+        "как сумму координат",
+        "как произведение координат"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Середина делит отрезок пополам."],
+      "solutionSteps": ["Координаты середины — средние арифметические."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Даны точки $A(1;1)$ и $B(4;6)$. Найдите координату $x$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4-1$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Для $A(1;1)$ и $B(4;6)$ найдите координату $y$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6-1$."],
+      "solutionSteps": ["$y=5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $(6;8)$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\sqrt{36+64}$."],
+      "solutionSteps": ["Длина равна 10."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради координаты середины отрезка $AB$, если $A(-2;1)$ и $B(4;5)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сложите координаты и разделите на 2."],
+      "solutionSteps": ["Середина $(1;3)$."]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u3-l03",
+  "subject": "math",
+  "grade": 9,
+  "unit": "systems-equations",
+  "title": "Метод сложения и задачи",
+  "objectives": [
+    "Ученик решает системы методом сложения",
+    "Ученик составляет систему по условию задачи",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Уравнения и неравенства с двумя переменными"
+      ],
+      "pages": "с. 101–108 (метод сложения)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Метод сложения:** уравнения складывают так, чтобы одна переменная уничтожилась, и решают получившееся уравнение."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2x+y=7$, $x-y=2$. Сложив уравнения, получаем $3x=9$, откуда $x=3$, $y=1$."
+    },
+    {
+      "type": "note",
+      "content": "Иногда перед сложением уравнение умножают на число."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x+y=5$, $x-y=3$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите уравнения."],
+      "solutionSteps": ["$2x=8$, значит, $x=4$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите систему $2x+y=7$, $x-y=2$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["При сложении $y$ уничтожается."],
+      "solutionSteps": ["$3x=9$, значит, $x=3$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Для системы $2x+y=7$, $x-y=2$ найдите $y$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте $x=3$."],
+      "solutionSteps": ["$3-y=2$, значит, $y=1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Сумма двух чисел 15, их разность 3. Найдите большее число.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Составьте систему $x+y=15$, $x-y=3$."],
+      "solutionSteps": ["$2x=18$, значит, $x=9$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Два карандаша и ручка стоят 20 рублей, карандаш и ручка — 15 рублей. Сколько стоит карандаш?",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Обозначьте цену карандаша $x$, ручки $y$."],
+      "solutionSteps": ["$2x+y=20$, $x+y=15$; вычитая, получаем $x=5$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x+y=12$, $x-y=4$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите уравнения."],
+      "solutionSteps": ["$2x=16$, значит, $x=8$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите систему $3x+y=10$, $x-y=2$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложите уравнения."],
+      "solutionSteps": ["$4x=12$, значит, $x=3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Сумма двух чисел 20, их разность 6. Найдите большее число.",
+      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$x+y=20$, $x-y=6$."],
+      "solutionSteps": ["$2x=26$, значит, $x=13$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради задачу, которая решается системой уравнений, и решите её. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Обозначьте две неизвестные и составьте два уравнения."],
+      "solutionSteps": ["Проверьте, что найденная пара удовлетворяет обоим уравнениям."]
+    }
+  ]
+}

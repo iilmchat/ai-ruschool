@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u8-l02",
+  "subject": "math",
+  "grade": 9,
+  "unit": "statistics-9",
+  "title": "Дисперсия (ознакомительно)",
+  "objectives": [
+    "Ученик объясняет смысл отклонения от среднего",
+    "Ученик находит сумму квадратов отклонений",
+    "Ученик вычисляет дисперсию"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 7 - 9-е классы: базовый уровень: учебник: в 2 частях; 1-ое издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 61–68 (дисперсия)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Отклонение** значения от среднего равно разности значения и среднего.\n\n**Дисперсия** — среднее арифметическое квадратов этих отклонений. Она показывает, насколько значения разбросаны."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $2,4,6,8$ среднее равно $5$. Отклонения: $-3,-1,1,3$; сумма квадратов $9+1+1+9=20$; дисперсия $20:4=5$."
+    },
+    {
+      "type": "note",
+      "content": "Чем больше дисперсия, тем сильнее значения отличаются от среднего."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 2, 4, 6, 8.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 20."],
+      "solutionSteps": ["$\\frac{20}{4}=5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для набора 2, 4, 6, 8 найдите сумму квадратов отклонений от среднего.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отклонения: $-3,-1,1,3$."],
+      "solutionSteps": ["$9+1+1+9=20$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите дисперсию набора 2, 4, 6, 8.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Разделите сумму квадратов отклонений на 4."],
+      "solutionSteps": ["$20:4=5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Что такое дисперсия?",
+      "options": [
+        "среднее квадратов отклонений от среднего",
+        "разность наибольшего и наименьшего",
+        "середина упорядоченного ряда",
+        "самое частое значение"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Она измеряет разброс."],
+      "solutionSteps": ["Это среднее квадратов отклонений."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Все значения набора увеличили на 5. Как изменилась дисперсия?",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отклонения от нового среднего не изменились."],
+      "solutionSteps": ["Дисперсия не изменилась, прирост равен 0."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 1, 3, 5, 7.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 16."],
+      "solutionSteps": ["$\\frac{16}{4}=4$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Для набора 1, 3, 5, 7 найдите сумму квадратов отклонений от среднего.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отклонения: $-3,-1,1,3$."],
+      "solutionSteps": ["$9+1+1+9=20$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите дисперсию набора 1, 3, 5, 7.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$20:4$."],
+      "solutionSteps": ["Дисперсия равна 5."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради дисперсию набора 4, 6, 8, 10 по шагам. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала найдите среднее 7."],
+      "solutionSteps": ["Отклонения $-3,-1,1,3$, сумма квадратов 20, дисперсия 5."]
+    }
+  ]
+}

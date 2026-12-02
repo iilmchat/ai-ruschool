@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u1-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "quadratic-function",
+  "title": "Квадратичная функция и её график",
+  "objectives": [
+    "Ученик распознаёт квадратичную функцию",
+    "Ученик описывает форму графика",
+    "Ученик вычисляет значения функции"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Алгебра: 9-й класс: базовый уровень: учебник; 15-е издание, переработанное",
+      "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и другие; под редакцией Теляковского С.А.",
+      "publisher": "Просвещение",
+      "line": "makarychev",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Квадратичная функция"
+      ],
+      "pages": "с. 4–12 (квадратичная функция)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Квадратичная функция** задаётся формулой $y = ax^2+bx+c$, где $a \\neq 0$. Её график — **парабола**.\n\nЕсли $a>0$, ветви направлены вверх; если $a<0$ — вниз."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $y = x^2-3$ при $x=2$ получаем $y = 4-3 = 1$."
+    },
+    {
+      "type": "figure",
+      "content": "График функции $y=x^2$.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^2",
+        "domain": [-3, 3],
+        "grid": true,
+        "label": "y = x²",
+        "points": [
+          { "x": 2, "y": 4, "label": "(2; 4)" }
+        ],
+        "alt": "Парабола игрек равно икс квадрат",
+        "desc": "Ветви параболы направлены вверх, вершина находится в точке (0; 0), график проходит через точку (2; 4)."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Область определения квадратичной функции — все действительные числа."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что является графиком квадратичной функции?",
+      "options": ["парабола", "прямая", "гипербола", "окружность"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомните форму графика $y=x^2$."],
+      "solutionSteps": ["График квадратичной функции — парабола."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Куда направлены ветви параболы $y=-2x^2$?",
+      "options": ["вниз", "вверх", "вправо", "влево"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Коэффициент при $x^2$ отрицателен."],
+      "solutionSteps": ["При $a<0$ ветви направлены вниз."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение функции $y=x^2-3$ при $x=2$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 2 вместо $x$."],
+      "solutionSteps": ["$y = 2^2-3 = 1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Какая функция является квадратичной?",
+      "options": ["$y=x^2-2x+1$", "$y=2x+1$", "$y=\\frac{1}{x}$", "$y=\\sqrt{x}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Квадратичная функция содержит $x^2$."],
+      "solutionSteps": ["Квадратичная функция: $y=x^2-2x+1$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите значение функции $y=x^2+5x-2$ при $x=0$.",
+      "check": { "kind": "numeric", "value": -2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 0."],
+      "solutionSteps": ["$y(0) = -2$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "График функции $y=ax^2+bx+c$ при $a \\neq 0$ — это...",
+      "options": ["парабола", "прямая", "гипербола", "окружность"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомните вид графика."],
+      "solutionSteps": ["Это парабола."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Куда направлены ветви параболы $y=-x^2+4$?",
+      "options": ["вниз", "вверх", "вправо", "влево"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Коэффициент при $x^2$ равен $-1$."],
+      "solutionSteps": ["Ветви направлены вниз."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите значение функции $y=x^2+1$ при $x=3$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3^2+1$."],
+      "solutionSteps": ["$y=10$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради график $y=x^2$ по точкам и опишите его свойства. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Составьте таблицу значений для $x=-2,-1,0,1,2$."],
+      "solutionSteps": ["Получится парабола с вершиной в начале координат."]
+    }
+  ]
+}

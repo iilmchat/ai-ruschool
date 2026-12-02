@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g9-u7-l01",
+  "subject": "math",
+  "grade": 9,
+  "unit": "sine-cosine-rules",
+  "title": "Синус, косинус и тангенс угла",
+  "objectives": [
+    "Ученик применяет определения синуса и косинуса",
+    "Ученик находит стороны прямоугольного треугольника",
+    "Ученик использует значения углов 30°, 45°, 60°"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Соотношения между сторонами и углами треугольника"
+      ],
+      "pages": "с. 235–242 (синус, косинус, тангенс)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В прямоугольном треугольнике:\n\n$\\sin \\alpha = \\frac{\\text{противолежащий катет}}{\\text{гипотенуза}}$,\n\n$\\cos \\alpha = \\frac{\\text{прилежащий катет}}{\\text{гипотенуза}}$,\n\n$\\operatorname{tg} \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 60^\\circ = \\frac{1}{2}$, $\\operatorname{tg} 45^\\circ = 1$."
+    },
+    {
+      "type": "figure",
+      "content": "Прямоугольный треугольник с катетами 4 и 3.",
+      "figure": {
+        "kind": "triangle",
+        "vertices": [
+          [0, 0],
+          [4, 0],
+          [0, 3]
+        ],
+        "labels": ["A", "B", "C"],
+        "marks": ["4", "3", "5"],
+        "alt": "Прямоугольный треугольник с катетами 4 и 3 и гипотенузой 5",
+        "desc": "Для угла при вершине A противолежащий катет равен 3, прилежащий — 4, гипотенуза — 5."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Значения синуса и косинуса лежат от 0 до 1."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В прямоугольном треугольнике катет против угла 30° равен 5. Найдите гипотенузу.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sin 30^\\circ = \\frac{1}{2}$."],
+      "solutionSteps": ["Гипотенуза в два раза больше: 10."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\sin 30^\\circ$?",
+      "options": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{2}}{2}$", "1"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это табличное значение."],
+      "solutionSteps": ["$\\sin 30^\\circ = \\frac{1}{2}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\cos 60^\\circ$?",
+      "options": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{2}}{2}$", "0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\cos 60^\\circ = \\sin 30^\\circ$."],
+      "solutionSteps": ["$\\cos 60^\\circ = \\frac{1}{2}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Гипотенуза прямоугольного треугольника 10, катет против угла $\\alpha$ равен 6. Найдите $\\sin \\alpha$.",
+      "check": { "kind": "numeric", "value": 0.6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Синус — отношение противолежащего катета к гипотенузе."],
+      "solutionSteps": ["$\\frac{6}{10} = 0,6$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Как тангенс угла выражается через синус и косинус?",
+      "options": ["$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$", "$\\operatorname{tg}\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}$", "$\\operatorname{tg}\\alpha=\\sin\\alpha\\cos\\alpha$", "$\\operatorname{tg}\\alpha=\\frac{1}{\\sin\\alpha}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Тангенс — отношение синуса к косинусу."],
+      "solutionSteps": ["$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Гипотенуза прямоугольного треугольника 12, угол 30°. Найдите катет, противолежащий этому углу.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Катет равен половине гипотенузы."],
+      "solutionSteps": ["$12 \\cdot \\frac{1}{2} = 6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\cos 60^\\circ$?",
+      "options": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{2}}{2}$", "1"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Табличное значение."],
+      "solutionSteps": ["$\\cos 60^\\circ = \\frac{1}{2}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Чему равен $\\operatorname{tg} 45^\\circ$?",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sin 45^\\circ=\\cos 45^\\circ$."],
+      "solutionSteps": ["$\\operatorname{tg} 45^\\circ = 1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "В прямоугольном треугольнике катеты 6 и 8. Найдите в тетради синус, косинус и тангенс меньшего острого угла. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Гипотенуза равна 10."],
+      "solutionSteps": ["Для меньшего угла: $\\sin=\\frac{6}{10}=0,6$, $\\cos=\\frac{8}{10}=0,8$, $\\operatorname{tg}=0,75$."]
+    }
+  ]
+}
