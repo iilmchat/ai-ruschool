@@ -72,6 +72,9 @@
   `coordinate_points`, `number_line`, `triangle`, `angle`, `parallel_lines`,
   `bar_chart`, `histogram`); `alt`/`desc` — обязательны по методике;
   `expr` вычисляется ограниченным парсером (без eval) только для отображения.
+- `figure.marks` (S-16d, KI-022 Fixed): `right_angle:<vertex>` / `right_angle`,
+  `equal:<n>:<seg>,<seg>` (1–3 засечки), `parallel:<seg>,<seg>` (шевроны);
+  неизвестные/невалидные — текст (обратная совместимость).
 - Валидатор: баланс `$`/`$$`; валидность figure-спеки (S-12b).
 
 ## § 3. Типы заданий и check-спецификации

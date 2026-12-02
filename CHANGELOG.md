@@ -21,6 +21,25 @@
 ### Added
 - (пустая секция — изменения следующего релиза)
 
+## [0.2.1] — 2026-12-02
+
+**Патч: семантические метки фигур (KI-022).**
+
+### Added
+- **Sprint S-16d (семантические `marks` в FigureBlock, KI-022):**
+  - `frontend/src/features/lesson/figureMarks.ts` — разбор конвенции:
+    `right_angle[:vertex]` (triangle/angle), `equal:<n>:<segments>` (1–3
+    засечки, отрезки по подписям вершин), `parallel:<segments>` (парные
+    шевроны); неизвестный/невалидный формат остаётся текстом;
+  - SVG-группы маркеров `aria-hidden="true"`: квадрат прямого угла,
+    перпендикулярные засечки, шевроны; контрастные цвета и print-CSS,
+    существующие kinds не затронуты;
+  - мок-фикстура: треугольник с `right_angle:A` + `equal:1:AB,AC` и угол
+    с `right_angle` для e2e (`content/` не изменялся);
+  - Vitest: парсер валидных/невалидных/неизвестных marks, рендер
+    right_angle/equal/parallel, текст для несуществующих вершин/отрезков,
+    snapshots; e2e проверяет маркеры в DOM и axe 0 critical/serious.
+
 ## [0.2.0] — 2026-12-02
 
 **Второй релиз: математика, 7 класс — алгебра, геометрия, вероятность и статистика.**
@@ -211,19 +230,6 @@
     сравнение длин, килограмм, литр, приборы измерения, задачи с величинами.
   - Итог S-10: **30 уроков** математики 1 класса, валидатор
     `domains.content.validate` — зелёный (30/30).
-- **Sprint S-16d (семантические `marks` в FigureBlock, KI-022):**
-  - `frontend/src/features/lesson/figureMarks.ts` — разбор конвенции:
-    `right_angle[:vertex]` (triangle/angle), `equal:<n>:<segments>` (1–3
-    засечки, отрезки по подписям вершин), `parallel:<segments>` (парные
-    шевроны); неизвестный/невалидный формат остаётся текстом;
-  - SVG-группы маркеров `aria-hidden="true"`: квадрат прямого угла,
-    перпендикулярные засечки, шевроны; контрастные цвета и print-CSS,
-    существующие kinds не затронуты;
-  - мок-фикстура: треугольник с `right_angle:A` + `equal:1:AB,AC` и угол
-    с `right_angle` для e2e (`content/` не изменялся);
-  - Vitest: парсер валидных/невалидных/неизвестных marks, рендер
-    right_angle/equal/parallel, текст для несуществующих вершин/отрезков,
-    snapshots; e2e проверяет маркеры в DOM и axe 0 critical/serious.
 - **Sprint S-12b (KaTeX и figure-блоки lesson.v1 v1.2):**
   - зависимости `katex`, `react-markdown`, `remark-math`, `rehype-katex`,
     `rehype-sanitize`; KaTeX и фигуры попадают только в async-чанк урока;
