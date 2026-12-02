@@ -1,9 +1,12 @@
 # TASK S-16h — BackEnd: линт уникальности `matching` (KI-023)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Готово (baseline KI-025)
 **Владелец:** BackEnd · **Зависимости:** S-15b ✅ (линты валидатора), v0.2.2 ✅
-**Отчёт:** —
-**Коммит/ветка:** feat/s-16h-matching-lint (создать при старте от main; основной worktree)
+**Отчёт:** [S-16h-2026-12-02.md](../sprint-reports/S-16h-2026-12-02.md)
+**Коммит/ветка:** feat/s-16h-matching-lint
+**Примечание:** линт реализован; 16 legacy matching-заданий (17 дубликатов right)
+в grade 2/3/7 внесены в baseline `MATCHING_RIGHT_DUPLICATE_BASELINE` и tracked
+в KI-025 — content-агент должен исправить и удалить baseline.
 
 ## Текст задачи (скопировать агенту)
 

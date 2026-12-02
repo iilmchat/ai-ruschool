@@ -7,7 +7,7 @@
 import copy
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -114,6 +114,67 @@ def test_non_positive_points_rejected() -> None:
     data["exercises"][0]["points"] = 0
     errors = validate_lesson_data(data)
     assert any("points" in error for error in errors)
+
+
+def _matching_exercise(data: dict[str, Any]) -> dict[str, Any]:
+    """Найти matching-задание в примере урока."""
+    for exercise in [*data["exercises"], *data["homework"]]:
+        if exercise.get("check", {}).get("kind") == "matching":
+            return cast(dict[str, Any], exercise)
+    raise AssertionError("в примере нет matching-задания")
+
+
+def test_matching_valid_pairs_accepted() -> None:
+    """Корректный matching с уникальными непустыми парами проходит линт."""
+    data = _example_data()
+    exercise = _matching_exercise(data)
+    exercise["pairs"] = [
+        {"left": "1 + 1", "right": "2"},
+        {"left": "2 + 2", "right": "4"},
+    ]
+    errors = validate_lesson_data(data)
+    assert not any("matching" in error for error in errors)
+
+
+def test_matching_duplicate_right_rejected() -> None:
+    """Дубликат pairs[].right ловится линтом KI-023."""
+    data = _example_data()
+    exercise = _matching_exercise(data)
+    pairs = exercise["pairs"]
+    pairs[1]["right"] = pairs[0]["right"]
+    errors = validate_lesson_data(data)
+    assert any("дубликат pairs[].right" in error for error in errors)
+    assert any("math-g1-u1-l01/ex-04" in error for error in errors)
+
+
+def test_matching_duplicate_left_rejected() -> None:
+    """Дубликат pairs[].left ловится линтом KI-023."""
+    data = _example_data()
+    exercise = _matching_exercise(data)
+    pairs = exercise["pairs"]
+    pairs[1]["left"] = pairs[0]["left"]
+    errors = validate_lesson_data(data)
+    assert any("дубликат pairs[].left" in error for error in errors)
+
+
+def test_matching_empty_pair_rejected() -> None:
+    """Пустые left/right в паре ловятся линтом KI-023."""
+    data = _example_data()
+    exercise = _matching_exercise(data)
+    exercise["pairs"][0]["left"] = "  "
+    exercise["pairs"][1]["right"] = ""
+    errors = validate_lesson_data(data)
+    assert any("pairs[0].left пустой" in error for error in errors)
+    assert any("pairs[1].right пустой" in error for error in errors)
+
+
+def test_matching_requires_two_pairs() -> None:
+    """Меньше двух пар в matching — ошибка линта."""
+    data = _example_data()
+    exercise = _matching_exercise(data)
+    exercise["pairs"] = exercise["pairs"][:1]
+    errors = validate_lesson_data(data)
+    assert any("минимум 2 пары" in error for error in errors)
 
 
 def test_empty_content_root_rejected(tmp_path: Path) -> None:

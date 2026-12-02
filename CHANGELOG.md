@@ -39,6 +39,16 @@
     задания, ровно один `manual_review` в ДЗ;
   - Итог S-16g1: **32 урока**, всего в content/ — **306 уроков**; валидатор
     `domains.content.validate` — зелёный.
+- **Sprint S-16h (линт `matching`, KI-023; BackEnd):**
+  - `backend/domains/content/validate.py` — линт matching: минимум 2 пары,
+    непустые `left`/`right`, уникальность левых и правых значений; ошибка
+    содержит id урока и задания;
+  - тесты `test_content_validation.py` (дубликат справа/слева, пустая пара,
+    <2 пар, валидный случай);
+  - **baseline:** включение линта выявило 16 legacy-заданий (17 дубликатов
+    `pairs[].right`) в grade 2/3/7 — пары внесены в
+    `MATCHING_RIGHT_DUPLICATE_BASELINE` и tracked в KI-026; новые дубликаты
+    ловятся, контент 306/306 валиден.
 
 ## [0.2.2] — 2026-12-02
 
