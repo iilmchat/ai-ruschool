@@ -325,4 +325,4 @@
 | KI-019 | 🟢 Low | Open | S-12/CI (npm audit) |
 | KI-020 | 🟡 Medium | Fixed | S-15b (выполнено) |
 | KI-021 | 🟢 Low | Open | до S-16+ (CAS timeout) |
-| KI-022 | 🟡 Medium | Open | S-16 (UI: семантические marks) |
+| KI-022 | 🟡 Medium | Open | S-16d (v0.2.1, UI: семантические marks) |
