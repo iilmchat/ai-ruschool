@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u4-l02",
+  "subject": "math",
+  "grade": 5,
+  "unit": "fractions",
+  "title": "Дробь как часть целого",
+  "objectives": [
+    "Ученик находит долю от числа",
+    "Ученик находит несколько долей от числа",
+    "Ученик объясняет смысл дроби"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 177–182 (дробь как часть целого)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Чтобы найти $\\frac{1}{n}$ числа, нужно разделить его на $n$.\n\nЧтобы найти $\\frac{m}{n}$ числа, делят число на $n$ и умножают на $m$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{2}{5}$ от числа $20$: $20 : 5 = 4$, затем $4 \\cdot 2 = 8$."
+    },
+    {
+      "type": "note",
+      "content": "Дробь можно понимать как часть целого: $\\frac{3}{4}$ — это три из четырёх равных долей."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{2}{5}$ от числа 20.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала раздели 20 на 5."],
+      "solutionSteps": ["$20 : 5 = 4$; $4 \\cdot 2 = 8$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{1}{6}$ от 42.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 42 на 6."],
+      "solutionSteps": ["$42 : 6 = 7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Какая часть круга закрашена, если закрашено 4 сектора из 12?",
+      "check": { "kind": "fraction", "numerator": 4, "denominator": 12, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Число закрашенных секторов ставят в числитель."],
+      "solutionSteps": ["Закрашено $\\frac{4}{12}$ круга."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и его значение.",
+      "pairs": [
+        { "left": "$\\frac{1}{2}$ от 14", "right": "7" },
+        { "left": "$\\frac{1}{3}$ от 12", "right": "4" },
+        { "left": "$\\frac{1}{4}$ от 20", "right": "5" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{1}{2}$ от 14", "7"],
+          ["$\\frac{1}{3}$ от 12", "4"],
+          ["$\\frac{1}{4}$ от 20", "5"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Раздели число на знаменатель."],
+      "solutionSteps": ["$7$; $4$; $5$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Чтобы найти $\\frac{1}{4}$ числа, нужно...",
+      "options": [
+        "разделить число на 4",
+        "умножить число на 4",
+        "прибавить к числу 4",
+        "вычесть из числа 4"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знаменатель показывает, на сколько частей делят."],
+      "solutionSteps": ["Нужно разделить число на 4."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{1}{5}$ от 45.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 45 на 5."],
+      "solutionSteps": ["$45 : 5 = 9$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди $\\frac{3}{4}$ от 20.",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала найди $\\frac{1}{4}$ числа."],
+      "solutionSteps": ["$20 : 4 = 5$; $5 \\cdot 3 = 15$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "В книге 60 страниц. Прочитали $\\frac{1}{3}$ книги. Сколько страниц прочитали?",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 60 на 3."],
+      "solutionSteps": ["$60 : 3 = 20$ страниц."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди в тетради $\\frac{1}{2}$ от 18, $\\frac{1}{3}$ от 27 и $\\frac{2}{5}$ от 30. Запиши решения. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Деление на знаменатель, затем умножение на числитель."],
+      "solutionSteps": ["$9$; $9$; $12$."]
+    }
+  ]
+}

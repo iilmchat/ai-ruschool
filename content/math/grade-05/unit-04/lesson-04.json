@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u4-l04",
+  "subject": "math",
+  "grade": 5,
+  "unit": "fractions",
+  "title": "Правильные и неправильные дроби",
+  "objectives": [
+    "Ученик различает правильные и неправильные дроби",
+    "Ученик сравнивает дробь с единицей",
+    "Ученик объясняет признаки дробей"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 189–194 (правильные и неправильные дроби)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Дробь называют **правильной**, если числитель меньше знаменателя. Она меньше $1$.\n\nДробь называют **неправильной**, если числитель больше знаменателя или равен ему. Она больше $1$ или равна $1$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{3}{7}$ — правильная дробь, $\\frac{9}{5}$ — неправильная, а $\\frac{4}{4} = 1$."
+    },
+    {
+      "type": "note",
+      "content": "Если числитель равен знаменателю, дробь равна единице."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая дробь правильная?",
+      "options": ["$\\frac{3}{4}$", "$\\frac{5}{4}$", "$\\frac{4}{4}$", "$\\frac{7}{5}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["У правильной дроби числитель меньше знаменателя."],
+      "solutionSteps": ["$\\frac{3}{4}$ — правильная дробь."]
+    },
+    {
+      "id": "ex-02",
+      "type": "multi_choice",
+      "prompt": "Отметь все неправильные дроби.",
+      "options": ["$\\frac{2}{3}$", "$\\frac{5}{5}$", "$\\frac{7}{4}$", "$\\frac{1}{8}$"],
+      "check": { "kind": "choice_set", "correctIndexes": [1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Неправильная дробь не меньше единицы."],
+      "solutionSteps": ["Неправильные: $\\frac{5}{5}$ и $\\frac{7}{4}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Сравни дробь $\\frac{5}{5}$ с 1.",
+      "options": ["меньше 1", "равна 1", "больше 1"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Числитель равен знаменателю."],
+      "solutionSteps": ["$\\frac{5}{5} = 1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини дробь и её вид.",
+      "pairs": [
+        { "left": "$\\frac{3}{7}$", "right": "правильная" },
+        { "left": "$\\frac{9}{5}$", "right": "неправильная" },
+        { "left": "$\\frac{4}{4}$", "right": "равна единице" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{3}{7}$", "правильная"],
+          ["$\\frac{9}{5}$", "неправильная"],
+          ["$\\frac{4}{4}$", "равна единице"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сравни числитель и знаменатель."],
+      "solutionSteps": ["Правильная; неправильная; равна единице."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколько неправильных дробей среди $\\frac{1}{4}, \\frac{4}{4}, \\frac{5}{4}, \\frac{3}{4}$?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Неправильная дробь не меньше единицы."],
+      "solutionSteps": ["Неправильные: $\\frac{4}{4}$ и $\\frac{5}{4}$, всего две."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какая дробь неправильная?",
+      "options": ["$\\frac{7}{8}$", "$\\frac{3}{2}$", "$\\frac{1}{5}$", "$\\frac{4}{6}$"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Ищи дробь, у которой числитель не меньше знаменателя."],
+      "solutionSteps": ["$\\frac{3}{2}$ — неправильная дробь."]
+    },
+    {
+      "id": "hw-02",
+      "type": "multi_choice",
+      "prompt": "Отметь все правильные дроби.",
+      "options": ["$\\frac{1}{2}$", "$\\frac{6}{5}$", "$\\frac{5}{6}$", "$\\frac{7}{7}$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Правильная дробь меньше единицы."],
+      "solutionSteps": ["Правильные: $\\frac{1}{2}$ и $\\frac{5}{6}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Дробь $\\frac{9}{9}$...",
+      "options": ["меньше 1", "равна 1", "больше 1"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Числитель и знаменатель равны."],
+      "solutionSteps": ["$\\frac{9}{9} = 1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради по три правильные и неправильные дроби. Подчеркни дроби, равные единице. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сравни числитель и знаменатель каждой дроби."],
+      "solutionSteps": ["Например: правильные $\\frac{2}{5}, \\frac{3}{8}, \\frac{1}{4}$; неправильные $\\frac{5}{5}, \\frac{7}{4}, \\frac{9}{2}$."]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u2-l08",
+  "subject": "math",
+  "grade": 5,
+  "unit": "addition-subtraction-natural",
+  "title": "Закрепление: сложение и вычитание",
+  "objectives": [
+    "Ученик обобщает приёмы сложения и вычитания",
+    "Ученик решает уравнения",
+    "Ученик применяет свойства при вычислениях"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание натуральных чисел"
+      ],
+      "pages": "с. 101–106 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим сложение и вычитание, свойства действий, числовые и буквенные выражения, уравнения."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $475 + 268 = 743$; $900 - 463 = 437$; уравнение $x + 15 = 42$ имеет корень $27$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй вычисления обратным действием."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 475 + 268.",
+      "check": { "kind": "numeric", "value": 743, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Складывай по разрядам."],
+      "solutionSteps": ["$475 + 268 = 743$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 900 - 463.",
+      "check": { "kind": "numeric", "value": 437, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Занимай единицы из сотен."],
+      "solutionSteps": ["$900 - 463 = 437$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Расставь значения выражений по возрастанию: 500-120, 250+180, 700-150, 320+200.",
+      "items": ["$500-120$", "$250+180$", "$700-150$", "$320+200$"],
+      "check": {
+        "kind": "order",
+        "correctOrder": ["$500-120$", "$250+180$", "$320+200$", "$700-150$"]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала вычисли каждое значение."],
+      "solutionSteps": ["$380$, $430$, $520$, $550$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини уравнение и его корень.",
+      "pairs": [
+        { "left": "$x + 15 = 42$", "right": "$27$" },
+        { "left": "$y - 18 = 30$", "right": "$48$" },
+        { "left": "$6z = 72$", "right": "$12$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$x + 15 = 42$", "$27$"],
+          ["$y - 18 = 30$", "$48$"],
+          ["$6z = 72$", "$12$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Реши каждое уравнение."],
+      "solutionSteps": ["$x = 27$; $y = 48$; $z = 12$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значение которых равно 400.",
+      "options": ["$250 + 150$", "$600 - 200$", "$120 + 280$", "$900 - 450$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычисли каждое выражение."],
+      "solutionSteps": ["$250+150=400$; $600-200=400$; $120+280=400$; $900-450=450$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 386 + 457.",
+      "check": { "kind": "numeric", "value": 843, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Складывай по разрядам."],
+      "solutionSteps": ["$386 + 457 = 843$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1000 - 289.",
+      "check": { "kind": "numeric", "value": 711, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Занимай единицы из тысяч."],
+      "solutionSteps": ["$1000 - 289 = 711$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Реши уравнение x - 37 = 63.",
+      "options": ["26", "90", "100", "37"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди уменьшаемое."],
+      "solutionSteps": ["$x = 63 + 37 = 100$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь в тетради пять примеров: два на сложение, два на вычитание и одно уравнение. Реши и проверь. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй сложение вычитанием, а вычитание — сложением."],
+      "solutionSteps": ["Например: $475 + 268 = 743$; $900 - 463 = 437$."]
+    }
+  ]
+}

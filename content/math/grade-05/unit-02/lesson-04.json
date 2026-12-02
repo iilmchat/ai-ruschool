@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u2-l04",
+  "subject": "math",
+  "grade": 5,
+  "unit": "addition-subtraction-natural",
+  "title": "Числовые выражения",
+  "objectives": [
+    "Ученик читает числовые выражения",
+    "Ученик соблюдает порядок действий",
+    "Ученик находит значение выражения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание натуральных чисел"
+      ],
+      "pages": "с. 75–80 (числовые выражения)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Числовое выражение состоит из чисел и знаков действий. Сначала выполняют действия в скобках, затем умножение и деление, потом сложение и вычитание."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $120 + 4 \\cdot 15 = 120 + 60 = 180$."
+    },
+    {
+      "type": "note",
+      "content": "Если в выражении есть скобки, начинают с них."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения: 120 + 4 · 15.",
+      "check": { "kind": "numeric", "value": 180, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала умножение."],
+      "solutionSteps": ["$4 \\cdot 15 = 60$; $120 + 60 = 180$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения: (120 + 4) · 15.",
+      "check": { "kind": "numeric", "value": 1860, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала действие в скобках."],
+      "solutionSteps": ["$120 + 4 = 124$; $124 \\cdot 15 = 1860$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения: 360 : 6 + 240 : 8.",
+      "check": { "kind": "numeric", "value": 90, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала оба деления."],
+      "solutionSteps": ["$360 : 6 = 60$; $240 : 8 = 30$; $60 + 30 = 90$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и его значение.",
+      "pairs": [
+        { "left": "$100 - 3 \\cdot 20$", "right": "$40$" },
+        { "left": "$(100 - 30) \\cdot 2$", "right": "$140$" },
+        { "left": "$100 - (30 + 20)$", "right": "$50$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$100 - 3 \\cdot 20$", "$40$"],
+          ["$(100 - 30) \\cdot 2$", "$140$"],
+          ["$100 - (30 + 20)$", "$50$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Следи за скобками и порядком действий."],
+      "solutionSteps": ["$40$; $140$; $50$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какое действие выполняют первым в выражении 80 - 24 : 6 + 7?",
+      "options": ["вычитание", "деление", "сложение", "любое"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Деление старше сложения и вычитания."],
+      "solutionSteps": ["Сначала выполняют деление $24 : 6$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения: 250 + 5 · 30.",
+      "check": { "kind": "numeric", "value": 400, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала умножение."],
+      "solutionSteps": ["$5 \\cdot 30 = 150$; $250 + 150 = 400$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения: (250 + 50) : 6.",
+      "check": { "kind": "numeric", "value": 50, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала скобки."],
+      "solutionSteps": ["$250 + 50 = 300$; $300 : 6 = 50$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини выражение и его значение.",
+      "pairs": [
+        { "left": "$400 - 2 \\cdot 50$", "right": "$300$" },
+        { "left": "$(40 - 20) \\cdot 5$", "right": "$100$" },
+        { "left": "$60 + 40 : 2$", "right": "$80$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$400 - 2 \\cdot 50$", "$300$"],
+          ["$(40 - 20) \\cdot 5$", "$100$"],
+          ["$60 + 40 : 2$", "$80$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверь порядок действий в каждом выражении."],
+      "solutionSteps": ["$300$; $100$; $80$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради числовое выражение с четырьмя действиями и покажи порядок действий дугами. Вычисли значение. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сначала скобки, затем умножение и деление."],
+      "solutionSteps": ["Например: $120 + 4 \\cdot 15 = 180$."]
+    }
+  ]
+}

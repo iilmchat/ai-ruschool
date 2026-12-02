@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u2-l06",
+  "subject": "math",
+  "grade": 5,
+  "unit": "addition-subtraction-natural",
+  "title": "Уравнения",
+  "objectives": [
+    "Ученик объясняет, что такое уравнение и корень",
+    "Ученик решает простые уравнения",
+    "Ученик проверяет корень уравнения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание натуральных чисел"
+      ],
+      "pages": "с. 87–94 (уравнения)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Уравнение** — это равенство с неизвестным числом, обозначенным буквой. Значение буквы, при котором равенство становится истинным, называют **корнем уравнения**."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Решим $x + 27 = 64$. Неизвестно слагаемое, поэтому $x = 64 - 27 = 37$. Проверка: $37 + 27 = 64$."
+    },
+    {
+      "type": "note",
+      "content": "Чтобы найти неизвестное слагаемое, из суммы вычитают известное слагаемое."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Реши уравнение: x + 27 = 64.",
+      "check": { "kind": "numeric", "value": 37, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Из суммы вычти известное слагаемое."],
+      "solutionSteps": ["$x = 64 - 27 = 37$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Реши уравнение: 85 - y = 39.",
+      "check": { "kind": "numeric", "value": 46, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Неизвестно вычитаемое."],
+      "solutionSteps": ["$y = 85 - 39 = 46$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Реши уравнение: 8a = 96.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Неизвестен множитель."],
+      "solutionSteps": ["$a = 96 : 8 = 12$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Что называют корнем уравнения?",
+      "options": [
+        "значение буквы, при котором равенство становится истинным",
+        "любое число",
+        "наибольшее число в уравнении",
+        "сумму чисел"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставь число вместо буквы и проверь равенство."],
+      "solutionSteps": ["Корень — значение буквы, при котором равенство истинно."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Реши уравнение: x : 6 = 12.",
+      "check": { "kind": "numeric", "value": 72, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Неизвестно делимое."],
+      "solutionSteps": ["$x = 12 \\cdot 6 = 72$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Реши уравнение: y - 48 = 52.",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Неизвестно уменьшаемое."],
+      "solutionSteps": ["$y = 52 + 48 = 100$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Реши уравнение: 7b = 91.",
+      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Раздели произведение на известный множитель."],
+      "solutionSteps": ["$b = 91 : 7 = 13$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое число является корнем уравнения x + 15 = 40?",
+      "options": ["15", "25", "40", "55"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 15 из 40."],
+      "solutionSteps": ["$40 - 15 = 25$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Реши в тетради два уравнения и выполни проверку. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Подставь найденный корень в уравнение."],
+      "solutionSteps": ["Например: $x + 27 = 64$, $x = 37$; проверка $37 + 27 = 64$."]
+    }
+  ]
+}

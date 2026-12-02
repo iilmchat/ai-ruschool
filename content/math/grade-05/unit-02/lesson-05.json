@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u2-l05",
+  "subject": "math",
+  "grade": 5,
+  "unit": "addition-subtraction-natural",
+  "title": "Буквенные выражения",
+  "objectives": [
+    "Ученик читает и записывает буквенные выражения",
+    "Ученик находит значение выражения при заданном значении буквы",
+    "Ученик составляет выражение по условию"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание натуральных чисел"
+      ],
+      "pages": "с. 81–86 (буквенные выражения)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Выражение, в котором есть буква, называют **буквенным**. Если вместо буквы подставить число, получится числовое выражение."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Выражение $a + 18$ при $a = 27$ принимает значение $27 + 18 = 45$."
+    },
+    {
+      "type": "note",
+      "content": "Запись $3b$ означает $3 \\cdot b$: знак умножения перед буквой часто не пишут."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения a + 18 при a = 27.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставь вместо a число 27."],
+      "solutionSteps": ["$27 + 18 = 45$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения 3b при b = 14.",
+      "check": { "kind": "numeric", "value": 42, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["3b означает 3 умножить на b."],
+      "solutionSteps": ["$3 \\cdot 14 = 42$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какое выражение означает «число x увеличили на 7»?",
+      "options": ["x + 7", "x - 7", "7x", "x : 7"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Увеличить на — значит прибавить."],
+      "solutionSteps": ["Получается $x + 7$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и его значение при c = 5.",
+      "pairs": [
+        { "left": "$c + 9$", "right": "$14$" },
+        { "left": "$2c$", "right": "$10$" },
+        { "left": "$20 - c$", "right": "$15$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$c + 9$", "$14$"],
+          ["$2c$", "$10$"],
+          ["$20 - c$", "$15$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Подставь c = 5 в каждое выражение."],
+      "solutionSteps": ["$5 + 9 = 14$; $2 \\cdot 5 = 10$; $20 - 5 = 15$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения 100 - 4m при m = 15.",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала умножение."],
+      "solutionSteps": ["$4 \\cdot 15 = 60$; $100 - 60 = 40$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения n - 16 при n = 50.",
+      "check": { "kind": "numeric", "value": 34, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставь n = 50."],
+      "solutionSteps": ["$50 - 16 = 34$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди значение выражения 5k при k = 12.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["5k означает произведение."],
+      "solutionSteps": ["$5 \\cdot 12 = 60$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое выражение означает «число y уменьшили в 4 раза»?",
+      "options": ["y - 4", "y + 4", "y : 4", "4y"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Уменьшить в несколько раз — значит разделить."],
+      "solutionSteps": ["Получается $y : 4$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь в тетради три буквенных выражения и найди их значения при выбранных тобой числах. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Выбери букву и подставь вместо неё число."],
+      "solutionSteps": ["Например: $a + 18$ при $a = 27$ равно $45$."]
+    }
+  ]
+}

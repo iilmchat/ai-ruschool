@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l04",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Деление с остатком",
+  "objectives": [
+    "Ученик выполняет деление с остатком",
+    "Ученик находит неполное частное и остаток",
+    "Ученик проверяет деление с остатком"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление натуральных чисел"
+      ],
+      "pages": "с. 131–136 (деление с остатком)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При делении с остатком $a = b \\cdot c + r$, где $r$ — остаток, и всегда $r < b$.\n\nЗдесь $c$ — неполное частное."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $648 : 5 = 129$ (ост. $3$), потому что $129 \\cdot 5 = 645$, а $648 - 645 = 3$."
+    },
+    {
+      "type": "note",
+      "content": "Если остаток больше делителя, значит, частное найдено неверно."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 648 : 5. Запиши только остаток.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$129 \\cdot 5 = 645$."],
+      "solutionSteps": ["$648 - 645 = 3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 754 : 8. Запиши только неполное частное.",
+      "check": { "kind": "numeric", "value": 94, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$94 \\cdot 8 = 752$."],
+      "solutionSteps": ["$754 = 94 \\cdot 8 + 2$, частное $94$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Каким может быть остаток при делении на 9?",
+      "options": ["8", "9", "10", "11"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Остаток меньше делителя."],
+      "solutionSteps": ["Подходит только $8$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и остаток.",
+      "pairs": [
+        { "left": "$517 : 4$", "right": "$1$" },
+        { "left": "$640 : 7$", "right": "$3$" },
+        { "left": "$733 : 9$", "right": "$4$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$517 : 4$", "$1$"],
+          ["$640 : 7$", "$3$"],
+          ["$733 : 9$", "$4$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$1$; $3$; $4$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все записи, которые возможны при делении с остатком.",
+      "options": [
+        "$517 : 4 = 129$ (ост. 1)",
+        "$640 : 7 = 91$ (ост. 4)",
+        "$733 : 9 = 81$ (ост. 4)",
+        "$400 : 6 = 66$ (ост. 4)"
+      ],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 2, 3] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь, меньше ли остаток делителя и верно ли равенство."],
+      "solutionSteps": ["Верны первая, третья и четвёртая записи; $640 = 91 \\cdot 7 + 3$, а не $+4$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 745 : 6. Запиши остаток.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$124 \\cdot 6 = 744$."],
+      "solutionSteps": ["$745 - 744 = 1$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 900 : 7. Запиши неполное частное.",
+      "check": { "kind": "numeric", "value": 128, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$128 \\cdot 7 = 896$."],
+      "solutionSteps": ["$900 = 128 \\cdot 7 + 4$, частное $128$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "matching",
+      "prompt": "Соедини пример и остаток.",
+      "pairs": [
+        { "left": "$482 : 5$", "right": "$2$" },
+        { "left": "$701 : 9$", "right": "$8$" },
+        { "left": "$640 : 7$", "right": "$3$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$482 : 5$", "$2$"],
+          ["$701 : 9$", "$8$"],
+          ["$640 : 7$", "$3$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Найди ближайшее произведение."],
+      "solutionSteps": ["$2$; $8$; $3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради два примера на деление с остатком и проверь их по формуле. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверка: делитель умножить на частное и прибавить остаток."],
+      "solutionSteps": ["Например: $648 : 5 = 129$ (ост. 3); $5 \\cdot 129 + 3 = 648$."]
+    }
+  ]
+}

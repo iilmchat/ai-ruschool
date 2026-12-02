@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l02",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Деление натуральных чисел",
+  "objectives": [
+    "Ученик делит натуральные числа",
+    "Ученик называет компоненты деления",
+    "Ученик проверяет деление умножением"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление натуральных чисел"
+      ],
+      "pages": "с. 115–122 (деление)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В записи $a : b = c$ число $a$ — **делимое**, $b$ — **делитель**, $c$ — **частное**.\n\nДеление проверяют умножением: если $c \\cdot b = a$, то частное найдено верно."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $756 : 7 = 108$. Проверка: $108 \\cdot 7 = 756$."
+    },
+    {
+      "type": "note",
+      "content": "Деление — действие, обратное умножению."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 756 : 7.",
+      "check": { "kind": "numeric", "value": 108, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Деление выполняй по разрядам."],
+      "solutionSteps": ["$756 : 7 = 108$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 648 : 24.",
+      "check": { "kind": "numeric", "value": 27, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подбери частное: 24 умножить на сколько даёт 648?"],
+      "solutionSteps": ["$648 : 24 = 27$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Как называется число 756 в записи 756 : 7 = 108?",
+      "options": ["делимое", "делитель", "частное", "произведение"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это число, которое делят."],
+      "solutionSteps": ["756 — делимое."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1008 : 9.",
+      "check": { "kind": "numeric", "value": 112, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала раздели 900, затем остаток."],
+      "solutionSteps": ["$1008 : 9 = 112$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини пример и частное.",
+      "pairs": [
+        { "left": "$840 : 4$", "right": "$210$" },
+        { "left": "$960 : 8$", "right": "$120$" },
+        { "left": "$900 : 5$", "right": "$180$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$840 : 4$", "$210$"],
+          ["$960 : 8$", "$120$"],
+          ["$900 : 5$", "$180$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй умножением."],
+      "solutionSteps": ["$210$; $120$; $180$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 912 : 6.",
+      "check": { "kind": "numeric", "value": 152, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Деление по разрядам."],
+      "solutionSteps": ["$912 : 6 = 152$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1155 : 15.",
+      "check": { "kind": "numeric", "value": 77, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подбери частное."],
+      "solutionSteps": ["$1155 : 15 = 77$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Каким действием проверяют деление?",
+      "options": ["умножением", "сложением", "вычитанием", "делением"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь частное на делитель."],
+      "solutionSteps": ["Деление проверяют умножением."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на деление и проверь каждый умножением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Частное умножить на делитель."],
+      "solutionSteps": ["Например: $756 : 7 = 108$; $108 \\cdot 7 = 756$."]
+    }
+  ]
+}

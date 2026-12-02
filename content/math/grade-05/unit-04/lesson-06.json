@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u4-l06",
+  "subject": "math",
+  "grade": 5,
+  "unit": "fractions",
+  "title": "Вычитание дробей с одинаковыми знаменателями",
+  "objectives": [
+    "Ученик вычитает дроби с одинаковыми знаменателями",
+    "Ученик формулирует правило вычитания",
+    "Ученик применяет вычитание дробей в задачах"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 201–206 (вычитание дробей)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При вычитании дробей с одинаковыми знаменателями вычитают числители, а знаменатель оставляют прежним:\n\n$\\frac{a}{c} - \\frac{b}{c} = \\frac{a-b}{c}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{7}{9} - \\frac{4}{9} = \\frac{3}{9}$: вычли числители, знаменатель $9$ оставили."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй вычитание сложением: $\\frac{3}{9} + \\frac{4}{9} = \\frac{7}{9}$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{7}{9} - \\frac{4}{9}$.",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 9, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти числители."],
+      "solutionSteps": ["$\\frac{7-4}{9} = \\frac{3}{9}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{11}{15} - \\frac{6}{15}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 15, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знаменатель не меняется."],
+      "solutionSteps": ["$\\frac{11-6}{15} = \\frac{5}{15}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{9}{10} - \\frac{3}{10}$.",
+      "check": { "kind": "fraction", "numerator": 6, "denominator": 10, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычти 3 из 9."],
+      "solutionSteps": ["$\\frac{6}{10}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и разность.",
+      "pairs": [
+        { "left": "$\\frac{5}{8} - \\frac{2}{8}$", "right": "$\\frac{3}{8}$" },
+        { "left": "$\\frac{9}{11} - \\frac{4}{11}$", "right": "$\\frac{5}{11}$" },
+        { "left": "$\\frac{7}{12} - \\frac{5}{12}$", "right": "$\\frac{2}{12}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{5}{8} - \\frac{2}{8}$", "$\\frac{3}{8}$"],
+          ["$\\frac{9}{11} - \\frac{4}{11}$", "$\\frac{5}{11}$"],
+          ["$\\frac{7}{12} - \\frac{5}{12}$", "$\\frac{2}{12}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычитай только числители."],
+      "solutionSteps": ["$\\frac{3}{8}$; $\\frac{5}{11}$; $\\frac{2}{12}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "Было $\\frac{5}{6}$ торта, съели $\\frac{2}{6}$. Сколько торта осталось?",
+      "check": { "kind": "fraction", "numerator": 3, "denominator": 6, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Найди разность числителей."],
+      "solutionSteps": ["$\\frac{5-2}{6} = \\frac{3}{6}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{8}{13} - \\frac{3}{13}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 13, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 3 из 8."],
+      "solutionSteps": ["$\\frac{5}{13}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{12}{17} - \\frac{5}{17}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 17, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Знаменатель оставь прежним."],
+      "solutionSteps": ["$\\frac{7}{17}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое правило вычитания дробей с одинаковыми знаменателями?",
+      "options": [
+        "вычесть числители, знаменатель оставить",
+        "вычесть знаменатели",
+        "сложить числители",
+        "умножить числители"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общая доля не меняется."],
+      "solutionSteps": ["Вычитают числители, знаменатель оставляют."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на вычитание дробей с одинаковыми знаменателями и проверь их сложением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Разность плюс вычитаемое дают уменьшаемое."],
+      "solutionSteps": ["Например: $\\frac{7}{9} - \\frac{4}{9} = \\frac{3}{9}$; $\\frac{3}{9} + \\frac{4}{9} = \\frac{7}{9}$."]
+    }
+  ]
+}

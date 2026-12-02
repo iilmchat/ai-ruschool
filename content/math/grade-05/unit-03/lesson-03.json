@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l03",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Свойства деления",
+  "objectives": [
+    "Ученик применяет свойства деления",
+    "Ученик делит произведение и сумму",
+    "Ученик объясняет, почему на ноль делить нельзя"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление натуральных чисел"
+      ],
+      "pages": "с. 123–130 (свойства деления)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Полезные свойства деления:\n\n$(a \\cdot b) : a = b$;\n\n$(a : b) : c = a : (b \\cdot c)$;\n\n$a : 1 = a$; $a : a = 1$ при $a \\neq 0$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(36 \\cdot 5) : 6 = (36 : 6) \\cdot 5 = 6 \\cdot 5 = 30$."
+    },
+    {
+      "type": "note",
+      "content": "На ноль делить нельзя: не существует числа, которое при умножении на $0$ дало бы ненулевой результат."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: (36 · 5) : 6.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала раздели 36 на 6."],
+      "solutionSteps": ["$(36 : 6) \\cdot 5 = 6 \\cdot 5 = 30$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 720 : (9 · 8).",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычисли делитель."],
+      "solutionSteps": ["$9 \\cdot 8 = 72$; $720 : 72 = 10$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно a : 1?",
+      "options": ["a", "1", "0", "a + 1"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["При делении на 1 число не меняется."],
+      "solutionSteps": ["$a : 1 = a$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "На какое число делить нельзя?",
+      "options": ["0", "1", "2", "10"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни правило о нуле."],
+      "solutionSteps": ["Делить на ноль нельзя."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычисли: (840 : 7) : 4.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала действие в скобках."],
+      "solutionSteps": ["$840 : 7 = 120$; $120 : 4 = 30$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: (24 · 15) : 8.",
+      "check": { "kind": "numeric", "value": 45, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала раздели 24 на 8."],
+      "solutionSteps": ["$(24 : 8) \\cdot 15 = 3 \\cdot 15 = 45$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 960 : (6 · 8).",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала вычисли делитель."],
+      "solutionSteps": ["$6 \\cdot 8 = 48$; $960 : 48 = 20$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равно a : a при a ≠ 0?",
+      "options": ["0", "1", "a", "2a"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Любое ненулевое число делится само на себя."],
+      "solutionSteps": ["$a : a = 1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера, где деление удобно выполнять с помощью свойств. Покажи порядок вычислений. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Ищи возможность разделить один из множителей."],
+      "solutionSteps": ["Например: $(36 \\cdot 5) : 6 = 30$."]
+    }
+  ]
+}

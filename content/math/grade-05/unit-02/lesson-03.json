@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u2-l03",
+  "subject": "math",
+  "grade": 5,
+  "unit": "addition-subtraction-natural",
+  "title": "Свойства вычитания",
+  "objectives": [
+    "Ученик применяет свойства вычитания",
+    "Ученик упрощает выражения",
+    "Ученик выбирает удобный порядок вычислений"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание натуральных чисел"
+      ],
+      "pages": "с. 69–74 (свойства вычитания)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Свойства вычитания:\n\n$(a + b) - c = a + (b - c)$;\n\n$a - (b + c) = a - b - c$;\n\n$(a - b) - c = (a - c) - b$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $735 - (235 + 180) = 735 - 235 - 180 = 500 - 180 = 320$."
+    },
+    {
+      "type": "note",
+      "content": "Свойства помогают считать устно и быстрее проверять результат."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: 735 - (235 + 180).",
+      "check": { "kind": "numeric", "value": 320, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычти 235."],
+      "solutionSteps": ["$735 - 235 = 500$; $500 - 180 = 320$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: (450 + 270) - 170.",
+      "check": { "kind": "numeric", "value": 550, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычти 170 из 270."],
+      "solutionSteps": ["$(270 - 170) + 450 = 100 + 450 = 550$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Упрости выражение a - (b + c).",
+      "options": ["a - b - c", "a + b - c", "a - b + c", "a + b + c"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычитание суммы равно последовательному вычитанию."],
+      "solutionSteps": ["$a - (b + c) = a - b - c$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1000 - 250 - 150.",
+      "check": { "kind": "numeric", "value": 600, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Можно сначала сложить 250 и 150."],
+      "solutionSteps": ["$1000 - (250 + 150) = 1000 - 400 = 600$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все равенства, которые выполняются.",
+      "options": [
+        "$a - (b + c) = a - b - c$",
+        "$(a + b) - c = a + b - c$",
+        "$a - b - c = (a - b) - c$",
+        "$a - (b - c) = a - b - c$"
+      ],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Проверь каждое равенство на числах."],
+      "solutionSteps": ["Первые три верны; последнее равенство неверно."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: 864 - (264 + 300).",
+      "check": { "kind": "numeric", "value": 300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала вычти 264."],
+      "solutionSteps": ["$864 - 264 = 600$; $600 - 300 = 300$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1500 - 380 - 220.",
+      "check": { "kind": "numeric", "value": 900, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложи 380 и 220."],
+      "solutionSteps": ["$1500 - (380 + 220) = 1500 - 600 = 900$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Упрости выражение (m + n) - n.",
+      "options": ["m", "n", "m + n", "m - n"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавление и вычитание одного и того же числа."],
+      "solutionSteps": ["$(m + n) - n = m$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на свойства вычитания и покажи порядок вычислений. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй вычитание суммы и последовательное вычитание."],
+      "solutionSteps": ["Например: $735 - (235 + 180) = 320$; $1500 - 380 - 220 = 900$."]
+    }
+  ]
+}

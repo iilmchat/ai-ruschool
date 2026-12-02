@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l01",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Умножение натуральных чисел и его свойства",
+  "objectives": [
+    "Ученик умножает натуральные числа",
+    "Ученик применяет переместительное и сочетательное свойства умножения",
+    "Ученик выбирает удобный порядок вычислений"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление натуральных чисел"
+      ],
+      "pages": "с. 107–114 (умножение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Переместительное свойство:** $a \\cdot b = b \\cdot a$.\n\n**Сочетательное свойство:** $(a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)$.\n\nПроизведение не изменится, если множители переставить или объединить в группы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $25 \\cdot 17 \\cdot 4 = (25 \\cdot 4) \\cdot 17 = 100 \\cdot 17 = 1700$."
+    },
+    {
+      "type": "note",
+      "content": "Ищи множители, которые дают круглое число: $25 \\cdot 4 = 100$, $125 \\cdot 8 = 1000$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: 25 · 17 · 4.",
+      "check": { "kind": "numeric", "value": 1700, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Объедини 25 и 4."],
+      "solutionSteps": ["$(25 \\cdot 4) \\cdot 17 = 100 \\cdot 17 = 1700$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Какое свойство использовано в записи 8 · 5 = 5 · 8?",
+      "options": ["переместительное", "сочетательное", "распределительное", "деление"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Множители поменяли местами."],
+      "solutionSteps": ["Это переместительное свойство умножения."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: (15 · 4) · 5.",
+      "check": { "kind": "numeric", "value": 300, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сначала действие в скобках."],
+      "solutionSteps": ["$15 \\cdot 4 = 60$; $60 \\cdot 5 = 300$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и его значение.",
+      "pairs": [
+        { "left": "$12 \\cdot 5$", "right": "$60$" },
+        { "left": "$25 \\cdot 8$", "right": "$200$" },
+        { "left": "$15 \\cdot 6$", "right": "$90$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$12 \\cdot 5$", "$60$"],
+          ["$25 \\cdot 8$", "$200$"],
+          ["$15 \\cdot 6$", "$90$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считай по частям."],
+      "solutionSteps": ["$60$; $200$; $90$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 125 · 8.",
+      "check": { "kind": "numeric", "value": 1000, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вспомни, что 125 · 8 даёт круглое число."],
+      "solutionSteps": ["$125 \\cdot 8 = 1000$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: 20 · 37 · 5.",
+      "check": { "kind": "numeric", "value": 3700, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Объедини 20 и 5."],
+      "solutionSteps": ["$(20 \\cdot 5) \\cdot 37 = 100 \\cdot 37 = 3700$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли удобным способом: 4 · 18 · 25.",
+      "check": { "kind": "numeric", "value": 1800, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Объедини 4 и 25."],
+      "solutionSteps": ["$(4 \\cdot 25) \\cdot 18 = 100 \\cdot 18 = 1800$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое свойство использовано в записи (7 · 4) · 5 = 7 · (4 · 5)?",
+      "options": ["переместительное", "сочетательное", "распределительное", "никакое"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Изменились только скобки."],
+      "solutionSteps": ["Это сочетательное свойство."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера, где умножение удобно выполнять с помощью свойств. Покажи порядок вычислений. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Ищи пары множителей, дающих 100 или 1000."],
+      "solutionSteps": ["Например: $25 \\cdot 17 \\cdot 4 = 1700$."]
+    }
+  ]
+}

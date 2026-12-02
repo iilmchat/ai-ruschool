@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u4-l05",
+  "subject": "math",
+  "grade": 5,
+  "unit": "fractions",
+  "title": "Сложение дробей с одинаковыми знаменателями",
+  "objectives": [
+    "Ученик складывает дроби с одинаковыми знаменателями",
+    "Ученик формулирует правило сложения",
+    "Ученик применяет сложение дробей в задачах"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 195–200 (сложение дробей)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При сложении дробей с одинаковыми знаменателями складывают числители, а знаменатель оставляют прежним:\n\n$\\frac{a}{c} + \\frac{b}{c} = \\frac{a+b}{c}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}$: сложили числители $2$ и $3$, а знаменатель $7$ оставили."
+    },
+    {
+      "type": "figure",
+      "content": "Сложение двух седьмых и трёх седьмых.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "первое слагаемое", "value": 2 },
+          { "label": "второе слагаемое", "value": 3 },
+          { "label": "сумма", "value": 5 }
+        ],
+        "alt": "Столбчатая диаграмма: две седьмых плюс три седьмых равно пять седьмых",
+        "desc": "Числители 2 и 3 складываются, получается 5, а знаменатель остаётся равным 7."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Нельзя складывать знаменатели: общая доля остаётся той же."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{2}{7} + \\frac{3}{7}$.",
+      "check": { "kind": "fraction", "numerator": 5, "denominator": 7, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи числители, знаменатель оставь."],
+      "solutionSteps": ["$\\frac{2+3}{7} = \\frac{5}{7}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{4}{11} + \\frac{5}{11}$.",
+      "check": { "kind": "fraction", "numerator": 9, "denominator": 11, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знаменатель не меняется."],
+      "solutionSteps": ["$\\frac{4+5}{11} = \\frac{9}{11}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{8} + \\frac{1}{8}$.",
+      "check": { "kind": "fraction", "numerator": 4, "denominator": 8, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложи 3 и 1."],
+      "solutionSteps": ["$\\frac{4}{8}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и сумму.",
+      "pairs": [
+        { "left": "$\\frac{1}{9} + \\frac{4}{9}$", "right": "$\\frac{5}{9}$" },
+        { "left": "$\\frac{2}{13} + \\frac{3}{13}$", "right": "$\\frac{5}{13}$" },
+        { "left": "$\\frac{3}{20} + \\frac{7}{20}$", "right": "$\\frac{10}{20}$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$\\frac{1}{9} + \\frac{4}{9}$", "$\\frac{5}{9}$"],
+          ["$\\frac{2}{13} + \\frac{3}{13}$", "$\\frac{5}{13}$"],
+          ["$\\frac{3}{20} + \\frac{7}{20}$", "$\\frac{10}{20}$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Складывай только числители."],
+      "solutionSteps": ["$\\frac{5}{9}$; $\\frac{5}{13}$; $\\frac{10}{20}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "fraction",
+      "prompt": "На тарелке было $\\frac{3}{10}$ пирога, добавили $\\frac{4}{10}$. Сколько пирога стало?",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 10, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложи числители."],
+      "solutionSteps": ["$\\frac{3+4}{10} = \\frac{7}{10}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{12} + \\frac{5}{12}$.",
+      "check": { "kind": "fraction", "numerator": 8, "denominator": 12, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 3 и 5."],
+      "solutionSteps": ["$\\frac{8}{12}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{6}{15} + \\frac{7}{15}$.",
+      "check": { "kind": "fraction", "numerator": 13, "denominator": 15, "requireSimplified": false },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Знаменатель оставь прежним."],
+      "solutionSteps": ["$\\frac{13}{15}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое правило сложения дробей с одинаковыми знаменателями?",
+      "options": [
+        "сложить числители, знаменатель оставить",
+        "сложить знаменатели",
+        "сложить и числители, и знаменатели",
+        "перемножить дроби"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Общая доля не меняется."],
+      "solutionSteps": ["Складывают числители, знаменатель оставляют."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на сложение дробей с одинаковыми знаменателями и реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Складывай только числители."],
+      "solutionSteps": ["Например: $\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}$."]
+    }
+  ]
+}

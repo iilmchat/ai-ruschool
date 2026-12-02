@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l05",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Степень числа. Квадрат и куб числа",
+  "objectives": [
+    "Ученик объясняет запись степени",
+    "Ученик различает основание и показатель степени",
+    "Ученик вычисляет квадрат и куб числа"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление натуральных чисел"
+      ],
+      "pages": "с. 137–142 (степень числа)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Запись $a^n$ означает произведение $n$ множителей, каждый из которых равен $a$.\n\n$a$ — **основание степени**, $n$ — **показатель степени**. Вторую степень называют **квадратом**, третью — **кубом**."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $3^4 = 3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$; $7^2 = 7 \\cdot 7 = 49$; $2^3 = 2 \\cdot 2 \\cdot 2 = 8$."
+    },
+    {
+      "type": "figure",
+      "content": "Квадраты чисел от 1 до 5.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "1²", "value": 1 },
+          { "label": "2²", "value": 4 },
+          { "label": "3²", "value": 9 },
+          { "label": "4²", "value": 16 },
+          { "label": "5²", "value": 25 }
+        ],
+        "alt": "Столбчатая диаграмма квадратов чисел от 1 до 5",
+        "desc": "Квадраты чисел быстро растут: 1, 4, 9, 16, 25."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Не путай $2^3 = 8$ и $2 \\cdot 3 = 6$: степень — это повторное умножение."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 3^4.",
+      "check": { "kind": "numeric", "value": 81, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножь четыре тройки."],
+      "solutionSteps": ["$3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 7^2.",
+      "check": { "kind": "numeric", "value": 49, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Квадрат — это число, умноженное на себя."],
+      "solutionSteps": ["$7 \\cdot 7 = 49$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Что означает запись 5^3?",
+      "options": ["5 · 5 · 5", "5 + 5 + 5", "5 · 3", "3 · 3 · 3 · 3 · 3"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Показатель показывает число одинаковых множителей."],
+      "solutionSteps": ["$5^3 = 5 \\cdot 5 \\cdot 5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 2^5.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Перемножь пять двоек."],
+      "solutionSteps": ["$2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини степень и её значение.",
+      "pairs": [
+        { "left": "$4^2$", "right": "$16$" },
+        { "left": "$3^3$", "right": "$27$" },
+        { "left": "$5^2$", "right": "$25$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$4^2$", "$16$"],
+          ["$3^3$", "$27$"],
+          ["$5^2$", "$25$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычисли каждую степень отдельно."],
+      "solutionSteps": ["$16$; $27$; $25$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 6^2.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь 6 на 6."],
+      "solutionSteps": ["$6 \\cdot 6 = 36$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 2^6.",
+      "check": { "kind": "numeric", "value": 64, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Перемножь шесть двоек."],
+      "solutionSteps": ["$2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 64$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Как называется число 4 в записи 4^3?",
+      "options": ["основание степени", "показатель степени", "значение степени", "произведение"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это число, которое повторяют множителем."],
+      "solutionSteps": ["4 — основание степени."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь в тетради таблицу квадратов и кубов чисел от 1 до 5. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Квадрат — вторая степень, куб — третья."],
+      "solutionSteps": ["Например: $4^2 = 16$, $4^3 = 64$."]
+    }
+  ]
+}

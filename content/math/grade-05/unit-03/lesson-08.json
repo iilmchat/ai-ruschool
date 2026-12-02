@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l08",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Закрепление: умножение и деление",
+  "objectives": [
+    "Ученик обобщает приёмы умножения и деления",
+    "Ученик вычисляет степени",
+    "Ученик применяет формулы площади и объёма"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Умножение и деление натуральных чисел"
+      ],
+      "pages": "с. 161–168 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим умножение и деление, свойства действий, деление с остатком, степень числа, площадь и объём."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $125 \\cdot 8 = 1000$; $900 : 15 = 60$; $6^3 = 216$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяй деление умножением, а умножение — делением."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 125 · 8.",
+      "check": { "kind": "numeric", "value": 1000, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомни табличное произведение."],
+      "solutionSteps": ["$125 \\cdot 8 = 1000$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 900 : 15.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Раздели 900 на 3, затем на 5."],
+      "solutionSteps": ["$900 : 15 = 60$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 6^3.",
+      "check": { "kind": "numeric", "value": 216, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Перемножь три шестёрки."],
+      "solutionSteps": ["$6 \\cdot 6 \\cdot 6 = 216$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        { "left": "$144 : 12$", "right": "$12$" },
+        { "left": "$25 \\cdot 4$", "right": "$100$" },
+        { "left": "$810 : 9$", "right": "$90$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$144 : 12$", "$12$"],
+          ["$25 \\cdot 4$", "$100$"],
+          ["$810 : 9$", "$90$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй деление умножением."],
+      "solutionSteps": ["$12$; $100$; $90$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все выражения, значение которых равно 100.",
+      "options": ["$25 \\cdot 4$", "$400 : 4$", "$50 + 50$", "$120 - 30$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 1, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Вычисли каждое выражение."],
+      "solutionSteps": ["$25 \\cdot 4 = 100$; $400 : 4 = 100$; $50 + 50 = 100$; $120 - 30 = 90$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 48 · 25.",
+      "check": { "kind": "numeric", "value": 1200, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Представь 48 как 12 · 4."],
+      "solutionSteps": ["$48 \\cdot 25 = 1200$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 1000 : 8.",
+      "check": { "kind": "numeric", "value": 125, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подбери число, которое при умножении на 8 даёт 1000."],
+      "solutionSteps": ["$1000 : 8 = 125$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Найди значение выражения 3^3 + 4^2.",
+      "options": ["43", "25", "91", "144"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сначала вычисли каждую степень."],
+      "solutionSteps": ["$27 + 16 = 43$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь в тетради пять примеров: умножение, деление, деление с остатком, степень и задачу на площадь. Реши их. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используй разные изученные приёмы."],
+      "solutionSteps": ["Например: $125 \\cdot 8 = 1000$; $900 : 15 = 60$; $6^3 = 216$."]
+    }
+  ]
+}

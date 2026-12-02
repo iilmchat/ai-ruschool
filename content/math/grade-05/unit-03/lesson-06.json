@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u3-l06",
+  "subject": "math",
+  "grade": 5,
+  "unit": "multiplication-division-natural",
+  "title": "Площадь прямоугольника и объём параллелепипеда",
+  "objectives": [
+    "Ученик находит площадь прямоугольника",
+    "Ученик находит объём прямоугольного параллелепипеда",
+    "Ученик различает единицы площади и объёма"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Площади и объёмы"
+      ],
+      "pages": "с. 143–152 (площадь и объём)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Площадь прямоугольника: $S = a \\cdot b$.\n\nОбъём прямоугольного параллелепипеда: $V = a \\cdot b \\cdot c$, где $a$, $b$, $c$ — его измерения."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Прямоугольник $12$ см на $8$ см имеет площадь $S = 12 \\cdot 8 = 96$ см². Параллелепипед $5 \\times 4 \\times 3$ см имеет объём $V = 60$ см³."
+    },
+    {
+      "type": "figure",
+      "content": "Прямоугольник со сторонами 12 см и 8 см.",
+      "figure": {
+        "kind": "triangle",
+        "vertices": [
+          [0, 0],
+          [12, 0],
+          [12, 8],
+          [0, 8]
+        ],
+        "labels": ["A", "B", "C", "D"],
+        "marks": ["12", "8", "12", "8"],
+        "alt": "Прямоугольник со сторонами 12 и 8 сантиметров",
+        "desc": "Площадь прямоугольника равна произведению сторон: 12 умножить на 8, то есть 96 квадратных сантиметров."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Площадь измеряют в квадратных единицах (см²), объём — в кубических (см³)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 12 см и 8 см.",
+      "check": { "kind": "numeric", "value": 96, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Умножь длину на ширину."],
+      "solutionSteps": ["$12 \\cdot 8 = 96$ см²."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди объём прямоугольного параллелепипеда с измерениями 5 см, 4 см и 3 см.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножь три измерения."],
+      "solutionSteps": ["$5 \\cdot 4 \\cdot 3 = 60$ см³."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Площадь прямоугольника равна 72 см², одна сторона 9 см. Найди другую сторону.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Раздели площадь на известную сторону."],
+      "solutionSteps": ["$72 : 9 = 8$ см."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини величину и формулу.",
+      "pairs": [
+        { "left": "площадь прямоугольника", "right": "$S = ab$" },
+        { "left": "объём параллелепипеда", "right": "$V = abc$" },
+        { "left": "периметр прямоугольника", "right": "$P = 2(a+b)$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["площадь прямоугольника", "$S = ab$"],
+          ["объём параллелепипеда", "$V = abc$"],
+          ["периметр прямоугольника", "$P = 2(a+b)$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вспомни, какие измерения участвуют в каждой формуле."],
+      "solutionSteps": ["$S = ab$; $V = abc$; $P = 2(a+b)$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "В каких единицах измеряют объём?",
+      "options": ["см³", "см²", "см", "кг"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Объём — это кубические единицы."],
+      "solutionSteps": ["Объём измеряют в см³."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найди площадь прямоугольника со сторонами 15 см и 6 см.",
+      "check": { "kind": "numeric", "value": 90, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S = a \\cdot b$."],
+      "solutionSteps": ["$15 \\cdot 6 = 90$ см²."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди объём параллелепипеда с измерениями 10 см, 5 см и 2 см.",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$V = abc$."],
+      "solutionSteps": ["$10 \\cdot 5 \\cdot 2 = 100$ см³."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Площадь квадрата равна 49 см². Найди его сторону.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Какое число при умножении на себя даёт 49?"],
+      "solutionSteps": ["$7 \\cdot 7 = 49$, сторона равна 7 см."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Начерти в тетради прямоугольник 10 см на 4 см. Найди его площадь и периметр. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Площадь — произведение сторон, периметр — сумма длин всех сторон."],
+      "solutionSteps": ["$S = 40$ см²; $P = 28$ см."]
+    }
+  ]
+}

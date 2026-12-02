@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u4-l08",
+  "subject": "math",
+  "grade": 5,
+  "unit": "fractions",
+  "title": "Закрепление: обыкновенные дроби",
+  "objectives": [
+    "Ученик обобщает действия с дробями",
+    "Ученик сравнивает дроби",
+    "Ученик решает задачи с дробями"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Обыкновенные дроби"
+      ],
+      "pages": "с. 215–220 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим доли, чтение и запись дробей, сравнение, сложение и вычитание дробей с одинаковыми знаменателями."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{5}{14} + \\frac{6}{14} = \\frac{11}{14}$; $\\frac{13}{18} - \\frac{7}{18} = \\frac{6}{18}$."
+    },
+    {
+      "type": "note",
+      "content": "При одинаковых знаменателях действия выполняют с числителями."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{14} + \\frac{6}{14}$.",
+      "check": { "kind": "fraction", "numerator": 11, "denominator": 14, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи числители."],
+      "solutionSteps": ["$\\frac{11}{14}$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{13}{18} - \\frac{7}{18}$.",
+      "check": { "kind": "fraction", "numerator": 6, "denominator": 18, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти числители."],
+      "solutionSteps": ["$\\frac{6}{18}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какая дробь равна 1?",
+      "options": ["$\\frac{3}{4}$", "$\\frac{4}{4}$", "$\\frac{5}{4}$", "$\\frac{1}{4}$"],
+      "check": { "kind": "choice", "correctIndex": 1 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Числитель должен быть равен знаменателю."],
+      "solutionSteps": ["$\\frac{4}{4} = 1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Расставь дроби по возрастанию: 3/10, 8/10, 1/10, 6/10.",
+      "items": ["$\\frac{3}{10}$", "$\\frac{8}{10}$", "$\\frac{1}{10}$", "$\\frac{6}{10}$"],
+      "check": {
+        "kind": "order",
+        "correctOrder": ["$\\frac{1}{10}$", "$\\frac{3}{10}$", "$\\frac{6}{10}$", "$\\frac{8}{10}$"]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сравни числители."],
+      "solutionSteps": ["Порядок: $\\frac{1}{10}$, $\\frac{3}{10}$, $\\frac{6}{10}$, $\\frac{8}{10}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "multi_choice",
+      "prompt": "Отметь все правильные дроби.",
+      "options": ["$\\frac{2}{3}$", "$\\frac{5}{3}$", "$\\frac{7}{8}$", "$\\frac{9}{9}$"],
+      "check": { "kind": "choice_set", "correctIndexes": [0, 2] },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Правильная дробь меньше единицы."],
+      "solutionSteps": ["Правильные: $\\frac{2}{3}$ и $\\frac{7}{8}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{9}{16} + \\frac{5}{16}$.",
+      "check": { "kind": "fraction", "numerator": 14, "denominator": 16, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи 9 и 5."],
+      "solutionSteps": ["$\\frac{14}{16}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{15}{20} - \\frac{8}{20}$.",
+      "check": { "kind": "fraction", "numerator": 7, "denominator": 20, "requireSimplified": false },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычти 8 из 15."],
+      "solutionSteps": ["$\\frac{7}{20}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какая дробь больше 1?",
+      "options": ["$\\frac{7}{8}$", "$\\frac{8}{8}$", "$\\frac{9}{8}$", "$\\frac{1}{8}$"],
+      "check": { "kind": "choice", "correctIndex": 2 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["У такой дроби числитель больше знаменателя."],
+      "solutionSteps": ["$\\frac{9}{8} > 1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь в тетради таблицу: дробь, её чтение, сравнение с 1. Заполни её пятью примерами. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сравнивай числитель и знаменатель."],
+      "solutionSteps": ["Например: $\\frac{3}{8}$ — три восьмых, меньше 1; $\\frac{9}{8}$ — больше 1."]
+    }
+  ]
+}

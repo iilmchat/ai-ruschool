@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g5-u2-l02",
+  "subject": "math",
+  "grade": 5,
+  "unit": "addition-subtraction-natural",
+  "title": "Вычитание натуральных чисел",
+  "objectives": [
+    "Ученик вычитает натуральные числа",
+    "Ученик называет компоненты вычитания",
+    "Ученик проверяет вычитание сложением"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: базовый уровень: учебник: в 2 частях; 3-е издание, переработанное",
+      "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и другие",
+      "publisher": "Просвещение",
+      "line": "vilenkin",
+      "level": "base",
+      "edition": "3-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Сложение и вычитание натуральных чисел"
+      ],
+      "pages": "с. 61–68 (вычитание)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В записи $a - b = c$ число $a$ — **уменьшаемое**, $b$ — **вычитаемое**, $c$ — **разность**.\n\nВычитание проверяют сложением: если $c + b = a$, то разность найдена верно."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $800 - 357 = 443$. Проверка: $443 + 357 = 800$."
+    },
+    {
+      "type": "note",
+      "content": "Разность показывает, на сколько уменьшаемое больше вычитаемого."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 800 - 357.",
+      "check": { "kind": "numeric", "value": 443, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычитай по разрядам, занимая единицы."],
+      "solutionSteps": ["$800 - 357 = 443$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Как называется число 800 в записи 800 - 357 = 443?",
+      "options": ["уменьшаемое", "вычитаемое", "разность", "слагаемое"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это число, из которого вычитают."],
+      "solutionSteps": ["800 — уменьшаемое."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 5000 - 1275.",
+      "check": { "kind": "numeric", "value": 3725, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Занимай единицы из старших разрядов."],
+      "solutionSteps": ["$5000 - 1275 = 3725$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и разность.",
+      "pairs": [
+        { "left": "$700 - 245$", "right": "$455$" },
+        { "left": "$900 - 368$", "right": "$532$" },
+        { "left": "$1000 - 487$", "right": "$513$" }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          ["$700 - 245$", "$455$"],
+          ["$900 - 368$", "$532$"],
+          ["$1000 - 487$", "$513$"]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяй каждую разность сложением."],
+      "solutionSteps": ["$455$; $532$; $513$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найди сумму разности 443 и вычитаемого 357.",
+      "check": { "kind": "numeric", "value": 800, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разность плюс вычитаемое дают уменьшаемое."],
+      "solutionSteps": ["$443 + 357 = 800$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 620 - 284.",
+      "check": { "kind": "numeric", "value": 336, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вычитай по разрядам."],
+      "solutionSteps": ["$620 - 284 = 336$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычисли: 10000 - 6472.",
+      "check": { "kind": "numeric", "value": 3528, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Занимай единицы последовательно."],
+      "solutionSteps": ["$10000 - 6472 = 3528$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Каким действием проверяют вычитание?",
+      "options": ["сложением", "умножением", "делением", "вычитанием"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложи разность и вычитаемое."],
+      "solutionSteps": ["Вычитание проверяют сложением."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три примера на вычитание и проверь каждый сложением. Сфотографируй работу и загрузи.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Разность плюс вычитаемое равно уменьшаемому."],
+      "solutionSteps": ["Например: $800 - 357 = 443$; $443 + 357 = 800$."]
+    }
+  ]
+}
