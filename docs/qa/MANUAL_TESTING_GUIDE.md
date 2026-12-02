@@ -4,6 +4,18 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v0.2.0 (2026-12-02)
+
+| Проверка | Результат |
+| :--- | :--- |
+| Live-цикл 7 класса (2 курса, класс 7 класса, назначение, join по коду, попытка 7/7, прогресс, геометрия-figure, дашборд, `/check`) | ✅ 16/16 шагов |
+| Контент | 119 уроков валидны (линты `$`/figure) |
+| Backend | ruff/mypy 0 · 174 passed · engine 94.27% |
+| Frontend | tsc 0 · 120 Vitest · бюджеты main 102,6/130, lesson 128,9/160 · 22 e2e · axe 0 |
+| Security headers | nosniff, DENY, referrer-policy (live) |
+
+Протокол — [S-16-2026-12-02.md](../sprint-reports/S-16-2026-12-02.md).
+
 ## Результаты приёмки v0.1.0 (2026-12-01)
 
 | Проверка | Результат |
