@@ -104,6 +104,26 @@
   fill: currentColor;
 }
 
+.figure-mark-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figure-mark--right-angle .figure-mark-stroke {
+  stroke: var(--color-accent);
+}
+
+.figure-mark--equal .figure-mark-stroke {
+  stroke: var(--color-primary-strong);
+}
+
+.figure-mark--parallel .figure-mark-stroke {
+  stroke: var(--color-primary);
+}
+
 .figure-bar {
   fill: var(--color-primary);
   stroke: currentColor;
@@ -146,10 +166,15 @@
   .figure-shape,
   .figure-axis,
   .figure-text,
-  .figure-point {
+  .figure-point,
+  .figure-mark-stroke {
     stroke: #000000;
     fill: #000000;
     color: #000000;
+  }
+
+  .figure-mark-stroke {
+    fill: none;
   }
 
   .figure-shape {

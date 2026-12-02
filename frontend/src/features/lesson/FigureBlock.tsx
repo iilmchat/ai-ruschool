@@ -2,6 +2,7 @@ import { useId, type ReactNode } from "react";
 import type { FigureSpec } from "../../shared/api";
 import { useT } from "../../shared/i18n";
 import { MarkdownMath } from "./MarkdownMath";
+import { parseFigureMarks, segmentEndpoints, type ParsedMark } from "./figureMarks";
 import { compileExpression } from "./math/expression";
 
 const WIDTH = 480;
@@ -63,6 +64,132 @@ function linearScale(
 ): (value: number) => number {
   const span = domain[1] - domain[0] || 1;
   return (value) => range[0] + ((value - domain[0]) / span) * (range[1] - range[0]);
+}
+
+interface Pixel {
+  x: number;
+  y: number;
+}
+
+function unitVector(from: Pixel, to: Pixel): Pixel | null {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy);
+  return length === 0 ? null : { x: dx / length, y: dy / length };
+}
+
+function addScaled(point: Pixel, vector: Pixel, scale: number): Pixel {
+  return { x: point.x + vector.x * scale, y: point.y + vector.y * scale };
+}
+
+function rightAngleMarker(
+  vertex: Pixel,
+  first: Pixel,
+  second: Pixel,
+  key: string,
+): ReactNode {
+  const u1 = unitVector(vertex, first);
+  const u2 = unitVector(vertex, second);
+  if (!u1 || !u2) {
+    return null;
+  }
+  const length = Math.min(14, Math.hypot(first.x - vertex.x, first.y - vertex.y) / 3);
+  const p1 = addScaled(vertex, u1, length);
+  const p2 = { x: p1.x + u2.x * length, y: p1.y + u2.y * length };
+  const p3 = addScaled(vertex, u2, length);
+  return (
+    <g key={key} className="figure-mark figure-mark--right-angle" aria-hidden="true">
+      <path
+        className="figure-mark-stroke"
+        d={`M ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y}`}
+      />
+    </g>
+  );
+}
+
+function tickMarkers(
+  start: Pixel,
+  end: Pixel,
+  count: number,
+  key: string,
+): ReactNode {
+  const direction = unitVector(start, end);
+  if (!direction) {
+    return null;
+  }
+  const perpendicular = { x: -direction.y, y: direction.x };
+  const length = Math.hypot(end.x - start.x, end.y - start.y);
+  const fractions =
+    count === 1 ? [0.5] : count === 2 ? [0.42, 0.58] : [0.36, 0.5, 0.64];
+  return (
+    <g key={key} className="figure-mark figure-mark--equal" aria-hidden="true">
+      {fractions.map((fraction, index) => {
+        const center = addScaled(start, direction, length * fraction);
+        const from = addScaled(center, perpendicular, -6);
+        const to = addScaled(center, perpendicular, 6);
+        return (
+          <line
+            key={`${key}-tick-${index}`}
+            className="figure-mark-stroke"
+            x1={from.x}
+            y1={from.y}
+            x2={to.x}
+            y2={to.y}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+function chevronMarkers(start: Pixel, end: Pixel, key: string): ReactNode {
+  const direction = unitVector(start, end);
+  if (!direction) {
+    return null;
+  }
+  const perpendicular = { x: -direction.y, y: direction.x };
+  const length = Math.hypot(end.x - start.x, end.y - start.y);
+  return (
+    <g key={key} className="figure-mark figure-mark--parallel" aria-hidden="true">
+      {[0.42, 0.58].map((fraction, index) => {
+        const tip = addScaled(start, direction, length * fraction + 4);
+        const back = addScaled(tip, direction, -8);
+        const left = addScaled(back, perpendicular, 5);
+        const right = addScaled(back, perpendicular, -5);
+        return (
+          <polyline
+            key={`${key}-chevron-${index}`}
+            className="figure-mark-stroke"
+            points={`${left.x},${left.y} ${tip.x},${tip.y} ${right.x},${right.y}`}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+function unknownMarkTexts(marks: ParsedMark[], keyPrefix: string): ReactNode {
+  const texts = marks.filter((mark) => mark.kind === "text");
+  if (texts.length === 0) {
+    return null;
+  }
+  return (
+    <g className="figure-mark figure-mark--text" aria-hidden="true">
+      {texts.map((mark, index) =>
+        mark.kind === "text" ? (
+          <text
+            key={`${keyPrefix}-${index}`}
+            className="figure-text"
+            x={WIDTH / 2}
+            y={PAD - 10 - index * 16}
+            textAnchor="middle"
+          >
+            {mark.text}
+          </text>
+        ) : null,
+      )}
+    </g>
+  );
 }
 
 function Grid({
@@ -233,8 +360,128 @@ function PolygonFigure({ figure, withAngle }: { figure: FigureSpec; withAngle: b
   const yDomain = finitePair(figure.yDomain, [Math.min(...ys) - 1, Math.max(...ys) + 1]);
   const xScale = linearScale(domain, [PAD, WIDTH - PAD]);
   const yScale = linearScale(yDomain, [HEIGHT - PAD, PAD]);
-  const labels = figure.labels ?? [];
-  const marks = figure.marks ?? [];
+  const labels =
+    figure.labels && figure.labels.length >= vertices.length
+      ? figure.labels
+      : vertices.map((_, index) => String.fromCharCode(65 + index));
+  const pixel = (index: number): Pixel => ({
+    x: xScale(vertices[index][0]),
+    y: yScale(vertices[index][1]),
+  });
+  const labelIndex = (label: string): number => labels.indexOf(label);
+  const parsed = parseFigureMarks(figure.marks);
+  const markers: ReactNode[] = [];
+  const fallback: ParsedMark[] = [];
+
+  for (const mark of parsed) {
+    if (mark.kind === "right_angle") {
+      const index = withAngle
+        ? mark.vertex === null
+          ? 1
+          : labelIndex(mark.vertex)
+        : mark.vertex === null
+          ? -1
+          : labelIndex(mark.vertex);
+      if (index < 0 || (withAngle && index !== 1)) {
+        fallback.push({
+          kind: "text",
+          text: mark.vertex ? `right_angle:${mark.vertex}` : "right_angle",
+        });
+        continue;
+      }
+      const first = (index + 1) % vertices.length;
+      const second = (index + 2) % vertices.length;
+      markers.push(
+        rightAngleMarker(pixel(index), pixel(first), pixel(second), `right-angle-${index}`),
+      );
+      continue;
+    }
+
+    if (mark.kind === "equal") {
+      let valid = true;
+      const segments = mark.segments.map((segment) => {
+        const endpoints = segmentEndpoints(segment);
+        if (!endpoints) {
+          valid = false;
+          return null;
+        }
+        const from = labelIndex(endpoints[0]);
+        const to = labelIndex(endpoints[1]);
+        if (from < 0 || to < 0 || from === to) {
+          valid = false;
+          return null;
+        }
+        return [from, to] as const;
+      });
+      if (!valid) {
+        fallback.push({
+          kind: "text",
+          text: `equal:${mark.count}:${mark.segments.join(",")}`,
+        });
+        continue;
+      }
+      segments.forEach((segment, index) => {
+        if (segment) {
+          markers.push(
+            tickMarkers(
+              pixel(segment[0]),
+              pixel(segment[1]),
+              mark.count,
+              `equal-${index}-${segment[0]}-${segment[1]}`,
+            ),
+          );
+        }
+      });
+      continue;
+    }
+
+    if (mark.kind === "parallel" && !withAngle) {
+      let valid = true;
+      const segments = mark.segments.map((segment) => {
+        const endpoints = segmentEndpoints(segment);
+        if (!endpoints) {
+          valid = false;
+          return null;
+        }
+        const from = labelIndex(endpoints[0]);
+        const to = labelIndex(endpoints[1]);
+        if (from < 0 || to < 0 || from === to) {
+          valid = false;
+          return null;
+        }
+        return [from, to] as const;
+      });
+      if (!valid) {
+        fallback.push({ kind: "text", text: `parallel:${mark.segments.join(",")}` });
+        continue;
+      }
+      segments.forEach((segment, index) => {
+        if (segment) {
+          markers.push(
+            chevronMarkers(
+              pixel(segment[0]),
+              pixel(segment[1]),
+              `parallel-${index}-${segment[0]}-${segment[1]}`,
+            ),
+          );
+        }
+      });
+      continue;
+    }
+
+    fallback.push(
+      mark.kind === "text"
+        ? mark
+        : {
+            kind: "text",
+            text:
+              mark.kind === "parallel"
+                ? `parallel:${mark.segments.join(",")}`
+                : "right_angle",
+          },
+    );
+  }
+
   const polygon = vertices.map(([x, y]) => `${xScale(x)},${yScale(y)}`).join(" ");
 
   return (
@@ -244,40 +491,29 @@ function PolygonFigure({ figure, withAngle }: { figure: FigureSpec; withAngle: b
         <>
           <line
             className="figure-shape"
-            x1={xScale(vertices[1][0])}
-            y1={yScale(vertices[1][1])}
-            x2={xScale(vertices[0][0])}
-            y2={yScale(vertices[0][1])}
+            x1={pixel(1).x}
+            y1={pixel(1).y}
+            x2={pixel(0).x}
+            y2={pixel(0).y}
           />
           <line
             className="figure-shape"
-            x1={xScale(vertices[1][0])}
-            y1={yScale(vertices[1][1])}
-            x2={xScale(vertices[2][0])}
-            y2={yScale(vertices[2][1])}
+            x1={pixel(1).x}
+            y1={pixel(1).y}
+            x2={pixel(2).x}
+            y2={pixel(2).y}
           />
           <path
             className="figure-arc"
-            d={`M ${xScale(vertices[0][0])} ${yScale(vertices[0][1])} Q ${xScale(
+            d={`M ${pixel(0).x} ${pixel(0).y} Q ${xScale(
               (vertices[0][0] + vertices[2][0]) / 2,
-            )} ${yScale((vertices[0][1] + vertices[2][1]) / 2)} ${xScale(
-              vertices[2][0],
-            )} ${yScale(vertices[2][1])}`}
+            )} ${yScale((vertices[0][1] + vertices[2][1]) / 2)} ${pixel(2).x} ${pixel(2).y}`}
           />
-          {marks[0] ? (
-            <text
-              className="figure-text"
-              x={xScale((vertices[0][0] + vertices[2][0]) / 2)}
-              y={yScale((vertices[0][1] + vertices[2][1]) / 2) - 8}
-              textAnchor="middle"
-            >
-              {marks[0]}
-            </text>
-          ) : null}
         </>
       ) : (
         <polygon className="figure-shape figure-shape--filled" points={polygon} />
       )}
+      {markers}
       {vertices.map(([x, y], index) => (
         <g key={`vertex-${index}`}>
           <circle className="figure-point" cx={xScale(x)} cy={yScale(y)} r={4} />
@@ -290,47 +526,28 @@ function PolygonFigure({ figure, withAngle }: { figure: FigureSpec; withAngle: b
           </text>
         </g>
       ))}
-      {!withAngle && marks.length > 0
-        ? marks.slice(0, vertices.length).map((mark, index) => {
-            const next = vertices[(index + 1) % vertices.length];
-            const current = vertices[index];
-            return (
-              <text
-                key={`mark-${index}`}
-                className="figure-text"
-                x={xScale((current[0] + next[0]) / 2)}
-                y={yScale((current[1] + next[1]) / 2) - 6}
-                textAnchor="middle"
-              >
-                {mark}
-              </text>
-            );
-          })
-        : null}
+      {unknownMarkTexts(fallback, withAngle ? "angle" : "triangle")}
     </g>
   );
 }
-
 function ParallelLines({ figure }: { figure: FigureSpec }) {
   const vertices = verticesOf(figure);
-  let lines: Array<[[number, number], [number, number]]>;
-  if (vertices.length >= 4) {
-    lines = [
-      [vertices[0], vertices[1]],
-      [vertices[2], vertices[3]],
-    ];
-  } else {
-    lines = [
-      [
-        [0, 3],
-        [6, 3],
-      ],
-      [
-        [0, 6],
-        [6, 6],
-      ],
-    ];
-  }
+  const lines: Array<[[number, number], [number, number]]> =
+    vertices.length >= 4
+      ? [
+          [vertices[0], vertices[1]],
+          [vertices[2], vertices[3]],
+        ]
+      : [
+          [
+            [0, 3],
+            [6, 3],
+          ],
+          [
+            [0, 6],
+            [6, 6],
+          ],
+        ];
   const all = lines.flat();
   const xs = all.map(([x]) => x);
   const ys = all.map(([, y]) => y);
@@ -338,6 +555,72 @@ function ParallelLines({ figure }: { figure: FigureSpec }) {
   const yDomain = finitePair(figure.yDomain, [Math.min(...ys) - 1, Math.max(...ys) + 1]);
   const xScale = linearScale(domain, [PAD, WIDTH - PAD]);
   const yScale = linearScale(yDomain, [HEIGHT - PAD, PAD]);
+  const toPixel = ([x, y]: [number, number]): Pixel => ({ x: xScale(x), y: yScale(y) });
+  const labels =
+    figure.labels && figure.labels.length >= 4
+      ? figure.labels
+      : ["A", "B", "C", "D"];
+  const labelPoints = new Map<string, Pixel>([
+    [labels[0], toPixel(lines[0][0])],
+    [labels[1], toPixel(lines[0][1])],
+    [labels[2], toPixel(lines[1][0])],
+    [labels[3], toPixel(lines[1][1])],
+  ]);
+  const parsed = parseFigureMarks(figure.marks);
+  const markers: ReactNode[] = [];
+  const fallback: ParsedMark[] = [];
+
+  for (const mark of parsed) {
+    if (mark.kind === "parallel" || mark.kind === "equal") {
+      let valid = true;
+      const segments = mark.segments.map((segment) => {
+        const endpoints = segmentEndpoints(segment);
+        const from = endpoints ? labelPoints.get(endpoints[0]) : undefined;
+        const to = endpoints ? labelPoints.get(endpoints[1]) : undefined;
+        if (!from || !to || from === to) {
+          valid = false;
+          return null;
+        }
+        return [from, to] as const;
+      });
+      if (!valid) {
+        fallback.push({
+          kind: "text",
+          text:
+            mark.kind === "parallel"
+              ? `parallel:${mark.segments.join(",")}`
+              : `equal:${mark.count}:${mark.segments.join(",")}`,
+        });
+        continue;
+      }
+      segments.forEach((segment, index) => {
+        if (!segment) {
+          return;
+        }
+        markers.push(
+          mark.kind === "parallel"
+            ? chevronMarkers(segment[0], segment[1], `parallel-${index}`)
+            : tickMarkers(segment[0], segment[1], mark.count, `equal-${index}`),
+        );
+      });
+      continue;
+    }
+
+    fallback.push(
+      mark.kind === "text"
+        ? mark
+        : {
+            kind: "text",
+            text:
+              mark.kind === "right_angle"
+                ? mark.vertex
+                  ? `right_angle:${mark.vertex}`
+                  : "right_angle"
+                : "mark",
+          },
+    );
+  }
+
   return (
     <g>
       {figure.grid ? <Grid /> : null}
@@ -351,26 +634,11 @@ function ParallelLines({ figure }: { figure: FigureSpec }) {
           y2={yScale(end[1])}
         />
       ))}
-      {(figure.marks ?? []).map((mark, index) => {
-        const line = lines[index % lines.length];
-        const x = (line[0][0] + line[1][0]) / 2;
-        const y = (line[0][1] + line[1][1]) / 2;
-        return (
-          <text
-            key={`mark-${index}`}
-            className="figure-text"
-            x={xScale(x)}
-            y={yScale(y) - 8}
-            textAnchor="middle"
-          >
-            {mark}
-          </text>
-        );
-      })}
+      {markers}
+      {unknownMarkTexts(fallback, "parallel")}
     </g>
   );
 }
-
 function ChartFigure({ figure, histogram }: { figure: FigureSpec; histogram: boolean }) {
   const data = dataOf(figure);
   if (data.length === 0) {

@@ -110,7 +110,7 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 | Показатель | Значение |
 | :--- | :--- |
 | Тесты backend | **138 passed** |
-| Тесты frontend | **113 passed** |
+| Тесты frontend | **123 passed** |
 | E2E Playwright (моки) | **22 passed** + axe 0 critical |
 | Alembic head | **s06_rls_review** (9) |
 | Покрытие engine | **94,27 %** (гейт ≥ 90 %) |

@@ -110,6 +110,94 @@ describe("FigureBlock: 8 видов lesson.v1 v1.2", () => {
     expect(container.querySelector(".figure-grid")).not.toBeNull();
   });
 
+  it("рисует right_angle и equal на треугольнике", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "triangle",
+          vertices: [
+            [0, 0],
+            [4, 0],
+            [0, 3],
+          ],
+          labels: ["A", "B", "C"],
+          marks: ["right_angle:A", "equal:1:AB,AC"],
+          alt: "Прямоугольный треугольник",
+        }}
+      />,
+    );
+    const rightAngle = container.querySelector(".figure-mark--right-angle");
+    expect(rightAngle).not.toBeNull();
+    expect(rightAngle?.getAttribute("aria-hidden")).toBe("true");
+    expect(rightAngle?.querySelector(".figure-mark-stroke")).not.toBeNull();
+
+    const ticks = container.querySelectorAll(".figure-mark--equal .figure-mark-stroke");
+    expect(ticks).toHaveLength(2);
+    expect(container.textContent).not.toContain("right_angle:A");
+    expect(container.textContent).not.toContain("equal:1");
+  });
+
+  it("рисует right_angle у вершины угла", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "angle",
+          vertices: [
+            [0, 0],
+            [2, 0],
+            [2, 2],
+          ],
+          labels: ["A", "O", "B"],
+          marks: ["right_angle"],
+          alt: "Прямой угол",
+        }}
+      />,
+    );
+    expect(container.querySelector(".figure-mark--right-angle")).not.toBeNull();
+  });
+
+  it("рисует parallel-шевроны и сохраняет неизвестные marks текстом", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "parallel_lines",
+          vertices: [
+            [0, 2],
+            [6, 2],
+            [0, 5],
+            [6, 5],
+          ],
+          labels: ["A", "B", "C", "D"],
+          marks: ["parallel:AB,CD", "подпись"],
+          alt: "Параллельные прямые",
+        }}
+      />,
+    );
+    expect(container.querySelector(".figure-mark--parallel")).not.toBeNull();
+    expect(container.querySelectorAll(".figure-mark--parallel polyline")).toHaveLength(4);
+    expect(container.textContent).toContain("подпись");
+  });
+
+  it("невалидный right_angle/equal показывает текст и не падает", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "triangle",
+          vertices: [
+            [0, 0],
+            [4, 0],
+            [0, 3],
+          ],
+          labels: ["A", "B", "C"],
+          marks: ["right_angle:Z", "equal:1:AB,ZZ"],
+          alt: "Треугольник",
+        }}
+      />,
+    );
+    expect(container.textContent).toContain("right_angle:Z");
+    expect(container.textContent).toContain("equal:1:AB,ZZ");
+  });
+
   it("не падает и показывает плашку при плохом expr", () => {
     render(
       <FigureBlock

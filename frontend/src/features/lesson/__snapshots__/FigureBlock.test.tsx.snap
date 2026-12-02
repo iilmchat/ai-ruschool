@@ -40,14 +40,6 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит angle в д
           class="figure-arc"
           d="M 139 196.11764705882354 Q 209.7 150 280.4 103.88235294117646"
         />
-        <text
-          class="figure-text"
-          text-anchor="middle"
-          x="209.7"
-          y="142"
-        >
-          45°
-        </text>
         <g>
           <circle
             class="figure-point"
@@ -91,6 +83,19 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит angle в д
             y="95.88235294117646"
           >
             B
+          </text>
+        </g>
+        <g
+          aria-hidden="true"
+          class="figure-mark figure-mark--text"
+        >
+          <text
+            class="figure-text"
+            text-anchor="middle"
+            x="240"
+            y="28"
+          >
+            45°
           </text>
         </g>
       </g>
@@ -906,22 +911,27 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит parallel_li
           y1="82.79999999999998"
           y2="82.79999999999998"
         />
-        <text
-          class="figure-text"
-          text-anchor="middle"
-          x="240"
-          y="209.2"
+        <g
+          aria-hidden="true"
+          class="figure-mark figure-mark--text"
         >
-          a
-        </text>
-        <text
-          class="figure-text"
-          text-anchor="middle"
-          x="240"
-          y="74.79999999999998"
-        >
-          b
-        </text>
+          <text
+            class="figure-text"
+            text-anchor="middle"
+            x="240"
+            y="28"
+          >
+            a
+          </text>
+          <text
+            class="figure-text"
+            text-anchor="middle"
+            x="240"
+            y="12"
+          >
+            b
+          </text>
+        </g>
       </g>
     </svg>
     <p
@@ -1004,30 +1014,35 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит triangle в
             C
           </text>
         </g>
-        <text
-          class="figure-text"
-          text-anchor="middle"
-          x="240"
-          y="211.2"
+        <g
+          aria-hidden="true"
+          class="figure-mark figure-mark--text"
         >
-          4
-        </text>
-        <text
-          class="figure-text"
-          text-anchor="middle"
-          x="240"
-          y="144"
-        >
-          3
-        </text>
-        <text
-          class="figure-text"
-          text-anchor="middle"
-          x="105.33333333333333"
-          y="144"
-        >
-          5
-        </text>
+          <text
+            class="figure-text"
+            text-anchor="middle"
+            x="240"
+            y="28"
+          >
+            4
+          </text>
+          <text
+            class="figure-text"
+            text-anchor="middle"
+            x="240"
+            y="12"
+          >
+            3
+          </text>
+          <text
+            class="figure-text"
+            text-anchor="middle"
+            x="240"
+            y="-4"
+          >
+            5
+          </text>
+        </g>
       </g>
     </svg>
     <p

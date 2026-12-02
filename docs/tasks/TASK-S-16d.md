@@ -1,9 +1,9 @@
 # TASK S-16d — Семантические `marks` в FigureBlock (v0.2.1, KI-022)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена (отчёт: [S-16d-2026-12-02.md](../sprint-reports/S-16d-2026-12-02.md))
 **Владелец:** UI · **Зависимости:** S-12b ✅ (FigureBlock), v0.2.0 ✅
-**Отчёт:** —
-**Коммит/ветка:** feat/s-16d-figure-marks (создать при старте от origin/main; worktree ai-ruschool-ui)
+**Отчёт:** [S-16d-2026-12-02.md](../sprint-reports/S-16d-2026-12-02.md)
+**Коммит/ветка:** feat/s-16d-figure-marks (worktree ai-ruschool-ui)
 **Релиз:** v0.2.1 (Lead после вливания)
 
 ## Конвенция (утверждено Lead, без изменения схемы)

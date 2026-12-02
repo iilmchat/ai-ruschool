@@ -15,10 +15,19 @@ test("урок с формулами и фигурами: KaTeX, SVG и клав
   await expect(page.locator(".katex-mathml math").first()).toBeAttached();
 
   const figures = page.locator("svg.figure-svg");
-  await expect(figures).toHaveCount(3);
+  await expect(figures).toHaveCount(4);
   await expect(page.getByRole("img", { name: /Прямая y = 2x \+ 1/ })).toBeVisible();
-  await expect(page.getByRole("img", { name: /треугольник ABC/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Прямоугольный треугольник ABC/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Прямой угол AOB/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Столбчатая диаграмма/ })).toBeVisible();
+
+  const triangle = page.getByRole("img", { name: /Прямоугольный треугольник ABC/ });
+  await expect(triangle.locator(".figure-mark--right-angle")).toHaveCount(1);
+  await expect(triangle.locator(".figure-mark--equal .figure-mark-stroke")).toHaveCount(2);
+  await expect(triangle.locator(".figure-mark[aria-hidden='true']").first()).toBeAttached();
+
+  const angle = page.getByRole("img", { name: /Прямой угол AOB/ });
+  await expect(angle.locator(".figure-mark--right-angle")).toHaveCount(1);
 
   const figureTitles = await page
     .locator("svg.figure-svg")
