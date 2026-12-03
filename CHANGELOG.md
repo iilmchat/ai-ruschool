@@ -19,6 +19,20 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-17c (контент: русский язык 10–11, 20 уроков):**
+  - `content/russian/grade-10/` — 10 уроков (`lexis-stylistics` — 2,
+    `morphology-spelling-10` — 3, `syntax-punctuation-10` — 3,
+    `speech-10` — 2); `grade-11/` — 10 (`syntax-punctuation-11` — 3,
+    `spelling-11` — 2, `stylistics-11` — 2, `speech-11` — 3);
+  - 180 заданий (100 классных + 80 домашних), 320 баллов; `text_input` — 40
+    (30 орфография с `lower_trim_strip_punct`, 10 пунктуация с
+    `lower_trim`), `single_choice` — 40, `multi_choice` — 40,
+    `ordering` — 20, `matching` — 20, `manual_review` — 20;
+  - разборы без NLP: `ordering`/`matching`/`choice` с явными вариантами;
+  - в каждом ДЗ ровно один `manual_review` (сочинение-рассуждение,
+    изложение, итоговое сочинение, фото);
+  - итог: **20 уроков**, всего в content/ — **495 уроков**; валидатор
+    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 - (пустая секция — изменения следующего релиза)
 
 ## [0.4.1] — 2026-12-03
