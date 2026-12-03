@@ -70,3 +70,5 @@
 | [TASK-S-16j](TASK-S-16j.md) | Уникальные правые значения в 16 legacy `matching` (KI-026) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16j-2026-12-02.md](../sprint-reports/S-16j-2026-12-02.md) |
 | [TASK-S-16g3](TASK-S-16g3.md) | 10 класс: алгебра и начала анализа/геометрия/вероятность, ≥33 урока | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16g3-2026-12-03.md](../sprint-reports/S-16g3-2026-12-03.md) |
 | [TASK-S-16g4](TASK-S-16g4.md) | 11 класс: алгебра и начала анализа/геометрия/вероятность, ≥33 урока | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16g4-2026-12-03.md](../sprint-reports/S-16g4-2026-12-03.md) |
+| [TASK-S-16i-b](TASK-S-16i-b.md) | figure `polygon`/`circle`: schema v1.3 + валидатор (KI-024) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
+| [TASK-S-16i-u](TASK-S-16i-u.md) | figure `polygon`/`circle`: рендер SVG (KI-024) | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
