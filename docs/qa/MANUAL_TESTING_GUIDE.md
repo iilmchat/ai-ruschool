@@ -4,6 +4,16 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v0.3.1 (2026-12-03)
+
+| Проверка | Результат |
+| :--- | :--- |
+| Live: курс 8 класса 37 уроков, circle-фигура с дугой (0–90°) и alt/desc, polygon (4 вершины A–D), ученик видит урок без ответов | ✅ 6/6 шагов |
+| Контент | 410 уроков валидны (v1.3) |
+| Backend / Frontend | 187 passed / 136 кейсов (127 defs), 22 e2e, axe 0 |
+
+Протокол — [S-16i-release-2026-12-03.md](../sprint-reports/S-16i-release-2026-12-03.md).
+
 ## Результаты приёмки v0.3.0 (2026-12-03)
 
 | Проверка | Результат |
