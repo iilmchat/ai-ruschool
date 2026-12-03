@@ -72,4 +72,4 @@
 | [TASK-S-16g4](TASK-S-16g4.md) | 11 класс: алгебра и начала анализа/геометрия/вероятность, ≥33 урока | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16g4-2026-12-03.md](../sprint-reports/S-16g4-2026-12-03.md) |
 | [TASK-S-16i-b](TASK-S-16i-b.md) | figure `polygon`/`circle`: schema v1.3 + валидатор (KI-024) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-16i-u](TASK-S-16i-u.md) | figure `polygon`/`circle`: рендер SVG (KI-024) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-16i-u-2026-12-03.md](../sprint-reports/S-16i-u-2026-12-03.md) |
-| [TASK-S-16i-k](TASK-S-16i-k.md) | 8 класс: юнит «Окружность» + перевод геометрии на polygon/circle (KI-025) | контент-агент | ⬜ Готова после S-16i-b (worktree ai-ruschool-content) | — |
+| [TASK-S-16i-k](TASK-S-16i-k.md) | 8 класс: юнит «Окружность» + перевод геометрии на polygon/circle (KI-025) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16i-k-2026-12-03.md](../sprint-reports/S-16i-k-2026-12-03.md) |

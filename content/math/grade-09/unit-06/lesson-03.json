@@ -39,12 +39,13 @@
       "type": "figure",
       "content": "Центр и точка окружности.",
       "figure": {
-        "kind": "coordinate_points",
+        "kind": "circle",
+        "center": [1, 2],
+        "radius": 5,
+        "labels": ["O"],
         "points": [
-          { "x": 1, "y": 2, "label": "O(1; 2)" },
-          { "x": 4, "y": 6, "label": "A(4; 6)" }
+          { "x": 4, "y": 6, "label": "A" }
         ],
-        "grid": true,
         "alt": "Центр окружности O(1; 2) и точка A(4; 6)",
         "desc": "Радиус окружности с центром O(1; 2), проходящей через A(4; 6), равен 5."
       }

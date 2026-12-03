@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g8-u9-l02",
+  "subject": "math",
+  "grade": 8,
+  "unit": "circle",
+  "title": "Центральные и вписанные углы",
+  "objectives": [
+    "Ученик различает центральный и вписанный углы",
+    "Ученик применяет связь угла и дуги",
+    "Ученик находит вписанный угол"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 7 - 9-е классы: базовый уровень: учебник; 14-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Окружность"
+      ],
+      "pages": "с. 185–192 (центральные и вписанные углы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Центральный угол** опирается на дугу и равен ей по градусной мере.\n\n**Вписанный угол** равен половине дуги, на которую опирается.\n\nВписанный угол, опирающийся на диаметр, равен $90^\\circ$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Центральный угол $80^\\circ$ опирается на дугу $80^\\circ$; вписанный угол на ту же дугу равен $40^\\circ$."
+    },
+    {
+      "type": "figure",
+      "content": "Центральный угол AOB и дуга AB.",
+      "figure": {
+        "kind": "circle",
+        "center": [0, 0],
+        "radius": 4,
+        "labels": ["O"],
+        "points": [
+          { "x": 4, "y": 0, "label": "A" },
+          { "x": 0, "y": 4, "label": "B" },
+          { "x": -4, "y": 0, "label": "C" }
+        ],
+        "arc": { "startDeg": 0, "endDeg": 90 },
+        "alt": "Окружность с центральным углом AOB и дугой AB",
+        "desc": "Угол AOB — центральный, он опирается на дугу AB в 90 градусов."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Градусная мера дуги равна центральному углу, который на неё опирается."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Центральный угол равен 80°. Найдите градусную меру дуги, на которую он опирается.",
+      "check": { "kind": "numeric", "value": 80, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Центральный угол равен дуге."],
+      "solutionSteps": ["Дуга равна $80^\\circ$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вписанный угол опирается на дугу 100°. Найдите этот угол.",
+      "check": { "kind": "numeric", "value": 50, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вписанный угол в два раза меньше дуги."],
+      "solutionSteps": ["$100:2=50^\\circ$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вписанный угол равен 35°. Найдите дугу, на которую он опирается.",
+      "check": { "kind": "numeric", "value": 70, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Дуга в два раза больше угла."],
+      "solutionSteps": ["$35 \\cdot 2=70^\\circ$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Чему равен вписанный угол, опирающийся на диаметр?",
+      "options": ["$90^\\circ$", "$180^\\circ$", "$45^\\circ$", "$60^\\circ$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Диаметр стягивает полуокружность."],
+      "solutionSteps": ["$90^\\circ$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Центральный угол равен 120°. Найдите вписанный угол, опирающийся на ту же дугу.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Половина центрального угла."],
+      "solutionSteps": ["$120:2=60^\\circ$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Центральный угол равен 140°. Найдите дугу, на которую он опирается.",
+      "check": { "kind": "numeric", "value": 140, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Угол равен дуге."],
+      "solutionSteps": ["$140^\\circ$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вписанный угол равен 40°. Найдите дугу, на которую он опирается.",
+      "check": { "kind": "numeric", "value": 80, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$40 \\cdot 2$."],
+      "solutionSteps": ["$80^\\circ$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Вписанный угол опирается на диаметр. Чему он равен?",
+      "options": ["$90^\\circ$", "$45^\\circ$", "$180^\\circ$", "$60^\\circ$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Диаметр делит окружность пополам."],
+      "solutionSteps": ["$90^\\circ$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради окружность, отметьте центральный и вписанный углы, опирающиеся на одну дугу, и подпишите их. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вписанный угол в два раза меньше центрального."],
+      "solutionSteps": ["Например, центральный $80^\\circ$, вписанный $40^\\circ$."]
+    }
+  ]
+}

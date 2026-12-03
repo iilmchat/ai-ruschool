@@ -19,6 +19,19 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-16i-k (контент: 8 класс — юнит «Окружность» + перевод
+  геометрии 8–11 на `polygon`/`circle`):**
+  - `content/math/grade-08/unit-09/` — 5 уроков `math-g8-u9-l01..l05`
+    (`circle`): элементы окружности, центральные и вписанные углы,
+    касательная, хорды и расстояние от центра, решение задач;
+  - 5 circle-фигур с `center`/`radius`/`points`/`arc`/`labels` и
+    `alt`/`desc`; 5 классных + 4 домашних задания, ровно один
+    `manual_review` в ДЗ;
+  - переведено 15 старых figure-блоков: 12 `polygon` (четырёхугольники,
+    прямоугольные треугольники, основания/сечения) и 3 `circle`
+    (уравнение окружности/сферы); exercises не менялись;
+  - итог: **5 уроков**, всего в content/ — **410 уроков**; валидатор
+    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 - **Sprint S-16i-b (figure `polygon`/`circle`, schema v1.3, KI-024; BackEnd):**
   - `content/schema/lesson.v1.schema.json` — аддитивно v1.3 (без смены
     `schemaVersion`): `kind` += `polygon`/`circle`, `vertices` (≥3 пар `[x,y]`),

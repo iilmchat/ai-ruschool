@@ -39,7 +39,7 @@
       "type": "figure",
       "content": "Прямоугольник ABCD.",
       "figure": {
-        "kind": "triangle",
+        "kind": "polygon",
         "vertices": [
           [0, 0],
           [6, 0],
@@ -47,7 +47,7 @@
           [0, 4]
         ],
         "labels": ["A", "B", "C", "D"],
-        "marks": ["6", "4", "6", "4"],
+        "marks": ["right_angle:A", "right_angle:B", "right_angle:C", "right_angle:D"],
         "alt": "Прямоугольник ABCD со сторонами 6 и 4",
         "desc": "Все углы прямоугольника прямые, противоположные стороны равны, диагонали равны."
       }

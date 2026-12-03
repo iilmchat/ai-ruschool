@@ -39,7 +39,7 @@
       "type": "figure",
       "content": "Трапеция ABCD с основаниями 8 и 6.",
       "figure": {
-        "kind": "triangle",
+        "kind": "polygon",
         "vertices": [
           [0, 0],
           [8, 0],
@@ -47,7 +47,7 @@
           [2, 3]
         ],
         "labels": ["A", "B", "C", "D"],
-        "marks": ["8", "3", "6", "3"],
+        "marks": ["parallel:AB,CD"],
         "alt": "Трапеция ABCD с основаниями 8 и 6",
         "desc": "Основание AB равно 8, основание CD равно 6. Боковые стороны AD и BC не параллельны."
       }

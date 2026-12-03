@@ -39,12 +39,13 @@
       "type": "figure",
       "content": "Центр и точка сферы.",
       "figure": {
-        "kind": "coordinate_points",
+        "kind": "circle",
+        "center": [0, 0],
+        "radius": 5,
+        "labels": ["O"],
         "points": [
-          { "x": 0, "y": 0, "label": "O(0; 0)" },
-          { "x": 3, "y": 4, "label": "A(3; 4)" }
+          { "x": 3, "y": 4, "label": "A" }
         ],
-        "grid": true,
         "alt": "Центр O и точка A сферы на схеме",
         "desc": "Расстояние OA равно радиусу сферы; на схеме радиус равен 5."
       }

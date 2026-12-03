@@ -39,7 +39,7 @@
       "type": "figure",
       "content": "Параллелограмм ABCD.",
       "figure": {
-        "kind": "triangle",
+        "kind": "polygon",
         "vertices": [
           [0, 0],
           [6, 0],
@@ -47,7 +47,7 @@
           [1, 4]
         ],
         "labels": ["A", "B", "C", "D"],
-        "marks": ["6", "4", "6", "4"],
+        "marks": ["parallel:AB,CD", "parallel:BC,AD"],
         "alt": "Параллелограмм ABCD со сторонами 6 и 4",
         "desc": "Противоположные стороны AB и CD равны 6, стороны BC и AD равны 4. Противоположные стороны параллельны."
       }
