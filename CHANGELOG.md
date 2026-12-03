@@ -19,6 +19,26 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-16g3 (контент: математика 10 класс — алгебра и начала анализа,
+  геометрия, вероятность; база, 33 урока):**
+  - **Алгебра и начала анализа** (`line: alimov`, 16 уроков):
+    `content/math/grade-10/unit-01/` — «Тригонометрия» (`trigonometry`, 6);
+    `unit-02/` — «Производная» (`derivative`, 5); `unit-03/` — «Функции
+    и графики» (`functions-10`, 5);
+  - **Геометрия** (`line: atanasyan`, 11 уроков): `unit-04/` —
+    «Параллельность и перпендикулярность» (`parallel-perpendicular`, 4);
+    `unit-05/` — «Многогранники» (`polyhedra`, 4); `unit-06/` — «Векторы
+    в пространстве» (`vectors-space`, 3);
+  - **Вероятность и статистика** (`line: vysotsky`, 6 уроков):
+    `unit-07/` — «Статистика» (`statistics-10`, 3); `unit-08/` —
+    «Вероятность» (`probability-10`, 3);
+  - 14 figure-блоков (`function_plot` — 6, `bar_chart` — 2, `triangle` — 2,
+    `parallel_lines` — 1, `angle` — 1, `coordinate_points` — 1,
+    `histogram` — 1) с `alt`/`desc`; формулы KaTeX, тригонометрия в градусах
+    и радианах; 5 классных + 4 домашних задания, ровно один
+    `manual_review` в ДЗ;
+  - Итог S-16g3: **33 урока**, всего в content/ — **372 урока**; валидатор
+    `domains.content.validate` — зелёный, линт matching без baseline.
 - **Sprint S-16g2 (контент: математика 9 класс — алгебра, геометрия,
   вероятность; база, 33 урока):**
   - **Алгебра** (`line: makarychev`, 16 уроков):

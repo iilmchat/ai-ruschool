@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u2-l01",
+  "subject": "math",
+  "grade": 10,
+  "unit": "derivative",
+  "title": "Понятие производной",
+  "objectives": [
+    "Ученик объясняет смысл производной",
+    "Ученик находит производную в точке",
+    "Ученик понимает геометрический смысл"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Производная"
+      ],
+      "pages": "с. 61–70 (производная)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Производная** функции в точке показывает скорость изменения функции и равна угловому коэффициенту касательной к графику в этой точке.\n\nОбозначение: $f'(x_0)$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $f(x)=x^2$ производная $f'(x)=2x$, поэтому $f'(3)=6$."
+    },
+    {
+      "type": "figure",
+      "content": "График $y=x^2$ и точка касания.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^2",
+        "domain": [-3, 3],
+        "grid": true,
+        "label": "y = x²",
+        "points": [
+          { "x": 1, "y": 1, "label": "(1; 1)" }
+        ],
+        "alt": "Парабола игрек равно икс квадрат с точкой (1; 1)",
+        "desc": "В точке (1; 1) угловой коэффициент касательной равен 2, то есть f'(1)=2."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Производная постоянной равна нулю."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что показывает производная функции в точке?",
+      "options": ["скорость изменения функции", "значение функции", "площадь под графиком", "корень уравнения"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Производная связана с изменением."],
+      "solutionSteps": ["Производная — скорость изменения функции."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите производную функции $f(x)=x^2$ в точке $x=3$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=2x$."],
+      "solutionSteps": ["$f'(3)=2 \\cdot 3=6$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(2)$, если $f(x)=x^2$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=2x$."],
+      "solutionSteps": ["$f'(2)=4$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "В чём геометрический смысл производной?",
+      "options": ["угловой коэффициент касательной", "длина касательной", "площадь фигуры", "угол треугольника"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Касательная — прямая."],
+      "solutionSteps": ["Производная равна угловому коэффициенту касательной."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите производную функции $f(x)=3x+1$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Производная линейной функции равна коэффициенту при $x$."],
+      "solutionSteps": ["$f'(x)=3$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите производную функции $f(x)=x^3$ в точке $x=2$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=3x^2$."],
+      "solutionSteps": ["$3 \\cdot 4=12$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите производную функции $f(x)=5x$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Коэффициент при $x$ равен 5."],
+      "solutionSteps": ["$f'(x)=5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(0)$, если $f(x)=x^2$.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=2x$."],
+      "solutionSteps": ["$f'(0)=0$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради график $y=x^2$ и проведите касательную в точке $x=1$. Объясните, почему $f'(1)=2$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Касательная проходит через $(1;1)$ с угловым коэффициентом 2."],
+      "solutionSteps": ["Уравнение касательной: $y=2x-1$."]
+    }
+  ]
+}

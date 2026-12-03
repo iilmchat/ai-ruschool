@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u3-l05",
+  "subject": "math",
+  "grade": 10,
+  "unit": "functions-10",
+  "title": "Закрепление: функции и графики",
+  "objectives": [
+    "Ученик обобщает свойства функций",
+    "Ученик применяет производную и графики",
+    "Ученик решает комбинированные задачи"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Функции и графики"
+      ],
+      "pages": "с. 149–156 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим область определения, чётность, графики, производную и её применение."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $f(x)=x^2-2x$: $f(3)=3$, $f'(x)=2x-2$, $f'(3)=4$, вершина $(1;-1)$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте ответы по графику и по формуле."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите $f(3)$, если $f(x)=x^2-2x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$9-6$."],
+      "solutionSteps": ["$f(3)=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(3)$, если $f(x)=x^2-2x$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$f'(x)=2x-2$."],
+      "solutionSteps": ["$f'(3)=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Найдите вершину параболы $y=x^2-2x$.",
+      "options": ["$(1;-1)$", "$(-1;1)$", "$(2;0)$", "$(0;0)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x_0=\\frac{2}{2}=1$."],
+      "solutionSteps": ["Вершина $(1;-1)$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Какова область определения функции $f(x)=\\frac{1}{x}$?",
+      "options": ["$x\\ne 0$", "$x>0$", "$x\\ge 0$", "все $x$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знаменатель не равен нулю."],
+      "solutionSteps": ["$x\\ne 0$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите $f(9)$, если $f(x)=\\sqrt{x}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{9}=3$."],
+      "solutionSteps": ["$f(9)=3$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите $f(2)$, если $f(x)=x^2+1$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4+1$."],
+      "solutionSteps": ["$f(2)=5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(2)$, если $f(x)=x^2+1$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$f'(x)=2x$."],
+      "solutionSteps": ["$f'(2)=4$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите наименьшее допустимое значение $x$ для функции $f(x)=\\sqrt{x-4}$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x-4\\ge 0$."],
+      "solutionSteps": ["$x\\ge 4$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составьте в тетради таблицу свойств функций $y=x^2$, $y=x^3$, $y=\\sqrt{x}$ и $y=\\frac{1}{x}$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Укажите область определения, чётность и монотонность."],
+      "solutionSteps": ["Свойства определяются по формулам и графикам."]
+    }
+  ]
+}

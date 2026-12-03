@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u5-l03",
+  "subject": "math",
+  "grade": 10,
+  "unit": "polyhedra",
+  "title": "Площади поверхностей многогранников",
+  "objectives": [
+    "Ученик находит площадь поверхности куба",
+    "Ученик находит площадь поверхности параллелепипеда",
+    "Ученик складывает площади граней"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Многогранники"
+      ],
+      "pages": "с. 67–74 (площади поверхностей)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Площадь поверхности многогранника — сумма площадей всех его граней.\n\nДля куба: $S=6a^2$. Для прямоугольного параллелепипеда: $S=2(ab+bc+ac)$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Куб с ребром $5$: $S=6 \\cdot 25=150$."
+    },
+    {
+      "type": "note",
+      "content": "Полная поверхность = боковая поверхность + площади оснований."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь поверхности куба с ребром 5.",
+      "check": { "kind": "numeric", "value": 150, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$S=6a^2$."],
+      "solutionSteps": ["$6 \\cdot 25=150$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь поверхности прямоугольного параллелепипеда с измерениями 2, 3 и 4.",
+      "check": { "kind": "numeric", "value": 52, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$S=2(ab+bc+ac)$."],
+      "solutionSteps": ["$2(6+12+8)=52$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Площадь основания пирамиды 20, площадь боковой поверхности 30. Найдите полную поверхность.",
+      "check": { "kind": "numeric", "value": 50, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите площади."],
+      "solutionSteps": ["$20+30=50$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь поверхности куба с ребром 2.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6 \\cdot 4$."],
+      "solutionSteps": ["$24$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "По какой формуле вычисляют площадь поверхности куба с ребром $a$?",
+      "options": ["$6a^2$", "$4a^2$", "$a^3$", "$12a$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["У куба шесть равных квадратных граней."],
+      "solutionSteps": ["$S=6a^2$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь поверхности куба с ребром 6.",
+      "check": { "kind": "numeric", "value": 216, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6 \\cdot 36$."],
+      "solutionSteps": ["$216$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь поверхности прямоугольного параллелепипеда с измерениями 1, 2 и 3.",
+      "check": { "kind": "numeric", "value": 22, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2(2+6+3)$."],
+      "solutionSteps": ["$22$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Площадь основания пирамиды 15, площадь боковой поверхности 25. Найдите полную поверхность.",
+      "check": { "kind": "numeric", "value": 40, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$15+25$."],
+      "solutionSteps": ["$40$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради площадь поверхности куба с ребром 7 и параллелепипеда 3×4×5. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте формулы $6a^2$ и $2(ab+bc+ac)$."],
+      "solutionSteps": ["$294$; $2(12+20+15)=94$."]
+    }
+  ]
+}

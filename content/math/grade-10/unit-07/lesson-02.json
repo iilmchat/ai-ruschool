@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u7-l02",
+  "subject": "math",
+  "grade": 10,
+  "unit": "statistics-10",
+  "title": "Дисперсия и стандартное отклонение",
+  "objectives": [
+    "Ученик находит отклонения от среднего",
+    "Ученик вычисляет дисперсию",
+    "Ученик понимает смысл стандартного отклонения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 10 - 11-е классы: базовый уровень: учебник: в 2 частях; 1-е издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 15–24 (дисперсия)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Дисперсия** — среднее арифметическое квадратов отклонений от среднего.\n\n**Стандартное отклонение** — квадратный корень из дисперсии."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $2,4,6,8$ среднее $5$, сумма квадратов отклонений $20$, дисперсия $5$, стандартное отклонение $\\sqrt{5}$."
+    },
+    {
+      "type": "note",
+      "content": "Чем больше дисперсия, тем сильнее разброс значений."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 2, 4, 6, 8.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 20."],
+      "solutionSteps": ["$\\frac{20}{4}=5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для набора 2, 4, 6, 8 найдите сумму квадратов отклонений от среднего.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отклонения: $-3,-1,1,3$."],
+      "solutionSteps": ["$9+1+1+9=20$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите дисперсию набора 2, 4, 6, 8.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$20:4$."],
+      "solutionSteps": ["Дисперсия равна 5."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Чему равно стандартное отклонение набора с дисперсией 5?",
+      "options": ["$\\sqrt{5}$", "5", "$\\sqrt{10}$", "2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Стандартное отклонение — корень из дисперсии."],
+      "solutionSteps": ["$\\sqrt{5}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Все значения набора увеличили на 5. Как изменилась дисперсия?",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отклонения от нового среднего не изменились."],
+      "solutionSteps": ["Дисперсия не изменилась, прирост 0."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 1, 3, 5, 7.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 16."],
+      "solutionSteps": ["$\\frac{16}{4}=4$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Для набора 1, 3, 5, 7 найдите сумму квадратов отклонений от среднего.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Отклонения: $-3,-1,1,3$."],
+      "solutionSteps": ["$9+1+1+9=20$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите дисперсию набора 1, 3, 5, 7.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$20:4$."],
+      "solutionSteps": ["Дисперсия равна 5."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради дисперсию и стандартное отклонение набора 4, 6, 8, 10. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Среднее равно 7."],
+      "solutionSteps": ["Дисперсия 5, стандартное отклонение $\\sqrt{5}$."]
+    }
+  ]
+}

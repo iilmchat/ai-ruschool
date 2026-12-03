@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u8-l02",
+  "subject": "math",
+  "grade": 10,
+  "unit": "probability-10",
+  "title": "Комбинаторика",
+  "objectives": [
+    "Ученик считает перестановки",
+    "Ученик считает сочетания",
+    "Ученик применяет правило умножения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 10 - 11-е классы: базовый уровень: учебник: в 2 частях; 1-е издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Вероятность"
+      ],
+      "pages": "с. 43–52 (комбинаторика)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Число перестановок из $n$ элементов: $P_n=n!$.\n\nЧисло сочетаний: $C_n^k=\\frac{n!}{k!(n-k)!}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $5!=120$; $C_5^2=\\frac{5 \\cdot 4}{2}=10$."
+    },
+    {
+      "type": "note",
+      "content": "В перестановках важен порядок, в сочетаниях — нет."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно расставить 4 разные книги в ряд?",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4!$."],
+      "solutionSteps": ["$4!=24$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 2 дежурных из 5 учеников?",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$C_5^2=\\frac{5 \\cdot 4}{2}$."],
+      "solutionSteps": ["$10$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 1 книгу из 6 и 1 тетрадь из 4?",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Правило умножения."],
+      "solutionSteps": ["$6 \\cdot 4=24$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Число перестановок из $n$ элементов равно...",
+      "options": ["$n!$", "$n^2$", "$\\frac{n(n-1)}{2}$", "$2n$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Произведение чисел от 1 до $n$."],
+      "solutionSteps": ["$P_n=n!$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 3 ученика из 6?",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$C_6^3=\\frac{6 \\cdot 5 \\cdot 4}{1 \\cdot 2 \\cdot 3}$."],
+      "solutionSteps": ["$20$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно расставить 5 разные книг в ряд?",
+      "check": { "kind": "numeric", "value": 120, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5!$."],
+      "solutionSteps": ["$120$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 2 дежурных из 6 учеников?",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$C_6^2=\\frac{6 \\cdot 5}{2}$."],
+      "solutionSteps": ["$15$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 1 ручку из 3 и 1 тетрадь из 5?",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 5$."],
+      "solutionSteps": ["$15$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради задачу на перестановки и задачу на сочетания, решите их. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Определите, важен ли порядок."],
+      "solutionSteps": ["Перестановки — $n!$, сочетания — $C_n^k$."]
+    }
+  ]
+}

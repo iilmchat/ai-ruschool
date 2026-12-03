@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u1-l01",
+  "subject": "math",
+  "grade": 10,
+  "unit": "trigonometry",
+  "title": "Радианная мера угла",
+  "objectives": [
+    "Ученик переводит градусы в радианы",
+    "Ученик переводит радианы в градусы",
+    "Ученик использует связь $180^\\circ=\\pi$"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Тригонометрические функции"
+      ],
+      "pages": "с. 4–12 (радианная мера)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Радианная мера угла основана на длине дуги единичной окружности. Полный оборот соответствует $2\\pi$ радиан, поэтому\n\n$$180^\\circ = \\pi \\text{ рад}.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $90^\\circ = \\frac{\\pi}{2}$ рад, $60^\\circ = \\frac{\\pi}{3}$ рад, $45^\\circ = \\frac{\\pi}{4}$ рад."
+    },
+    {
+      "type": "note",
+      "content": "Чтобы перевести градусы в радианы, умножьте на $\\frac{\\pi}{180}$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Переведите $180^\\circ$ в радианы. Запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$180^\\circ=\\pi$."],
+      "solutionSteps": ["Коэффициент равен 1."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Переведите $90^\\circ$ в радианы. Запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$90^\\circ$ — половина $180^\\circ$."],
+      "solutionSteps": ["$90^\\circ=\\frac{\\pi}{2}$, коэффициент $0{,}5$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $\\frac{\\pi}{2}$ в градусах?",
+      "options": ["$90^\\circ$", "$180^\\circ$", "$45^\\circ$", "$60^\\circ$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\pi$ соответствует $180^\\circ$."],
+      "solutionSteps": ["$\\frac{\\pi}{2}=90^\\circ$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Как записать $60^\\circ$ в радианах?",
+      "options": ["$\\frac{\\pi}{3}$", "$\\frac{\\pi}{6}$", "$\\frac{\\pi}{4}$", "$\\frac{\\pi}{2}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$60^\\circ$ — треть от $180^\\circ$."],
+      "solutionSteps": ["$60^\\circ=\\frac{\\pi}{3}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Сколько градусов содержит $\\pi$ радиан?",
+      "check": { "kind": "numeric", "value": 180, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Используйте основное равенство."],
+      "solutionSteps": ["$\\pi$ рад $=180^\\circ$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Переведите $360^\\circ$ в радианы. Запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Полный оборот — $2\\pi$."],
+      "solutionSteps": ["$360^\\circ=2\\pi$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Как записать $45^\\circ$ в радианах?",
+      "options": ["$\\frac{\\pi}{4}$", "$\\frac{\\pi}{3}$", "$\\frac{\\pi}{6}$", "$\\frac{\\pi}{2}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$45^\\circ$ — половина $90^\\circ$."],
+      "solutionSteps": ["$45^\\circ=\\frac{\\pi}{4}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Сколько градусов содержит $\\frac{\\pi}{6}$ радиан?",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{1}{6}$ от $180^\\circ$."],
+      "solutionSteps": ["$180:6=30^\\circ$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Заполните в тетради таблицу перевода углов $30^\\circ$, $45^\\circ$, $60^\\circ$, $90^\\circ$, $180^\\circ$ в радианы. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Умножайте градусы на $\\frac{\\pi}{180}$."],
+      "solutionSteps": ["$\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$, $\\frac{\\pi}{3}$, $\\frac{\\pi}{2}$, $\\pi$."]
+    }
+  ]
+}

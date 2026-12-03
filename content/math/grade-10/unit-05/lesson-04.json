@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u5-l04",
+  "subject": "math",
+  "grade": 10,
+  "unit": "polyhedra",
+  "title": "Объём многогранников (ознакомительно)",
+  "objectives": [
+    "Ученик вычисляет объём куба и параллелепипеда",
+    "Ученик применяет формулу объёма призмы",
+    "Ученик находит объём пирамиды"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Объёмы многогранников"
+      ],
+      "pages": "с. 75–84 (объём)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Объём прямоугольного параллелепипеда: $V=abc$.\n\nОбъём призмы: $V=S_{\\text{осн}}h$.\n\nОбъём пирамиды: $V=\\frac{1}{3}S_{\\text{осн}}h$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Параллелепипед $2 \\times 3 \\times 5$: $V=2 \\cdot 3 \\cdot 5=30$."
+    },
+    {
+      "type": "note",
+      "content": "Объём измеряется в кубических единицах."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите объём куба с ребром 4.",
+      "check": { "kind": "numeric", "value": 64, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$V=a^3$."],
+      "solutionSteps": ["$4^3=64$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите объём прямоугольного параллелепипеда с измерениями 2, 3 и 5.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$V=abc$."],
+      "solutionSteps": ["$2 \\cdot 3 \\cdot 5=30$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Площадь основания призмы 15, высота 4. Найдите объём.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$V=S_{\\text{осн}}h$."],
+      "solutionSteps": ["$15 \\cdot 4=60$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Площадь основания пирамиды 21, высота 3. Найдите объём.",
+      "check": { "kind": "numeric", "value": 21, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$V=\\frac{1}{3} \\cdot 21 \\cdot 3$."],
+      "solutionSteps": ["$21$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "По какой формуле вычисляют объём прямоугольного параллелепипеда?",
+      "options": ["$abc$", "$2(ab+bc+ac)$", "$a+b+c$", "$\\frac{abc}{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножьте три измерения."],
+      "solutionSteps": ["$V=abc$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите объём куба с ребром 5.",
+      "check": { "kind": "numeric", "value": 125, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5^3$."],
+      "solutionSteps": ["$125$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Площадь основания призмы 12, высота 5. Найдите объём.",
+      "check": { "kind": "numeric", "value": 60, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$12 \\cdot 5$."],
+      "solutionSteps": ["$60$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Площадь основания пирамиды 18, высота 4. Найдите объём.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{1}{3} \\cdot 18 \\cdot 4$."],
+      "solutionSteps": ["$24$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради объёмы куба с ребром 6, параллелепипеда 2×4×5 и пирамиды с основанием 30 и высотой 6. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте три формулы объёма."],
+      "solutionSteps": ["$216$; $40$; $60$."]
+    }
+  ]
+}

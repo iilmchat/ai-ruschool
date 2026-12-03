@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u1-l03",
+  "subject": "math",
+  "grade": 10,
+  "unit": "trigonometry",
+  "title": "Тангенс и котангенс угла",
+  "objectives": [
+    "Ученик находит тангенс и котангенс табличных углов",
+    "Ученик использует формулы $\\operatorname{tg}=\\frac{\\sin}{\\cos}$",
+    "Ученик определяет допустимые значения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Тригонометрические функции"
+      ],
+      "pages": "с. 23–30 (тангенс и котангенс)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$, $\\operatorname{ctg}\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}$.\n\nТангенс не определён при $\\cos\\alpha=0$, котангенс — при $\\sin\\alpha=0$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\operatorname{tg}\\frac{\\pi}{4}=1$, $\\operatorname{tg}\\frac{\\pi}{3}=\\sqrt{3}$, $\\operatorname{ctg}\\frac{\\pi}{4}=1$."
+    },
+    {
+      "type": "note",
+      "content": "Для табличных углов значения тангенса и котангенса полезно помнить."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\operatorname{tg}\\frac{\\pi}{4}$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sin\\frac{\\pi}{4}=\\cos\\frac{\\pi}{4}$."],
+      "solutionSteps": ["$\\operatorname{tg}\\frac{\\pi}{4}=1$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\operatorname{tg} 0$.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sin 0=0$, $\\cos 0=1$."],
+      "solutionSteps": ["$\\operatorname{tg} 0=0$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\operatorname{tg}\\frac{\\pi}{3}$?",
+      "options": ["$\\sqrt{3}$", "1", "$\\frac{1}{\\sqrt{3}}$", "0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{\\pi}{3}=60^\\circ$."],
+      "solutionSteps": ["$\\operatorname{tg} 60^\\circ=\\sqrt{3}$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\operatorname{ctg}\\frac{\\pi}{4}$?",
+      "options": ["1", "0", "$\\sqrt{3}$", "$\\frac{1}{\\sqrt{3}}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Котангенс — величина, обратная тангенсу."],
+      "solutionSteps": ["$\\operatorname{ctg}\\frac{\\pi}{4}=1$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\operatorname{tg}\\frac{\\pi}{6}$?",
+      "options": ["$\\frac{1}{\\sqrt{3}}$", "$\\sqrt{3}$", "1", "0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{\\pi}{6}=30^\\circ$."],
+      "solutionSteps": ["$\\operatorname{tg} 30^\\circ=\\frac{1}{\\sqrt{3}}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\operatorname{tg}\\frac{\\pi}{3}$?",
+      "options": ["$\\sqrt{3}$", "1", "$\\frac{1}{\\sqrt{3}}$", "0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это табличное значение."],
+      "solutionSteps": ["$\\operatorname{tg}\\frac{\\pi}{3}=\\sqrt{3}$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\operatorname{ctg}\\frac{\\pi}{6}$?",
+      "options": ["$\\sqrt{3}$", "$\\frac{1}{\\sqrt{3}}$", "1", "0"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\operatorname{ctg} 30^\\circ=\\sqrt{3}$."],
+      "solutionSteps": ["$\\operatorname{ctg}\\frac{\\pi}{6}=\\sqrt{3}$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\operatorname{tg}\\pi$.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sin\\pi=0$, $\\cos\\pi=-1$."],
+      "solutionSteps": ["$\\operatorname{tg}\\pi=0$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Заполните в тетради таблицу значений синуса, косинуса, тангенса и котангенса для углов $0$, $\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$, $\\frac{\\pi}{3}$, $\\frac{\\pi}{2}$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте табличные значения."],
+      "solutionSteps": ["Для $\\frac{\\pi}{2}$ тангенс не определён."]
+    }
+  ]
+}

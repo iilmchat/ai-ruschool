@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u6-l03",
+  "subject": "math",
+  "grade": 10,
+  "unit": "vectors-space",
+  "title": "Скалярное произведение векторов в пространстве",
+  "objectives": [
+    "Ученик вычисляет скалярное произведение",
+    "Ученик использует условие перпендикулярности",
+    "Ученик находит квадрат длины"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Векторы в пространстве"
+      ],
+      "pages": "с. 103–110 (скалярное произведение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Скалярное произведение векторов $\\vec{a}(x_1;y_1;z_1)$ и $\\vec{b}(x_2;y_2;z_2)$:\n\n$$\\vec{a} \\cdot \\vec{b}=x_1x_2+y_1y_2+z_1z_2.$$\n\nЕсли произведение равно 0, векторы перпендикулярны."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(1;2;3) \\cdot (4;5;6)=4+10+18=32$."
+    },
+    {
+      "type": "note",
+      "content": "$\\vec{a} \\cdot \\vec{a}=|\\vec{a}|^2$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение векторов $(1;2;3)$ и $(4;5;6)$.",
+      "check": { "kind": "numeric", "value": 32, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1 \\cdot 4+2 \\cdot 5+3 \\cdot 6$."],
+      "solutionSteps": ["$4+10+18=32$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение векторов $(2;0;1)$ и $(1;3;2)$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2+0+2$."],
+      "solutionSteps": ["$4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение вектора $(1;2;2)$ на самого себя.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1+4+4$."],
+      "solutionSteps": ["$9$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Если скалярное произведение векторов равно 0, то векторы...",
+      "options": ["перпендикулярны", "параллельны", "равны", "противоположны"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Условие перпендикулярности."],
+      "solutionSteps": ["Векторы перпендикулярны."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение векторов $(1;1;0)$ и $(0;1;1)$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$0+1+0$."],
+      "solutionSteps": ["$1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение векторов $(2;1;0)$ и $(1;3;4)$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2+3+0$."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение вектора $(1;1;1)$ на самого себя.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1+1+1$."],
+      "solutionSteps": ["$3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "При каком условии векторы перпендикулярны?",
+      "options": [
+        "скалярное произведение равно 0",
+        "скалярное произведение равно 1",
+        "длины равны",
+        "координаты равны"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Вспомните условие."],
+      "solutionSteps": ["Скалярное произведение равно 0."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради скалярное произведение $(2;1;2)$ и $(1;2;2)$ и проверьте, перпендикулярны ли векторы $(1;0;1)$ и $(1;1;-1)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Считайте по координатам."],
+      "solutionSteps": ["$2+2+4=8$; $1+0-1=0$, векторы перпендикулярны."]
+    }
+  ]
+}

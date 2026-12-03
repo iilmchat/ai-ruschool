@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u2-l02",
+  "subject": "math",
+  "grade": 10,
+  "unit": "derivative",
+  "title": "Правила дифференцирования",
+  "objectives": [
+    "Ученик применяет правило суммы",
+    "Ученик применяет правило произведения",
+    "Ученик находит производную в точке"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Производная"
+      ],
+      "pages": "с. 71–80 (правила дифференцирования)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Правила дифференцирования:\n\n$(u+v)'=u'+v'$,\n\n$(uv)'=u'v+uv'$,\n\n$\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $f(x)=x^2+3x$, $f'(x)=2x+3$, $f'(2)=7$."
+    },
+    {
+      "type": "note",
+      "content": "Производная суммы равна сумме производных."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Чему равна производная суммы $u+v$?",
+      "options": ["$u'+v'$", "$u'v'$", "$uv$", "$\\frac{u'}{v'}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Дифференцирование линейно."],
+      "solutionSteps": ["$(u+v)'=u'+v'$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(2)$, если $f(x)=x^2+3x$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$f'(x)=2x+3$."],
+      "solutionSteps": ["$f'(2)=4+3=7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(1)$, если $f(x)=x^3-x$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=3x^2-1$."],
+      "solutionSteps": ["$f'(1)=3-1=2$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Чему равна производная произведения $uv$?",
+      "options": ["$u'v+uv'$", "$u'v'$", "$u'+v'$", "$uv$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Правило произведения."],
+      "solutionSteps": ["$(uv)'=u'v+uv'$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(1)$, если $f(x)=2x^2-5x$.",
+      "check": { "kind": "numeric", "value": -1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$f'(x)=4x-5$."],
+      "solutionSteps": ["$f'(1)=4-5=-1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(3)$, если $f(x)=x^2+1$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=2x$."],
+      "solutionSteps": ["$f'(3)=6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(1)$, если $f(x)=x^3+2x$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$f'(x)=3x^2+2$."],
+      "solutionSteps": ["$f'(1)=3+2=5$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равна производная частного $\\frac{u}{v}$?",
+      "options": [
+        "$\\frac{u'v-uv'}{v^2}$",
+        "$\\frac{u'v+uv'}{v^2}$",
+        "$\\frac{u'}{v'}$",
+        "$\\frac{u}{v'}$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["В числителе — разность."],
+      "solutionSteps": ["$\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради производные функций $f(x)=3x^2-2x+5$ и $g(x)=x^3+x$ и вычислите $f'(1)$, $g'(2)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Дифференцируйте каждое слагаемое."],
+      "solutionSteps": ["$f'(x)=6x-2$, $f'(1)=4$; $g'(x)=3x^2+1$, $g'(2)=13$."]
+    }
+  ]
+}

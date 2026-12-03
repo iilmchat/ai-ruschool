@@ -68,4 +68,4 @@
 | [TASK-S-16g2](TASK-S-16g2.md) | 9 класс: алгебра/геометрия/вероятность, ≥33 урока | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16g2-2026-12-02.md](../sprint-reports/S-16g2-2026-12-02.md) |
 | [TASK-S-16h](TASK-S-16h.md) | Линт уникальности `matching` (KI-023) | BackEnd | ✅ Выполнена (основной worktree) | [S-16h-2026-12-02.md](../sprint-reports/S-16h-2026-12-02.md) |
 | [TASK-S-16j](TASK-S-16j.md) | Уникальные правые значения в 16 legacy `matching` (KI-026) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16j-2026-12-02.md](../sprint-reports/S-16j-2026-12-02.md) |
-| [TASK-S-16g3](TASK-S-16g3.md) | 10 класс: алгебра и начала анализа/геометрия/вероятность, ≥33 урока | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-S-16g3](TASK-S-16g3.md) | 10 класс: алгебра и начала анализа/геометрия/вероятность, ≥33 урока | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16g3-2026-12-03.md](../sprint-reports/S-16g3-2026-12-03.md) |

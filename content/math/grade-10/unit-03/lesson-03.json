@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u3-l03",
+  "subject": "math",
+  "grade": 10,
+  "unit": "functions-10",
+  "title": "Корни и степени",
+  "objectives": [
+    "Ученик применяет свойства корней",
+    "Ученик переходит к дробной степени",
+    "Ученик вычисляет значения выражений"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Степени и корни"
+      ],
+      "pages": "с. 129–138 (корни и степени)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Дробная степень: $a^{\\frac{m}{n}}=\\sqrt[n]{a^m}$ при $a\\ge 0$.\n\nНапример, $8^{\\frac{1}{3}}=\\sqrt[3]{8}=2$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\sqrt{16}+\\sqrt[3]{8}=4+2=6$."
+    },
+    {
+      "type": "note",
+      "content": "Корень чётной степени определён только для неотрицательных чисел."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{16}+\\sqrt[3]{8}$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{16}=4$, $\\sqrt[3]{8}=2$."],
+      "solutionSteps": ["$4+2=6$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Чему равно $a^{\\frac{1}{2}}$ при $a\\ge 0$?",
+      "options": ["$\\sqrt{a}$", "$a^2$", "$\\frac{1}{a}$", "$2a$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Степень $\\frac{1}{2}$ — квадратный корень."],
+      "solutionSteps": ["$a^{\\frac{1}{2}}=\\sqrt{a}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $8^{\\frac{1}{3}}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2^3=8$."],
+      "solutionSteps": ["$8^{\\frac{1}{3}}=2$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Вычислите $16^{\\frac{1}{4}}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2^4=16$."],
+      "solutionSteps": ["$16^{\\frac{1}{4}}=2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Чему равно $a^{\\frac{m}{n}}$ при $a\\ge 0$?",
+      "options": ["$\\sqrt[n]{a^m}$", "$a^{m+n}$", "$\\frac{a^m}{n}$", "$\\sqrt{a}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Знаменатель степени — показатель корня."],
+      "solutionSteps": ["$a^{\\frac{m}{n}}=\\sqrt[n]{a^m}$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $27^{\\frac{1}{3}}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3^3=27$."],
+      "solutionSteps": ["$27^{\\frac{1}{3}}=3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\sqrt{25}+\\sqrt[3]{27}$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$5+3$."],
+      "solutionSteps": ["$8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $a^{\\frac{1}{3}}$ при $a\\ge 0$?",
+      "options": ["$\\sqrt[3]{a}$", "$a^3$", "$\\frac{a}{3}$", "$\\sqrt{a}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Степень $\\frac{1}{3}$ — кубический корень."],
+      "solutionSteps": ["$a^{\\frac{1}{3}}=\\sqrt[3]{a}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычислите в тетради $\\sqrt[4]{16}$, $27^{\\frac{1}{3}}$ и $\\sqrt{49}+\\sqrt[3]{64}$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Подберите число, дающее подкоренное значение."],
+      "solutionSteps": ["$2$; $3$; $7+4=11$."]
+    }
+  ]
+}

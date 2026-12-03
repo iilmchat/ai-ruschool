@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u3-l01",
+  "subject": "math",
+  "grade": 10,
+  "unit": "functions-10",
+  "title": "Числовые функции и их свойства",
+  "objectives": [
+    "Ученик находит область определения",
+    "Ученик определяет чётность функции",
+    "Ученик читает свойства функции"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Функции и графики"
+      ],
+      "pages": "с. 109–118 (числовые функции)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Область определения** — все значения $x$, при которых функция имеет смысл.\n\nФункция **чётная**, если $f(-x)=f(x)$; **нечётная**, если $f(-x)=-f(x)$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $f(x)=x^2$ — чётная, $g(x)=x^3$ — нечётная, $h(x)=\\frac{1}{x-2}$ не определена при $x=2$."
+    },
+    {
+      "type": "note",
+      "content": "Знаменатель не равен нулю, подкоренное выражение неотрицательно."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что называют областью определения функции?",
+      "options": ["все допустимые значения $x$", "все значения $y$", "нули функции", "производную"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это множество аргументов."],
+      "solutionSteps": ["Область определения — все допустимые $x$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "При каком $x$ функция $f(x)=\\frac{1}{x-2}$ не определена?",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Знаменатель не равен нулю."],
+      "solutionSteps": ["$x-2=0$, значит, $x=2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какой является функция $f(x)=x^2$?",
+      "options": ["чётной", "нечётной", "ни чётной, ни нечётной", "периодической"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$(-x)^2=x^2$."],
+      "solutionSteps": ["Функция чётная."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Какой является функция $f(x)=x^3$?",
+      "options": ["нечётной", "чётной", "постоянной", "периодической"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$(-x)^3=-x^3$."],
+      "solutionSteps": ["Функция нечётная."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите наименьшее допустимое значение $x$ для функции $f(x)=\\sqrt{x-1}$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подкоренное выражение неотрицательно."],
+      "solutionSteps": ["$x-1\\ge 0$, значит, $x\\ge 1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "При каком $x$ функция $f(x)=\\frac{1}{x+3}$ не определена?",
+      "check": { "kind": "numeric", "value": -3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x+3=0$."],
+      "solutionSteps": ["$x=-3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какая функция является чётной?",
+      "options": ["$f(x)=x^4$", "$f(x)=x^3$", "$f(x)=x$", "$f(x)=\\frac{1}{x}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Проверьте $f(-x)=f(x)$."],
+      "solutionSteps": ["$x^4$ — чётная функция."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите наименьшее допустимое значение $x$ для функции $f(x)=\\sqrt{x-2}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x-2\\ge 0$."],
+      "solutionSteps": ["$x\\ge 2$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запишите в тетради область определения функций $\\frac{1}{x-4}$ и $\\sqrt{x+2}$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Учтите ограничения знаменателя и корня."],
+      "solutionSteps": ["$x\\ne 4$; $x\\ge -2$."]
+    }
+  ]
+}

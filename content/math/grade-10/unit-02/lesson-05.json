@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g10-u2-l05",
+  "subject": "math",
+  "grade": 10,
+  "unit": "derivative",
+  "title": "Касательная и задачи с производной",
+  "objectives": [
+    "Ученик находит угловой коэффициент касательной",
+    "Ученик записывает уравнение касательной",
+    "Ученик применяет производную в задачах"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Применение производной"
+      ],
+      "pages": "с. 99–108 (касательная)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Уравнение касательной к графику $y=f(x)$ в точке $x_0$:\n\n$$y=f(x_0)+f'(x_0)(x-x_0).$$\n\nУгловой коэффициент касательной равен $f'(x_0)$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $f(x)=x^2$, $x_0=1$: $f(1)=1$, $f'(1)=2$, касательная $y=1+2(x-1)=2x-1$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте, что точка касания лежит на графике и на прямой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите угловой коэффициент касательной к графику $f(x)=x^2$ в точке $x=2$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Угловой коэффициент равен $f'(2)$."],
+      "solutionSteps": ["$f'(x)=2x$, значит, $f'(2)=4$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите значение функции $f(x)=x^2$ в точке $x=2$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте 2 в формулу."],
+      "solutionSteps": ["$f(2)=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Как записывают уравнение касательной в точке $x_0$?",
+      "options": [
+        "$y=f(x_0)+f'(x_0)(x-x_0)$",
+        "$y=f'(x_0)+f(x_0)x$",
+        "$y=f(x_0)x$",
+        "$y=f(x_0)-f'(x_0)$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Используйте точку и угловой коэффициент."],
+      "solutionSteps": ["$y=f(x_0)+f'(x_0)(x-x_0)$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Для $f(x)=x^2$ в точке $x_0=1$ составлена касательная $y=2x-1$. Найдите её значение при $x=0$.",
+      "check": { "kind": "numeric", "value": -1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подставьте $x=0$."],
+      "solutionSteps": ["$y(0)=-1$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(2)$, если $f(x)=x^3$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$f'(x)=3x^2$."],
+      "solutionSteps": ["$3 \\cdot 4=12$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите угловой коэффициент касательной к $f(x)=x^2$ в точке $x=3$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=2x$."],
+      "solutionSteps": ["$f'(3)=6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Для $f(x)=x^2$ в точке $x_0=1$ касательная имеет вид $y=2x-1$. Найдите её значение при $x=2$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подставьте $x=2$."],
+      "solutionSteps": ["$y(2)=3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите $f'(1)$, если $f(x)=x^3$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$f'(x)=3x^2$."],
+      "solutionSteps": ["$f'(1)=3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составьте в тетради уравнение касательной к $f(x)=x^2$ в точке $x_0=2$ и постройте её. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$f(2)=4$, $f'(2)=4$."],
+      "solutionSteps": ["$y=4+4(x-2)=4x-4$."]
+    }
+  ]
+}
