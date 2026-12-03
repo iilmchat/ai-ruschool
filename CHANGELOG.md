@@ -19,6 +19,22 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-17b (контент: русский язык 5–9, 35 уроков):**
+  - `content/russian/grade-05/` — 7 уроков (`syntax-5` — 2,
+    `phonetics-lexis-5` — 2, `morphology-5` — 3); `grade-06/` — 7
+    (`morphemics-6` — 2, `morphology-6` — 3, `syntax-6` — 2);
+    `grade-07/` — 7 (`morphology-7` — 3, `syntax-7` — 2, `spelling-7` —
+    2); `grade-08/` — 7 (`syntax-8` — 4, `punctuation-8` — 2,
+    `spelling-8` — 1); `grade-09/` — 7 (`syntax-9` — 3,
+    `punctuation-9` — 2, `spelling-9` — 1, `speech-9` — 1);
+  - 315 заданий (175 классных + 140 домашних), 560 баллов; `text_input` — 70
+    (44 орфография с `lower_trim_strip_punct`, 26 пунктуация с
+    `lower_trim`), `single_choice` — 70, `multi_choice` — 70,
+    `ordering` — 35, `matching` — 35, `manual_review` — 35;
+  - разборы без NLP: `ordering`/`matching`/`choice` с явными вариантами;
+  - в каждом ДЗ ровно один `manual_review` (изложение/сочинение, фото);
+  - итог: **35 уроков**, всего в content/ — **475 уроков**; валидатор
+    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 - (пустая секция — изменения следующего релиза)
 
 ## [0.4.0] — 2026-12-03
