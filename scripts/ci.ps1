@@ -18,6 +18,10 @@ Write-Host "[ci] compose config..."
 docker compose -f $compose config -q
 if ($LASTEXITCODE -ne 0) { throw "compose config failed" }
 
+Write-Host "[ci] ensure infra (db/redis/minio) для lifespan тестов..."
+docker compose -f $compose up -d db redis minio
+if ($LASTEXITCODE -ne 0) { throw "infra up failed" }
+
 if (-not $SkipStack) {
     Write-Host "[ci] alembic upgrade head..."
     docker compose -f $compose run --rm migrate
