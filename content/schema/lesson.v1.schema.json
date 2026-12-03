@@ -63,7 +63,7 @@
       "required": ["kind"],
       "properties": {
         "kind": {
-          "enum": ["function_plot", "coordinate_points", "number_line", "triangle", "angle", "parallel_lines", "bar_chart", "histogram"]
+          "enum": ["function_plot", "coordinate_points", "number_line", "triangle", "angle", "parallel_lines", "bar_chart", "histogram", "polygon", "circle"]
         },
         "expr": { "type": "string" },
         "domain": { "type": "array", "items": { "type": "number" } },
@@ -83,7 +83,33 @@
             }
           }
         },
-        "vertices": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+        "vertices": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        },
+        "center": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "arc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["startDeg", "endDeg"],
+          "properties": {
+            "startDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+            "endDeg": { "type": "number", "minimum": 0, "maximum": 360 }
+          }
+        },
+        "closed": { "type": "boolean" },
         "labels": { "type": "array", "items": { "type": "string" } },
         "marks": { "type": "array", "items": { "type": "string" } },
         "data": {

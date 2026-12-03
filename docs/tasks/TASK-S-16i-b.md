@@ -1,10 +1,10 @@
 # TASK S-16i-b — BackEnd: figure-виды `polygon` и `circle` (schema v1.3, KI-024)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Готово
 **Владелец:** BackEnd · **Зависимости:** v0.3.0 ✅
-**Отчёт:** —
-**Коммит/ветка:** feat/s-16i-schema-polygon-circle (создать при старте от origin/main)
-**Worktree:** `C:\Projects\AI\ai-ruschool-be` (только этот; НЕ основной и НЕ content/ui)
+**Отчёт:** [S-16i-b-2026-12-03.md](../sprint-reports/S-16i-b-2026-12-03.md)
+**Коммит/ветка:** feat/s-16i-schema-polygon-circle
+**Worktree:** `C:\Projects\AI\ai-ruschool-be`
 
 ## Спецификация (утверждена Lead, аддитивно к v1.2)
 

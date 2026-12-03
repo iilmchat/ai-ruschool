@@ -19,6 +19,18 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-16i-b (figure `polygon`/`circle`, schema v1.3, KI-024; BackEnd):**
+  - `content/schema/lesson.v1.schema.json` — аддитивно v1.3 (без смены
+    `schemaVersion`): `kind` += `polygon`/`circle`, `vertices` (≥3 пар `[x,y]`),
+    `center`, `radius` (>0), `arc` (`startDeg`/`endDeg`), `closed`, `labels`;
+  - `backend/domains/content/models.py` — `Figure`/`FigureArc`:
+    `vertices`/`center`/`radius`/`arc`/`closed`/`labels`, Literal kinds;
+  - `backend/domains/content/validate.py` — линты polygon (≥3 вершин, labels,
+    marks по конвенции) и circle (radius>0, arc, точки внутри/на окружности,
+    tolerance 1e-6); ошибки с id урока/блока;
+  - тесты schema/pydantic/линтов; старые фигуры и 405 уроков валидны;
+  - KI-024 Fixed (BackEnd, частично: SVG-рендер — S-16i-u), отчёт
+    `docs/sprint-reports/S-16i-b-2026-12-03.md`, TASK-S-16i-b ✅.
 - (пустая секция — изменения следующего релиза)
 
 ## [0.3.0] — 2026-12-03

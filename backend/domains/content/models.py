@@ -103,10 +103,18 @@ class FigureBar(_StrictModel):
     value: float
 
 
+class FigureArc(_StrictModel):
+    """Дуга окружности в градусах (0 ≤ startDeg < endDeg ≤ 360)."""
+
+    startDeg: float = Field(ge=0, le=360)
+    endDeg: float = Field(ge=0, le=360)
+
+
 class Figure(_StrictModel):
     """Декларативная фигура урока (ADR-012): рендер в SVG на клиенте.
 
     `expr` вычисляется ограниченным парсером (без eval) — только для отображения.
+    v1.3: `polygon` (vertices/labels/marks/closed) и `circle` (center/radius/arc).
     """
 
     kind: Literal[
@@ -118,6 +126,8 @@ class Figure(_StrictModel):
         "parallel_lines",
         "bar_chart",
         "histogram",
+        "polygon",
+        "circle",
     ]
     expr: str | None = None
     domain: list[float] | None = None
@@ -125,7 +135,15 @@ class Figure(_StrictModel):
     grid: bool | None = None
     label: str | None = None
     points: list[FigurePoint] | None = None
-    vertices: list[list[float]] | None = None
+    vertices: list[
+        Annotated[list[float], Field(min_length=2, max_length=2)]
+    ] | None = Field(default=None, min_length=3)
+    center: list[float] | None = Field(
+        default=None, min_length=2, max_length=2
+    )
+    radius: float | None = Field(default=None, gt=0)
+    arc: FigureArc | None = None
+    closed: bool | None = None
     labels: list[str] | None = None
     marks: list[str] | None = None
     data: list[FigureBar] | None = None

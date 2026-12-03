@@ -315,19 +315,17 @@
 - **План:** S-16h (валидатор) ✅; контент — S-16j ✅ (KI-026 Fixed).
 
 ### KI-024 — Нет figure-видов `polygon` и `circle`
-- **Приоритет:** 🟡 Medium | **Статус:** Open
+- **Приоритет:** 🟡 Medium | **Статус:** Fixed (BackEnd, частично: рендер — UI)
 - **Обнаружено:** 2026-12-02 (планирование S-16g1/S-16g2)
-- **Описание:** figure-спека v1.2 поддерживает `triangle`, но не многоугольники
-  и не окружность/дугу: для 8 класса (параллелограмм, трапеция, ромб), 9 класса
-  (окружность, круг, дуга) и 10–11 (сечения) нужны виды `polygon` и
-  `circle`/`arc`. Пока четырёхугольники описываются текстом + `alt`/`desc`,
-  чертежи — через `triangle` (диагональ), `parallel_lines`, `angle`.
-- **Затронуты:** `content/schema/lesson.v1.schema.json` (v1.3), `domains/content/models.py`,
-  `frontend/src/features/lesson/FigureBlock.tsx`, контент 8–11.
-- **Решение:** аддитивно добавить `kind: "polygon"` (vertices/labels/marks)
-  и `kind: "circle"` (center/radius/arc/labels), рендер SVG, валидатор, тесты;
-  миграция контента геометрии 8–11.
-- **План:** BackEnd+UI (S-16i или v0.3.1), до массового контента 9–11.
+- **Исправлено (BackEnd):** 2026-12-03 (S-16i-b)
+- **Описание:** figure-спека v1.2 поддерживала `triangle`, но не многоугольники
+  и не окружность/дугу; для 8–11 классов нужны виды `polygon` и `circle`.
+- **Решение (BackEnd):** schema v1.3 аддитивно добавила `polygon`
+  (vertices/labels/marks/closed) и `circle` (center/radius/arc/labels);
+  pydantic-модель `Figure`/`FigureArc`; линты (≥3 вершин, labels, marks,
+  radius>0, arc, точки внутри/на окружности); старые фигуры валидны.
+  Рендер SVG — UI-трек S-16i-u; миграция контента 8–11 — content-агент.
+- **План:** BackEnd ✅ S-16i-b; UI S-16i-u; контент — по мере S-16g.
 
 ### KI-025 — 8 класс: пропущен юнит «Окружность» (программа Атанасяна)
 - **Приоритет:** 🟡 Medium | **Статус:** Open
@@ -395,6 +393,6 @@
 | KI-021 | 🟢 Low | Open | до S-16+ (CAS timeout) |
 | KI-022 | 🟡 Medium | Fixed | S-16d (v0.2.1, UI: семантические marks) |
 | KI-023 | 🟢 Low | Fixed | S-16h (валидатор); контент — KI-026 |
-| KI-024 | 🟡 Medium | Open | S-16i/v0.3.1 (figure polygon/circle) |
+| KI-024 | 🟡 Medium | Fixed (BackEnd) | S-16i-b; UI S-16i-u |
 | KI-025 | 🟡 Medium | Open | v0.3.x (8 класс: окружность) |
 | KI-026 | 🟡 Medium | Fixed | S-16j (16 matching; baseline удалён) |

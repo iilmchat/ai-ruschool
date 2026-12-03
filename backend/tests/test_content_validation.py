@@ -278,3 +278,119 @@ def test_function_plot_requires_expr() -> None:
     errors = validate_lesson_data(data)
     assert any("обязателен expr" in error for error in errors)
 
+
+def _polygon_block() -> dict[str, Any]:
+    """Валидный polygon-блок (v1.3) для тестов."""
+    return {
+        "type": "figure",
+        "content": "Четырёхугольник.",
+        "figure": {
+            "kind": "polygon",
+            "vertices": [[0, 0], [4, 0], [3, 3], [1, 3]],
+            "labels": ["A", "B", "C", "D"],
+            "marks": ["right_angle:A", "equal:1:AB,CD", "parallel:AB,CD"],
+            "closed": True,
+            "alt": "Четырёхугольник ABCD",
+            "desc": "Вершины A, B, C, D; стороны AB и CD равны и параллельны.",
+        },
+    }
+
+
+def _circle_block() -> dict[str, Any]:
+    """Валидный circle-блок (v1.3) для тестов."""
+    return {
+        "type": "figure",
+        "content": "Окружность.",
+        "figure": {
+            "kind": "circle",
+            "center": [0, 0],
+            "radius": 3,
+            "points": [{"x": 3, "y": 0, "label": "A"}],
+            "arc": {"startDeg": 0, "endDeg": 90},
+            "labels": ["O"],
+            "alt": "Окружность с центром O и радиусом 3",
+            "desc": "Точка A лежит на окружности, дуга от 0 до 90 градусов.",
+        },
+    }
+
+
+def test_polygon_and_circle_valid() -> None:
+    """Валидные polygon/circle проходят schema, pydantic и линты."""
+    data = _example_data()
+    data["blocks"].extend([_polygon_block(), _circle_block()])
+    errors = validate_lesson_data(data)
+    assert errors == [], "\n".join(errors)
+
+
+def test_old_number_line_figure_still_valid() -> None:
+    """Старые figure-виды (number_line) не ломаются v1.3."""
+    data = _example_data()
+    data["blocks"].append(_figure_block())
+    errors = validate_lesson_data(data)
+    assert errors == [], "\n".join(errors)
+
+
+def test_polygon_min_vertices_and_labels_rejected() -> None:
+    """polygon с <3 вершинами и несовпадающими labels отклоняется."""
+    data = _example_data()
+    block = _polygon_block()
+    block["figure"]["vertices"] = [[0, 0], [1, 1]]
+    block["figure"]["labels"] = ["A"]
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("polygon требует минимум 3 вершины" in error for error in errors)
+
+
+def test_polygon_labels_length_rejected() -> None:
+    """labels в polygon должен совпадать по длине с vertices."""
+    data = _example_data()
+    block = _polygon_block()
+    block["figure"]["labels"] = ["A", "B", "C"]
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("labels должен совпадать по длине" in error for error in errors)
+
+
+def test_polygon_invalid_mark_rejected() -> None:
+    """marks в polygon проверяются по конвенции S-16d."""
+    data = _example_data()
+    block = _polygon_block()
+    block["figure"]["marks"] = ["bad_mark"]
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("marks[0] не соответствует конвенции" in error for error in errors)
+
+
+def test_circle_radius_and_arc_rejected() -> None:
+    """circle: radius должен быть >0, arc — 0 ≤ start < end ≤ 360."""
+    data = _example_data()
+    block = _circle_block()
+    block["figure"]["radius"] = 0
+    block["figure"]["arc"] = {"startDeg": 90, "endDeg": 90}
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("radius > 0" in error for error in errors)
+    assert any("0 ≤ startDeg < endDeg ≤ 360" in error for error in errors)
+
+
+def test_circle_point_outside_rejected() -> None:
+    """circle: точки обязаны лежать внутри/на окружности (tolerance 1e-6)."""
+    data = _example_data()
+    block = _circle_block()
+    block["figure"]["points"] = [{"x": 3.001, "y": 0}]
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("вне окружности" in error for error in errors)
+
+
+def test_circle_requires_center_and_radius() -> None:
+    """circle без center/radius отклоняется линтом."""
+    data = _example_data()
+    block = _circle_block()
+    block["figure"].pop("center")
+    block["figure"].pop("radius")
+    data["blocks"].append(block)
+    errors = validate_lesson_data(data)
+    assert any("circle требует center" in error for error in errors)
+    assert any("circle требует radius" in error for error in errors)
+

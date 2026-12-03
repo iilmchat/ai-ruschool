@@ -35,9 +35,15 @@ _FIGURE_KINDS = frozenset(
         "parallel_lines",
         "bar_chart",
         "histogram",
+        "polygon",
+        "circle",
     }
 )
 _MAX_FIGURE_POINTS = 50
+_MARK_PATTERN = re.compile(
+    r"^(?:right_angle(?::\S+)?|equal:[1-3]:\S+,\S+|parallel:\S+,\S+)$"
+)
+_CIRCLE_TOLERANCE = 1e-6
 
 
 def _is_number(value: Any) -> bool:
@@ -58,6 +64,112 @@ def _lint_delimiters(label: str, text: Any, errors: list[str]) -> None:
         errors.append(
             f"{label}: несбалансированные $ (нечётное число, формула не закрыта)"
         )
+
+
+def _number(value: Any) -> float | None:
+    """Вернуть конечное число как float (bool/None → None)."""
+    if (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    ):
+        return float(value)
+    return None
+
+
+def _point_xy(value: Any) -> tuple[float, float] | None:
+    """Вернуть [x, y] как кортеж чисел или None."""
+    if isinstance(value, list) and len(value) == 2:
+        x = _number(value[0])
+        y = _number(value[1])
+        if x is not None and y is not None:
+            return x, y
+    return None
+
+
+def _lint_polygon(label: str, figure: dict[str, Any], errors: list[str]) -> None:
+    """Полигон: ≥3 вершин, labels по длине, marks по конвенции S-16d."""
+    vertices = figure.get("vertices")
+    if not isinstance(vertices, list) or len(vertices) < 3:
+        errors.append(f"{label}: polygon требует минимум 3 вершины")
+        return
+    for index, vertex in enumerate(vertices):
+        if _point_xy(vertex) is None:
+            errors.append(f"{label}: vertices[{index}] должен быть [x, y]")
+
+    labels = figure.get("labels")
+    if labels is not None:
+        if not isinstance(labels, list) or len(labels) != len(vertices):
+            errors.append(
+                f"{label}: labels должен совпадать по длине с vertices "
+                f"({len(vertices)})"
+            )
+        elif not all(isinstance(item, str) for item in labels):
+            errors.append(f"{label}: labels должны быть строками")
+
+    marks = figure.get("marks")
+    if marks is not None:
+        if not isinstance(marks, list):
+            errors.append(f"{label}: marks должен быть массивом")
+        else:
+            for index, mark in enumerate(marks):
+                if not isinstance(mark, str) or not _MARK_PATTERN.fullmatch(mark):
+                    errors.append(
+                        f"{label}: marks[{index}] не соответствует конвенции "
+                        "(right_angle[:V], equal:N:A,B, parallel:A,B)"
+                    )
+
+    closed = figure.get("closed")
+    if closed is not None and not isinstance(closed, bool):
+        errors.append(f"{label}: closed должен быть boolean")
+
+
+def _lint_circle(label: str, figure: dict[str, Any], errors: list[str]) -> None:
+    """Окружность: center/radius, arc-диапазон, points внутри/на окружности."""
+    center = _point_xy(figure.get("center"))
+    radius = _number(figure.get("radius"))
+    radius_ok = radius is not None and radius > 0
+    if center is None:
+        errors.append(f"{label}: circle требует center [x, y]")
+    if not radius_ok:
+        errors.append(f"{label}: circle требует radius > 0")
+
+    arc = figure.get("arc")
+    if arc is not None:
+        if not isinstance(arc, dict):
+            errors.append(f"{label}: arc должен быть объектом")
+        else:
+            start = _number(arc.get("startDeg"))
+            end = _number(arc.get("endDeg"))
+            if start is None or end is None:
+                errors.append(f"{label}: arc требует startDeg и endDeg")
+            elif not (0 <= start < end <= 360):
+                errors.append(
+                    f"{label}: arc требует 0 ≤ startDeg < endDeg ≤ 360"
+                )
+
+    points = figure.get("points")
+    if points is not None:
+        if not isinstance(points, list):
+            errors.append(f"{label}: points должен быть массивом")
+        elif center is not None and radius is not None and radius > 0:
+            for index, point in enumerate(points):
+                if not isinstance(point, dict):
+                    errors.append(f"{label}: points[{index}] должен быть объектом")
+                    continue
+                x = _number(point.get("x"))
+                y = _number(point.get("y"))
+                if x is None or y is None:
+                    errors.append(
+                        f"{label}: points[{index}] требует числовые x и y"
+                    )
+                    continue
+                distance = math.hypot(x - center[0], y - center[1])
+                if distance > radius + _CIRCLE_TOLERANCE:
+                    errors.append(
+                        f"{label}: points[{index}] вне окружности "
+                        f"(distance={distance:.6g}, radius={radius})"
+                    )
 
 
 def _lint_figure(label: str, figure: dict[str, Any], errors: list[str]) -> None:
@@ -115,9 +227,15 @@ def _lint_figure(label: str, figure: dict[str, Any], errors: list[str]) -> None:
                 if not _is_number(item.get("value")):
                     errors.append(f"{label}: data[{index}].value должен быть числом")
 
+    if kind == "polygon":
+        _lint_polygon(label, figure, errors)
+    elif kind == "circle":
+        _lint_circle(label, figure, errors)
+
 
 def _lint_blocks(data: dict[str, Any], errors: list[str]) -> None:
     """Проверить текстовые блоки и figure-спеки урока."""
+    lesson_id = str(data.get("id", "<без id>"))
     for index, block in enumerate(data.get("blocks", [])):
         if not isinstance(block, dict):
             continue
@@ -128,7 +246,7 @@ def _lint_blocks(data: dict[str, Any], errors: list[str]) -> None:
         if not isinstance(figure, dict):
             errors.append(f"block[{index}]: figure обязателен для type=figure")
             continue
-        label = f"block[{index}].figure"
+        label = f"{lesson_id}/block[{index}].figure"
         _lint_figure(label, figure, errors)
         _lint_delimiters(f"{label}.alt", figure.get("alt"), errors)
         _lint_delimiters(f"{label}.desc", figure.get("desc"), errors)
