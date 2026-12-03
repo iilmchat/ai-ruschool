@@ -94,7 +94,7 @@
 | `fraction` | numerator/denominator | `{kind:"fraction", numerator, denominator, requireSimplified?}` | дроби со 2 класса |
 | `ordering` | order[] | `{kind:"order", correctOrder[]}` | «Расставь числа по порядку» |
 | `matching` | pairs[][] | `{kind:"matching", correctPairs[][]}` | «Соедини пример и ответ» |
-| `text_input` | text | `{kind:"text", accepted[], normalize:"lower_trim"}` | русский язык (S-17) |
+| `text_input` | text | `{kind:"text", accepted[], normalize:"lower_trim"\|"lower_trim_strip_punct"}` | русский язык (S-17, ADR-013) |
 | `expression` | expr | `{kind:"expression", equivalentTo, variables?}` | алгебра 7+ (CAS, S-15, KI-005) |
 | `manual_review` | загрузка файла | `{kind:"manual"}` | рукописная работа → ревью учителя (ADR-006) |
 
@@ -107,7 +107,12 @@
 - fraction — `fractions.Fraction`, эквивалентность 1/2 = 2/4 (если requireSimplified=false);
 - choice_set — порядок не важен, частичный балл пропорционален;
 - matching/ordering — частичный балл за верные позиции;
-- текст — нормализация регистра/пробелов/ё-е по политике предмета;
+- текст — нормализация регистра/пробелов/ё-е по политике предмета; для
+  `subject: russian` **ё ≡ е**; `normalize` ∈ `{lower_trim, lower_trim_strip_punct}`
+  (default `lower_trim`); `lower_trim_strip_punct` убирает `.,!?;:—–«»"()`,
+  дефис и мягкий знак значимы; пунктуация проверяется **без** strip; `accepted`
+  ≤ 20 вариантов, нормализованные варианты уникальны; открытые ответы
+  (сочинение/изложение) — `manual_review`, не `text`; regex/NLP в MVP нет (KI-027);
 - **никакого eval** пользовательского ввода; sympy — с лимитами длины/глубины/таймаута.
 
 ## § 4. Баллы, подсказки, вердикты
