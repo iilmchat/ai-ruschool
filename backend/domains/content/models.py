@@ -40,6 +40,8 @@ Line = Literal[
     "kanakina",
     "ladyzhenskaya",
     "goltsova",
+    "korovina",
+    "lebedev",
     "other",
 ]
 ExerciseType = Literal[
@@ -220,3 +222,4 @@ class Lesson(_StrictModel):
     textbookRefs: list[TextbookRef] = Field(default_factory=list)
     estimatedMinutes: int | None = Field(default=None, ge=1)
     homework: list[Exercise] = Field(default_factory=list)
+
