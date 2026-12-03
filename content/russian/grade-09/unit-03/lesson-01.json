@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g9-u3-l06",
+  "subject": "russian",
+  "grade": 9,
+  "unit": "spelling-9",
+  "title": "Правописание НЕ и НИ",
+  "objectives": [
+    "Ученик различает не и ни",
+    "Ученик применяет правило",
+    "Ученик объясняет выбор"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 9-й класс: учебник: в 2 частях; 5-е издание, переработанное",
+      "authors": "Ладыженская Т.А., Баранов М.Т., Тростенцова Л.А. и другие",
+      "publisher": "Просвещение",
+      "pages": "с. 49–57 (не и ни)",
+      "line": "ladyzhenskaya",
+      "level": "base",
+      "edition": "5-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Правописание не и ни"
+      ]
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Не и ни различаются по значению и ударению. В отрицательных местоимениях под ударением пишется не, без ударения — ни."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Некто, никто, нечего, ничего. Ни шагу назад — устойчивое сочетание."
+    },
+    {
+      "type": "note",
+      "content": "В устойчивых сочетаниях написание нужно запоминать: ни свет ни заря, ни шагу назад."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая гласная пишется под ударением в отрицательных местоимениях?",
+      "options": [
+        "е",
+        "и",
+        "а",
+        "о"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Под ударением пишется не."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Вставь не или ни: _ шагу назад.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "ни шагу"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Это устойчивое сочетание."
+      ],
+      "solutionSteps": [
+        "Ни шагу назад."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова с ни.",
+      "options": [
+        "ничто",
+        "никто",
+        "некто",
+        "нечто"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Без ударения пишется ни."
+      ],
+      "solutionSteps": [
+        "Ничто и никто пишутся с ни."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Расставь шаги выбора не или ни.",
+      "items": [
+        "поставь ударение",
+        "определи значение",
+        "запиши слово"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "определи значение",
+          "поставь ударение",
+          "запиши слово"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сначала определи, отрицательное ли значение."
+      ],
+      "solutionSteps": [
+        "Значение → ударение → запись."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини слово и условие.",
+      "pairs": [
+        {
+          "left": "некто",
+          "right": "под ударением"
+        },
+        {
+          "left": "ничего",
+          "right": "без ударения"
+        },
+        {
+          "left": "ни шагу",
+          "right": "устойчивое сочетание"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "некто",
+            "под ударением"
+          ],
+          [
+            "ничего",
+            "без ударения"
+          ],
+          [
+            "ни шагу",
+            "устойчивое сочетание"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь ударение и значение."
+      ],
+      "solutionSteps": [
+        "Некто — под ударением, ничего — без, ни шагу — сочетание."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какая гласная пишется без ударения в отрицательных местоимениях?",
+      "options": [
+        "е",
+        "и",
+        "а",
+        "о"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Без ударения пишется ни."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Вставь не или ни: _ свет ни заря.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "ни свет"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Это устойчивое сочетание."
+      ],
+      "solutionSteps": [
+        "Ни свет ни заря."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова с не.",
+      "options": [
+        "некто",
+        "никто",
+        "нечто",
+        "ничто"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Под ударением пишется не."
+      ],
+      "solutionSteps": [
+        "Некто и нечто — с не."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Выпиши в тетрадь пять слов с не и ни, объясни выбор. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь ударение."
+      ],
+      "solutionSteps": [
+        "Проверь, что выбор объяснён."
+      ]
+    }
+  ]
+}
