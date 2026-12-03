@@ -12,6 +12,7 @@ from app.config import settings
 from db.base import Base
 
 # Импорт моделей наполняет Base.metadata для autogenerate (S-04+).
+from domains.admin import models as admin_models  # noqa: F401
 from domains.assignments import models as assignments_models  # noqa: F401
 from domains.attempts import models as attempts_models  # noqa: F401
 from domains.audit import models as audit_models  # noqa: F401
