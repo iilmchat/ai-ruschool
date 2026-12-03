@@ -35,4 +35,8 @@ Write-Host "[ci] ruff + mypy + pytest (в контейнере)..."
 docker compose -f $compose run --rm api sh -c "ruff check --no-cache . && mypy --cache-dir=/tmp/mypy-cache . && python -m pytest -q -p no:cacheprovider"
 if ($LASTEXITCODE -ne 0) { throw "backend ci failed" }
 
+Write-Host "[ci] re-seed dev data (pytest очищает БД)..."
+docker compose -f $compose run --rm seed
+if ($LASTEXITCODE -ne 0) { throw "reseed failed" }
+
 Write-Host "[ci] OK"
