@@ -75,6 +75,7 @@
 | S-17 | Русский язык 1–11: ADR-013 (text/орфография/пунктуация, ё/е, без NLP) + план [S-17-PLAN](development/S-17-PLAN.md); под-спринты S-17a (1–4), S-17b (5–9), S-17c (10–11) → **v0.4.0** | — | Lead + BackEnd + контент-агент |
 | S-17a-c | text-чекер: `lower_trim_strip_punct`, лимиты 300/20, линты `accepted` (ADR-013) | — | BackEnd |
 | S-17a-k | Русский 1–4: 30 уроков (Канакина/Горецкий), text/choice/ordering/matching/manual | — | контент-агент |
+| S-17u | Бренд ai-brand: M3-токены, логотип, типографика, тёмная тема (KI-028) | — | UI |
 | S-18 | Литература 1–11: matching (автор↔произведение), сочинения → ревью учителя; v0.4.0 | — | Lead |
 | S-19 | География 5–9: карты/matching/media-вопросы; v0.5.0 | — | Lead + UI |
 | S-20 | Информатика 5–11: code-песочница (RestrictedPython из ai_chessclass), assert-тесты, античит-флаги; v0.6.0 | — | BackEnd |
