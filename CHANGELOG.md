@@ -19,6 +19,13 @@
 ## [Unreleased]
 
 ### Added
+- (пустая секция — изменения следующего релиза)
+
+## [0.6.0] — 2026-12-03
+
+**Седьмой релиз: литература 5–11 (третий предмет) и прогресс ученика.**
+
+### Added
 - **Sprint S-18 (контент: литература 5–11, 35 уроков):**
   - `content/literature/grade-05/` … `grade-11/` — по 5 уроков:
     фольклор, литературная сказка, мифы и герои, былины, проза,
@@ -31,50 +38,6 @@
   - только собственные пересказы и краткие общеизвестные цитаты
     (KI-002); в каждом ДЗ ровно один `manual_review`;
   - итог: **35 уроков**, всего в content/ — **530 уроков**; валидатор
-    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
-- (пустая секция — изменения следующего релиза)
-
-## [0.5.0] — 2026-12-03
-
-**Шестой релиз: русский язык 1–11 полностью (495 уроков, 22 курса).**
-
-### Added
-- **Sprint S-17c (контент: русский язык 10–11, 20 уроков):**
-  - `content/russian/grade-10/` — 10 уроков (`lexis-stylistics` — 2,
-    `morphology-spelling-10` — 3, `syntax-punctuation-10` — 3,
-    `speech-10` — 2); `grade-11/` — 10 (`syntax-punctuation-11` — 3,
-    `spelling-11` — 2, `stylistics-11` — 2, `speech-11` — 3);
-  - 180 заданий (100 классных + 80 домашних), 320 баллов; `text_input` — 40
-    (30 орфография с `lower_trim_strip_punct`, 10 пунктуация с
-    `lower_trim`), `single_choice` — 40, `multi_choice` — 40,
-    `ordering` — 20, `matching` — 20, `manual_review` — 20;
-  - разборы без NLP: `ordering`/`matching`/`choice` с явными вариантами;
-  - в каждом ДЗ ровно один `manual_review` (сочинение-рассуждение,
-    изложение, итоговое сочинение, фото);
-  - итог: **20 уроков**, всего в content/ — **495 уроков**; валидатор
-    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
-- (пустая секция — изменения следующего релиза)
-
-## [0.4.1] — 2026-12-03
-
-**Пятый релиз: русский язык 5–9 и кабинет учителя 2.0.**
-
-### Added
-- **Sprint S-17b (контент: русский язык 5–9, 35 уроков):**
-  - `content/russian/grade-05/` — 7 уроков (`syntax-5` — 2,
-    `phonetics-lexis-5` — 2, `morphology-5` — 3); `grade-06/` — 7
-    (`morphemics-6` — 2, `morphology-6` — 3, `syntax-6` — 2);
-    `grade-07/` — 7 (`morphology-7` — 3, `syntax-7` — 2, `spelling-7` —
-    2); `grade-08/` — 7 (`syntax-8` — 4, `punctuation-8` — 2,
-    `spelling-8` — 1); `grade-09/` — 7 (`syntax-9` — 3,
-    `punctuation-9` — 2, `spelling-9` — 1, `speech-9` — 1);
-  - 315 заданий (175 классных + 140 домашних), 560 баллов; `text_input` — 70
-    (44 орфография с `lower_trim_strip_punct`, 26 пунктуация с
-    `lower_trim`), `single_choice` — 70, `multi_choice` — 70,
-    `ordering` — 35, `matching` — 35, `manual_review` — 35;
-  - разборы без NLP: `ordering`/`matching`/`choice` с явными вариантами;
-  - в каждом ДЗ ровно один `manual_review` (изложение/сочинение, фото);
-  - итог: **35 уроков**, всего в content/ — **475 уроков**; валидатор
     `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 - (пустая секция — изменения следующего релиза)
 
@@ -122,6 +85,50 @@
   - Vitest: утилиты сортировки/поиска/статусов/внимания, табы и
     клавиатура, обзор, назначения, очередь (автопереход и hotkeys);
     e2e обновлён под табы и проверяет axe light/dark и мобильный 375px.
+
+## [0.5.0] — 2026-12-03
+
+**Шестой релиз: русский язык 1–11 полностью (495 уроков, 22 курса).**
+
+### Added
+- **Sprint S-17c (контент: русский язык 10–11, 20 уроков):**
+  - `content/russian/grade-10/` — 10 уроков (`lexis-stylistics` — 2,
+    `morphology-spelling-10` — 3, `syntax-punctuation-10` — 3,
+    `speech-10` — 2); `grade-11/` — 10 (`syntax-punctuation-11` — 3,
+    `spelling-11` — 2, `stylistics-11` — 2, `speech-11` — 3);
+  - 180 заданий (100 классных + 80 домашних), 320 баллов; `text_input` — 40
+    (30 орфография с `lower_trim_strip_punct`, 10 пунктуация с
+    `lower_trim`), `single_choice` — 40, `multi_choice` — 40,
+    `ordering` — 20, `matching` — 20, `manual_review` — 20;
+  - разборы без NLP: `ordering`/`matching`/`choice` с явными вариантами;
+  - в каждом ДЗ ровно один `manual_review` (сочинение-рассуждение,
+    изложение, итоговое сочинение, фото);
+  - итог: **20 уроков**, всего в content/ — **495 уроков**; валидатор
+    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
+- (пустая секция — изменения следующего релиза)
+
+## [0.4.1] — 2026-12-03
+
+**Пятый релиз: русский язык 5–9 и кабинет учителя 2.0.**
+
+### Added
+- **Sprint S-17b (контент: русский язык 5–9, 35 уроков):**
+  - `content/russian/grade-05/` — 7 уроков (`syntax-5` — 2,
+    `phonetics-lexis-5` — 2, `morphology-5` — 3); `grade-06/` — 7
+    (`morphemics-6` — 2, `morphology-6` — 3, `syntax-6` — 2);
+    `grade-07/` — 7 (`morphology-7` — 3, `syntax-7` — 2, `spelling-7` —
+    2); `grade-08/` — 7 (`syntax-8` — 4, `punctuation-8` — 2,
+    `spelling-8` — 1); `grade-09/` — 7 (`syntax-9` — 3,
+    `punctuation-9` — 2, `spelling-9` — 1, `speech-9` — 1);
+  - 315 заданий (175 классных + 140 домашних), 560 баллов; `text_input` — 70
+    (44 орфография с `lower_trim_strip_punct`, 26 пунктуация с
+    `lower_trim`), `single_choice` — 70, `multi_choice` — 70,
+    `ordering` — 35, `matching` — 35, `manual_review` — 35;
+  - разборы без NLP: `ordering`/`matching`/`choice` с явными вариантами;
+  - в каждом ДЗ ровно один `manual_review` (изложение/сочинение, фото);
+  - итог: **35 уроков**, всего в content/ — **475 уроков**; валидатор
+    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
+- (пустая секция — изменения следующего релиза)
 
 ## [0.4.0] — 2026-12-03
 
