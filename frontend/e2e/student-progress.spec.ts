@@ -32,11 +32,15 @@ test("ученик: continue, bottom-nav, задания и прогресс н�
   );
 
   await expect(page.getByText("Средний mastery")).toBeVisible();
-  await expect(page.locator(".progress-item")).toHaveCount(2);
+  await expect(page.locator(".progress-item")).toHaveCount(3);
 
   await page.getByRole("button", { name: "Русский" }).click();
   await expect(page.locator(".progress-item")).toHaveCount(1);
   await expect(page.getByText("Звуки и буквы")).toBeVisible();
+
+  await page.getByRole("button", { name: "Литература" }).click();
+  await expect(page.locator(".progress-item")).toHaveCount(1);
+  await expect(page.getByText("Литература: сказки и рассказы")).toBeVisible();
 
   const metrics = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,

@@ -24,10 +24,18 @@ type PageState =
   | { status: "error"; message: string }
   | { status: "ready"; progress: Progress };
 
-const FILTERS: Array<{ id: ProgressFilter; labelKey: "progress.filter.all" | "progress.filter.math" | "progress.filter.russian" }> = [
+const FILTERS: Array<{
+  id: ProgressFilter;
+  labelKey:
+    | "progress.filter.all"
+    | "progress.filter.math"
+    | "progress.filter.russian"
+    | "progress.filter.literature";
+}> = [
   { id: "all", labelKey: "progress.filter.all" },
   { id: "math", labelKey: "progress.filter.math" },
   { id: "russian", labelKey: "progress.filter.russian" },
+  { id: "literature", labelKey: "progress.filter.literature" },
 ];
 
 function ProgressItemRow({ item }: { item: ProgressItem }) {
@@ -41,7 +49,10 @@ function ProgressItemRow({ item }: { item: ProgressItem }) {
             {item.lessonTitle}
           </Link>
         </h2>
-        <StatusBadge variant={mastered ? "success" : "info"}>
+        <StatusBadge
+          variant={mastered ? "success" : "info"}
+          label={mastered ? t("progress.status.masteredHint") : undefined}
+        >
           {mastered ? t("progress.status.mastered") : t("progress.status.inProgress")}
         </StatusBadge>
       </div>
@@ -151,8 +162,11 @@ export function ProgressPage() {
                 <p className="progress-metric__value">{summary.inProgress}</p>
               </article>
               <article className="progress-metric">
-                <h2>{t("progress.summary.mastered")}</h2>
+                <h2 title={t("progress.summary.masteredHint")}>
+                  {t("progress.summary.mastered")}
+                </h2>
                 <p className="progress-metric__value">{summary.mastered}</p>
+                <p className="progress-metric__hint">{t("progress.summary.masteredHint")}</p>
               </article>
               <article className="progress-metric">
                 <h2>{t("progress.summary.lastActivity")}</h2>

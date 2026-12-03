@@ -6,8 +6,8 @@ import { ProgressPage } from "./ProgressPage";
 
 const progress: Progress = {
   studentId: "u-masha",
-  total: 2,
-  averageMastery: 0.625,
+  total: 3,
+  averageMastery: (0.85 + 0.4 + 0.9) / 3,
   items: [
     {
       lessonId: "math-1",
@@ -24,6 +24,14 @@ const progress: Progress = {
       mastery: 0.4,
       attemptsCount: 1,
       lastActivityAt: "2026-12-02T10:00:00Z",
+    },
+    {
+      lessonId: "lit-1",
+      lessonSlug: "lit-g1-u1-l01",
+      lessonTitle: "Сказки и рассказы",
+      mastery: 0.9,
+      attemptsCount: 2,
+      lastActivityAt: "2026-12-01T10:00:00Z",
     },
   ],
 };
@@ -46,14 +54,16 @@ describe("ProgressPage", () => {
     const { container } = renderPage();
 
     expect(await screen.findByText("Средний mastery")).toBeDefined();
-    expect(screen.getByText("63 %")).toBeDefined();
+    expect(screen.getByText("72 %")).toBeDefined();
     expect(screen.getAllByText("Освоено").length).toBeGreaterThan(0);
     expect(screen.getAllByText("В процессе").length).toBeGreaterThan(0);
-    expect(container.querySelectorAll(".progress-item")).toHaveLength(2);
+    expect(container.querySelectorAll(".progress-item")).toHaveLength(3);
     expect(screen.getByText("Счёт от 1 до 10")).toBeDefined();
+    expect(screen.getByText("mastery ≥ 80 %")).toBeDefined();
+    expect(screen.getAllByLabelText("Освоено (mastery ≥ 80 %)").length).toBeGreaterThan(0);
   });
 
-  it("фильтрует по математике и русскому", async () => {
+  it("фильтрует по предметам", async () => {
     vi.spyOn(api, "getMyProgress").mockResolvedValue(progress);
     const { container } = renderPage();
     await screen.findByText("Средний mastery");
@@ -65,6 +75,10 @@ describe("ProgressPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Русский" }));
     await waitFor(() => expect(container.querySelectorAll(".progress-item")).toHaveLength(1));
     expect(screen.getByText("Звуки и буквы")).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: "Литература" }));
+    await waitFor(() => expect(container.querySelectorAll(".progress-item")).toHaveLength(1));
+    expect(screen.getByText("Сказки и рассказы")).toBeDefined();
   });
 
   it("показывает пустое состояние без прогресса", async () => {

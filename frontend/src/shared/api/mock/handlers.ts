@@ -183,6 +183,15 @@ export function createMockStore(): MockStore {
         attemptsCount: 1,
         lastActivityAt: new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString(),
       },
+      {
+        studentId: "u-masha",
+        lessonId: "lit-g1-u1-l01",
+        lessonSlug: "lit-g1-u1-l01",
+        lessonTitle: "Литература: сказки и рассказы",
+        mastery: 0.9,
+        attemptsCount: 2,
+        lastActivityAt: new Date(Date.now() - 4 * 24 * 3600 * 1000).toISOString(),
+      },
     ],
     assignments: [
       {

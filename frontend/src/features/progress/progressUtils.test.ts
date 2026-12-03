@@ -4,6 +4,7 @@ import {
   chooseContinueTarget,
   filterProgress,
   isMastered,
+  MASTERY_MASTERED_THRESHOLD,
   progressStatus,
   sortByRecentActivity,
   summarizeProgress,
@@ -59,19 +60,33 @@ function assignment(
 
 describe("progressUtils", () => {
   it("mastery ≥ 0.8 — освоено, иначе в процессе", () => {
-    expect(progressStatus(0.8)).toBe("mastered");
-    expect(isMastered(0.8)).toBe(true);
+    expect(MASTERY_MASTERED_THRESHOLD).toBe(0.8);
+    expect(progressStatus(MASTERY_MASTERED_THRESHOLD)).toBe("mastered");
+    expect(isMastered(MASTERY_MASTERED_THRESHOLD)).toBe(true);
     expect(progressStatus(0.79)).toBe("in_progress");
     expect(isMastered(0.5)).toBe(false);
   });
 
-  it("фильтрует math-/rus- по slug", () => {
-    expect(filterProgress(items, "math").map((item) => item.lessonId)).toEqual([
+  it("фильтрует math-/rus-/lit- по slug", () => {
+    const lit: ProgressItem = {
+      lessonId: "lit-1",
+      lessonSlug: "lit-g1-u1-l01",
+      lessonTitle: "Сказки",
+      mastery: 0.9,
+      attemptsCount: 1,
+      lastActivityAt: "2026-12-04T10:00:00Z",
+    };
+    expect(filterProgress([...items, lit], "math").map((item) => item.lessonId)).toEqual([
       "math-1",
       "math-2",
     ]);
-    expect(filterProgress(items, "russian").map((item) => item.lessonId)).toEqual(["rus-1"]);
-    expect(filterProgress(items, "all")).toHaveLength(3);
+    expect(filterProgress([...items, lit], "russian").map((item) => item.lessonId)).toEqual([
+      "rus-1",
+    ]);
+    expect(filterProgress([...items, lit], "literature").map((item) => item.lessonId)).toEqual([
+      "lit-1",
+    ]);
+    expect(filterProgress([...items, lit], "all")).toHaveLength(4);
   });
 
   it("сортирует по недавней активности", () => {
@@ -100,6 +115,19 @@ describe("progressUtils", () => {
     expect(chooseContinueTarget(items, [assignment("a", null)])).toMatchObject({
       kind: "lesson",
       lessonSlug: "math-g1-u1-l01",
+    });
+    const lit: ProgressItem = {
+      lessonId: "lit-1",
+      lessonSlug: "lit-g1-u1-l01",
+      lessonTitle: "Сказки",
+      mastery: 0.9,
+      attemptsCount: 1,
+      lastActivityAt: "2026-12-05T10:00:00Z",
+    };
+    expect(chooseContinueTarget([...items, lit], [])).toMatchObject({
+      kind: "lesson",
+      lessonSlug: "lit-g1-u1-l01",
+      title: "Сказки",
     });
     const fromAssignments = chooseContinueTarget(
       [],

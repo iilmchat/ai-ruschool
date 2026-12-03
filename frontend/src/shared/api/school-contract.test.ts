@@ -108,10 +108,10 @@ describe("назначения, дашборд и прогресс", () => {
     await api.finishAttempt(attempt.id);
 
     const progress = await api.getMyProgress();
-    expect(progress.total).toBe(2);
+    expect(progress.total).toBe(3);
     const math = progress.items.find((item) => item.lessonSlug === LESSON_ID);
     expect(math?.mastery).toBe(1);
-    expect(progress.averageMastery).toBe(0.7);
+    expect(progress.averageMastery).toBeCloseTo((1 + 0.4 + 0.9) / 3, 4);
 
     await loginTeacher(api);
     const dashboard = await api.getClassDashboard("c-1a");

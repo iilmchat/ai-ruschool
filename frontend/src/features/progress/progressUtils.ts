@@ -1,19 +1,26 @@
 import type { Assignment, ProgressItem } from "../../shared/api";
 
-export type ProgressFilter = "all" | "math" | "russian";
+export type ProgressFilter = "all" | "math" | "russian" | "literature";
 export type ProgressStatus = "in_progress" | "mastered";
 
-export const MASTERY_THRESHOLD = 0.8;
+/** Единый порог «освоено» (mastery 0..1). */
+export const MASTERY_MASTERED_THRESHOLD = 0.8;
+
+const SUBJECT_PREFIXES: Record<Exclude<ProgressFilter, "all">, string> = {
+  math: "math-",
+  russian: "rus-",
+  literature: "lit-",
+};
 
 export function progressStatus(mastery: number): ProgressStatus {
-  return mastery >= MASTERY_THRESHOLD ? "mastered" : "in_progress";
+  return mastery >= MASTERY_MASTERED_THRESHOLD ? "mastered" : "in_progress";
 }
 
 export function isMastered(mastery: number): boolean {
   return progressStatus(mastery) === "mastered";
 }
 
-/** math-* и rus-* — префиксы slug из контента. */
+/** math-*, rus-*, lit-* — префиксы slug из контента. */
 export function filterProgress(
   items: ProgressItem[],
   filter: ProgressFilter,
@@ -21,7 +28,7 @@ export function filterProgress(
   if (filter === "all") {
     return items;
   }
-  const prefix = filter === "math" ? "math-" : "rus-";
+  const prefix = SUBJECT_PREFIXES[filter];
   return items.filter((item) => item.lessonSlug.startsWith(prefix));
 }
 
