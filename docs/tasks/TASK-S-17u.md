@@ -1,9 +1,9 @@
 # TASK S-17u — UI: бренд ai-brand в интерфейсе (M3-токены, логотип, типографика)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена (отчёт: [S-17u-2026-12-03.md](../sprint-reports/S-17u-2026-12-03.md))
 **Владелец:** UI · **Зависимости:** v0.3.1 ✅; бренд-кит `C:\Projects\AI\ai-brand` (theme-m3.css, logo-icon.svg, favicon.svg/ico)
-**Отчёт:** —
-**Коммит/ветка:** feat/s-17u-brand (создать при старте от origin/main; worktree ai-ruschool-ui)
+**Отчёт:** [S-17u-2026-12-03.md](../sprint-reports/S-17u-2026-12-03.md)
+**Коммит/ветка:** feat/s-17u-brand (worktree ai-ruschool-ui)
 
 ## Что берём из бренд-кита (решение Lead)
 

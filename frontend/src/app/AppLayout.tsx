@@ -83,9 +83,14 @@ export function AppLayout() {
       <header className="topbar">
         <div className="topbar__inner">
           <Link className="brand" to="/">
-            <span className="brand__mark" aria-hidden="true">
-              ✦
-            </span>
+            <img
+              className="brand__logo"
+              src="/brand/logo-icon.svg"
+              alt=""
+              aria-hidden="true"
+              width="28"
+              height="28"
+            />
             <span className="brand__name">{t("app.name")}</span>
           </Link>
 

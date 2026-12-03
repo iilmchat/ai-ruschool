@@ -31,6 +31,14 @@ describe("Оболочка SPA (S-07)", () => {
         .getAttribute("href"),
     ).toBe("#main");
     expect(document.querySelector("main#main")).not.toBeNull();
+    const brand = screen.getByRole("link", { name: "ai-ruschool" });
+    expect(brand.getAttribute("href")).toBe("/");
+    const logo = brand.querySelector("img.brand__logo");
+    expect(logo?.getAttribute("src")).toBe("/brand/logo-icon.svg");
+    expect(logo?.getAttribute("alt")).toBe("");
+    expect(logo?.getAttribute("aria-hidden")).toBe("true");
+    expect(logo?.getAttribute("width")).toBe("28");
+    expect(logo?.getAttribute("height")).toBe("28");
     await waitFor(() =>
       expect(screen.getByRole("navigation", { name: "Основная навигация" })).toBeDefined(),
     );

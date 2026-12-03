@@ -33,8 +33,9 @@
   gap: 0.5rem;
   min-height: var(--tap-target);
   color: var(--color-ink);
+  font-family: var(--font-base);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -42,9 +43,17 @@
   color: var(--color-primary-strong);
 }
 
-.brand__mark {
-  color: var(--color-accent);
-  font-size: 1.3rem;
+.brand__logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+}
+
+.brand__name {
+  font-family: var(--font-base);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .nav {

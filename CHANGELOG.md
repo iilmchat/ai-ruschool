@@ -57,6 +57,23 @@
 **Патч: figure `polygon`/`circle`, юнит «Окружность» 8 класс (KI-024/025 Fixed), 410 уроков.**
 
 ### Added
+- **Sprint S-17u (бренд ai-brand в UI: M3-токены, логотип, типографика):**
+  - `frontend/public/brand/` — `logo-icon.svg`, `favicon.svg`,
+    `favicon.ico`, `apple-touch-icon.png`; `index.html` — favicon/apple
+    touch и `theme-color` для light/dark;
+  - `frontend/src/styles/brand.css` — роли Material 3 светлой/тёмной темы
+    (`--md-sys-color-*`) и `@media (prefers-color-scheme: dark)` /
+    `[data-theme="dark"]`; мост `--color-*` → M3-роли в `index.css`;
+  - шапка: `logo-icon.svg` (28×28, `alt=""`, `aria-hidden`) + wordmark
+    «ai-ruschool» Inter Bold; ссылка на `/`;
+  - типографика: `--font-base` (Inter + system), `--font-heading`
+    (Montserrat/Manrope/Inter + system) для h1–h3, без сетевых шрифтов;
+  - тёмная тема: контрастные alias-роли, правки info-алертов/чипов,
+    print-CSS на белом; AA-контраст и axe в light/dark;
+  - тесты: Vitest токенов/контраста/логотипа; e2e assets/favicon,
+    media/`data-theme` переключение, axe dark на публичных/ученика/учителя,
+    мобильная шапка;
+  - self-hosted `.woff2` — KI-028 (не входит).
 - **Sprint S-16i-u (figure `polygon` и `circle` в FigureBlock):**
   - `frontend/src/shared/api/lessonTypes.ts` — `FigureKind` +=
     `polygon`/`circle`, поля `closed`, `center`, `radius`, `arc`;

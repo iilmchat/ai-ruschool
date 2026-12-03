@@ -38,7 +38,7 @@
 
 .ui-button--primary {
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
 }
 
 .ui-button--primary:hover:not(:disabled) {
@@ -66,11 +66,11 @@
 
 .ui-button--danger {
   background: var(--color-danger);
-  color: #ffffff;
+  color: var(--color-on-danger);
 }
 
 .ui-button--danger:hover:not(:disabled) {
-  background: #8f1b12;
+  background: var(--color-danger-strong);
 }
 
 /* --- Input --- */
@@ -94,7 +94,7 @@
   width: 100%;
   min-height: var(--tap-target);
   padding: 0.6rem 0.85rem;
-  border: 2px solid #8b94ad;
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -102,7 +102,7 @@
 }
 
 .ui-input::placeholder {
-  color: #6b7280;
+  color: var(--color-muted);
 }
 
 .ui-input:hover {

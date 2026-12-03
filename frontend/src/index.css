@@ -2,41 +2,53 @@
  * Палитра проверена на контраст WCAG AA для текста (≥ 4.5:1) и границ (≥ 3:1).
  */
 :root {
-  color-scheme: light;
+  /* S-17u: роли M3 из styles/brand.css; компоненты используют эти алиасы. */
+  --color-bg: var(--md-sys-color-background);
+  --color-surface: var(--brand-surface);
+  --color-surface-muted: var(--md-sys-color-surface-container);
+  --color-ink: var(--md-sys-color-on-surface);
+  --color-muted: var(--md-sys-color-on-surface-variant);
+  --color-line: var(--md-sys-color-outline);
 
-  --color-bg: #f4f6ff;
-  --color-surface: #ffffff;
-  --color-surface-muted: #eef2ff;
-  --color-ink: #18203a;
-  --color-muted: #4b5568;
-  --color-line: #d9dff1;
+  --color-primary: var(--md-sys-color-primary);
+  --color-primary-strong: var(--brand-primary-strong);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-accent: var(--md-sys-color-tertiary);
+  --color-on-primary: var(--brand-on-primary);
+  --color-on-danger: var(--brand-on-danger);
 
-  --color-primary: #1d4ed8;
-  --color-primary-strong: #173fa8;
-  --color-primary-soft: #e8efff;
-  --color-accent: #0f766e;
+  --color-success: var(--brand-success);
+  --color-success-soft: var(--brand-success-soft);
+  --color-warning: var(--brand-warning);
+  --color-warning-soft: var(--brand-warning-soft);
+  --color-danger: var(--md-sys-color-error);
+  --color-danger-strong: var(--brand-danger-strong);
+  --color-danger-soft: var(--brand-danger-soft);
 
-  --color-success: #166534;
-  --color-success-soft: #e8f7ee;
-  --color-warning: #92400e;
-  --color-warning-soft: #fff7e6;
-  --color-danger: #b42318;
-  --color-danger-soft: #fff1f0;
-
-  --color-focus: #1d4ed8;
+  --color-focus: var(--md-sys-color-primary);
   --tap-target: 44px;
 
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 22px;
-  --shadow-card: 0 10px 28px rgba(24, 32, 58, 0.08);
+  --shadow-card: var(--brand-shadow);
 
   --font-base:
+    "Inter",
     system-ui,
     -apple-system,
     "Segoe UI",
     Roboto,
     "Helvetica Neue",
+    sans-serif;
+  --font-heading:
+    "Montserrat",
+    "Manrope",
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
     sans-serif;
 
   font-family: var(--font-base);
@@ -62,6 +74,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-heading);
   line-height: 1.25;
   margin: 0 0 0.5em;
 }
@@ -111,7 +124,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
   font-weight: 700;
   border-radius: var(--radius-sm);
   text-decoration: none;
