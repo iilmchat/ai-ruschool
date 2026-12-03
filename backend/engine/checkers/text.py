@@ -1,45 +1,59 @@
-"""Чекер текстового ответа: lower_trim и политика ё/е (ADR-003).
+"""Чекер текстового ответа: lower_trim / lower_trim_strip_punct (ADR-013).
 
-Политика нормализации зафиксирована:
+Правила:
 
-* ``normalize`` поддерживает ``lower_trim`` (по умолчанию): регистр
-  приводится к нижнему, любые Unicode-пробелы схлопываются в один;
-* для предмета ``russian`` дополнительно ``ё`` и ``е`` считаются
-  эквивалентными — и в ответе, и в списке ``accepted``;
-* пустой ответ всегда ``incorrect``.
+* ``normalize`` — ``None``/``lower_trim``/``lower_trim_strip_punct``
+  (None = ``lower_trim`` по умолчанию);
+* Unicode NFC, схлопывание пробелов, trim, lower; для ``subject: russian``
+  ё ≡ е (и в ответе, и в ``accepted``);
+* ``lower_trim_strip_punct`` удаляет ``.,!?;:—–«»"()``, но сохраняет дефис
+  и мягкий знак; пунктуационные задания используют ``lower_trim``;
+* ответ > 300 символов, пустой/нестроковый → incorrect;
+* ``accepted``: 1–20 непустых вариантов, иначе ``InvalidExerciseError``.
 """
 
 from domains.content.models import Exercise
+from domains.content.text_norm import (
+    SUPPORTED_NORMALIZERS,
+    normalize_text,
+)
 from engine.checkers.base import Outcome
 from engine.errors import InvalidExerciseError
 from engine.models import Answer
 
-_SUPPORTED_NORMALIZERS = {None, "lower_trim"}
+MAX_ANSWER_LENGTH = 300
+MAX_ACCEPTED = 20
 
 
-def _normalize_text(text: str, subject: str) -> str:
-    """Схлопнуть пробелы, привести регистр и (для русского) ё к е."""
-    normalized = " ".join(text.split()).lower()
-    if subject == "russian":
-        normalized = normalized.replace("ё", "е")
-    return normalized
+def _validate_accepted(accepted: list[str] | None) -> list[str]:
+    """Проверить конфигурацию accepted и вернуть его."""
+    if not accepted or len(accepted) > MAX_ACCEPTED:
+        raise InvalidExerciseError(
+            f"text: accepted должен содержать 1–{MAX_ACCEPTED} вариантов"
+        )
+    for item in accepted:
+        if not isinstance(item, str) or not item.strip():
+            raise InvalidExerciseError("text: accepted содержит пустой вариант")
+    return accepted
 
 
 def check_text(exercise: Exercise, answer: Answer, subject: str) -> Outcome:
-    """Сравнить текстовый ответ с любым из допустимых вариантов."""
+    """Сравнить текстовый ответ с нормализованными вариантами accepted."""
     normalize = exercise.check.normalize
-    if normalize not in _SUPPORTED_NORMALIZERS:
+    if normalize not in SUPPORTED_NORMALIZERS:
         raise InvalidExerciseError(f"text: неподдерживаемая нормализация {normalize!r}")
-    accepted = exercise.check.accepted
-    if not accepted:
-        raise InvalidExerciseError("text: не задан accepted")
+    accepted = _validate_accepted(exercise.check.accepted)
 
     raw = answer.value
     if not isinstance(raw, str):
         return Outcome(ratio=0.0, correct_answer=list(accepted))
-    normalized_answer = _normalize_text(raw, subject)
+    if len(raw) > MAX_ANSWER_LENGTH:
+        return Outcome(ratio=0.0, correct_answer=list(accepted))
+    normalized_answer = normalize_text(raw, subject, normalize)
     if not normalized_answer:
         return Outcome(ratio=0.0, correct_answer=list(accepted))
-    expected = {_normalize_text(item, subject) for item in accepted}
+    expected = {
+        normalize_text(item, subject, normalize) for item in accepted
+    }
     ratio = 1.0 if normalized_answer in expected else 0.0
     return Outcome(ratio=ratio, correct_answer=list(accepted))

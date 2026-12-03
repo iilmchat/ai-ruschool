@@ -19,6 +19,20 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-17a-c (`text`-чекер для русского, ADR-013; BackEnd):**
+  - `backend/engine/checkers/text.py` — режимы `lower_trim` (default) и
+    `lower_trim_strip_punct`; NFC, схлопывание пробелов, trim, lower, ё≡е для
+    `russian`; strip удаляет `.,!?;:—–«»"()` (дефис и мягкий знак значимы);
+  - лимиты: ответ ≤ 300 символов, `accepted` 1–20 непустых, иначе
+    `InvalidExerciseError`; пустой/нестроковый/длинный ответ → incorrect;
+  - `backend/domains/content/text_norm.py` — общая нормализация для engine и
+    валидатора;
+  - линты валидатора: accepted без пустых/краевых/двойных пробелов,
+    уникальность после нормализации с учётом предмета, поддерживаемые
+    `normalize`;
+  - `backend/tests/test_engine_text.py` и тесты линтов в
+    `test_content_validation.py`; контент 410/410 валиден; отчёт
+    `docs/sprint-reports/S-17a-c-2026-12-03.md`, TASK-S-17a-c ✅.
 - (пустая секция — изменения следующего релиза)
 
 ### Documented

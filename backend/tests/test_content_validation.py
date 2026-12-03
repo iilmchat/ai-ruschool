@@ -394,3 +394,79 @@ def test_circle_requires_center_and_radius() -> None:
     assert any("circle требует center" in error for error in errors)
     assert any("circle требует radius" in error for error in errors)
 
+
+def _text_exercise(
+    data: dict[str, Any],
+    accepted: list[str],
+    normalize: str | None = None,
+) -> dict[str, Any]:
+    """Превратить первое задание примера в text_input с accepted."""
+    exercise = data["exercises"][0]
+    exercise["type"] = "text_input"
+    exercise["prompt"] = "Введите слово"
+    exercise.pop("options", None)
+    exercise.pop("items", None)
+    exercise.pop("pairs", None)
+    exercise["check"] = {"kind": "text", "accepted": accepted}
+    if normalize is not None:
+        exercise["check"]["normalize"] = normalize
+    return cast(dict[str, Any], exercise)
+
+
+def test_text_accepted_valid() -> None:
+    """Корректный text accepted проходит линт."""
+    data = _example_data()
+    _text_exercise(data, ["ответ", "ответы"], "lower_trim")
+    errors = validate_lesson_data(data)
+    assert not any("accepted" in error or "normalize" in error for error in errors)
+
+
+def test_text_accepted_empty_or_too_many_rejected() -> None:
+    """accepted: 1–20 вариантов."""
+    empty = _example_data()
+    _text_exercise(empty, [])
+    assert any(
+        "accepted должен содержать 1–20" in error
+        for error in validate_lesson_data(empty)
+    )
+
+    many = _example_data()
+    _text_exercise(many, [f"вариант-{index}" for index in range(21)])
+    assert any(
+        "accepted должен содержать 1–20" in error
+        for error in validate_lesson_data(many)
+    )
+
+
+def test_text_accepted_spacing_rejected() -> None:
+    """Пустые/пробельные варианты и лишние пробелы отклоняются."""
+    data = _example_data()
+    _text_exercise(data, [" ответ", "ответ ", "два  слова", "   "])
+    errors = validate_lesson_data(data)
+    assert any("accepted[0] содержит пробелы по краям" in error for error in errors)
+    assert any("accepted[1] содержит пробелы по краям" in error for error in errors)
+    assert any("accepted[2] содержит двойные пробелы" in error for error in errors)
+    assert any("accepted[3] пустой" in error for error in errors)
+
+
+def test_text_accepted_normalized_duplicates_rejected() -> None:
+    """Дубликаты после нормализации (russian ё/е, регистр) отклоняются."""
+    data = _example_data()
+    data["subject"] = "russian"
+    _text_exercise(data, ["ёж", "еж"], "lower_trim")
+    errors = validate_lesson_data(data)
+    assert any("дубликат accepted после нормализации" in error for error in errors)
+
+    case_duplicate = _example_data()
+    _text_exercise(case_duplicate, ["Слово", "слово"], "lower_trim")
+    errors = validate_lesson_data(case_duplicate)
+    assert any("дубликат accepted после нормализации" in error for error in errors)
+
+
+def test_text_unsupported_normalize_rejected() -> None:
+    """normalize допускает только supported-режимы."""
+    data = _example_data()
+    _text_exercise(data, ["ответ"], "upper")
+    errors = validate_lesson_data(data)
+    assert any("неподдерживаемая normalize" in error for error in errors)
+

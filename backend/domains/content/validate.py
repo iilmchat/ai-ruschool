@@ -17,6 +17,7 @@ from pydantic import ValidationError
 
 from domains.content.models import Lesson
 from domains.content.schema import lesson_validator, load_lesson_schema
+from domains.content.text_norm import SUPPORTED_NORMALIZERS, normalize_text
 
 _LEAK_MARKERS = r"(?:ответ|верно|правильно|результат)"
 _LEAK_LIMIT = 20
@@ -370,9 +371,61 @@ def _lint_matching(
             seen_right[right_value] = index
 
 
+def _lint_text_exercise(
+    lesson_id: str,
+    exercise_id: str,
+    exercise: dict[str, Any],
+    subject: str,
+    errors: list[str],
+) -> None:
+    """Линт text: accepted 1–20 без пробелов, уникальность после нормализации."""
+    check = exercise.get("check")
+    if not isinstance(check, dict):
+        return
+    label = f"{lesson_id}/{exercise_id}"
+    normalize = check.get("normalize")
+    if normalize not in SUPPORTED_NORMALIZERS:
+        errors.append(
+            f"{label}: неподдерживаемая normalize {normalize!r} "
+            "(lower_trim | lower_trim_strip_punct)"
+        )
+        mode: str | None = None
+    else:
+        mode = normalize
+    accepted = check.get("accepted")
+    if not isinstance(accepted, list) or not (1 <= len(accepted) <= 20):
+        errors.append(f"{label}: accepted должен содержать 1–20 вариантов")
+        return
+
+    seen: dict[str, int] = {}
+    for index, item in enumerate(accepted):
+        if not isinstance(item, str) or not item.strip():
+            errors.append(f"{label}: accepted[{index}] пустой")
+            continue
+        if item != item.strip():
+            errors.append(
+                f"{label}: accepted[{index}] содержит пробелы по краям"
+            )
+        if re.search(r"\s{2,}", item):
+            errors.append(
+                f"{label}: accepted[{index}] содержит двойные пробелы"
+            )
+        normalized = normalize_text(item, subject, mode)
+        if not normalized:
+            continue
+        if normalized in seen:
+            errors.append(
+                f"{label}: дубликат accepted после нормализации {normalized!r} "
+                f"(индексы {seen[normalized]} и {index})"
+            )
+        else:
+            seen[normalized] = index
+
+
 def _lint_exercises(data: dict[str, Any], errors: list[str]) -> None:
     """Метод-линты: уникальность id, подсказки, баллы и раскрытие ответа."""
     lesson_id = str(data.get("id", "<без id>"))
+    subject = str(data.get("subject", ""))
     exercises = [*data.get("exercises", []), *data.get("homework", [])]
     seen: set[str] = set()
     for exercise in exercises:
@@ -399,6 +452,10 @@ def _lint_exercises(data: dict[str, Any], errors: list[str]) -> None:
 
         if check.get("kind") == "matching":
             _lint_matching(lesson_id, exercise_id, exercise, errors)
+        elif check.get("kind") == "text":
+            _lint_text_exercise(
+                lesson_id, exercise_id, exercise, subject, errors
+            )
 
         prompt = str(exercise.get("prompt", ""))
         options = [str(item) for item in (exercise.get("options") or [])]
