@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g1-u1-l01",
+  "subject": "russian",
+  "grade": 1,
+  "unit": "sounds-letters",
+  "title": "Звуки и буквы",
+  "objectives": [
+    "Ученик различает звуки и буквы",
+    "Ученик узнаёт гласные и согласные буквы",
+    "Ученик составляет короткие слова из букв"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 1-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 4–11 (звуки и буквы)",
+      "line": "other",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Звуки и буквы"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Звуки мы слышим и произносим. Буквы мы видим и пишем. В русском языке 33 буквы. Гласных звуков шесть: [а], [о], [у], [ы], [э], [и]."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В слове «дом» три звука: [д], [о], [м]. В слове «мама» четыре звука."
+    },
+    {
+      "type": "note",
+      "content": "Гласный звук можно пропеть. Согласный звук чаще встречает преграду."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько гласных звуков в русском языке?",
+      "options": [
+        "4",
+        "6",
+        "10",
+        "33"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Гласные звуки легко пропеть."
+      ],
+      "solutionSteps": [
+        "Гласных звуков шесть."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Вставь пропущенную букву и запиши слово: _ук.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "лук"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Первый звук — [л]."
+      ],
+      "solutionSteps": [
+        "Получается слово «лук»."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери все гласные буквы.",
+      "options": [
+        "а",
+        "м",
+        "у",
+        "р",
+        "и"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          4
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Гласные буквы можно пропеть."
+      ],
+      "solutionSteps": [
+        "Гласные буквы: а, у, и."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Расставь буквы так, чтобы получилось слово: н, с, о.",
+      "items": [
+        "н",
+        "с",
+        "о"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "с",
+          "о",
+          "н"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сначала поставь букву с."
+      ],
+      "solutionSteps": [
+        "Получается слово «сон»."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини букву и звук, который она обозначает.",
+      "pairs": [
+        {
+          "left": "а",
+          "right": "гласный [а]"
+        },
+        {
+          "left": "м",
+          "right": "согласный [м]"
+        },
+        {
+          "left": "у",
+          "right": "гласный [у]"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "а",
+            "гласный [а]"
+          ],
+          [
+            "м",
+            "согласный [м]"
+          ],
+          [
+            "у",
+            "гласный [у]"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Гласные звуки обозначают красным цветом."
+      ],
+      "solutionSteps": [
+        "Буква а — гласный [а], м — согласный [м], у — гласный [у]."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Что мы пишем и читаем?",
+      "options": [
+        "буквы",
+        "звуки",
+        "слоги",
+        "предложения"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Буквы мы видим, пишем и читаем."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Запиши слово, которое начинается с буквы м: _ама.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "мама"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Получается слово «мама»."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери все согласные буквы.",
+      "options": [
+        "б",
+        "о",
+        "н",
+        "ы",
+        "т"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          4
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Согласные буквы нельзя пропеть."
+      ],
+      "solutionSteps": [
+        "Согласные буквы: б, н, т."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Напиши в тетради пять гласных букв и придумай слово, которое начинается с гласного звука. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Например, слово «арбуз» начинается с гласного [а]."
+      ],
+      "solutionSteps": [
+        "Подойдут слова «арбуз», «окно», «утка»."
+      ]
+    }
+  ]
+}

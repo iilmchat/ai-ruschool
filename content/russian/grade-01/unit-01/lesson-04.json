@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g1-u1-l04",
+  "subject": "russian",
+  "grade": 1,
+  "unit": "sounds-letters",
+  "title": "Звонкие и глухие согласные",
+  "objectives": [
+    "Ученик различает звонкие и глухие согласные",
+    "Ученик знает пары согласных",
+    "Ученик находит парную согласную в слове"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 1-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 28–35 (звонкие и глухие согласные)",
+      "line": "other",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Звонкие и глухие согласные"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Согласные звуки бывают звонкими и глухими. Они образуют пары: [б]—[п], [в]—[ф], [г]—[к], [д]—[т], [ж]—[ш], [з]—[с]."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Звук [б] звонкий, а [п] — глухой. Это пара."
+    },
+    {
+      "type": "note",
+      "content": "Звонкий звук произносится с голосом, глухой — без голоса."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какой звук звонкий?",
+      "options": [
+        "[б]",
+        "[п]",
+        "[т]",
+        "[к]"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Положи ладонь на горло: при звонком звуке оно дрожит."
+      ],
+      "solutionSteps": [
+        "[б] — звонкий."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Вставь парную букву: зу_.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "зуб"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Проверь словом «зубы»."
+      ],
+      "solutionSteps": [
+        "Пишем «зуб»."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери все глухие согласные звуки.",
+      "options": [
+        "[п]",
+        "[б]",
+        "[т]",
+        "[д]",
+        "[с]"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          4
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Глухие звуки произносятся без голоса."
+      ],
+      "solutionSteps": [
+        "Глухие: [п], [т], [с]."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Собери слово из букв. Какое дерево получилось?",
+      "items": [
+        "у",
+        "б",
+        "д"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "д",
+          "у",
+          "б"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Слово называет дерево."
+      ],
+      "solutionSteps": [
+        "Получается слово «дуб»."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини звонкий и глухой звуки.",
+      "pairs": [
+        {
+          "left": "б",
+          "right": "п"
+        },
+        {
+          "left": "в",
+          "right": "ф"
+        },
+        {
+          "left": "г",
+          "right": "к"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "б",
+            "п"
+          ],
+          [
+            "в",
+            "ф"
+          ],
+          [
+            "г",
+            "к"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Это пары согласных."
+      ],
+      "solutionSteps": [
+        "Пары: б—п, в—ф, г—к."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какой звук глухой?",
+      "options": [
+        "[д]",
+        "[т]",
+        "[з]",
+        "[ж]"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "[т] — глухой."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Вставь букву: зу_ (проверь: зубы).",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "зуб"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Пишем «зуб»."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова с парной согласной на конце.",
+      "options": [
+        "зуб",
+        "дом",
+        "стол",
+        "дуб"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "На конце слова слышится глухой звук."
+      ],
+      "solutionSteps": [
+        "Зуб и дуб оканчиваются парной согласной."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Выпиши в тетрадь три слова с парной согласной на конце и подбери проверочные слова. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Измени слово так, чтобы после согласной стоял гласный."
+      ],
+      "solutionSteps": [
+        "Например: зуб — зубы, дуб — дубы, снег — снега."
+      ]
+    }
+  ]
+}

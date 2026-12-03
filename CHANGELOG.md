@@ -33,7 +33,21 @@
   - `backend/tests/test_engine_text.py` и тесты линтов в
     `test_content_validation.py`; контент 410/410 валиден; отчёт
     `docs/sprint-reports/S-17a-c-2026-12-03.md`, TASK-S-17a-c ✅.
-- (пустая секция — изменения следующего релиза)
+- **Sprint S-17a-k (контент: русский язык 1–4, 30 уроков):**
+  - `content/russian/grade-01/` — 7 уроков (`sounds-letters` — 4,
+    `word-sentence` — 3); `grade-02/` — 8 (`sounds-letters-2` — 3,
+    `spelling-basics` — 3, `sentence-punctuation` — 2); `grade-03/` — 8
+    (`word-structure`, `parts-of-speech`, `spelling-3`, `punctuation-3` —
+    по 2); `grade-04/` — 7 (`word-structure-4` — 2, `parts-of-speech-4` —
+    2, `spelling-4` — 1, `speech-development` — 2);
+  - 270 заданий (150 классных + 120 домашних), 480 баллов; `text_input` — 60
+    (50 орфография с `lower_trim_strip_punct`, 10 пунктуация с
+    `lower_trim`), `single_choice` — 60, `multi_choice` — 60,
+    `ordering` — 30, `matching` — 30, `manual_review` — 30;
+  - в каждом ДЗ ровно один `manual_review` (изложение/сочинение по картинке
+    или опорным словам, фото);
+  - итог: **30 уроков**, всего в content/ — **440 уроков**; валидатор
+    `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 
 ### Documented
 - **ADR-013** — предметные чекеры русского языка: `text` (`accepted`, `normalize` = `lower_trim`/`lower_trim_strip_punct`, ё≡е, лимиты, без regex/NLP), пунктуация без strip, разборы — `ordering`/`matching`, открытые — `manual_review`; **KI-027** (NLP отложен); план [S-17-PLAN](docs/development/S-17-PLAN.md).
@@ -83,7 +97,6 @@
   - тесты schema/pydantic/линтов; старые фигуры и 405 уроков валидны;
   - KI-024 Fixed (BackEnd, частично: SVG-рендер — S-16i-u), отчёт
     `docs/sprint-reports/S-16i-b-2026-12-03.md`, TASK-S-16i-b ✅.
-- (пустая секция — изменения следующего релиза)
 
 ## [0.3.0] — 2026-12-03
 

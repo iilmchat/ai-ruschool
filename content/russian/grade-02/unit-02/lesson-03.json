@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g2-u2-l06",
+  "subject": "russian",
+  "grade": 2,
+  "unit": "spelling-basics",
+  "title": "Парные согласные",
+  "objectives": [
+    "Ученик находит парную согласную",
+    "Ученик подбирает проверочное слово",
+    "Ученик правильно пишет слова с парной согласной"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 2-й класс: учебник: в 2 частях; 14-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 44–51 (парные согласные)",
+      "line": "other",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Парные согласные на конце и в середине слова"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Парную согласную на конце или в середине слова проверяют словом, где после неё стоит гласный или согласный [н]."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В слове «зуб» слышим [п], но пишем б, потому что проверочное слово — «зубы»."
+    },
+    {
+      "type": "note",
+      "content": "Пары: б—п, в—ф, г—к, д—т, ж—ш, з—с."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое слово проверочное для «зу_»?",
+      "options": [
+        "зуб",
+        "зубы",
+        "зубной",
+        "зубчик"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "После согласной должен стоять гласный."
+      ],
+      "solutionSteps": [
+        "«Зубы» — проверочное слово."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Вставь букву: ду_.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "дуб"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Проверь словом «дубы»."
+      ],
+      "solutionSteps": [
+        "Пишем «дуб»."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова с парной согласной на конце.",
+      "options": [
+        "зуб",
+        "дом",
+        "дуб",
+        "стол"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "На конце слышится глухой звук."
+      ],
+      "solutionSteps": [
+        "Зуб и дуб требуют проверки."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Собери слово из букв. Что растёт в лесу?",
+      "items": [
+        "р",
+        "и",
+        "б",
+        "г"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "г",
+          "р",
+          "и",
+          "б"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Слово называет лесной гриб."
+      ],
+      "solutionSteps": [
+        "Получается слово «гриб»."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини слово и проверочное слово.",
+      "pairs": [
+        {
+          "left": "зуб",
+          "right": "зубы"
+        },
+        {
+          "left": "дуб",
+          "right": "дубы"
+        },
+        {
+          "left": "снег",
+          "right": "снега"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "зуб",
+            "зубы"
+          ],
+          [
+            "дуб",
+            "дубы"
+          ],
+          [
+            "снег",
+            "снега"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Измени слово так, чтобы после согласной стоял гласный."
+      ],
+      "solutionSteps": [
+        "Зуб — зубы, дуб — дубы, снег — снега."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какая буква на конце слова «сне_»?",
+      "options": [
+        "г",
+        "к",
+        "х",
+        "ж"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Проверочное слово «снега», пишем г."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Вставь букву: гри_.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "гриб"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Проверь словом «грибы»."
+      ],
+      "solutionSteps": [
+        "Пишем «гриб»."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова, в которых пишется б.",
+      "options": [
+        "зуб",
+        "дуб",
+        "стол",
+        "гриб"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое слово."
+      ],
+      "solutionSteps": [
+        "Зуб, дуб и гриб пишутся с б."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три слова с парной согласной на конце и проверочные слова. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Измени слово: один — много."
+      ],
+      "solutionSteps": [
+        "Например: зуб — зубы, дуб — дубы, гриб — грибы."
+      ]
+    }
+  ]
+}

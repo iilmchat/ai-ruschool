@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g2-u2-l04",
+  "subject": "russian",
+  "grade": 2,
+  "unit": "spelling-basics",
+  "title": "Жи-ши, ча-ща, чу-щу",
+  "objectives": [
+    "Ученик применяет правила жи-ши, ча-ща, чу-щу",
+    "Ученик находит изученную орфограмму",
+    "Ученик объясняет выбор буквы"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 2-й класс: учебник: в 2 частях; 14-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 28–35 (жи-ши, ча-ща, чу-щу)",
+      "line": "other",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Правописание жи-ши, ча-ща, чу-щу"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "После ж и ш пишем и: жизнь, машина. После ч и щ пишем а: чай, роща. После ч и щ пишем у: чудо, щука."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В слове «машина» после ш пишем и. В слове «чаща» после ч и щ пишем а."
+    },
+    {
+      "type": "note",
+      "content": "Эти сочетания нужно запомнить: жи-ши, ча-ща, чу-щу."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая буква пишется после ж и ш?",
+      "options": [
+        "и",
+        "ы",
+        "а",
+        "у"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "После ж и ш пишем и."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Вставь букву: маш_на.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "машина"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "После ш пишем и."
+      ],
+      "solutionSteps": [
+        "Пишем «машина»."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова, в которых пишется жи или ши.",
+      "options": [
+        "жизнь",
+        "часы",
+        "шишка",
+        "чудо"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Ищи сочетания жи и ши."
+      ],
+      "solutionSteps": [
+        "Жизнь и шишка содержат жи-ши."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Собери слово из букв. Какая рыба получилась?",
+      "items": [
+        "у",
+        "к",
+        "а",
+        "щ"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "щ",
+          "у",
+          "к",
+          "а"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "После щ пишем у."
+      ],
+      "solutionSteps": [
+        "Получается слово «щука»."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини правило и пример.",
+      "pairs": [
+        {
+          "left": "жи-ши",
+          "right": "машина"
+        },
+        {
+          "left": "ча-ща",
+          "right": "чаща"
+        },
+        {
+          "left": "чу-щу",
+          "right": "чудо"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "жи-ши",
+            "машина"
+          ],
+          [
+            "ча-ща",
+            "чаща"
+          ],
+          [
+            "чу-щу",
+            "чудо"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "В каждом примере есть изученное сочетание."
+      ],
+      "solutionSteps": [
+        "Машина — жи-ши, чаща — ча-ща, чудо — чу-щу."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какая буква пишется после ч и щ?",
+      "options": [
+        "у",
+        "ю",
+        "я",
+        "ы"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "После ч и щ пишем у."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Вставь букву: ч_йник.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "чайник"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "После ч пишем а."
+      ],
+      "solutionSteps": [
+        "Пишем «чайник»."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова с ча-ща.",
+      "options": [
+        "чашка",
+        "чудо",
+        "роща",
+        "жираф"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Ищи сочетания ча и ща."
+      ],
+      "solutionSteps": [
+        "Чашка и роща содержат ча-ща."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай и запиши в тетради по два слова с сочетаниями жи-ши, ча-ща, чу-щу. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Вспомни изученные правила."
+      ],
+      "solutionSteps": [
+        "Проверь буквы после ж, ш, ч, щ."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g2-u1-l01",
+  "subject": "russian",
+  "grade": 2,
+  "unit": "sounds-letters-2",
+  "title": "Алфавит",
+  "objectives": [
+    "Ученик знает порядок букв в алфавите",
+    "Ученик различает гласные, согласные и знаки",
+    "Ученик находит букву по её месту"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 2-й класс: учебник: в 2 частях; 14-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 4–11 (алфавит)",
+      "line": "other",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Русский алфавит"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "В русском алфавите 33 буквы: 10 гласных, 21 согласная и 2 знака — мягкий и твёрдый. Буквы в алфавите стоят в строгом порядке."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Алфавит начинается так: а, б, в, г, д. Пятая буква — д."
+    },
+    {
+      "type": "note",
+      "content": "Мягкий и твёрдый знаки не обозначают звуков. Они помогают читать и писать слова."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько букв в русском алфавите?",
+      "options": [
+        "21",
+        "31",
+        "33",
+        "36"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Посчитай гласные, согласные и два знака."
+      ],
+      "solutionSteps": [
+        "В алфавите 33 буквы."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Запиши пятую букву алфавита.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "д"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Алфавит начинается: а, б, в, г…"
+      ],
+      "solutionSteps": [
+        "Пятая буква — д."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери буквы, которые не обозначают звука.",
+      "options": [
+        "ь",
+        "а",
+        "ъ",
+        "о"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Это два особых знака."
+      ],
+      "solutionSteps": [
+        "Мягкий и твёрдый знаки не обозначают звуков."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Расставь буквы в алфавитном порядке: в, а, г, б.",
+      "items": [
+        "в",
+        "а",
+        "г",
+        "б"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "а",
+          "б",
+          "в",
+          "г"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Начни с буквы а."
+      ],
+      "solutionSteps": [
+        "Порядок: а, б, в, г."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини букву и её место в алфавите.",
+      "pairs": [
+        {
+          "left": "а",
+          "right": "1"
+        },
+        {
+          "left": "б",
+          "right": "2"
+        },
+        {
+          "left": "в",
+          "right": "3"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "а",
+            "1"
+          ],
+          [
+            "б",
+            "2"
+          ],
+          [
+            "в",
+            "3"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Считай буквы с начала алфавита."
+      ],
+      "solutionSteps": [
+        "а — первая, б — вторая, в — третья."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Сколько гласных букв в русском алфавите?",
+      "options": [
+        "6",
+        "10",
+        "21",
+        "33"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Гласных букв десять."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Запиши последнюю букву алфавита.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "я"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Последняя буква — я."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери согласные буквы.",
+      "options": [
+        "б",
+        "и",
+        "н",
+        "у",
+        "т"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          4
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Согласные буквы не образуют самостоятельный слог."
+      ],
+      "solutionSteps": [
+        "Согласные: б, н, т."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради весь русский алфавит. Подчеркни гласные буквы. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "В алфавите 33 буквы."
+      ],
+      "solutionSteps": [
+        "Проверь порядок букв и подчеркни 10 гласных."
+      ]
+    }
+  ]
+}

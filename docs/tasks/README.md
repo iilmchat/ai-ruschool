@@ -73,6 +73,6 @@
 | [TASK-S-16i-b](TASK-S-16i-b.md) | figure `polygon`/`circle`: schema v1.3 + валидатор (KI-024) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-16i-u](TASK-S-16i-u.md) | figure `polygon`/`circle`: рендер SVG (KI-024) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-16i-u-2026-12-03.md](../sprint-reports/S-16i-u-2026-12-03.md) |
 | [TASK-S-16i-k](TASK-S-16i-k.md) | 8 класс: юнит «Окружность» + перевод геометрии на polygon/circle (KI-025) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-16i-k-2026-12-03.md](../sprint-reports/S-16i-k-2026-12-03.md) |
-| [TASK-S-17a-c](TASK-S-17a-c.md) | text-чекер русского: нормализация, лимиты, линты (ADR-013) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
-| [TASK-S-17a-k](TASK-S-17a-k.md) | Русский 1–4: 30 уроков (после S-17a-c) | контент-агент | ⬜ Готова после S-17a-c (worktree ai-ruschool-content) | — |
-| [TASK-S-17u](TASK-S-17u.md) | Бренд ai-brand: M3-токены, логотип, типографика, тёмная тема | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
+| [TASK-S-17a-c](TASK-S-17a-c.md) | text-чекер русского: нормализация, лимиты, линты (ADR-013) | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-17a-c-2026-12-03.md](../sprint-reports/S-17a-c-2026-12-03.md) |
+| [TASK-S-17a-k](TASK-S-17a-k.md) | Русский 1–4: 30 уроков (Канакина/Горецкий) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-17a-k-2026-12-03.md](../sprint-reports/S-17a-k-2026-12-03.md) |
+| [TASK-S-17u](TASK-S-17u.md) | Бренд ai-brand: M3-токены, логотип, типографика, тёмная тема | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-17u-2026-12-03.md](../sprint-reports/S-17u-2026-12-03.md) |

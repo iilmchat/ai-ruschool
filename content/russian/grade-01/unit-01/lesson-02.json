@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g1-u1-l02",
+  "subject": "russian",
+  "grade": 1,
+  "unit": "sounds-letters",
+  "title": "Слоги и ударение",
+  "objectives": [
+    "Ученик делит слова на слоги",
+    "Ученик определяет ударный слог",
+    "Ученик различает слово и слог"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 1-й класс: учебник: в 2 частях; 15-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 12–19 (слог и ударение)",
+      "line": "other",
+      "level": "base",
+      "edition": "15-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Слог. Ударение"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Слово делится на слоги. В каждом слоге есть гласный звук. Один слог произносится сильнее — это ударный слог."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В слове «лиса» два слога: ли-са. Ударение падает на второй слог."
+    },
+    {
+      "type": "note",
+      "content": "Знак ударения ставится над гласной буквой ударного слога."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько слогов в слове «малина»?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Сколько гласных, столько и слогов."
+      ],
+      "solutionSteps": [
+        "Ма-ли-на — три слога."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Раздели слово «лиса» на слоги. Запиши через дефис.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "ли-са"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Первый слог — ли."
+      ],
+      "solutionSteps": [
+        "Ли-са."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери все слова, в которых два слога.",
+      "options": [
+        "рука",
+        "дом",
+        "окно",
+        "лес"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Посчитай гласные звуки."
+      ],
+      "solutionSteps": [
+        "Ру-ка и ок-но — по два слога."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Собери слово из слогов: ла, шко.",
+      "items": [
+        "ла",
+        "шко"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "шко",
+          "ла"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Первый слог — шко."
+      ],
+      "solutionSteps": [
+        "Получается слово «школа»."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини слово и число слогов.",
+      "pairs": [
+        {
+          "left": "кот",
+          "right": "1 слог"
+        },
+        {
+          "left": "лиса",
+          "right": "2 слога"
+        },
+        {
+          "left": "малина",
+          "right": "3 слога"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "кот",
+            "1 слог"
+          ],
+          [
+            "лиса",
+            "2 слога"
+          ],
+          [
+            "малина",
+            "3 слога"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Считай гласные звуки в слове."
+      ],
+      "solutionSteps": [
+        "Кот — 1, ли-са — 2, ма-ли-на — 3."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какой слог ударный в слове «школа»?",
+      "options": [
+        "первый",
+        "второй",
+        "третий",
+        "ударения нет"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Шко́-ла — ударный первый слог."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Раздели слово «урок» на слоги через дефис.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "у-рок"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У-рок."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова, в которых ударение падает на первый слог.",
+      "options": [
+        "рука",
+        "школа",
+        "окно",
+        "поле"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Произнеси слово и послушай, какой слог сильнее."
+      ],
+      "solutionSteps": [
+        "Шко́-ла и по́-ле — ударение на первом слоге."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три слова и раздели их на слоги. Поставь ударение. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "В каждом слоге должен быть гласный звук."
+      ],
+      "solutionSteps": [
+        "Например: ма-ши-на, кни-га, дом."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "rus-g2-u1-l03",
+  "subject": "russian",
+  "grade": 2,
+  "unit": "sounds-letters-2",
+  "title": "Твёрдые и мягкие, звонкие и глухие",
+  "objectives": [
+    "Ученик различает твёрдые и мягкие согласные",
+    "Ученик различает звонкие и глухие согласные",
+    "Ученик применяет знания при выборе буквы"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Русский язык: 2-й класс: учебник: в 2 частях; 14-е издание, переработанное",
+      "authors": "Канакина В.П., Горецкий В.Г.",
+      "publisher": "Просвещение",
+      "pages": "с. 20–27 (согласные звуки)",
+      "line": "other",
+      "level": "base",
+      "edition": "14-е издание, переработанное",
+      "parts": 2,
+      "sections": [
+        "Согласные звуки"
+      ]
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Согласные звуки бывают твёрдыми и мягкими, звонкими и глухими. Мягкость показывают ь и буквы е, ё, и, ю, я."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В слове «мяч» звук [м'] мягкий. В слове «мак» звук [м] твёрдый."
+    },
+    {
+      "type": "note",
+      "content": "Звонкие и глухие согласные образуют пары: б—п, в—ф, г—к, д—т, ж—ш, з—с."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какой согласный звук всегда мягкий?",
+      "options": [
+        "[ж]",
+        "[ш]",
+        "[ч']",
+        "[ц]"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Этот звук не бывает твёрдым."
+      ],
+      "solutionSteps": [
+        "[ч'] всегда мягкий."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "text_input",
+      "prompt": "Вставь мягкий знак: сол_.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "соль"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Мягкий знак стоит в конце."
+      ],
+      "solutionSteps": [
+        "Получается «соль»."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "multi_choice",
+      "prompt": "Выбери слова с мягким согласным звуком.",
+      "options": [
+        "мяч",
+        "лук",
+        "сила",
+        "дом"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Буквы я и и показывают мягкость."
+      ],
+      "solutionSteps": [
+        "В словах «мяч» и «сила» есть мягкие согласные."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "ordering",
+      "prompt": "Собери слово из букв. Какое слово получилось?",
+      "items": [
+        "ё",
+        "н",
+        "л"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "л",
+          "ё",
+          "н"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Слово называет дерево."
+      ],
+      "solutionSteps": [
+        "Получается слово «лён»."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "matching",
+      "prompt": "Соедини слово и характеристику первого звука.",
+      "pairs": [
+        {
+          "left": "мяч",
+          "right": "мягкий [м']"
+        },
+        {
+          "left": "мак",
+          "right": "твёрдый [м]"
+        },
+        {
+          "left": "лес",
+          "right": "мягкий [л']"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "мяч",
+            "мягкий [м']"
+          ],
+          [
+            "мак",
+            "твёрдый [м]"
+          ],
+          [
+            "лес",
+            "мягкий [л']"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Слушай первый согласный."
+      ],
+      "solutionSteps": [
+        "Мяч — [м'], мак — [м], лес — [л']."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какой звук всегда твёрдый?",
+      "options": [
+        "[ч']",
+        "[щ']",
+        "[й']",
+        "[ж]"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 3
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "[ж] всегда твёрдый."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "text_input",
+      "prompt": "Вставь пропущенную букву: ч_до.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "чудо"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "После ч пишем у."
+      ],
+      "solutionSteps": [
+        "Пишем «чудо»."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "multi_choice",
+      "prompt": "Выбери звонкие согласные звуки.",
+      "options": [
+        "[б]",
+        "[п]",
+        "[д]",
+        "[т]"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Звонкие звуки произносятся с голосом."
+      ],
+      "solutionSteps": [
+        "Звонкие: [б], [д]."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Выпиши в тетрадь по три слова с твёрдыми и мягкими согласными. Подчеркни согласные. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Смотри на буквы после согласного."
+      ],
+      "solutionSteps": [
+        "Проверь, что в каждой группе по три слова."
+      ]
+    }
+  ]
+}
