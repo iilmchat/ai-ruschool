@@ -315,17 +315,19 @@
 - **План:** S-16h (валидатор) ✅; контент — S-16j ✅ (KI-026 Fixed).
 
 ### KI-024 — Нет figure-видов `polygon` и `circle`
-- **Приоритет:** 🟡 Medium | **Статус:** Fixed (BackEnd, частично: рендер — UI)
+- **Приоритет:** 🟡 Medium | **Статус:** Fixed (BackEnd + UI, 2026-12-03)
 - **Обнаружено:** 2026-12-02 (планирование S-16g1/S-16g2)
-- **Исправлено (BackEnd):** 2026-12-03 (S-16i-b)
+- **Исправлено:** 2026-12-03 (S-16i-b — schema v1.3/модели/линты; S-16i-u — рендер SVG)
 - **Описание:** figure-спека v1.2 поддерживала `triangle`, но не многоугольники
   и не окружность/дугу; для 8–11 классов нужны виды `polygon` и `circle`.
 - **Решение (BackEnd):** schema v1.3 аддитивно добавила `polygon`
   (vertices/labels/marks/closed) и `circle` (center/radius/arc/labels);
   pydantic-модель `Figure`/`FigureArc`; линты (≥3 вершин, labels, marks,
   radius>0, arc, точки внутри/на окружности); старые фигуры валидны.
-  Рендер SVG — UI-трек S-16i-u; миграция контента 8–11 — content-агент.
-- **План:** BackEnd ✅ S-16i-b; UI S-16i-u; контент — по мере S-16g.
+- **Решение (UI):** `PolygonShape`/`CircleFigure` — SVG, авто-viewBox, подписи,
+  marks, дуга (0° вправо, против часовой), центр и радиус; alt/desc → SVG
+  title/desc; fallback не ломает урок.
+- **План:** контент 8–11 — S-16i-k (перевод фигур + юнит «Окружность», KI-025).
 
 ### KI-025 — 8 класс: пропущен юнит «Окружность» (программа Атанасяна)
 - **Приоритет:** 🟡 Medium | **Статус:** Open
@@ -393,6 +395,7 @@
 | KI-021 | 🟢 Low | Open | до S-16+ (CAS timeout) |
 | KI-022 | 🟡 Medium | Fixed | S-16d (v0.2.1, UI: семантические marks) |
 | KI-023 | 🟢 Low | Fixed | S-16h (валидатор); контент — KI-026 |
-| KI-024 | 🟡 Medium | Fixed (BackEnd) | S-16i-b; UI S-16i-u |
+| KI-024 | 🟡 Medium | Fixed | S-16i-b + S-16i-u (контент — S-16i-k) |
 | KI-025 | 🟡 Medium | Open | v0.3.x (8 класс: окружность) |
 | KI-026 | 🟡 Medium | Fixed | S-16j (16 matching; baseline удалён) |
+

@@ -70,12 +70,19 @@
   blocks, prompt, options, hints, solutionSteps, feedback.
 - Фигуры — блок `type: "figure"` с декларативной спекой (`function_plot`,
   `coordinate_points`, `number_line`, `triangle`, `angle`, `parallel_lines`,
-  `bar_chart`, `histogram`); `alt`/`desc` — обязательны по методике;
-  `expr` вычисляется ограниченным парсером (без eval) только для отображения.
+  `bar_chart`, `histogram`, `polygon`, `circle`); `alt`/`desc` — обязательны по
+  методике; `expr` вычисляется ограниченным парсером (без eval) только для
+  отображения.
+- **v1.3 (S-16i-b):** `polygon` — `vertices` (≥3 пар `[x,y]`), `labels`
+  (длина = числу вершин), `marks`, `closed` (default true); `circle` — `center`
+  `[x,y]`, `radius` > 0, `arc` `{startDeg,endDeg}` (0 ≤ start < end ≤ 360),
+  `points` на/внутри окружности, `labels`. Координаты — абстрактные единицы,
+  рендер подгоняет viewBox. `schemaVersion` остаётся 1 (аддитивно).
 - `figure.marks` (S-16d, KI-022 Fixed): `right_angle:<vertex>` / `right_angle`,
   `equal:<n>:<seg>,<seg>` (1–3 засечки), `parallel:<seg>,<seg>` (шевроны);
   неизвестные/невалидные — текст (обратная совместимость).
-- Валидатор: баланс `$`/`$$`; валидность figure-спеки (S-12b).
+- Валидатор: баланс `$`/`$$`; валидность figure-спеки (S-12b, S-16i-b); линты
+  `matching` (уникальные `left`/`right`, ≥2 пар — S-16h).
 
 ## § 3. Типы заданий и check-спецификации
 
