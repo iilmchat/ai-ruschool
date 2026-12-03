@@ -4,7 +4,7 @@
 автоматическая проверка тестами и загрузка решений школьников.**
 Классы 1–11. Старт — с математики.
 
-**Версия:** v0.3.1 — математика 1–11 (410 уроков); polygon/circle, юнит «Окружность»
+**Версия:** v0.4.0 — математика 1–11 + русский 1–4 (440 уроков, 15 курсов); бренд-интерфейс
 · **© 2026 RuChating (iilmchat) · ai-ruschool**
 
 [![ci](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml)
@@ -146,6 +146,7 @@ pytest), `pwsh scripts/e2e.ps1 test` (Playwright + axe, mock, порт 3221),
 Все изменения — по [docs/development/RULES.md](docs/development/RULES.md):
 русский язык документации, conventional commits, спринт-отчёты, гейты качества,
 реестр KI, документация в том же коммите, что и код.
+
 
 
 

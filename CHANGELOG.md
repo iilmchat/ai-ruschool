@@ -19,6 +19,13 @@
 ## [Unreleased]
 
 ### Added
+- (пустая секция — изменения следующего релиза)
+
+## [0.4.0] — 2026-12-03
+
+**Четвёртый релиз: русский язык 1–4 (новый предмет) и бренд-интерфейс.**
+
+### Added
 - **Sprint S-17a-c (`text`-чекер для русского, ADR-013; BackEnd):**
   - `backend/engine/checkers/text.py` — режимы `lower_trim` (default) и
     `lower_trim_strip_punct`; NFC, схлопывание пробелов, trim, lower, ё≡е для
@@ -49,14 +56,6 @@
   - итог: **30 уроков**, всего в content/ — **440 уроков**; валидатор
     `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 
-### Documented
-- **ADR-013** — предметные чекеры русского языка: `text` (`accepted`, `normalize` = `lower_trim`/`lower_trim_strip_punct`, ё≡е, лимиты, без regex/NLP), пунктуация без strip, разборы — `ordering`/`matching`, открытые — `manual_review`; **KI-027** (NLP отложен); план [S-17-PLAN](docs/development/S-17-PLAN.md).
-
-## [0.3.1] — 2026-12-03
-
-**Патч: figure `polygon`/`circle`, юнит «Окружность» 8 класс (KI-024/025 Fixed), 410 уроков.**
-
-### Added
 - **Sprint S-17u (бренд ai-brand в UI: M3-токены, логотип, типографика):**
   - `frontend/public/brand/` — `logo-icon.svg`, `favicon.svg`,
     `favicon.ico`, `apple-touch-icon.png`; `index.html` — favicon/apple
@@ -74,6 +73,15 @@
     media/`data-theme` переключение, axe dark на публичных/ученика/учителя,
     мобильная шапка;
   - self-hosted `.woff2` — KI-028 (не входит).
+
+### Documented
+- **ADR-013** — предметные чекеры русского языка: `text` (`accepted`, `normalize` = `lower_trim`/`lower_trim_strip_punct`, ё≡е, лимиты, без regex/NLP), пунктуация без strip, разборы — `ordering`/`matching`, открытые — `manual_review`; **KI-027** (NLP отложен); план [S-17-PLAN](docs/development/S-17-PLAN.md).
+
+## [0.3.1] — 2026-12-03
+
+**Патч: figure `polygon`/`circle`, юнит «Окружность» 8 класс (KI-024/025 Fixed), 410 уроков.**
+
+### Added
 - **Sprint S-16i-u (figure `polygon` и `circle` в FigureBlock):**
   - `frontend/src/shared/api/lessonTypes.ts` — `FigureKind` +=
     `polygon`/`circle`, поля `closed`, `center`, `radius`, `arc`;
