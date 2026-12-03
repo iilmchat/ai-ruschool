@@ -69,6 +69,7 @@ export function createMockTransport(options: MockTransportOptions = {}): Transpo
     const result = handleMockRequest(store, {
       method: request.method,
       path,
+      query: url.searchParams,
       body,
       accessToken: readBearer(request.headers),
     });

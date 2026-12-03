@@ -61,15 +61,18 @@ test("ученик сдаёт работу, учитель принимает е
   await page.getByRole("button", { name: "Войти", exact: true }).click();
   await page.getByRole("link", { name: "Кабинет учителя" }).click();
 
-  await expect(page.getByRole("heading", { level: 2, name: "Очередь проверки" })).toBeVisible();
-  const card = page.locator(".review-card", { hasText: "Маша" });
-  await expect(card).toBeVisible();
-  await expect(card.getByAltText("Работа ученика Маша")).toBeVisible();
-  await card.getByLabel("Комментарий").fill("Аккуратная работа!");
+  await page.getByRole("tab", { name: /Очередь ревью/ }).click();
+  await expect(page.getByRole("button", { name: /Ждут проверки/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Ученик: Маша" })).toBeVisible();
+  await expect(page.getByAltText("Работа ученика Маша")).toBeVisible();
 
-  await card.getByRole("button", { name: "Принять" }).click();
+  await page.getByLabel("Комментарий").fill("Аккуратная работа!");
+  await page.getByRole("button", { name: "Принять" }).click();
   await expect(page.getByText("Работа проверена.")).toBeVisible();
-  await expect(page.getByText("Очередь пуста — все работы проверены.")).toBeVisible();
+  await expect(page.getByText("Всё проверено — новых работ нет.")).toBeVisible();
+
+  await page.getByRole("button", { name: /Проверенные/ }).click();
+  await expect(page.getByText("Принято")).toBeVisible();
 });
 
 test("учитель создаёт назначение класса", async ({ page }) => {
@@ -79,10 +82,25 @@ test("учитель создаёт назначение класса", async ({
   await page.getByRole("button", { name: "Войти", exact: true }).click();
   await page.getByRole("link", { name: "Кабинет учителя" }).click();
 
-  await expect(page.getByRole("heading", { level: 2, name: "Новое назначение" })).toBeVisible();
+  // Обзор: метрики, бейджи, поиск и сортировка.
+  await expect(page.getByRole("tab", { name: /Обзор/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { level: 3, name: "Требуют внимания" })).toBeVisible();
+  await page.getByLabel("Поиск по имени").fill("Маша");
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(page.locator("tbody tr")).toContainText("Маша");
+  await page.getByLabel("Поиск по имени").fill("");
+  await page.getByLabel("Сортировать").selectOption("mastery");
+  await page.getByRole("button", { name: "По возрастанию" }).click();
+  await expect(page.getByRole("button", { name: "По убыванию" })).toBeVisible();
+
+  await page.getByRole("tab", { name: /Назначения/ }).click();
+  await page.getByText("Создать назначение").click();
   await page.getByRole("radio", { name: "Классная работа" }).check();
   await page.getByRole("button", { name: "Назначить урок" }).click();
 
   await expect(page.getByText("Назначение создано.")).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Назначения класса" })).toBeVisible();
+  const highlighted = page.locator("tr[data-highlighted='true']");
+  await expect(highlighted).toBeVisible();
+  await expect(highlighted).toContainText("Счёт от 1 до 10");
+  await expect(highlighted).toContainText("Активное");
 });

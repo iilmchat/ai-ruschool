@@ -108,6 +108,7 @@ export interface MockRequest {
   method: HttpMethod;
   /** Путь без базы API, например `/auth/login`. */
   path: string;
+  query?: URLSearchParams;
   body: unknown;
   accessToken: string | null;
 }
@@ -1048,8 +1049,9 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
     if (user.role !== "teacher" && user.role !== "admin") {
       return fail(403, "forbidden", "Очередь ревью доступна учителю");
     }
+    const status = request.query?.get("status") ?? "uploaded";
     const items = store.submissions
-      .filter((item) => item.status === "uploaded")
+      .filter((item) => item.status === status)
       .map(toSubmission);
     return ok({ items, total: items.length, limit: 20, offset: 0 });
   }

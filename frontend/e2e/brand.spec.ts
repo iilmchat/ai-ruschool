@@ -120,7 +120,13 @@ test.describe("тёмная тема", () => {
     await page.getByRole("button", { name: "Войти", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Моя главная" })).toBeVisible();
     await page.goto("/teacher");
-    await expect(page.getByRole("heading", { level: 2, name: "Дашборд класса" })).toBeVisible();
-    await scan(page, "dark /teacher");
+    await expect(page.getByRole("tab", { name: /Обзор/ })).toBeVisible();
+    await scan(page, "dark /teacher (overview)");
+
+    await page.getByRole("tab", { name: /Назначения/ }).click();
+    await scan(page, "dark /teacher (assignments)");
+
+    await page.getByRole("tab", { name: /Очередь ревью/ }).click();
+    await scan(page, "dark /teacher (review)");
   });
 });

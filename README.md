@@ -110,7 +110,7 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 | Показатель | Значение |
 | :--- | :--- |
 | Тесты backend | **170 passed** |
-| Тесты frontend | **131 passed** |
+| Тесты frontend | **150 passed** |
 | E2E Playwright (моки) | **22 passed** + axe 0 critical |
 | Alembic head | **s06_rls_review** (9) |
 | Покрытие engine | **94,33 %** (гейт ≥ 90 %) |
@@ -146,6 +146,7 @@ pytest), `pwsh scripts/e2e.ps1 test` (Playwright + axe, mock, порт 3221),
 Все изменения — по [docs/development/RULES.md](docs/development/RULES.md):
 русский язык документации, conventional commits, спринт-отчёты, гейты качества,
 реестр KI, документация в том же коммите, что и код.
+
 
 
 

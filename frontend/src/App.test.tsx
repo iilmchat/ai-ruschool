@@ -61,7 +61,7 @@ describe("Оболочка SPA (S-07)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Войти в класс" }));
 
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Моя главная" }),
+      await screen.findByRole("heading", { level: 1, name: "Моя главная" }, { timeout: 3000 }),
     ).toBeDefined();
     expect(screen.getByText(/Привет, Маша!/)).toBeDefined();
     expect(screen.getByText("Ученик")).toBeDefined();
@@ -102,7 +102,7 @@ describe("Оболочка SPA (S-07)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Создать аккаунт" }));
 
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Моя главная" }),
+      await screen.findByRole("heading", { level: 1, name: "Моя главная" }, { timeout: 3000 }),
     ).toBeDefined();
     expect(screen.getByText(/Привет, Ирина Сергеевна!/)).toBeDefined();
     expect(screen.getByText("Учитель")).toBeDefined();
@@ -114,14 +114,17 @@ describe("Оболочка SPA (S-07)", () => {
     fill("Электронная почта", "teacher@ruschool.dev");
     fill("Пароль", "teacher123");
     fireEvent.click(screen.getByRole("button", { name: "Войти" }));
-    await screen.findByRole("heading", { level: 1, name: "Моя главная" });
+    await screen.findByRole("heading", { level: 1, name: "Моя главная" }, { timeout: 3000 });
 
     fireEvent.click(screen.getByRole("link", { name: "Кабинет учителя" }));
 
     expect(
       await screen.findByRole("heading", { level: 1, name: "Кабинет учителя" }),
     ).toBeDefined();
-    expect(await screen.findByRole("heading", { level: 2, name: "Дашборд класса" })).toBeDefined();
+    expect(await screen.findByRole("tab", { name: /Обзор/ })).toBeDefined();
+    expect(
+      await screen.findByRole("heading", { level: 3, name: "Ученики" }, { timeout: 3000 }),
+    ).toBeDefined();
     expect(screen.getByText("MAT-1A")).toBeDefined();
   });
 

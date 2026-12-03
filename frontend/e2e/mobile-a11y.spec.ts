@@ -70,17 +70,23 @@ test.describe("мобильный учитель", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Моя главная" })).toBeVisible();
 
     await page.goto("/teacher");
-    await expect(page.getByRole("heading", { level: 2, name: "Дашборд класса" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: /Обзор/ })).toBeVisible();
     await expectNoPageOverflow(page);
     await expectTouchTargets(page);
 
-    const region = page.getByRole("region", { name: "Ученики" });
-    await expect(region).toBeVisible();
-    await expect(region).toHaveAttribute("tabindex", "0");
+    await expect(page.locator(".student-cards")).toBeVisible();
+    await expect(page.locator(".teacher-table-wrap--desktop")).toBeHidden();
 
-    await expect(page.getByRole("heading", { level: 2, name: "Новое назначение" })).toBeVisible();
+    await page.getByRole("tab", { name: /Назначения/ }).click();
+    await expect(page.getByText("Создать назначение")).toBeVisible();
+    await page.getByText("Создать назначение").click();
     await expect(page.getByRole("button", { name: "Назначить урок" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Очередь проверки" })).toBeVisible();
+    await expectNoPageOverflow(page);
+
+    await page.getByRole("tab", { name: /Очередь ревью/ }).click();
+    await expect(page.getByRole("button", { name: /Ждут проверки/ })).toBeVisible();
+    await expectNoPageOverflow(page);
+    await expectTouchTargets(page);
   });
 });
 

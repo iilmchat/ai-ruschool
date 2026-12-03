@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import {
   api,
+  type Assignment,
   type AssignmentKind,
   type ClassSummary,
   type CourseLesson,
@@ -11,13 +12,19 @@ import { Alert, Button, Input } from "../../shared/ui";
 interface AssignmentFormProps {
   classes: ClassSummary[];
   lessons: CourseLesson[];
-  onCreated(): void;
+  selectedClassId?: string;
+  onCreated(assignment: Assignment): void;
 }
 
 /** Форма назначения: класс, урок, вид и срок (POST /assignments). */
-export function AssignmentForm({ classes, lessons, onCreated }: AssignmentFormProps) {
+export function AssignmentForm({
+  classes,
+  lessons,
+  selectedClassId,
+  onCreated,
+}: AssignmentFormProps) {
   const t = useT();
-  const [classId, setClassId] = useState(classes[0]?.id ?? "");
+  const [classId, setClassId] = useState(selectedClassId ?? classes[0]?.id ?? "");
   const [lessonId, setLessonId] = useState(lessons[0]?.slug ?? "");
   const [kind, setKind] = useState<AssignmentKind>("homework");
   const [due, setDue] = useState("");
@@ -31,14 +38,14 @@ export function AssignmentForm({ classes, lessons, onCreated }: AssignmentFormPr
     setError(null);
     setSuccess(false);
     try {
-      await api.createAssignment({
+      const created = await api.createAssignment({
         classId,
         lessonId,
         kind,
         dueAt: due.length > 0 ? new Date(due).toISOString() : null,
       });
       setSuccess(true);
-      onCreated();
+      onCreated(created);
     } catch {
       setError(t("teacher.create.error"));
     } finally {

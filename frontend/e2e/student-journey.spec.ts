@@ -48,7 +48,8 @@ test("учитель входит и видит класс с инвайт-ко�
   await page.getByRole("link", { name: "Кабинет учителя" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Кабинет учителя" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Дашборд класса" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: /Обзор/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { level: 3, name: "Ученики" })).toBeVisible();
   await expect(page.getByText("MAT-1A")).toBeVisible();
 
   await page.getByRole("button", { name: "Выйти" }).click();
