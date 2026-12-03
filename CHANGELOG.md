@@ -19,6 +19,18 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-19a (админ-API и LLM-провайдеры, ADR-014; BackEnd):**
+  - миграция `s19_llm_admin`: `llm_providers` (kind/name/base_url/model/
+    api_key_enc/enabled/priority/лимиты) и `llm_usage` (дневные токены/стоимость/
+    вызовы);
+  - `app/crypto.py` — Fernet-шифрование ключей (`LLM_KEK`, в prod обязателен),
+    маска `sk-***last4`, эфемерный dev-ключ с предупреждением;
+  - `domains/admin`: `GET/PATCH /admin/users`, `GET /admin/classes`,
+    `GET/POST/PUT/DELETE /admin/providers`, `GET/PUT /admin/quotas`,
+    `GET /admin/audit`; RBAC admin, rate-limit `/admin/*`, self-protection;
+  - аудит `admin.user.updated`, `admin.provider.created/updated/key_rotated`,
+    `admin.quota.updated` без секретов/ПДн; тесты S-19a; контент 530/530;
+  - отчёт `docs/sprint-reports/S-19a-2026-12-03.md`, TASK-S-19a ✅.
 - (пустая секция — изменения следующего релиза)
 
 ## [0.6.0] — 2026-12-03

@@ -106,6 +106,21 @@ def storage_error(detail: str = "Хранилище файлов недосту�
     return ApiError(500, "storage_error", detail)
 
 
+def invalid_provider_kind(detail: str = "Недопустимый kind провайдера") -> ApiError:
+    """422: kind не из openai/ollama/lmstudio/yandexgpt/gigachat."""
+    return unprocessable(detail, code="invalid_provider_kind")
+
+
+def invalid_provider_url(detail: str = "Недопустимый baseUrl") -> ApiError:
+    """422: baseUrl должен быть http(s)-URL."""
+    return unprocessable(detail, code="invalid_provider_url")
+
+
+def self_protection(detail: str = "Нельзя изменить собственный доступ") -> ApiError:
+    """403: администратор не может понизить/деактивировать себя."""
+    return ApiError(403, "self_protection", detail)
+
+
 def email_taken(detail: str = "Email уже зарегистрирован") -> ApiError:
     """409: email занят другим аккаунтом."""
     return ApiError(409, "email_taken", detail)

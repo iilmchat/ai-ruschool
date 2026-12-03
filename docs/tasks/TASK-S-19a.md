@@ -1,9 +1,9 @@
 # TASK S-19a — BackEnd: админка-API и LLM-провайдеры (ADR-014)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Готово
 **Владелец:** BackEnd · **Зависимости:** v0.6.0 ✅, ADR-014, AI-CONTOUR-PLAN
-**Отчёт:** —
-**Коммит/ветка:** feat/s-19a-admin-api (создать при старте от origin/main)
+**Отчёт:** [S-19a-2026-12-03.md](../sprint-reports/S-19a-2026-12-03.md)
+**Коммит/ветка:** feat/s-19a-admin-api
 **Worktree:** `C:\Projects\AI\ai-ruschool-be`
 
 ## Текст задачи (скопировать агенту)

@@ -54,6 +54,13 @@ class Settings(BaseSettings):
     ratelimit_register_window_s: int = 60
     ratelimit_submission_limit: int = 10
     ratelimit_submission_window_s: int = 60
+    ratelimit_admin_limit: int = 120
+    ratelimit_admin_window_s: int = 60
+
+    # --- LLM-провайдеры и квоты (S-19a, ADR-014) ---
+    llm_kek: str | None = None
+    llm_monthly_budget_rub: float = 10_000.0
+    llm_monthly_token_limit: int = 10_000_000
 
     # --- Parental consent ---
     consent_policy_version: str = "2026-12-01"

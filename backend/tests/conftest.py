@@ -20,6 +20,7 @@ from app.config import settings
 from app.main import app
 from app.storage import MemoryStorage, get_storage
 from db.session import SessionLocal, db_context, engine
+from domains.admin.models import LlmProvider
 from domains.audit.models import AuditLog
 from domains.auth.models import User
 from domains.submissions.models import Submission
@@ -78,6 +79,7 @@ async def clean_auth_tables() -> AsyncIterator[None]:
     async with db_context(None, "admin"):
         async with SessionLocal() as session:
             await session.execute(delete(Submission))
+            await session.execute(delete(LlmProvider))
             await session.execute(delete(AuditLog))
             await session.execute(delete(User))
             await session.commit()
