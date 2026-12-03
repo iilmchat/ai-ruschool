@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u8-l03",
+  "subject": "math",
+  "grade": 11,
+  "unit": "probability-11",
+  "title": "Задачи на вероятность",
+  "objectives": [
+    "Ученик применяет комбинаторику к вероятности",
+    "Ученик находит вероятность выбора",
+    "Ученик проверяет число исходов"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 10 - 11-е классы: базовый уровень: учебник: в 2 частях; 1-е издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Вероятность"
+      ],
+      "pages": "с. 111–120 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Вероятность выбора равна отношению числа благоприятных способов к числу всех способов."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Из 10 шаров, 4 белых: вероятность белого $\\frac{4}{10}=0{,}4$."
+    },
+    {
+      "type": "note",
+      "content": "Для выбора нескольких объектов без порядка используют сочетания."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "В урне 4 белых и 6 чёрных шаров. Какова вероятность вынуть белый?",
+      "check": { "kind": "numeric", "value": 0.4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Всего 10 шаров."],
+      "solutionSteps": ["$0{,}4$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Из 4 белых и 6 чёрных шаров выбирают 2. Какова вероятность, что оба белые?",
+      "options": ["$\\frac{2}{15}$", "$\\frac{4}{10}$", "$\\frac{1}{5}$", "$\\frac{1}{2}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{C_4^2}{C_{10}^2}$."],
+      "solutionSteps": ["$\\frac{6}{45}=\\frac{2}{15}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 2 ученика из 5?",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$C_5^2$."],
+      "solutionSteps": ["$10$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Какова вероятность выпадения числа больше 4 при броске кубика?",
+      "options": ["$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{1}{6}$", "$\\frac{2}{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Подходят 5 и 6."],
+      "solutionSteps": ["$\\frac{2}{6}=\\frac{1}{3}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "В каких пределах лежит вероятность любого события?",
+      "options": ["от 0 до 1", "от -1 до 1", "от 0 до 100", "от 1 до 2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Число благоприятных исходов не больше всех."],
+      "solutionSteps": ["$0 \\le P \\le 1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "В коробке 3 белых и 7 чёрных шаров. Какова вероятность вынуть белый?",
+      "check": { "kind": "numeric", "value": 0.3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Всего 10 шаров."],
+      "solutionSteps": ["$0{,}3$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколькими способами можно выбрать 2 ученика из 6?",
+      "check": { "kind": "numeric", "value": 15, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$C_6^2$."],
+      "solutionSteps": ["$15$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какова вероятность выпадения 5 при броске кубика?",
+      "options": ["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "1"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Один благоприятный исход."],
+      "solutionSteps": ["$\\frac{1}{6}$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради задачу на вероятность с выбором двух объектов и решите её. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Используйте сочетания."],
+      "solutionSteps": ["Вероятность равна отношению благоприятных сочетаний ко всем."]
+    }
+  ]
+}

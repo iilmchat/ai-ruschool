@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u3-l03",
+  "subject": "math",
+  "grade": 11,
+  "unit": "equations-inequalities-11",
+  "title": "Системы уравнений",
+  "objectives": [
+    "Ученик решает системы с двумя переменными",
+    "Ученик применяет подстановку",
+    "Ученик проверяет пару"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Системы уравнений"
+      ],
+      "pages": "с. 349–358 (системы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Решение системы — пара значений $(x;y)$, удовлетворяющая всем уравнениям.\n\nОсновные методы: подстановка, сложение, графический."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $x+y=5$, $x-y=1$: сложив, получаем $2x=6$, $x=3$, $y=2$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте пару в обоих уравнениях."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x+y=5$, $x-y=1$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сложите уравнения."],
+      "solutionSteps": ["$2x=6$, значит, $x=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для системы $x+y=5$, $x-y=1$ найдите $y$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Подставьте $x=3$."],
+      "solutionSteps": ["$y=2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x^2+y^2=25$, $y=3$. Найдите положительный $x$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$x^2+9=25$."],
+      "solutionSteps": ["$x^2=16$, положительный корень 4."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Решите систему $2x+y=7$, $x-y=2$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложите уравнения."],
+      "solutionSteps": ["$3x=9$, значит, $x=3$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Что является решением системы уравнений?",
+      "options": ["пара значений, удовлетворяющая обоим уравнениям", "одно уравнение", "сумма уравнений", "график"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Решение должно подходить к каждому уравнению."],
+      "solutionSteps": ["Пара значений, удовлетворяющая обоим уравнениям."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x+y=7$, $x-y=3$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2x=10$."],
+      "solutionSteps": ["$x=5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите систему $x^2+y^2=13$, $y=2$. Найдите положительный $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$x^2+4=13$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Решите систему $3x+y=10$, $x-y=2$. Найдите $x$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Сложите уравнения."],
+      "solutionSteps": ["$4x=12$, значит, $x=3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради систему $x+y=6$, $x^2-y^2=12$ и проверьте пару. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$x^2-y^2=(x-y)(x+y)$."],
+      "solutionSteps": ["$x-y=2$, значит, $x=4$, $y=2$."]
+    }
+  ]
+}

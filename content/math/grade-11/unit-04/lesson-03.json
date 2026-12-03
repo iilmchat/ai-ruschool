@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u4-l03",
+  "subject": "math",
+  "grade": 11,
+  "unit": "solids-revolution",
+  "title": "Шар и сфера",
+  "objectives": [
+    "Ученик вычисляет объём шара",
+    "Ученик находит площадь сферы",
+    "Ученик использует уравнение сферы"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Тела вращения"
+      ],
+      "pages": "с. 141–150 (шар и сфера)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Шар** — множество точек на расстоянии не больше $R$ от центра. **Сфера** — его поверхность.\n\n$V=\\frac{4}{3}\\pi R^3$, $S=4\\pi R^2$.\n\nУравнение сферы: $(x-a)^2+(y-b)^2+(z-c)^2=R^2$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $R=3$: $V=\\frac{4}{3}\\pi \\cdot 27=36\\pi$, $S=4\\pi \\cdot 9=36\\pi$."
+    },
+    {
+      "type": "figure",
+      "content": "Центр и точка сферы.",
+      "figure": {
+        "kind": "coordinate_points",
+        "points": [
+          { "x": 0, "y": 0, "label": "O(0; 0)" },
+          { "x": 3, "y": 4, "label": "A(3; 4)" }
+        ],
+        "grid": true,
+        "alt": "Центр O и точка A сферы на схеме",
+        "desc": "Расстояние OA равно радиусу сферы; на схеме радиус равен 5."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Диаметр равен двум радиусам."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Радиус шара 3. Найдите объём. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{4}{3} \\cdot 27$."],
+      "solutionSteps": ["$36$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Радиус шара 3. Найдите площадь поверхности. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 36, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4\\pi R^2$."],
+      "solutionSteps": ["$4 \\cdot 9=36$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Диаметр шара 10. Найдите радиус.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$R=d:2$."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Радиус сферы 5. Найдите расстояние от центра до точки на сфере.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Все точки сферы равноудалены от центра."],
+      "solutionSteps": ["Расстояние равно радиусу, 5."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Каково уравнение сферы с центром $(0;0;0)$ и радиусом $R$?",
+      "options": ["$x^2+y^2+z^2=R^2$", "$x^2+y^2+z^2=R$", "$x+y+z=R$", "$x^2+y^2=R^2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Расстояние до центра равно $R$."],
+      "solutionSteps": ["$x^2+y^2+z^2=R^2$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Радиус шара 6. Найдите объём. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 288, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{4}{3} \\cdot 216$."],
+      "solutionSteps": ["$288$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Радиус сферы 2. Найдите площадь поверхности. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 16, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 4$."],
+      "solutionSteps": ["$16$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Сфера задана уравнением $x^2+y^2+z^2=49$. Найдите радиус.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$R^2=49$."],
+      "solutionSteps": ["$R=7$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуйте в тетради шар и его сечение плоскостью через центр, подпишите радиус и диаметр. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Сечение через центр — большой круг."],
+      "solutionSteps": ["Радиус сечения равен радиусу шара."]
+    }
+  ]
+}

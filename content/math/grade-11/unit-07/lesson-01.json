@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u7-l01",
+  "subject": "math",
+  "grade": 11,
+  "unit": "statistics-11",
+  "title": "Статистические методы. Выборка",
+  "objectives": [
+    "Ученик объясняет репрезентативность выборки",
+    "Ученик находит средние характеристики",
+    "Ученик интерпретирует данные"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 10 - 11-е классы: базовый уровень: учебник: в 2 частях; 1-е издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 63–72 (статистические методы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Выборка** должна быть репрезентативной — отражать свойства генеральной совокупности.\n\nОсновные характеристики: среднее, медиана, мода, размах."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $4,6,8,10,12$ среднее $8$, медиана $8$, размах $8$."
+    },
+    {
+      "type": "figure",
+      "content": "Частоты значений выборки.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "4", "value": 2 },
+          { "label": "6", "value": 4 },
+          { "label": "8", "value": 3 },
+          { "label": "10", "value": 1 }
+        ],
+        "alt": "Столбчатая диаграмма частот значений выборки",
+        "desc": "Значение 4 встретилось 2 раза, 6 — 4 раза, 8 — 3 раза, 10 — 1 раз."
+      }
+    },
+    {
+      "type": "note",
+      "content": "По выборке оценивают характеристики всей совокупности."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 4, 6, 8, 10, 12.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма равна 40."],
+      "solutionSteps": ["$40:5=8$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 3, 5, 7, 9, 11.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Среднее число ряда."],
+      "solutionSteps": ["$7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите моду ряда 2, 3, 3, 5.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Самое частое значение."],
+      "solutionSteps": ["$3$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 12, 15, 20, 8.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$20-8$."],
+      "solutionSteps": ["$12$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какую выборку называют репрезентативной?",
+      "options": [
+        "отражающую свойства генеральной совокупности",
+        "самую большую",
+        "самую маленькую",
+        "не связанную с совокупностью"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Выборка должна представлять совокупность."],
+      "solutionSteps": ["Репрезентативная выборка отражает свойства совокупности."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 2, 4, 6, 8, 10.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма 30."],
+      "solutionSteps": ["$6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 4, 6, 8, 10.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Среднее чисел 6 и 8."],
+      "solutionSteps": ["$7$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 7, 10, 15.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$15-7$."],
+      "solutionSteps": ["$8$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Соберите в тетради выборку из 12 чисел и найдите её среднее, медиану, моду и размах. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Упорядочьте ряд."],
+      "solutionSteps": ["Проверьте характеристики по определениям."]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u7-l03",
+  "subject": "math",
+  "grade": 11,
+  "unit": "statistics-11",
+  "title": "Диаграммы и закрепление статистики",
+  "objectives": [
+    "Ученик читает гистограммы",
+    "Ученик вычисляет характеристики",
+    "Ученик интерпретирует данные"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 10 - 11-е классы: базовый уровень: учебник: в 2 частях; 1-е издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Статистика"
+      ],
+      "pages": "с. 83–90 (диаграммы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Гистограмма показывает частоты интервалов. По ней оценивают распределение и наибольшие частоты."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Если частоты интервалов 2, 5, 3, 1, то чаще всего встречаются значения второго интервала."
+    },
+    {
+      "type": "figure",
+      "content": "Гистограмма частот по интервалам.",
+      "figure": {
+        "kind": "histogram",
+        "data": [
+          { "label": "0–4", "value": 2 },
+          { "label": "5–9", "value": 5 },
+          { "label": "10–14", "value": 3 },
+          { "label": "15–19", "value": 1 }
+        ],
+        "alt": "Гистограмма частот по четырём интервалам",
+        "desc": "Наибольшая частота у интервала 5–9, она равна 5."
+      }
+    },
+    {
+      "type": "note",
+      "content": "По гистограмме нельзя точно восстановить все значения, но можно оценить распределение."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 10, 20, 30, 40.",
+      "check": { "kind": "numeric", "value": 25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма 100."],
+      "solutionSteps": ["$25$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 6, 8, 10, 12.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Среднее чисел 8 и 10."],
+      "solutionSteps": ["$9$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите моду ряда 2, 3, 3, 4.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Самое частое значение."],
+      "solutionSteps": ["$3$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 4, 10, 16.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$16-4$."],
+      "solutionSteps": ["$12$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какая диаграмма показывает частоты интервалов?",
+      "options": ["гистограмма", "круговая диаграмма", "график функции", "таблица"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Столбцы стоят вплотную."],
+      "solutionSteps": ["Гистограмма."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите среднее арифметическое чисел 3, 6, 9, 12.",
+      "check": { "kind": "numeric", "value": 7.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сумма 30."],
+      "solutionSteps": ["$7{,}5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите медиану ряда 4, 6, 8, 10.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Среднее чисел 6 и 8."],
+      "solutionSteps": ["$7$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите размах ряда 5, 9, 14.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$14-5$."],
+      "solutionSteps": ["$9$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради гистограмму для своих данных и опишите наибольшую частоту. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Подпишите интервалы и частоты."],
+      "solutionSteps": ["Самый высокий столбец — наибольшая частота."]
+    }
+  ]
+}

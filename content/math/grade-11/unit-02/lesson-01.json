@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u2-l01",
+  "subject": "math",
+  "grade": 11,
+  "unit": "integral",
+  "title": "Первообразная",
+  "objectives": [
+    "Ученик объясняет, что такое первообразная",
+    "Ученик находит первообразные степенных функций",
+    "Ученик использует постоянную $C$"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Интеграл"
+      ],
+      "pages": "с. 281–290 (первообразная)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Первообразная** функции $f$ — это функция $F$, производная которой равна $f$:\n\n$$F'(x)=f(x).$$\n\nЕсли $F$ — первообразная, то $F(x)+C$ тоже первообразная."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $f(x)=2x$ первообразная $F(x)=x^2+C$, потому что $(x^2)'=2x$."
+    },
+    {
+      "type": "figure",
+      "content": "График $y=x^2$ — одна из первообразных для $2x$.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^2",
+        "domain": [-3, 3],
+        "grid": true,
+        "label": "y = x²",
+        "points": [
+          { "x": 1, "y": 1, "label": "(1; 1)" }
+        ],
+        "alt": "Парабола игрек равно икс квадрат",
+        "desc": "Функция y = x² является первообразной для y = 2x, так как производная x² равна 2x."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Постоянная $C$ показывает, что первообразных бесконечно много."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая функция является первообразной для $f(x)=2x$?",
+      "options": ["$x^2+C$", "$2x+C$", "$x^2$", "$2+C$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Найдите функцию с производной $2x$."],
+      "solutionSteps": ["$F(x)=x^2+C$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Какая функция является первообразной для $f(x)=x^2$?",
+      "options": ["$\\frac{x^3}{3}+C$", "$x^3+C$", "$2x+C$", "$\\frac{x^2}{2}+C$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавьте 1 к показателю и разделите."],
+      "solutionSteps": ["$F(x)=\\frac{x^3}{3}+C$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Какая функция является первообразной для $f(x)=3x^2$?",
+      "options": ["$x^3+C$", "$3x^3+C$", "$x^2+C$", "$6x+C$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$(x^3)'=3x^2$."],
+      "solutionSteps": ["$F(x)=x^3+C$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Какая функция является первообразной для $f(x)=1$?",
+      "options": ["$x+C$", "$1+C$", "$0$", "$\\frac{x^2}{2}+C$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$(x)'=1$."],
+      "solutionSteps": ["$F(x)=x+C$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Для $F(x)=x^2+C$ найдите $F(2)-F(1)$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Постоянная $C$ сокращается."],
+      "solutionSteps": ["$(4+C)-(1+C)=3$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "single_choice",
+      "prompt": "Какая функция является первообразной для $f(x)=x^3$?",
+      "options": ["$\\frac{x^4}{4}+C$", "$x^4+C$", "$3x^2+C$", "$\\frac{x^3}{3}+C$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прибавьте 1 к показателю."],
+      "solutionSteps": ["$F(x)=\\frac{x^4}{4}+C$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "single_choice",
+      "prompt": "Какая функция является первообразной для $f(x)=4x^3$?",
+      "options": ["$x^4+C$", "$4x^4+C$", "$x^3+C$", "$12x^2+C$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$(x^4)'=4x^3$."],
+      "solutionSteps": ["$F(x)=x^4+C$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Для $F(x)=x^2+C$ найдите $F(3)-F(1)$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$9-1$."],
+      "solutionSteps": ["$8$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запишите в тетради первообразные для $f(x)=2x$, $x^2$, $3x^2$ и проверьте их дифференцированием. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Продифференцируйте полученную функцию."],
+      "solutionSteps": ["$x^2+C$; $\\frac{x^3}{3}+C$; $x^3+C$."]
+    }
+  ]
+}

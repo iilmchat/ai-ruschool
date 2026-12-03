@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u1-l02",
+  "subject": "math",
+  "grade": 11,
+  "unit": "exponential-logarithmic",
+  "title": "Логарифм и его свойства",
+  "objectives": [
+    "Ученик вычисляет логарифмы",
+    "Ученик применяет свойства логарифмов",
+    "Ученик решает простые логарифмические выражения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Логарифмы"
+      ],
+      "pages": "с. 229–240 (логарифм)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Логарифм** $\\log_a b$ — показатель степени, в которую нужно возвести $a$, чтобы получить $b$.\n\nОсновное тождество: $a^{\\log_a b}=b$.\n\nСвойства: $\\log_a(bc)=\\log_a b+\\log_a c$, $\\log_a\\frac{b}{c}=\\log_a b-\\log_a c$, $\\log_a b^n=n\\log_a b$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\log_2 8=3$, потому что $2^3=8$; $\\log_3 81=4$."
+    },
+    {
+      "type": "note",
+      "content": "Логарифм определён только для положительных чисел."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_2 8$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["В какую степень возвести 2, чтобы получить 8?"],
+      "solutionSteps": ["$2^3=8$, значит, $\\log_2 8=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_3 81$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3^4=81$."],
+      "solutionSteps": ["$\\log_3 81=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_5 1$.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$5^0=1$."],
+      "solutionSteps": ["$\\log_5 1=0$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Чему равно $\\log_a(bc)$?",
+      "options": [
+        "$\\log_a b+\\log_a c$",
+        "$\\log_a b \\cdot \\log_a c$",
+        "$\\log_a b-\\log_a c$",
+        "$b+c$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Логарифм произведения."],
+      "solutionSteps": ["$\\log_a(bc)=\\log_a b+\\log_a c$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_2 16+\\log_2 2$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\log_2 16=4$, $\\log_2 2=1$."],
+      "solutionSteps": ["$4+1=5$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_2 32$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2^5=32$."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_{10} 100$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$10^2=100$."],
+      "solutionSteps": ["$2$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\log_a a$ при $a>0$, $a\\ne 1$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$a^1=a$."],
+      "solutionSteps": ["$\\log_a a=1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запишите в тетради свойства логарифмов и вычислите $\\log_2 16$, $\\log_3 27$, $\\log_4 64$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Представьте числа как степени основания."],
+      "solutionSteps": ["$4$; $3$; $3$."]
+    }
+  ]
+}

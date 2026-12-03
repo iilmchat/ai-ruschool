@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u6-l02",
+  "subject": "math",
+  "grade": 11,
+  "unit": "coordinate-space",
+  "title": "Расстояние в пространстве",
+  "objectives": [
+    "Ученик применяет формулу расстояния",
+    "Ученик находит середину отрезка",
+    "Ученик решает расчётные задачи"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Метод координат в пространстве"
+      ],
+      "pages": "с. 201–208 (расстояние)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Расстояние между точками:\n\n$$AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}.$$\n\nКоординаты середины — средние арифметические координат концов."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $A(1;2;3)$, $B(4;6;15)$: разности $3,4,12$, расстояние $13$."
+    },
+    {
+      "type": "note",
+      "content": "Формула — пространственная теорема Пифагора."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $A(1;2;3)$ и $B(4;6;15)$.",
+      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Разности: $3,4,12$."],
+      "solutionSteps": ["$\\sqrt{9+16+144}=13$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние от начала координат до точки $(2;3;6)$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{4+9+36}$."],
+      "solutionSteps": ["$7$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние от начала координат до точки $(1;2;2)$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{1+4+4}$."],
+      "solutionSteps": ["$3$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите координату $x$ середины отрезка $AB$, если $A(0;2;4)$ и $B(4;6;10)$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$(0+4):2$."],
+      "solutionSteps": ["$x=2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какая формула выражает расстояние между точками в пространстве?",
+      "options": [
+        "$\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$",
+        "$|x_2-x_1|+|y_2-y_1|+|z_2-z_1|$",
+        "сумма координат",
+        "произведение координат"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Три разности возводят в квадрат."],
+      "solutionSteps": ["Пространственная теорема Пифагора."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние между точками $(0;0;0)$ и $(6;8;0)$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{36+64}$."],
+      "solutionSteps": ["$10$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите расстояние от начала координат до точки $(1;2;2)$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{1+4+4}$."],
+      "solutionSteps": ["$3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите координату $y$ середины отрезка $AB$, если $A(0;2;4)$ и $B(4;6;10)$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$(2+6):2$."],
+      "solutionSteps": ["$y=4$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради расстояние между точками $A(1;1;1)$ и $B(3;5;13)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Разности: $2,4,12$."],
+      "solutionSteps": ["$\\sqrt{4+16+144}=\\sqrt{164}=2\\sqrt{41}$."]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u1-l06",
+  "subject": "math",
+  "grade": 11,
+  "unit": "exponential-logarithmic",
+  "title": "Логарифмические уравнения и неравенства",
+  "objectives": [
+    "Ученик решает простейшие логарифмические уравнения",
+    "Ученик учитывает область определения",
+    "Ученик решает логарифмические неравенства"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Логарифмические уравнения"
+      ],
+      "pages": "с. 271–280 (логарифмические уравнения)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Уравнение $\\log_a x=b$ равносильно $x=a^b$ при $x>0$.\n\nПри $a>1$ неравенство $\\log_a x>b$ даёт $x>a^b$; при $0<a<1$ знак меняется."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\log_2 x=3$, значит, $x=2^3=8$."
+    },
+    {
+      "type": "note",
+      "content": "Всегда проверяйте, что аргумент логарифма положителен."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\log_2 x=3$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=2^3$."],
+      "solutionSteps": ["$x=8$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\log_3 x=2$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=3^2$."],
+      "solutionSteps": ["$x=9$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\log_5 x=0$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=5^0$."],
+      "solutionSteps": ["$x=1$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $\\log_2 x>1$.",
+      "options": ["$x>2$", "$x<2$", "$x>1$", "$x<1$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$1=\\log_2 2$, основание больше 1."],
+      "solutionSteps": ["$x>2$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какова область допустимых значений $x$ для $\\log_a x$?",
+      "options": ["$x>0$", "$x\\ge 0$", "$x\\ne 0$", "$x\\in\\mathbb{R}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Аргумент логарифма положителен."],
+      "solutionSteps": ["$x>0$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\log_2 x=4$.",
+      "check": { "kind": "numeric", "value": 16, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=2^4$."],
+      "solutionSteps": ["$x=16$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\log_3 x=1$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=3^1$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $\\log_2 x<3$.",
+      "options": ["$0<x<8$", "$x<8$", "$x>8$", "$0<x<3$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$3=\\log_2 8$ и $x>0$."],
+      "solutionSteps": ["$0<x<8$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради уравнения $\\log_2 x=5$ и $\\log_3 x=2$, укажите область определения. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Перейдите к степени."],
+      "solutionSteps": ["$x=32$; $x=9$; $x>0$."]
+    }
+  ]
+}

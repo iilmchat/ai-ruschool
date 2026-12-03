@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u1-l01",
+  "subject": "math",
+  "grade": 11,
+  "unit": "exponential-logarithmic",
+  "title": "Показательная функция",
+  "objectives": [
+    "Ученик строит график показательной функции",
+    "Ученик вычисляет значения степеней",
+    "Ученик описывает свойства функции"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Показательная функция"
+      ],
+      "pages": "с. 219–228 (показательная функция)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Показательная функция** имеет вид $y=a^x$, где $a>0$, $a\\ne 1$.\n\nПри $a>1$ функция возрастает, при $0<a<1$ убывает. Область значений — $(0;+\\infty)$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2^0=1$, $2^3=8$, $2^{-2}=\\frac{1}{4}=0{,}25$."
+    },
+    {
+      "type": "figure",
+      "content": "График $y=2^x$.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "2^x",
+        "domain": [-3, 3],
+        "grid": true,
+        "label": "y = 2ˣ",
+        "points": [
+          { "x": 0, "y": 1, "label": "(0; 1)" },
+          { "x": 3, "y": 8, "label": "(3; 8)" }
+        ],
+        "alt": "График показательной функции игрек равно два в степени икс",
+        "desc": "При x = 0 значение равно 1, при x = 3 — 8. Функция возрастает и всегда положительна."
+      }
+    },
+    {
+      "type": "note",
+      "content": "График показательной функции проходит через точку $(0;1)$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $2^0$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Любое ненулевое число в нулевой степени равно 1."],
+      "solutionSteps": ["$2^0=1$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $2^3$.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Перемножьте три двойки."],
+      "solutionSteps": ["$2^3=8$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $2^{-2}$.",
+      "check": { "kind": "numeric", "value": 0.25, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2^{-2}=\\frac{1}{2^2}$."],
+      "solutionSteps": ["$\\frac{1}{4}=0{,}25$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Как ведёт себя функция $y=a^x$ при $a>1$?",
+      "options": ["возрастает", "убывает", "постоянна", "не определена"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сравните $a^0$ и $a^1$."],
+      "solutionSteps": ["При $a>1$ функция возрастает."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какова область значений функции $y=2^x$?",
+      "options": ["$(0;+\\infty)$", "$[0;+\\infty)$", "$\\mathbb{R}$", "$(1;+\\infty)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Степень с положительным основанием всегда положительна."],
+      "solutionSteps": ["Область значений — $(0;+\\infty)$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $3^2$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$3 \\cdot 3$."],
+      "solutionSteps": ["$3^2=9$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\left(\\frac{1}{2}\\right)^2$.",
+      "check": { "kind": "numeric", "value": 0.25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Возведите в квадрат числитель и знаменатель."],
+      "solutionSteps": ["$\\frac{1}{4}=0{,}25$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Как ведёт себя функция $y=a^x$ при $0<a<1$?",
+      "options": ["убывает", "возрастает", "постоянна", "не определена"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["При $x=0$ значение 1, при $x=1$ — меньше 1."],
+      "solutionSteps": ["При $0<a<1$ функция убывает."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Постройте в тетради графики $y=2^x$ и $y=\\left(\\frac{1}{2}\\right)^x$ по точкам. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Составьте таблицу для $x=-2,-1,0,1,2$."],
+      "solutionSteps": ["Графики симметричны относительно оси $y$."]
+    }
+  ]
+}

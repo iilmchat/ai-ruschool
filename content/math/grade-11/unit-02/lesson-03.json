@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u2-l03",
+  "subject": "math",
+  "grade": 11,
+  "unit": "integral",
+  "title": "Площадь под графиком",
+  "objectives": [
+    "Ученик находит площадь через интеграл",
+    "Ученик строит график подынтегральной функции",
+    "Ученик интерпретирует интеграл как площадь"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Интеграл"
+      ],
+      "pages": "с. 301–310 (площадь под графиком)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если $f(x)\\ge 0$ на $[a;b]$, то площадь под графиком равна\n\n$$S=\\int_a^b f(x)\\,dx.$$"
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Площадь под $y=2x$ от $0$ до $3$: $\\int_0^3 2x\\,dx=x^2\\big|_0^3=9$."
+    },
+    {
+      "type": "figure",
+      "content": "График $y=2x$ на отрезке от 0 до 3.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "2*x",
+        "domain": [0, 3],
+        "grid": true,
+        "label": "y = 2x",
+        "points": [
+          { "x": 0, "y": 0, "label": "(0; 0)" },
+          { "x": 3, "y": 6, "label": "(3; 6)" }
+        ],
+        "alt": "Прямая игрек равно два икс на отрезке от нуля до трёх",
+        "desc": "Площадь под прямой y = 2x от 0 до 3 равна площади треугольника с катетами 3 и 6, то есть 9."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Для функции ниже оси $x$ интеграл даёт отрицательную площадь."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=2x$ от 0 до 3.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\int_0^3 2x\\,dx$."],
+      "solutionSteps": ["$x^2\\big|_0^3=9$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=x$ от 0 до 4.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{x^2}{2}\\big|_0^4$."],
+      "solutionSteps": ["$8$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=1$ от 0 до 5.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Это прямоугольник $5 \\times 1$."],
+      "solutionSteps": ["$5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=x^2$ от 0 до 3.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{x^3}{3}\\big|_0^3$."],
+      "solutionSteps": ["$\\frac{27}{3}=9$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Если график расположен выше оси $x$, то интеграл равен...",
+      "options": ["площади", "нулю", "отрицательной площади", "длине графика"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Интеграл и площадь совпадают."],
+      "solutionSteps": ["Площади."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=3x$ от 0 до 2.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\int_0^2 3x\\,dx$."],
+      "solutionSteps": ["$6$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=2$ от 0 до 4.",
+      "check": { "kind": "numeric", "value": 8, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Прямоугольник $4 \\times 2$."],
+      "solutionSteps": ["$8$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=2x$ от 0 до 1.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x^2\\big|_0^1$."],
+      "solutionSteps": ["$1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуйте в тетради график $y=x$ и заштрихуйте площадь от 0 до 4. Вычислите её интегралом. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Получится треугольник."],
+      "solutionSteps": ["$\\int_0^4 x\\,dx=8$."]
+    }
+  ]
+}

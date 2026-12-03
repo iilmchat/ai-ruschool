@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u2-l04",
+  "subject": "math",
+  "grade": 11,
+  "unit": "integral",
+  "title": "Применение интеграла",
+  "objectives": [
+    "Ученик вычисляет интегралы сумм",
+    "Ученик применяет интеграл к задачам",
+    "Ученик интерпретирует результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Интеграл"
+      ],
+      "pages": "с. 311–320 (применение интеграла)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Интеграл суммы равен сумме интегралов. Интеграл используют для площадей, пути и других накопленных величин."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\int_0^2 (x+1)\\,dx=\\left(\\frac{x^2}{2}+x\\right)\\big|_0^2=2+2=4$."
+    },
+    {
+      "type": "note",
+      "content": "Интеграл скорости по времени даёт пройденный путь."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^2 (x+1)\\,dx$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Первообразная $\\frac{x^2}{2}+x$."],
+      "solutionSteps": ["$2+2=4$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^1 (3x^2+2x)\\,dx$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Первообразная $x^3+x^2$."],
+      "solutionSteps": ["$1+1=2$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_1^2 (2x-1)\\,dx$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Первообразная $x^2-x$."],
+      "solutionSteps": ["$(4-2)-(1-1)=2$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите площадь под графиком $y=x$ от 0 до 3.",
+      "check": { "kind": "numeric", "value": 4.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{x^2}{2}\\big|_0^3$."],
+      "solutionSteps": ["$4{,}5$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Что даёт интеграл от скорости по времени?",
+      "options": ["путь", "ускорение", "силу", "площадь графика скорости"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Скорость — производная пути."],
+      "solutionSteps": ["Пройденный путь."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^3 x\\,dx$.",
+      "check": { "kind": "numeric", "value": 4.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{9}{2}$."],
+      "solutionSteps": ["$4{,}5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^2 (2x+1)\\,dx$.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$x^2+x\\big|_0^2$."],
+      "solutionSteps": ["$4+2=6$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^1 3x^2\\,dx$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x^3\\big|_0^1$."],
+      "solutionSteps": ["$1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради площадь под графиком $y=x+1$ от 0 до 2 через интеграл и проверьте по чертежу. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Получится трапеция."],
+      "solutionSteps": ["$\\int_0^2 (x+1)\\,dx=4$."]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u3-l04",
+  "subject": "math",
+  "grade": 11,
+  "unit": "equations-inequalities-11",
+  "title": "Общие методы решения неравенств",
+  "objectives": [
+    "Ученик применяет свойства неравенств",
+    "Ученик решает неравенства с модулем",
+    "Ученик находит целые решения"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Неравенства"
+      ],
+      "pages": "с. 359–368 (методы решения неравенств)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "При умножении или делении неравенства на отрицательное число знак меняется на противоположный.\n\n$|x|<a$ равносильно $-a<x<a$ при $a>0$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2x-3>7$, значит, $2x>10$, $x>5$."
+    },
+    {
+      "type": "note",
+      "content": "Для модуля: $|x|<a$ — промежуток, $|x|>a$ — объединение."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что происходит со знаком неравенства при умножении на отрицательное число?",
+      "options": ["меняется на противоположный", "не меняется", "исчезает", "удваивается"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Сравните $2<3$ и $-2>-3$."],
+      "solutionSteps": ["Знак меняется."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите неравенство $2x-3>7$. Найдите наименьшее целое решение.",
+      "check": { "kind": "numeric", "value": 6, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x>5$."],
+      "solutionSteps": ["Наименьшее целое 6."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $x^2-4<0$?",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Решение: $(-2;2)$."],
+      "solutionSteps": ["Целые: $-1,0,1$ — три."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $|x|<3$.",
+      "options": ["$(-3;3)$", "$(-\\infty;3)$", "$(3;+\\infty)$", "$[-3;3]$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Расстояние до нуля меньше 3."],
+      "solutionSteps": ["$(-3;3)$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Решите неравенство $3^x<27$. Найдите наибольшее целое решение.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$x<3$."],
+      "solutionSteps": ["Наибольшее целое 2."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите неравенство $5x+2<17$. Найдите наибольшее целое решение.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x<3$."],
+      "solutionSteps": ["Наибольшее целое 2."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько целых решений имеет неравенство $|x|\\le 4$?",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Целые от $-4$ до $4$."],
+      "solutionSteps": ["$9$ чисел."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Решите неравенство $2^x\\ge 8$. Найдите наименьшее целое решение.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x\\ge 3$."],
+      "solutionSteps": ["Наименьшее целое 3."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради неравенства $|x-1|<2$ и $x^2-9<0$, изобразите решения на оси. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Для модуля раскройте двойное неравенство."],
+      "solutionSteps": ["$(-1;3)$; $(-3;3)$."]
+    }
+  ]
+}

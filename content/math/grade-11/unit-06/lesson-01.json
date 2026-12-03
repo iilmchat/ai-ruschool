@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u6-l01",
+  "subject": "math",
+  "grade": 11,
+  "unit": "coordinate-space",
+  "title": "Координаты и векторы в пространстве",
+  "objectives": [
+    "Ученик находит координаты вектора по точкам",
+    "Ученик вычисляет длину вектора",
+    "Ученик применяет скалярное произведение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Метод координат в пространстве"
+      ],
+      "pages": "с. 191–200 (координаты и векторы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Для $A(x_1;y_1;z_1)$ и $B(x_2;y_2;z_2)$:\n\n$\\overrightarrow{AB}=(x_2-x_1;y_2-y_1;z_2-z_1)$.\n\nДлина: $|\\overrightarrow{AB}|=\\sqrt{x^2+y^2+z^2}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $A(1;2;3)$, $B(4;6;8)$: $\\overrightarrow{AB}=(3;4;5)$, длина $\\sqrt{50}=5\\sqrt{2}$."
+    },
+    {
+      "type": "note",
+      "content": "Скалярное произведение: $x_1x_2+y_1y_2+z_1z_2$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Даны $A(1;2;3)$ и $B(4;6;8)$. Найдите координату $x$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4-1$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для $A(1;2;3)$ и $B(4;6;8)$ найдите координату $y$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$6-2$."],
+      "solutionSteps": ["$y=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Для $A(1;2;3)$ и $B(4;6;8)$ найдите координату $z$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8-3$."],
+      "solutionSteps": ["$z=5$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $(3;4;12)$.",
+      "check": { "kind": "numeric", "value": 13, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\sqrt{9+16+144}$."],
+      "solutionSteps": ["$13$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Чему равно скалярное произведение $(1;2;3)$ и $(4;5;6)$?",
+      "options": ["32", "30", "20", "12"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4+10+18$."],
+      "solutionSteps": ["$32$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Даны $A(0;1;2)$ и $B(2;5;8)$. Найдите координату $x$ вектора $\\overrightarrow{AB}$.",
+      "check": { "kind": "numeric", "value": 2, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2-0$."],
+      "solutionSteps": ["$x=2$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найдите длину вектора $(2;3;6)$.",
+      "check": { "kind": "numeric", "value": 7, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\sqrt{4+9+36}$."],
+      "solutionSteps": ["$7$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Найдите скалярное произведение векторов $(1;1;0)$ и $(0;1;1)$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$0+1+0$."],
+      "solutionSteps": ["$1$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найдите в тетради координаты и длину вектора $\\overrightarrow{AB}$ для $A(1;2;3)$ и $B(4;6;8)$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Вычтите координаты начала из координат конца."],
+      "solutionSteps": ["$(3;4;5)$, длина $5\\sqrt{2}$."]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u4-l05",
+  "subject": "math",
+  "grade": 11,
+  "unit": "solids-revolution",
+  "title": "Площади поверхности тел вращения",
+  "objectives": [
+    "Ученик находит полную поверхность цилиндра",
+    "Ученик находит полную поверхность конуса",
+    "Ученик применяет формулу поверхности сферы"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Геометрия: 10 - 11-е классы: базовый уровень: учебник; 11-е издание, переработанное",
+      "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и другие",
+      "publisher": "Просвещение",
+      "line": "atanasyan",
+      "level": "base",
+      "edition": "11-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Тела вращения"
+      ],
+      "pages": "с. 159–166 (площади поверхности)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Полная поверхность цилиндра: $S=2\\pi r^2+2\\pi rh$.\n\nПолная поверхность конуса: $S=\\pi r^2+\\pi rl$.\n\nПоверхность сферы: $S=4\\pi R^2$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Цилиндр $r=2$, $h=3$: $S=2\\pi \\cdot 4+2\\pi \\cdot 6=20\\pi$."
+    },
+    {
+      "type": "note",
+      "content": "Полная поверхность включает основания."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Цилиндр: радиус 2, высота 3. Найдите полную поверхность. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 20, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2\\pi r^2+2\\pi rh$."],
+      "solutionSteps": ["$8+12=20$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Конус: радиус 3, образующая 5. Найдите полную поверхность. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 24, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\pi r^2+\\pi rl$."],
+      "solutionSteps": ["$9+15=24$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Радиус сферы 4. Найдите площадь поверхности. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 64, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 16$."],
+      "solutionSteps": ["$64$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Цилиндр: радиус 1, высота 5. Найдите боковую поверхность. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 10, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2\\pi rh$."],
+      "solutionSteps": ["$10$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Как вычисляют полную поверхность цилиндра?",
+      "options": ["$2\\pi r^2+2\\pi rh$", "$\\pi r^2+\\pi rh$", "$4\\pi r^2$", "$\\pi rl+\\pi r^2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Два основания и боковая поверхность."],
+      "solutionSteps": ["$2\\pi r^2+2\\pi rh$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Цилиндр: радиус 3, высота 2. Найдите полную поверхность. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 30, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$2 \\cdot 9+2 \\cdot 6$."],
+      "solutionSteps": ["$30$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Конус: радиус 2, образующая 4. Найдите полную поверхность. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 12, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4+8$."],
+      "solutionSteps": ["$12$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Радиус сферы 5. Найдите площадь поверхности. В ответ запишите коэффициент при $\\pi$.",
+      "check": { "kind": "numeric", "value": 100, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$4 \\cdot 25$."],
+      "solutionSteps": ["$100$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составьте в тетради таблицу формул поверхностей цилиндра, конуса и сферы и вычислите по одному примеру. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Не забудьте про основания."],
+      "solutionSteps": ["Формулы: $2\\pi r^2+2\\pi rh$; $\\pi r^2+\\pi rl$; $4\\pi R^2$."]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u3-l05",
+  "subject": "math",
+  "grade": 11,
+  "unit": "equations-inequalities-11",
+  "title": "Закрепление: уравнения и неравенства",
+  "objectives": [
+    "Ученик обобщает методы решения",
+    "Ученик решает комбинированные задачи",
+    "Ученик проверяет корни"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Уравнения и неравенства"
+      ],
+      "pages": "с. 369–376 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим квадратные, иррациональные, показательные и логарифмические уравнения и неравенства."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $x^2-6x+5=0$: корни $1$ и $5$; $2^x=16$, значит, $x=4$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте область определения и посторонние корни."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $x^2-6x+5=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Корни 1 и 5."],
+      "solutionSteps": ["Больший корень 5."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\sqrt{2x+1}=3$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$2x+1=9$."],
+      "solutionSteps": ["$x=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "single_choice",
+      "prompt": "Решите неравенство $x^2-9\\ge 0$.",
+      "options": [
+        "$(-\\infty;-3]\\cup[3;+\\infty)$",
+        "$[-3;3]$",
+        "$(-3;3)$",
+        "$[3;+\\infty)$"
+      ],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Нули $-3$ и $3$."],
+      "solutionSteps": ["Ответ: $(-\\infty;-3]\\cup[3;+\\infty)$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $2^x=16$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$16=2^4$."],
+      "solutionSteps": ["$x=4$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Решите уравнение $\\log_2 x=3$.",
+      "options": ["$x=8$", "$x=6$", "$x=9$", "$x=2$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=2^3$."],
+      "solutionSteps": ["$x=8$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $x^2-5x+4=0$. Запишите больший корень.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Корни 1 и 4."],
+      "solutionSteps": ["Больший корень 4."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $\\log_3 x=2$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x=3^2$."],
+      "solutionSteps": ["$x=9$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Решите неравенство $3^x<81$. Найдите наибольшее целое решение.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$x<4$."],
+      "solutionSteps": ["Наибольшее целое 3."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составьте в тетради пять уравнений разных типов и решите их. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Включите квадратное, иррациональное и показательное."],
+      "solutionSteps": ["Проверьте каждый корень."]
+    }
+  ]
+}

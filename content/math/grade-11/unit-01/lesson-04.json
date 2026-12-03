@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u1-l04",
+  "subject": "math",
+  "grade": 11,
+  "unit": "exponential-logarithmic",
+  "title": "Показательные уравнения",
+  "objectives": [
+    "Ученик решает уравнения вида $a^x=b$",
+    "Ученик приводит степени к одному основанию",
+    "Ученик проверяет корень"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Показательные уравнения"
+      ],
+      "pages": "с. 251–260 (показательные уравнения)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Если $a^x=a^y$ при $a>0$, $a\\ne 1$, то $x=y$.\n\nПоэтому обе части уравнения стараются представить степенями с одинаковым основанием."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2^x=8=2^3$, значит, $x=3$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте корень подстановкой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $2^x=8$.",
+      "check": { "kind": "numeric", "value": 3, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$8=2^3$."],
+      "solutionSteps": ["$x=3$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $3^x=81$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$81=3^4$."],
+      "solutionSteps": ["$x=4$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $5^x=1$.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1=5^0$."],
+      "solutionSteps": ["$x=0$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "В уравнении $2^{x+1}=16$ чему равно $x+1$?",
+      "options": ["4", "3", "5", "2"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$16=2^4$."],
+      "solutionSteps": ["$x+1=4$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $4^x=2$.",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$4^x=2^{2x}$, а $2=2^1$."],
+      "solutionSteps": ["$2x=1$, значит, $x=0{,}5$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $2^x=32$.",
+      "check": { "kind": "numeric", "value": 5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$32=2^5$."],
+      "solutionSteps": ["$x=5$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $3^x=1$.",
+      "check": { "kind": "numeric", "value": 0, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$1=3^0$."],
+      "solutionSteps": ["$x=0$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Решите уравнение $2^x=\\frac{1}{8}$.",
+      "check": { "kind": "numeric", "value": -3, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{1}{8}=2^{-3}$."],
+      "solutionSteps": ["$x=-3$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Решите в тетради уравнения $3^{x}=27$ и $2^{x+2}=16$. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Представьте числа степенями."],
+      "solutionSteps": ["$x=3$; $x=2$."]
+    }
+  ]
+}

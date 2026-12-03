@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u8-l01",
+  "subject": "math",
+  "grade": 11,
+  "unit": "probability-11",
+  "title": "Вероятность. Независимые события",
+  "objectives": [
+    "Ученик применяет классическое определение",
+    "Ученик использует независимость событий",
+    "Ученик находит вероятность хотя бы одного события"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика. Вероятность и статистика: 10 - 11-е классы: базовый уровень: учебник: в 2 частях; 1-е издание",
+      "authors": "Высоцкий И.Р., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vysotsky",
+      "level": "base",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Вероятность"
+      ],
+      "pages": "с. 91–100 (вероятность и независимость)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Для независимых событий $P(AB)=P(A)P(B)$.\n\nВероятность хотя бы одного: $1-(1-P(A))(1-P(B))$. Вероятность всегда от 0 до 1."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Два орла подряд: $0{,}5 \\cdot 0{,}5=0{,}25$."
+    },
+    {
+      "type": "figure",
+      "content": "Значения вероятности.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          { "label": "невозможное", "value": 0 },
+          { "label": "равновероятное", "value": 0.5 },
+          { "label": "достоверное", "value": 1 }
+        ],
+        "alt": "Столбчатая диаграмма значений вероятности",
+        "desc": "Вероятность невозможного события 0, достоверного 1, равновероятного 0,5."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Независимость и несовместность — разные понятия."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Какова вероятность выпадения орла при одном броске монеты?",
+      "check": { "kind": "numeric", "value": 0.5, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Два равновозможных исхода."],
+      "solutionSteps": ["$0{,}5$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Какова вероятность выпадения тройки при броске кубика?",
+      "options": ["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "1"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Один исход из шести."],
+      "solutionSteps": ["$\\frac{1}{6}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "События независимы, $P(A)=0{,}3$, $P(B)=0{,}5$. Найдите $P(AB)$.",
+      "check": { "kind": "numeric", "value": 0.15, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["Перемножьте вероятности."],
+      "solutionSteps": ["$0{,}15$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "numeric_input",
+      "prompt": "События независимы, $P(A)=0{,}5$, $P(B)=0{,}5$. Найдите вероятность хотя бы одного события.",
+      "check": { "kind": "numeric", "value": 0.75, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$1-(1-0{,}5)(1-0{,}5)$."],
+      "solutionSteps": ["$1-0{,}25=0{,}75$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "numeric_input",
+      "prompt": "Чему равна вероятность достоверного события?",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Оно происходит всегда."],
+      "solutionSteps": ["$1$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вероятность орла 0,5. Какова вероятность двух орлов подряд?",
+      "check": { "kind": "numeric", "value": 0.25, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$0{,}5 \\cdot 0{,}5$."],
+      "solutionSteps": ["$0{,}25$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "События независимы, $P(A)=0{,}2$, $P(B)=0{,}4$. Найдите $P(AB)$.",
+      "check": { "kind": "numeric", "value": 0.08, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$0{,}2 \\cdot 0{,}4$."],
+      "solutionSteps": ["$0{,}08$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "События независимы, $P(A)=0{,}5$, $P(B)=0{,}5$. Найдите вероятность хотя бы одного.",
+      "check": { "kind": "numeric", "value": 0.75, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$1-0{,}25$."],
+      "solutionSteps": ["$0{,}75$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумайте в тетради два независимых события и вычислите вероятность их совместного наступления и хотя бы одного. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["$P(AB)=P(A)P(B)$."],
+      "solutionSteps": ["Проверьте, что события не влияют друг на друга."]
+    }
+  ]
+}

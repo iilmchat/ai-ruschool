@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g11-u2-l05",
+  "subject": "math",
+  "grade": 11,
+  "unit": "integral",
+  "title": "Закрепление: интеграл",
+  "objectives": [
+    "Ученик обобщает вычисление интегралов",
+    "Ученик применяет формулу Ньютона–Лейбница",
+    "Ученик находит площади"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: алгебра и начала математического анализа: 10 - 11-е классы: базовый уровень: учебник; 9-е издание, переработанное",
+      "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и другие",
+      "publisher": "Просвещение",
+      "line": "alimov",
+      "level": "base",
+      "edition": "9-е издание, переработанное",
+      "parts": 1,
+      "sections": [
+        "Интеграл"
+      ],
+      "pages": "с. 321–328 (повторение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "Повторим первообразную, формулу Ньютона–Лейбница и вычисление площадей."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\int_0^2 x^2\\,dx=\\frac{x^3}{3}\\big|_0^2=\\frac{8}{3}$."
+    },
+    {
+      "type": "note",
+      "content": "Проверяйте первообразную дифференцированием."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^1 4x^3\\,dx$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Первообразная $x^4$."],
+      "solutionSteps": ["$1-0=1$."]
+    },
+    {
+      "id": "ex-02",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\int_0^2 x^2\\,dx$?",
+      "options": ["$\\frac{8}{3}$", "$\\frac{4}{3}$", "$8$", "$\\frac{16}{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{x^3}{3}\\big|_0^2$."],
+      "solutionSteps": ["$\\frac{8}{3}$."]
+    },
+    {
+      "id": "ex-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^2 (x+1)\\,dx$.",
+      "check": { "kind": "numeric", "value": 4, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$\\frac{x^2}{2}+x$."],
+      "solutionSteps": ["$2+2=4$."]
+    },
+    {
+      "id": "ex-04",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\int_0^1 x^2\\,dx$?",
+      "options": ["$\\frac{1}{3}$", "$\\frac{1}{2}$", "1", "$\\frac{2}{3}$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{x^3}{3}\\big|_0^1$."],
+      "solutionSteps": ["$\\frac{1}{3}$."]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "По какой формуле вычисляют определённый интеграл?",
+      "options": ["$F(b)-F(a)$", "$F(a)-F(b)$", "$f(b)-f(a)$", "$f(a)+f(b)$"],
+      "check": { "kind": "choice", "correctIndex": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["Формула Ньютона–Лейбница."],
+      "solutionSteps": ["$F(b)-F(a)$."]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^1 2x\\,dx$.",
+      "check": { "kind": "numeric", "value": 1, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x^2\\big|_0^1$."],
+      "solutionSteps": ["$1$."]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^3 2x\\,dx$.",
+      "check": { "kind": "numeric", "value": 9, "tolerance": 0 },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": ["$x^2\\big|_0^3$."],
+      "solutionSteps": ["$9$."]
+    },
+    {
+      "id": "hw-03",
+      "type": "numeric_input",
+      "prompt": "Вычислите $\\int_0^1 (x+1)\\,dx$.",
+      "check": { "kind": "numeric", "value": 1.5, "tolerance": 0 },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": ["$\\frac{1}{2}+1$."],
+      "solutionSteps": ["$1{,}5$."]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составьте в тетради таблицу первообразных для $2x$, $x^2$, $3x^2$ и вычислите три определённых интеграла. Сфотографируйте работу и загрузите.",
+      "check": { "kind": "manual" },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": ["Проверяйте дифференцированием."],
+      "solutionSteps": ["$x^2+C$; $\\frac{x^3}{3}+C$; $x^3+C$."]
+    }
+  ]
+}
