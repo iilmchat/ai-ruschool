@@ -168,7 +168,12 @@ function chevronMarkers(start: Pixel, end: Pixel, key: string): ReactNode {
   );
 }
 
-function unknownMarkTexts(marks: ParsedMark[], keyPrefix: string): ReactNode {
+function unknownMarkTexts(
+  marks: ParsedMark[],
+  keyPrefix: string,
+  x = WIDTH / 2,
+  y = PAD - 10,
+): ReactNode {
   const texts = marks.filter((mark) => mark.kind === "text");
   if (texts.length === 0) {
     return null;
@@ -180,8 +185,8 @@ function unknownMarkTexts(marks: ParsedMark[], keyPrefix: string): ReactNode {
           <text
             key={`${keyPrefix}-${index}`}
             className="figure-text"
-            x={WIDTH / 2}
-            y={PAD - 10 - index * 16}
+            x={x}
+            y={y + index * 16}
             textAnchor="middle"
           >
             {mark.text}
@@ -639,6 +644,269 @@ function ParallelLines({ figure }: { figure: FigureSpec }) {
     </g>
   );
 }
+interface Fit {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+  scale: number;
+  offsetX: number;
+  offsetY: number;
+}
+
+function fitBounds(minX: number, maxX: number, minY: number, maxY: number): Fit {
+  const pad = 1;
+  const width = Math.max(0.001, maxX - minX + pad * 2);
+  const height = Math.max(0.001, maxY - minY + pad * 2);
+  const scale = Math.min((WIDTH - 2 * PAD) / width, (HEIGHT - 2 * PAD) / height);
+  const contentWidth = width * scale;
+  const contentHeight = height * scale;
+  return {
+    minX,
+    maxX,
+    minY,
+    maxY,
+    scale,
+    offsetX: PAD + (WIDTH - 2 * PAD - contentWidth) / 2,
+    offsetY: PAD + (HEIGHT - 2 * PAD - contentHeight) / 2,
+  };
+}
+
+function polygonBounds(figure: FigureSpec): Fit | null {
+  const vertices = verticesOf(figure);
+  if (vertices.length < 3) {
+    return null;
+  }
+  const xs = vertices.map(([x]) => x);
+  const ys = vertices.map(([, y]) => y);
+  return fitBounds(Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys));
+}
+
+function circleGeometry(figure: FigureSpec): {
+  cx: number;
+  cy: number;
+  radius: number;
+  fit: Fit;
+} | null {
+  const center = figure.center;
+  if (
+    !center ||
+    center.length < 2 ||
+    !Number.isFinite(center[0]) ||
+    !Number.isFinite(center[1]) ||
+    !Number.isFinite(figure.radius) ||
+    (figure.radius ?? 0) <= 0
+  ) {
+    return null;
+  }
+  const [cx, cy] = center;
+  const radius = figure.radius as number;
+  return {
+    cx,
+    cy,
+    radius,
+    fit: fitBounds(cx - radius, cx + radius, cy - radius, cy + radius),
+  };
+}
+
+function PolygonShape({ figure }: { figure: FigureSpec }) {
+  const vertices = verticesOf(figure);
+  const fit = polygonBounds(figure);
+  if (!fit || vertices.length < 3) {
+    return null;
+  }
+  const xScale = (x: number): number => fit.offsetX + (x - (fit.minX - 1)) * fit.scale;
+  const yScale = (y: number): number =>
+    fit.offsetY + (fit.maxY + 1 - y) * fit.scale;
+  const pixel = (index: number): Pixel => ({
+    x: xScale(vertices[index][0]),
+    y: yScale(vertices[index][1]),
+  });
+  const labels =
+    figure.labels && figure.labels.length >= vertices.length
+      ? figure.labels
+      : vertices.map((_, index) => String.fromCharCode(65 + index));
+  const labelIndex = (label: string): number => labels.indexOf(label);
+  const parsed = parseFigureMarks(figure.marks);
+  const markers: ReactNode[] = [];
+  const fallback: ParsedMark[] = [];
+
+  for (const mark of parsed) {
+    if (mark.kind === "right_angle") {
+      const index = mark.vertex === null ? -1 : labelIndex(mark.vertex);
+      if (index < 0) {
+        fallback.push({
+          kind: "text",
+          text: mark.vertex ? `right_angle:${mark.vertex}` : "right_angle",
+        });
+        continue;
+      }
+      const first = (index + 1) % vertices.length;
+      const second = (index + vertices.length - 1) % vertices.length;
+      markers.push(
+        rightAngleMarker(pixel(index), pixel(first), pixel(second), `polygon-angle-${index}`),
+      );
+      continue;
+    }
+
+    if (mark.kind === "equal" || mark.kind === "parallel") {
+      let valid = true;
+      const segments = mark.segments.map((segment) => {
+        const endpoints = segmentEndpoints(segment);
+        const from = endpoints ? labelIndex(endpoints[0]) : -1;
+        const to = endpoints ? labelIndex(endpoints[1]) : -1;
+        if (from < 0 || to < 0 || from === to) {
+          valid = false;
+          return null;
+        }
+        return [from, to] as const;
+      });
+      if (!valid) {
+        fallback.push({
+          kind: "text",
+          text:
+            mark.kind === "parallel"
+              ? `parallel:${mark.segments.join(",")}`
+              : `equal:${mark.count}:${mark.segments.join(",")}`,
+        });
+        continue;
+      }
+      segments.forEach((segment, index) => {
+        if (!segment) {
+          return;
+        }
+        markers.push(
+          mark.kind === "parallel"
+            ? chevronMarkers(
+                pixel(segment[0]),
+                pixel(segment[1]),
+                `polygon-parallel-${index}`,
+              )
+            : tickMarkers(
+                pixel(segment[0]),
+                pixel(segment[1]),
+                mark.count,
+                `polygon-equal-${index}`,
+              ),
+        );
+      });
+      continue;
+    }
+
+    fallback.push(mark);
+  }
+
+  const closed = figure.closed !== false;
+  const points = vertices
+    .map(([x, y]) => `${xScale(x)},${yScale(y)}`)
+    .join(" ");
+
+  return (
+    <g>
+      {figure.grid ? <Grid /> : null}
+      {closed ? (
+        <polygon className="figure-shape figure-shape--filled" points={points} />
+      ) : (
+        <polyline className="figure-shape" points={points} />
+      )}
+      {markers}
+      {vertices.map(([x, y], index) => (
+        <g key={`polygon-vertex-${index}`}>
+          <circle className="figure-point" cx={xScale(x)} cy={yScale(y)} r={4} />
+          <text className="figure-text" x={xScale(x) + 7} y={yScale(y) - 7}>
+            {labels[index] ?? String.fromCharCode(65 + index)}
+          </text>
+        </g>
+      ))}
+      {unknownMarkTexts(fallback, "polygon")}
+    </g>
+  );
+}
+
+function CircleFigure({ figure }: { figure: FigureSpec }) {
+  const geometry = circleGeometry(figure);
+  if (!geometry) {
+    return null;
+  }
+  const { cx, cy, radius, fit } = geometry;
+  const xScale = (x: number): number => fit.offsetX + (x - (fit.minX - 1)) * fit.scale;
+  const yScale = (y: number): number =>
+    fit.offsetY + (fit.maxY + 1 - y) * fit.scale;
+  const centerX = xScale(cx);
+  const centerY = yScale(cy);
+  const pixelRadius = radius * fit.scale;
+  const points = pointsOf(figure);
+  const firstPoint = points[0];
+  const radiusTarget = firstPoint
+    ? { x: xScale(firstPoint.x), y: yScale(firstPoint.y) }
+    : { x: centerX + pixelRadius, y: centerY };
+
+  const startDeg = Number.isFinite(figure.arc?.startDeg) ? (figure.arc?.startDeg as number) : 0;
+  const endRaw = Number.isFinite(figure.arc?.endDeg) ? (figure.arc?.endDeg as number) : 0;
+  let sweep = endRaw - startDeg;
+  while (sweep < 0) {
+    sweep += 360;
+  }
+  sweep = Math.min(sweep, 360);
+  const arcPoint = (degrees: number): Pixel => ({
+    x: centerX + pixelRadius * Math.cos((degrees * Math.PI) / 180),
+    y: centerY - pixelRadius * Math.sin((degrees * Math.PI) / 180),
+  });
+  const arcPath = (() => {
+    // Углы в градусах: 0° — вправо, рост против часовой стрелки.
+    // В SVG ось Y направлена вниз, поэтому y = cy - r·sin(α), sweep-flag = 0.
+    if (sweep <= 0) {
+      return "";
+    }
+    if (sweep >= 360) {
+      const top = arcPoint(startDeg + 180);
+      return `M ${centerX + pixelRadius} ${centerY} A ${pixelRadius} ${pixelRadius} 0 1 0 ${top.x} ${top.y} A ${pixelRadius} ${pixelRadius} 0 1 0 ${centerX + pixelRadius} ${centerY}`;
+    }
+    const start = arcPoint(startDeg);
+    const end = arcPoint(startDeg + sweep);
+    const largeArc = sweep > 180 ? 1 : 0;
+    return `M ${start.x} ${start.y} A ${pixelRadius} ${pixelRadius} 0 ${largeArc} 0 ${end.x} ${end.y}`;
+  })();
+
+  return (
+    <g>
+      {figure.grid ? <Grid /> : null}
+      <circle className="figure-shape" cx={centerX} cy={centerY} r={pixelRadius} />
+      <line
+        className="figure-radius"
+        x1={centerX}
+        y1={centerY}
+        x2={radiusTarget.x}
+        y2={radiusTarget.y}
+      />
+      {arcPath ? <path className="figure-arc" d={arcPath} /> : null}
+      <circle className="figure-point" cx={centerX} cy={centerY} r={4} />
+      <text className="figure-text" x={centerX - 12} y={centerY + 16}>
+        {figure.labels?.[0] ?? "O"}
+      </text>
+      {points.map((point, index) => (
+        <g key={`circle-point-${index}`}>
+          <circle className="figure-point" cx={xScale(point.x)} cy={yScale(point.y)} r={5} />
+          {point.label ? (
+            <text
+              className="figure-text"
+              x={xScale(point.x) + 7}
+              y={yScale(point.y) - 7}
+            >
+              {point.label}
+            </text>
+          ) : null}
+        </g>
+      ))}
+      {unknownMarkTexts(
+        parseFigureMarks(figure.marks),
+        "circle",
+        centerX,
+        centerY - pixelRadius - 10,
+      )}
+    </g>
+  );
+}
 function ChartFigure({ figure, histogram }: { figure: FigureSpec; histogram: boolean }) {
   const data = dataOf(figure);
   if (data.length === 0) {
@@ -700,6 +968,12 @@ function figureDescription(figure: FigureSpec): string {
         .join(", ")}.`;
     case "number_line":
       return `Числовая прямая с отметками: ${(figure.marks ?? []).join(", ")}.`;
+    case "polygon":
+      return `Многоугольник с вершинами ${(figure.labels ?? []).join(", ") || "A, B, C"}.`;
+    case "circle": {
+      const center = figure.center ?? [0, 0];
+      return `Окружность с центром (${tickLabel(center[0])}; ${tickLabel(center[1])}) и радиусом ${tickLabel(figure.radius ?? 0)}.`;
+    }
     case "triangle":
       return "Треугольник с вершинами и подписями.";
     case "angle":
@@ -746,6 +1020,10 @@ function figureHasContent(figure: FigureSpec): boolean {
     case "triangle":
     case "angle":
       return verticesOf(figure).length >= 3;
+    case "polygon":
+      return polygonBounds(figure) !== null;
+    case "circle":
+      return circleGeometry(figure) !== null;
     case "bar_chart":
     case "histogram":
       return dataOf(figure).length > 0;
@@ -792,6 +1070,12 @@ export function FigureBlock({ figure, caption }: FigureBlockProps) {
       break;
     case "angle":
       content = <PolygonFigure figure={figure} withAngle />;
+      break;
+    case "polygon":
+      content = <PolygonShape figure={figure} />;
+      break;
+    case "circle":
+      content = <CircleFigure figure={figure} />;
       break;
     case "parallel_lines":
       content = <ParallelLines figure={figure} />;

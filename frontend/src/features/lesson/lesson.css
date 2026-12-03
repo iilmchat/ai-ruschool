@@ -124,6 +124,13 @@
   stroke: var(--color-primary);
 }
 
+.figure-radius {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
 .figure-bar {
   fill: var(--color-primary);
   stroke: currentColor;
@@ -167,13 +174,15 @@
   .figure-axis,
   .figure-text,
   .figure-point,
-  .figure-mark-stroke {
+  .figure-mark-stroke,
+  .figure-radius {
     stroke: #000000;
     fill: #000000;
     color: #000000;
   }
 
-  .figure-mark-stroke {
+  .figure-mark-stroke,
+  .figure-radius {
     fill: none;
   }
 

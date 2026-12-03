@@ -235,6 +235,21 @@
 **Патч: семантические метки фигур (KI-022).**
 
 ### Added
+- **Sprint S-16i-u (figure `polygon` и `circle` в FigureBlock):**
+  - `frontend/src/shared/api/lessonTypes.ts` — `FigureKind` +=
+    `polygon`/`circle`, поля `closed`, `center`, `radius`, `arc`;
+  - `FigureBlock.tsx` — polygon: замкнутый/открытый контур по `vertices`,
+    подписи `labels`, marks S-16d (`right_angle`, `equal`, `parallel`),
+    авто-подгонка под canvas с padding 1; circle: центр, радиус,
+    пунктирная радиус-линия, точки с подписями, дуга
+    `startDeg→endDeg` (0° вправо, против часовой), подпись центра;
+  - SVG `<title>/<desc>` из `alt`/`desc`, декоративные маркеры
+    `aria-hidden`, print-CSS; остальные 8 kinds не изменены;
+  - мок-фикстура: четырёхугольник с `right_angle:A`/`equal:1:AB,CD` и
+    окружность с точками/дугой; `content/` не изменялся;
+  - Vitest: polygon (замкнутый/открытый, marks, viewBox), circle
+    (окружность/центр/радиус/точки/дуга), fallback битых данных,
+    snapshots; e2e проверяет polygon/circle в DOM и axe.
 - **Sprint S-16d (семантические `marks` в FigureBlock, KI-022):**
   - `frontend/src/features/lesson/figureMarks.ts` — разбор конвенции:
     `right_angle[:vertex]` (triangle/angle), `equal:<n>:<segments>` (1–3

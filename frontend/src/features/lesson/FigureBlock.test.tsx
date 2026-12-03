@@ -80,6 +80,30 @@ const figures: Record<string, FigureSpec> = {
     ],
     alt: "Гистограмма распределения.",
   },
+  polygon: {
+    kind: "polygon",
+    vertices: [
+      [0, 0],
+      [4, 0],
+      [4, 3],
+      [0, 3],
+    ],
+    labels: ["A", "B", "C", "D"],
+    closed: true,
+    alt: "Четырёхугольник ABCD.",
+  },
+  circle: {
+    kind: "circle",
+    center: [0, 0],
+    radius: 3,
+    points: [
+      { x: 3, y: 0, label: "A" },
+      { x: 0, y: 3, label: "B" },
+    ],
+    arc: { startDeg: 0, endDeg: 90 },
+    labels: ["O"],
+    alt: "Окружность с центром O.",
+  },
 };
 
 describe("FigureBlock: 8 видов lesson.v1 v1.2", () => {
@@ -196,6 +220,100 @@ describe("FigureBlock: 8 видов lesson.v1 v1.2", () => {
     );
     expect(container.textContent).toContain("right_angle:Z");
     expect(container.textContent).toContain("equal:1:AB,ZZ");
+  });
+
+  it("polygon: замкнутый контур, подписи, marks и корректный viewBox", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "polygon",
+          vertices: [
+            [0, 0],
+            [4, 0],
+            [4, 3],
+            [0, 3],
+          ],
+          labels: ["A", "B", "C", "D"],
+          marks: ["right_angle:A", "equal:1:AB,CD"],
+          alt: "Четырёхугольник ABCD",
+        }}
+      />,
+    );
+    const svg = container.querySelector("svg");
+    expect(svg?.getAttribute("viewBox")).toBe("0 0 480 300");
+    const polygon = container.querySelector("polygon.figure-shape");
+    expect(polygon).not.toBeNull();
+    const points = (polygon?.getAttribute("points") ?? "")
+      .trim()
+      .split(/\s+/)
+      .map((pair) => pair.split(",").map(Number));
+    expect(points.length).toBe(4);
+    for (const [x, y] of points) {
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x).toBeLessThanOrEqual(480);
+      expect(y).toBeGreaterThanOrEqual(0);
+      expect(y).toBeLessThanOrEqual(300);
+    }
+    expect(container.textContent).toContain("A");
+    expect(container.textContent).toContain("D");
+    expect(container.querySelector(".figure-mark--right-angle")).not.toBeNull();
+    expect(container.querySelectorAll(".figure-mark--equal .figure-mark-stroke")).toHaveLength(2);
+  });
+
+  it("polygon closed=false рисует polyline", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "polygon",
+          vertices: [
+            [0, 0],
+            [4, 0],
+            [2, 3],
+          ],
+          closed: false,
+          alt: "Ломаная",
+        }}
+      />,
+    );
+    expect(container.querySelector("polyline.figure-shape")).not.toBeNull();
+    expect(container.querySelector("polygon.figure-shape")).toBeNull();
+  });
+
+  it("circle: окружность, центр, радиус, точки и дуга", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "circle",
+          center: [0, 0],
+          radius: 3,
+          points: [
+            { x: 3, y: 0, label: "A" },
+            { x: 0, y: 3, label: "B" },
+          ],
+          arc: { startDeg: 0, endDeg: 90 },
+          labels: ["O"],
+          alt: "Окружность с центром O",
+        }}
+      />,
+    );
+    expect(container.querySelector("circle.figure-shape")).not.toBeNull();
+    expect(container.querySelector("line.figure-radius")).not.toBeNull();
+    expect(container.querySelector("path.figure-arc")?.getAttribute("d")).toContain("A ");
+    expect(container.textContent).toContain("O");
+    expect(container.textContent).toContain("A");
+    expect(container.textContent).toContain("B");
+  });
+
+  it("пустые/битые polygon и circle дают плашку", () => {
+    const { rerender } = render(
+      <FigureBlock figure={{ kind: "polygon", vertices: [[0, 0]], alt: "Битая фигура" }} />,
+    );
+    expect(screen.getByRole("status").textContent).toContain("Не удалось построить график");
+
+    rerender(
+      <FigureBlock figure={{ kind: "circle", center: [0, 0], radius: 0, alt: "Битая фигура" }} />,
+    );
+    expect(screen.getByRole("status")).toBeDefined();
   });
 
   it("не падает и показывает плашку при плохом expr", () => {

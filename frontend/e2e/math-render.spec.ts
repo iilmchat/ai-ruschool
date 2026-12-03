@@ -15,10 +15,12 @@ test("урок с формулами и фигурами: KaTeX, SVG и клав
   await expect(page.locator(".katex-mathml math").first()).toBeAttached();
 
   const figures = page.locator("svg.figure-svg");
-  await expect(figures).toHaveCount(4);
+  await expect(figures).toHaveCount(6);
   await expect(page.getByRole("img", { name: /Прямая y = 2x \+ 1/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Прямоугольный треугольник ABC/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Прямой угол AOB/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Четырёхугольник ABCD/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Окружность с центром O/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Столбчатая диаграмма/ })).toBeVisible();
 
   const triangle = page.getByRole("img", { name: /Прямоугольный треугольник ABC/ });
@@ -28,6 +30,22 @@ test("урок с формулами и фигурами: KaTeX, SVG и клав
 
   const angle = page.getByRole("img", { name: /Прямой угол AOB/ });
   await expect(angle.locator(".figure-mark--right-angle")).toHaveCount(1);
+
+  const polygon = page.getByRole("img", { name: /Четырёхугольник ABCD/ });
+  await expect(polygon.locator("polygon.figure-shape")).toBeAttached();
+  await expect(polygon.locator(".figure-mark--right-angle")).toHaveCount(1);
+  await expect(polygon.locator(".figure-mark--equal .figure-mark-stroke")).toHaveCount(2);
+
+  const circle = page.getByRole("img", { name: /Окружность с центром O/ });
+  await expect(circle.locator("circle.figure-shape")).toBeAttached();
+  await expect(circle.locator("line.figure-radius")).toBeAttached();
+  await expect(circle.locator("path.figure-arc")).toBeAttached();
+  await expect(circle.locator(".figure-point")).toHaveCount(3);
+  const circleLabels = circle.locator("text.figure-text");
+  await expect(circleLabels).toHaveCount(3);
+  await expect(circleLabels.nth(0)).toHaveText("O");
+  await expect(circleLabels.nth(1)).toHaveText("A");
+  await expect(circleLabels.nth(2)).toHaveText("B");
 
   const figureTitles = await page
     .locator("svg.figure-svg")

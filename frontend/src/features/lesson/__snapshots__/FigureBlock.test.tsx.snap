@@ -201,6 +201,99 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит bar_chart �
 </div>
 `;
 
+exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит circle в доступный SVG 1`] = `
+<div>
+  <div
+    class="figure-block"
+  >
+    <svg
+      aria-labelledby="_r_i_ _r_j_"
+      class="figure-svg"
+      role="img"
+      viewBox="0 0 480 300"
+    >
+      <title
+        id="_r_i_"
+      >
+        Окружность с центром O.
+      </title>
+      <desc
+        id="_r_j_"
+      >
+        Окружность с центром (0; 0) и радиусом 3.
+      </desc>
+      <g>
+        <circle
+          class="figure-shape"
+          cx="240"
+          cy="150"
+          r="84"
+        />
+        <line
+          class="figure-radius"
+          x1="240"
+          x2="324"
+          y1="150"
+          y2="150"
+        />
+        <path
+          class="figure-arc"
+          d="M 324 150 A 84 84 0 0 0 240 66"
+        />
+        <circle
+          class="figure-point"
+          cx="240"
+          cy="150"
+          r="4"
+        />
+        <text
+          class="figure-text"
+          x="228"
+          y="166"
+        >
+          O
+        </text>
+        <g>
+          <circle
+            class="figure-point"
+            cx="324"
+            cy="150"
+            r="5"
+          />
+          <text
+            class="figure-text"
+            x="331"
+            y="143"
+          >
+            A
+          </text>
+        </g>
+        <g>
+          <circle
+            class="figure-point"
+            cx="240"
+            cy="66"
+            r="5"
+          />
+          <text
+            class="figure-text"
+            x="247"
+            y="59"
+          >
+            B
+          </text>
+        </g>
+      </g>
+    </svg>
+    <p
+      class="figure-caption"
+    >
+      Подпись
+    </p>
+  </div>
+</div>
+`;
+
 exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит coordinate_points в доступный SVG 1`] = `
 <div>
   <div
@@ -927,9 +1020,106 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит parallel_li
             class="figure-text"
             text-anchor="middle"
             x="240"
-            y="12"
+            y="44"
           >
             b
+          </text>
+        </g>
+      </g>
+    </svg>
+    <p
+      class="figure-caption"
+    >
+      Подпись
+    </p>
+  </div>
+</div>
+`;
+
+exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит polygon в доступный SVG 1`] = `
+<div>
+  <div
+    class="figure-block"
+  >
+    <svg
+      aria-labelledby="_r_g_ _r_h_"
+      class="figure-svg"
+      role="img"
+      viewBox="0 0 480 300"
+    >
+      <title
+        id="_r_g_"
+      >
+        Четырёхугольник ABCD.
+      </title>
+      <desc
+        id="_r_h_"
+      >
+        Многоугольник с вершинами A, B, C, D.
+      </desc>
+      <g>
+        <polygon
+          class="figure-shape figure-shape--filled"
+          points="150.40000000000003,217.2 329.6,217.2 329.6,82.8 150.40000000000003,82.8"
+        />
+        <g>
+          <circle
+            class="figure-point"
+            cx="150.40000000000003"
+            cy="217.2"
+            r="4"
+          />
+          <text
+            class="figure-text"
+            x="157.40000000000003"
+            y="210.2"
+          >
+            A
+          </text>
+        </g>
+        <g>
+          <circle
+            class="figure-point"
+            cx="329.6"
+            cy="217.2"
+            r="4"
+          />
+          <text
+            class="figure-text"
+            x="336.6"
+            y="210.2"
+          >
+            B
+          </text>
+        </g>
+        <g>
+          <circle
+            class="figure-point"
+            cx="329.6"
+            cy="82.8"
+            r="4"
+          />
+          <text
+            class="figure-text"
+            x="336.6"
+            y="75.8"
+          >
+            C
+          </text>
+        </g>
+        <g>
+          <circle
+            class="figure-point"
+            cx="150.40000000000003"
+            cy="82.8"
+            r="4"
+          />
+          <text
+            class="figure-text"
+            x="157.40000000000003"
+            y="75.8"
+          >
+            D
           </text>
         </g>
       </g>
@@ -1030,7 +1220,7 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит triangle в
             class="figure-text"
             text-anchor="middle"
             x="240"
-            y="12"
+            y="44"
           >
             3
           </text>
@@ -1038,7 +1228,7 @@ exports[`FigureBlock: 8 видов lesson.v1 v1.2 > рендерит triangle в
             class="figure-text"
             text-anchor="middle"
             x="240"
-            y="-4"
+            y="60"
           >
             5
           </text>

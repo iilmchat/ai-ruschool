@@ -1,9 +1,9 @@
 # TASK S-16i-u — UI: рендер figure-видов `polygon` и `circle` (KI-024)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена (отчёт: [S-16i-u-2026-12-03.md](../sprint-reports/S-16i-u-2026-12-03.md))
 **Владелец:** UI · **Зависимости:** S-12b ✅ (FigureBlock), S-16d ✅ (marks)
-**Отчёт:** —
-**Коммит/ветка:** feat/s-16i-figure-polygon-circle (создать при старте от origin/main)
+**Отчёт:** [S-16i-u-2026-12-03.md](../sprint-reports/S-16i-u-2026-12-03.md)
+**Коммит/ветка:** feat/s-16i-figure-polygon-circle (worktree ai-ruschool-ui)
 **Worktree:** `C:\Projects\AI\ai-ruschool-ui` (только этот)
 
 ## Спецификация (утверждена Lead, аддитивно к v1.2)

@@ -37,8 +37,10 @@ describe("мок урока и попыток (SPEC § 2–3)", () => {
       "figure",
       "figure",
       "figure",
+      "figure",
+      "figure",
     ]);
-    expect(lesson.blocks.filter((block) => block.type === "figure")).toHaveLength(4);
+    expect(lesson.blocks.filter((block) => block.type === "figure")).toHaveLength(6);
     expect(lesson.exercises.map((exercise) => exercise.type)).toEqual([
       "single_choice",
       "numeric_input",

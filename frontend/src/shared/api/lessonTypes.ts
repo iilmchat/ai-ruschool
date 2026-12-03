@@ -2,7 +2,7 @@
 
 export type LessonBlockType = "theory" | "example" | "note" | "media" | "figure";
 
-/** 8 видов фигур lesson.v1 v1.2 (ADR-012). */
+/** Виды фигур lesson.v1: 8 базовых + polygon/circle (S-16i, аддитивно). */
 export type FigureKind =
   | "function_plot"
   | "coordinate_points"
@@ -11,7 +11,9 @@ export type FigureKind =
   | "angle"
   | "parallel_lines"
   | "bar_chart"
-  | "histogram";
+  | "histogram"
+  | "polygon"
+  | "circle";
 
 export interface FigurePoint {
   x: number;
@@ -25,7 +27,12 @@ export interface FigureDatum {
   value: number;
 }
 
-/** Спецификация фигуры из `figure`-блока lesson.v1 v1.2. */
+export interface FigureArc {
+  startDeg: number;
+  endDeg: number;
+}
+
+/** Спецификация фигуры из `figure`-блока lesson.v1 v1.2 (S-16i: polygon/circle). */
 export interface FigureSpec {
   kind: FigureKind;
   expr?: string;
@@ -38,6 +45,13 @@ export interface FigureSpec {
   labels?: string[];
   marks?: string[];
   data?: FigureDatum[];
+  /** polygon: замкнутый контур (по умолчанию true). */
+  closed?: boolean;
+  /** circle: центр [x, y] и радиус. */
+  center?: number[];
+  radius?: number;
+  /** circle: дуга от startDeg к endDeg (против часовой, см. FigureBlock). */
+  arc?: FigureArc;
   alt?: string;
   desc?: string;
 }

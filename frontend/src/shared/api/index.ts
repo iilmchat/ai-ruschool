@@ -44,6 +44,7 @@ export type {
   CheckResult,
   Difficulty,
   ExerciseType,
+  FigureArc,
   FigureDatum,
   FigureKind,
   FigurePoint,

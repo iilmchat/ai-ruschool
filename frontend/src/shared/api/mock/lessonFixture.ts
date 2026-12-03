@@ -164,6 +164,41 @@ const MOCK_FIGURE_BLOCKS: LessonBlock[] = [
   },
   {
     type: "figure",
+    content: "Четырёхугольник $ABCD$.",
+    figure: {
+      kind: "polygon",
+      vertices: [
+        [0, 0],
+        [4, 0],
+        [4, 3],
+        [0, 3],
+      ],
+      labels: ["A", "B", "C", "D"],
+      marks: ["right_angle:A", "equal:1:AB,CD"],
+      closed: true,
+      alt: "Четырёхугольник ABCD с прямым углом A и равными сторонами AB и CD.",
+      desc: "Замкнутый четырёхугольник ABCD; отмечены прямой угол A и равенство сторон AB и CD.",
+    },
+  },
+  {
+    type: "figure",
+    content: "Окружность с центром $O$.",
+    figure: {
+      kind: "circle",
+      center: [0, 0],
+      radius: 3,
+      points: [
+        { x: 3, y: 0, label: "A" },
+        { x: 0, y: 3, label: "B" },
+      ],
+      arc: { startDeg: 0, endDeg: 90 },
+      labels: ["O"],
+      alt: "Окружность с центром O, радиусом 3, точками A и B и дугой AB.",
+      desc: "Окружность радиуса 3; центр O, точки A и B, дуга от A к B против часовой стрелки.",
+    },
+  },
+  {
+    type: "figure",
     content: "Сколько уроков посетили за неделю.",
     figure: {
       kind: "bar_chart",
