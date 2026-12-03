@@ -37,6 +37,9 @@ Line = Literal[
     "atanasyan",
     "vysotsky",
     "alimov",
+    "kanakina",
+    "ladyzhenskaya",
+    "goltsova",
     "other",
 ]
 ExerciseType = Literal[
