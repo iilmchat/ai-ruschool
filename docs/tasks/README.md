@@ -79,3 +79,4 @@
 | [TASK-S-17b](TASK-S-17b.md) | Русский 5–9: 35 уроков (Ладыженская, база) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-17b-2026-12-03.md](../sprint-reports/S-17b-2026-12-03.md) |
 | [TASK-S-17c](TASK-S-17c.md) | Русский 10–11: 20 уроков (Гольцова, база) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-17c-2026-12-03.md](../sprint-reports/S-17c-2026-12-03.md) |
 | [TASK-S-17t](TASK-S-17t.md) | Кабинет учителя 2.0: табы, таблицы, очередь ревью | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-17t-2026-12-03.md](../sprint-reports/S-17t-2026-12-03.md) |
+| [TASK-S-17s](TASK-S-17s.md) | Экран прогресса ученика + мобильная навигация | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
