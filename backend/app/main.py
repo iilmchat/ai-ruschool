@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import __version__
 from app.config import settings
+from app.crypto import build_key_cipher
 from app.errors import code_for_status, error_payload
 from app.logging_hygiene import install_log_redaction, mask_text
 from app.middleware import RLSContextMiddleware
@@ -23,6 +24,7 @@ from app.routers.lessons import router as lessons_router
 from app.security_headers import SecurityHeadersMiddleware
 from app.storage import build_storage
 from db.session import engine
+from domains.admin.router import router as admin_api_router
 from domains.assignments.router import router as assignments_router
 from domains.attempts.router import router as attempts_router
 from domains.auth.router import admin_router
@@ -39,7 +41,9 @@ install_log_redaction()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Поднять Redis/arq/S3 на старте и закрыть ресурсы на останове."""
+    """Поднять Redis/arq/S3/шифр на старте и закрыть ресурсы на останове."""
+    # В production отсутствие LLM_KEK — фатальная ошибка старта (ADR-014).
+    app.state.cipher = build_key_cipher()
     # redis.asyncio.from_url не покрыт стабами redis — точечное послабление strict.
     app.state.redis = aioredis.from_url(  # type: ignore[no-untyped-call]
         settings.redis_url, decode_responses=True
@@ -71,6 +75,7 @@ app.include_router(health_router)
 app.include_router(api_router)
 app.include_router(auth_router)
 app.include_router(admin_router)
+app.include_router(admin_api_router)
 app.include_router(classes_router)
 app.include_router(consent_router)
 app.include_router(courses_router)
