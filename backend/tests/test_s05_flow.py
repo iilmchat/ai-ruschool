@@ -30,7 +30,11 @@ async def test_full_learning_flow(
 
     courses = await client.get("/api/v1/courses", headers=student_headers)
     assert courses.status_code == 200
-    course = courses.json()["data"]["items"][0]
+    course = next(
+        item
+        for item in courses.json()["data"]["items"]
+        if item["subject"] == "math" and item["grade"] == 1
+    )
     assert course["lessonsCount"] == 30
     detail = await client.get(
         f"/api/v1/courses/{course['id']}", headers=student_headers

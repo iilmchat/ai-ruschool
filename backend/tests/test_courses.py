@@ -35,7 +35,11 @@ async def test_course_detail_has_canonical_units(
     teacher = await register_teacher(client)
     headers = auth(teacher["accessToken"])
     listing = await client.get("/api/v1/courses", headers=headers)
-    course_id = listing.json()["data"]["items"][0]["id"]
+    course_id = next(
+        item["id"]
+        for item in listing.json()["data"]["items"]
+        if item["subject"] == "math" and item["grade"] == 1
+    )
 
     response = await client.get(f"/api/v1/courses/{course_id}", headers=headers)
     assert response.status_code == 200, response.text
