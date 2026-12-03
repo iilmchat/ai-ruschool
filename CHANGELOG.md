@@ -184,6 +184,10 @@
   - self-hosted `.woff2` — KI-028 (не входит).
 
 ### Documented
+- **ADR-014** — админка и управление LLM-провайдерами: роль admin, `llm_providers`
+  (kind openai/ollama/lmstudio/yandexgpt/gigachat), ключи write-only + Fernet
+  (`LLM_KEK`), маска `sk-***last4`, квоты/FinOps, аудит `admin.*`, self-protection
+  администратора; AI-эндпоинты — S-20/S-21. План [AI-CONTOUR-PLAN](docs/development/AI-CONTOUR-PLAN.md).
 - **ADR-013** — предметные чекеры русского языка: `text` (`accepted`, `normalize` = `lower_trim`/`lower_trim_strip_punct`, ё≡е, лимиты, без regex/NLP), пунктуация без strip, разборы — `ordering`/`matching`, открытые — `manual_review`; **KI-027** (NLP отложен); план [S-17-PLAN](docs/development/S-17-PLAN.md).
 
 ## [0.3.1] — 2026-12-03

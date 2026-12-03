@@ -81,3 +81,6 @@
 | [TASK-S-17t](TASK-S-17t.md) | Кабинет учителя 2.0: табы, таблицы, очередь ревью | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-17t-2026-12-03.md](../sprint-reports/S-17t-2026-12-03.md) |
 | [TASK-S-17s](TASK-S-17s.md) | Экран прогресса ученика + мобильная навигация | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-17s-2026-12-03.md](../sprint-reports/S-17s-2026-12-03.md) |
 | [TASK-S-18](TASK-S-18.md) | Литература 5-11: 35 уроков (Коровина; 10-11 Лебедев) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-18-2026-12-03.md](../sprint-reports/S-18-2026-12-03.md) |
+| [TASK-S-17f](TASK-S-17f.md) | UI-долг: фильтр прогресса для литературы + порог «освоено» | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
+| [TASK-S-19a](TASK-S-19a.md) | Админка-API + LLM-провайдеры (ADR-014) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
+| [TASK-S-19b](TASK-S-19b.md) | UI-админка: пользователи/классы/провайдеры/квоты/аудит | UI | ⬜ Готова после S-19a (worktree ai-ruschool-ui) | — |
