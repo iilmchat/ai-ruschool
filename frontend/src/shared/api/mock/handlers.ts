@@ -92,6 +92,16 @@ export interface MockSubmissionRecord {
   expiresIn: number;
 }
 
+export interface MockProgressRecord {
+  studentId: string;
+  lessonId: string;
+  lessonSlug: string;
+  lessonTitle: string;
+  mastery: number;
+  attemptsCount: number;
+  lastActivityAt: string;
+}
+
 export interface MockStore {
   db: MockDb;
   accessTokens: Map<string, string>;
@@ -99,6 +109,7 @@ export interface MockStore {
   attempts: MockAttemptRecord[];
   assignments: MockAssignmentRecord[];
   submissions: MockSubmissionRecord[];
+  progress: MockProgressRecord[];
   readRefreshToken(): string | null;
   saveRefresh(value: PersistedRefresh): void;
   clearRefresh(): void;
@@ -153,6 +164,26 @@ export function createMockStore(): MockStore {
     refreshTokens,
     attempts: [],
     submissions: [],
+    progress: [
+      {
+        studentId: "u-masha",
+        lessonId: MOCK_LESSON_ID,
+        lessonSlug: MOCK_LESSON_ID,
+        lessonTitle: "Счёт от 1 до 10. Сложение в пределах 10",
+        mastery: 0.85,
+        attemptsCount: 2,
+        lastActivityAt: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
+      },
+      {
+        studentId: "u-masha",
+        lessonId: "rus-g1-u1-l01",
+        lessonSlug: "rus-g1-u1-l01",
+        lessonTitle: "Русский язык: звуки и буквы",
+        mastery: 0.4,
+        attemptsCount: 1,
+        lastActivityAt: new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString(),
+      },
+    ],
     assignments: [
       {
         id: "asg-demo-1",
@@ -161,6 +192,22 @@ export function createMockStore(): MockStore {
         kind: "homework",
         dueAt: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString(),
         createdAt: new Date().toISOString(),
+      },
+      {
+        id: "asg-demo-2",
+        classId: "c-1a",
+        lessonId: MOCK_LESSON_ID,
+        kind: "classwork",
+        dueAt: new Date(Date.now() + 2 * 24 * 3600 * 1000).toISOString(),
+        createdAt: new Date(Date.now() - 1000).toISOString(),
+      },
+      {
+        id: "asg-demo-3",
+        classId: "c-1a",
+        lessonId: MOCK_LESSON_ID,
+        kind: "homework",
+        dueAt: new Date(Date.now() - 24 * 3600 * 1000).toISOString(),
+        createdAt: new Date(Date.now() - 2000).toISOString(),
       },
     ],
     readRefreshToken: () => {
@@ -440,21 +487,37 @@ function toDashboard(store: MockStore, cls: MockClassRecord): ClassDashboard {
 }
 
 function toProgress(store: MockStore, studentId: string): Progress {
+  const seeded = store.progress.filter((item) => item.studentId === studentId);
   const attempts = store.attempts.filter(
     (attempt) => attempt.studentId === studentId && attempt.status === "finished",
   );
   const lesson = buildMockLesson();
-  const items = attempts.map((attempt) => {
+  const bySlug = new Map<string, Progress["items"][number]>();
+  for (const item of seeded) {
+    bySlug.set(item.lessonSlug, {
+      lessonId: item.lessonId,
+      lessonSlug: item.lessonSlug,
+      lessonTitle: item.lessonTitle,
+      mastery: item.mastery,
+      attemptsCount: item.attemptsCount,
+      lastActivityAt: item.lastActivityAt,
+    });
+  }
+  for (const attempt of attempts) {
     const result = toAttemptResult(attempt);
-    return {
+    bySlug.set(lesson.id, {
       lessonId: attempt.lessonId,
       lessonSlug: lesson.id,
       lessonTitle: lesson.title,
       mastery: result.maxScore > 0 ? roundScore(result.score / result.maxScore) : 0,
       attemptsCount: 1,
       lastActivityAt: attempt.finishedAt ?? attempt.startedAt,
-    };
-  });
+    });
+  }
+  const items = [...bySlug.values()].sort(
+    (first, second) =>
+      new Date(second.lastActivityAt).getTime() - new Date(first.lastActivityAt).getTime(),
+  );
   const average = items.length
     ? roundScore(items.reduce((sum, item) => sum + item.mastery, 0) / items.length)
     : 0;

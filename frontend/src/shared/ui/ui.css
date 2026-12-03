@@ -303,3 +303,89 @@
   gap: 0.75rem;
   margin-top: 1.25rem;
 }
+
+/* --- ProgressBar / StatusBadge / EmptyState (S-17s) --- */
+.ui-progress {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface-muted);
+}
+
+.ui-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transition: width 0.3s ease;
+}
+
+.ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ui-status--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.ui-status--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.ui-status--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.ui-status--info {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.ui-status--neutral {
+  background: var(--color-surface-muted);
+  color: var(--color-muted);
+}
+
+.ui-empty {
+  padding: 1.5rem 1.25rem;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.ui-empty__title {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.ui-empty__text {
+  margin: 0 auto 0.85rem;
+  max-width: 46ch;
+  color: var(--color-muted);
+}
+
+.ui-empty__action {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-progress__fill {
+    transition: none;
+  }
+}

@@ -107,7 +107,7 @@ test.describe("масштабирование текста", () => {
       document.documentElement.style.fontSize = "200%";
     });
     await expectNoPageOverflow(page);
-    await expect(page.getByRole("link", { name: "Открыть урок" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Открыть урок" }).first()).toBeVisible();
   });
 });
 

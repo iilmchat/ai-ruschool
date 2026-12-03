@@ -25,6 +25,7 @@ const RegisterPage = lazyPage(() => import("../pages/RegisterPage"), "RegisterPa
 const DashboardPage = lazyPage(() => import("../pages/DashboardPage"), "DashboardPage");
 const LessonPage = lazyPage(() => import("../pages/LessonPage"), "LessonPage");
 const HomeworkPage = lazyPage(() => import("../pages/HomeworkPage"), "HomeworkPage");
+const ProgressPage = lazyPage(() => import("../pages/ProgressPage"), "ProgressPage");
 const TeacherPage = lazyPage(() => import("../pages/TeacherPage"), "TeacherPage");
 const NotFoundPage = lazyPage(() => import("../pages/NotFoundPage"), "NotFoundPage");
 
@@ -60,6 +61,14 @@ export function AppRoutes() {
           element={
             <RequireAuth>
               <HomeworkPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/progress"
+          element={
+            <RequireAuth roles={["student"]}>
+              <ProgressPage />
             </RequireAuth>
           }
         />

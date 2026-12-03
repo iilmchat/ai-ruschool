@@ -67,6 +67,10 @@ test("axe: ученик — dashboard, задания, урок с вердик�
   await expect(page.getByRole("heading", { level: 1, name: "Мои задания" })).toBeVisible();
   await scan(page, "/homework");
 
+  await page.goto("/progress");
+  await expect(page.getByRole("heading", { level: 1, name: "Мой прогресс" })).toBeVisible();
+  await scan(page, "/progress");
+
   await page.goto(LESSON_URL);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Счёт от 1 до 10");
   const ex1 = page.getByRole("region", { name: "Задание 1" });

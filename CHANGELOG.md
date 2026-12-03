@@ -78,6 +78,27 @@
     `domains.content.validate` — зелёный, `doc_lint` — 4/0.
 - (пустая секция — изменения следующего релиза)
 
+- **Sprint S-17s (прогресс ученика и мобильная навигация):**
+  - `features/progress/` — экран `/progress`: сводка (средний mastery,
+    в процессе, освоено ≥0.8, последняя активность), фильтры
+    все/математика/русский по slug `math-`/`rus-`, сортировка по недавней
+    активности, mastery-бары, статусы, пустое «Пройди первый урок»,
+    мобильные карточки;
+  - `DashboardPage` ученика на реальных `getMyProgress`/`listMyAssignments`:
+    «Продолжить» — последний урок или ближайшее назначение, 3 ближайших
+    задания, средний mastery; роли teacher/parent/admin сохранены;
+  - `features/navigation/BottomNav` — мобильная нижняя навигация ученика
+    (Главная/Задания/Прогресс) с `aria-current`, 44px целями и safe-area,
+    скрытая на desktop; верхняя навигация на мобильном компактная;
+  - `shared/ui/ProgressBar`, `StatusBadge`, `EmptyState` — токены бренда,
+    dark-тема, `role="progressbar"`/aria-значения; используются в
+    прогрессе и дашборде;
+  - мок-фикстуры прогресса (math/rus, освоенный и в процессе) и трёх
+    назначений; `content/` не изменялся;
+  - Vitest: mastery→статус, фильтры, сортировка, сводка, выбор
+    «продолжить», bottom-nav active, ProgressBar; e2e: dashboard →
+    homework → progress на 375/360px, continue в урок, axe light/dark,
+    скрытие bottom-nav на desktop.
 - **Sprint S-17t (кабинет учителя 2.0: табы, обзор, назначения, ревью):**
   - `features/teacher/TeacherTabs.tsx` — доступные табы (`tablist`,
     `aria-selected`, roving tabindex, ←/→/Home/End) со счётчиками

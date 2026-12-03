@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ROLE_LABEL_KEYS, useAuth } from "../features/auth";
+import { BottomNav } from "../features/navigation";
 import { useT, type TranslationKey } from "../shared/i18n";
 import { cx } from "../shared/lib/cx";
 import { Button, Modal } from "../shared/ui";
@@ -14,6 +15,7 @@ const TITLE_BY_PATH: Record<string, TranslationKey> = {
   "/register": "register.title",
   "/dashboard": "dashboard.title",
   "/homework": "homework.title",
+  "/progress": "progress.title",
   "/teacher": "teacher.title",
 };
 
@@ -35,6 +37,7 @@ export function AppLayout() {
   const previousPath = useRef<string | null>(null);
 
   const isTeacher = user?.role === "teacher" || user?.role === "admin";
+  const isStudent = user?.role === "student";
   const isAuthenticated = status === "authenticated" && user !== null;
 
   useEffect(() => {
@@ -75,7 +78,7 @@ export function AppLayout() {
   };
 
   return (
-    <div className="app">
+    <div className={cx("app", isStudent && "app--student")}>
       <a className="skip-link" href="#main">
         {t("skip.link")}
       </a>
@@ -103,6 +106,11 @@ export function AppLayout() {
                 {user.role === "student" ? (
                   <NavLink to="/homework" className={navLinkClass}>
                     {t("nav.homework")}
+                  </NavLink>
+                ) : null}
+                {isStudent ? (
+                  <NavLink to="/progress" className={navLinkClass}>
+                    {t("nav.progress")}
                   </NavLink>
                 ) : null}
                 {isTeacher ? (
@@ -143,6 +151,8 @@ export function AppLayout() {
       <main id="main" className="main" tabIndex={-1}>
         <AppRoutes />
       </main>
+
+      {isStudent ? <BottomNav /> : null}
 
       <footer className="footer">
         <div className="footer__inner">

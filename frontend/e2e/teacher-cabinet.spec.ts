@@ -10,16 +10,17 @@ test("ученик сдаёт работу, учитель принимает е
   await page.getByRole("link", { name: "Мои задания" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Мои задания" })).toBeVisible();
+  const firstAssignment = page.locator(".assignment-item").first();
   await expect(
-    page.getByRole("heading", {
+    firstAssignment.getByRole("heading", {
       level: 2,
       name: "Счёт от 1 до 10. Сложение в пределах 10",
     }),
   ).toBeVisible();
-  await expect(page.getByText("Домашняя работа")).toBeVisible();
-  await expect(page.getByText("Не начато")).toBeVisible();
+  await expect(firstAssignment.getByText("Домашняя работа")).toBeVisible();
+  await expect(firstAssignment.getByText("Не начато")).toBeVisible();
 
-  await page.getByRole("link", { name: "Открыть урок" }).click();
+  await firstAssignment.getByRole("link", { name: "Открыть урок" }).click();
   await expect(page).toHaveURL(/\/lesson\/math-g1-u1-l01\?assignmentId=/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Счёт от 1 до 10");
 

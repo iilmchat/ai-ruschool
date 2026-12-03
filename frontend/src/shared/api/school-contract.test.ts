@@ -67,7 +67,7 @@ describe("назначения, дашборд и прогресс", () => {
     const api = makeApi();
     await loginStudent(api);
     const mine = await api.listMyAssignments();
-    expect(mine).toHaveLength(1);
+    expect(mine).toHaveLength(3);
     expect(mine[0]).toMatchObject({
       classId: "c-1a",
       lessonSlug: LESSON_ID,
@@ -86,11 +86,16 @@ describe("назначения, дашборд и прогресс", () => {
       dueAt: "2026-12-20T10:00:00Z",
     });
     expect(created).toMatchObject({ kind: "classwork", completedCount: 0, memberCount: 2 });
-    expect(await api.listClassAssignments("c-1a")).toHaveLength(2);
+    expect(await api.listClassAssignments("c-1a")).toHaveLength(4);
 
     await loginStudent(api);
     const updated = await api.listMyAssignments();
-    expect(updated.map((item) => item.kind)).toEqual(["homework", "classwork"]);
+    expect(updated.map((item) => item.kind)).toEqual([
+      "homework",
+      "classwork",
+      "homework",
+      "classwork",
+    ]);
   });
 
   it("дашборд класса и прогресс ученика считаются по попыткам", async () => {
@@ -103,9 +108,10 @@ describe("назначения, дашборд и прогресс", () => {
     await api.finishAttempt(attempt.id);
 
     const progress = await api.getMyProgress();
-    expect(progress.total).toBe(1);
-    expect(progress.items[0].mastery).toBe(1);
-    expect(progress.averageMastery).toBe(1);
+    expect(progress.total).toBe(2);
+    const math = progress.items.find((item) => item.lessonSlug === LESSON_ID);
+    expect(math?.mastery).toBe(1);
+    expect(progress.averageMastery).toBe(0.7);
 
     await loginTeacher(api);
     const dashboard = await api.getClassDashboard("c-1a");
@@ -113,7 +119,7 @@ describe("назначения, дашборд и прогресс", () => {
       classId: "c-1a",
       memberCount: 2,
       consentsGranted: 2,
-      assignmentsCount: 1,
+      assignmentsCount: 3,
     });
     const masha = dashboard.students.find((student) => student.studentId === "u-masha");
     expect(masha?.attemptsCount).toBe(1);

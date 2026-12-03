@@ -110,6 +110,8 @@ test.describe("тёмная тема", () => {
     await scan(page, "dark /dashboard");
     await page.goto("/homework");
     await scan(page, "dark /homework");
+    await page.goto("/progress");
+    await scan(page, "dark /progress");
     await page.goto(LESSON_URL);
     await scan(page, "dark /lesson");
 
