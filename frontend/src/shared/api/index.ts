@@ -59,6 +59,23 @@ export type {
   VerdictKind,
 } from "./lessonTypes";
 export type {
+  AdminAuditAction,
+  AdminAuditEntry,
+  AdminAuditList,
+  AdminClass,
+  AdminClassList,
+  AdminUser,
+  AdminUserList,
+  LlmProvider,
+  LlmProviderList,
+  ProviderKind,
+  ProviderPayload,
+  ProviderQuota,
+  QuotaList,
+  UpdateAdminUserPayload,
+  UpdateQuotaPayload,
+} from "./adminTypes";
+export type {
   Assignment,
   AssignmentKind,
   AssignmentStatus,

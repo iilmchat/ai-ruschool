@@ -27,6 +27,12 @@ const CODE_KEYS: Record<string, TranslationKey> = {
   storage_error: "error.storage_error",
   conflict: "error.conflict",
   bad_json: "error.bad_json",
+  self_protection: "error.self_protection",
+  user_not_found: "error.user_not_found",
+  provider_not_found: "error.provider_not_found",
+  invalid_provider_kind: "error.invalid_provider_kind",
+  invalid_provider_url: "error.invalid_provider_url",
+  rate_limited: "error.rate_limited",
 };
 
 export function errorText(

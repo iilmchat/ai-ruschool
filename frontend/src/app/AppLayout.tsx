@@ -17,6 +17,7 @@ const TITLE_BY_PATH: Record<string, TranslationKey> = {
   "/homework": "homework.title",
   "/progress": "progress.title",
   "/teacher": "teacher.title",
+  "/admin": "admin.title",
 };
 
 function navLinkClass({ isActive }: { isActive: boolean }): string {
@@ -116,6 +117,11 @@ export function AppLayout() {
                 {isTeacher ? (
                   <NavLink to="/teacher" className={navLinkClass}>
                     {t("nav.teacher")}
+                  </NavLink>
+                ) : null}
+                {user.role === "admin" ? (
+                  <NavLink to="/admin" className={navLinkClass}>
+                    {t("nav.admin")}
                   </NavLink>
                 ) : null}
                 <span className="user-chip">

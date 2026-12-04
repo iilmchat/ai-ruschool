@@ -1,5 +1,16 @@
 import type { HttpMethod } from "../transport";
-import type { ApiEnvelope, AuthSession } from "../types";
+import type { ApiEnvelope, AuthSession, Role } from "../types";
+import type {
+  AdminAuditEntry,
+  AdminClassList,
+  AdminUser,
+  AdminUserList,
+  LlmProvider,
+  LlmProviderList,
+  ProviderKind,
+  ProviderQuota,
+  QuotaList,
+} from "../adminTypes";
 import type {
   Attempt,
   AttemptAnswer,
@@ -102,6 +113,31 @@ export interface MockProgressRecord {
   lastActivityAt: string;
 }
 
+export interface MockProviderRecord {
+  id: string;
+  kind: ProviderKind;
+  name: string;
+  baseUrl: string;
+  model: string;
+  /** Сырой ключ живёт только в памяти мока; наружу отдаётся маска. */
+  apiKey: string;
+  enabled: boolean;
+  priority: number;
+  monthlyBudgetRub: number;
+  monthlyTokenLimit: number;
+  extra: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MockUsageRecord {
+  providerId: string;
+  tokensIn: number;
+  tokensOut: number;
+  calls: number;
+  costRub: number;
+}
+
 export interface MockStore {
   db: MockDb;
   accessTokens: Map<string, string>;
@@ -110,6 +146,9 @@ export interface MockStore {
   assignments: MockAssignmentRecord[];
   submissions: MockSubmissionRecord[];
   progress: MockProgressRecord[];
+  providers: MockProviderRecord[];
+  usage: MockUsageRecord[];
+  audit: AdminAuditEntry[];
   readRefreshToken(): string | null;
   saveRefresh(value: PersistedRefresh): void;
   clearRefresh(): void;
@@ -147,11 +186,136 @@ function readPersistedRefresh(): PersistedRefresh | null {
   }
 }
 
+/** Демо-данные админки S-19b: провайдеры, расход и аудит. */
+function createAdminSeed(): {
+  providers: MockProviderRecord[];
+  usage: MockUsageRecord[];
+  audit: AdminAuditEntry[];
+} {
+  const now = Date.now();
+  const iso = (days: number, hours = 0): string =>
+    new Date(now - days * 24 * 3600 * 1000 - hours * 3600 * 1000).toISOString();
+  const providers: MockProviderRecord[] = [
+    {
+      id: "p-openai",
+      kind: "openai",
+      name: "OpenAI GPT-4o mini",
+      baseUrl: "https://api.openai.com/v1",
+      model: "gpt-4o-mini",
+      apiKey: "sk-demo-openai-1234",
+      enabled: true,
+      priority: 10,
+      monthlyBudgetRub: 1000,
+      monthlyTokenLimit: 2_000_000,
+      extra: {},
+      createdAt: iso(20),
+      updatedAt: iso(2),
+    },
+    {
+      id: "p-yandex",
+      kind: "yandexgpt",
+      name: "YandexGPT Pro",
+      baseUrl: "https://llm.api.cloud.yandex.net/v1",
+      model: "yandexgpt/latest",
+      apiKey: "yandex-demo-key-5678",
+      enabled: true,
+      priority: 20,
+      monthlyBudgetRub: 3000,
+      monthlyTokenLimit: 100_000,
+      extra: { folderId: "b1gdemo0000000000000" },
+      createdAt: iso(18),
+      updatedAt: iso(1),
+    },
+    {
+      id: "p-local",
+      kind: "ollama",
+      name: "Ollama локальный",
+      baseUrl: "http://localhost:11434/v1",
+      model: "llama3.1",
+      apiKey: "",
+      enabled: false,
+      priority: 100,
+      monthlyBudgetRub: 0,
+      monthlyTokenLimit: 0,
+      extra: {},
+      createdAt: iso(12),
+      updatedAt: iso(5),
+    },
+  ];
+  const usage: MockUsageRecord[] = [
+    {
+      providerId: "p-openai",
+      tokensIn: 120_000,
+      tokensOut: 45_000,
+      calls: 320,
+      costRub: 850,
+    },
+    {
+      providerId: "p-yandex",
+      tokensIn: 90_000,
+      tokensOut: 30_000,
+      calls: 140,
+      costRub: 420,
+    },
+    {
+      providerId: "p-local",
+      tokensIn: 0,
+      tokensOut: 0,
+      calls: 0,
+      costRub: 0,
+    },
+  ];
+  const audit: AdminAuditEntry[] = [
+    {
+      id: "aud-5",
+      actorId: "u-admin",
+      action: "admin.provider.updated",
+      target: "p-yandex",
+      at: iso(0, 3),
+      meta: { providerId: "p-yandex", enabled: true },
+    },
+    {
+      id: "aud-4",
+      actorId: "u-admin",
+      action: "admin.quota.updated",
+      target: "p-openai",
+      at: iso(0, 5),
+      meta: { providerId: "p-openai", monthlyBudgetRub: 1000 },
+    },
+    {
+      id: "aud-3",
+      actorId: "u-admin",
+      action: "admin.provider.key_rotated",
+      target: "p-yandex",
+      at: iso(1),
+      meta: { providerId: "p-yandex" },
+    },
+    {
+      id: "aud-2",
+      actorId: "u-admin",
+      action: "admin.provider.created",
+      target: "p-openai",
+      at: iso(2),
+      meta: { providerId: "p-openai", kind: "openai" },
+    },
+    {
+      id: "aud-1",
+      actorId: "u-admin",
+      action: "admin.user.updated",
+      target: "u-masha",
+      at: iso(3),
+      meta: { userId: "u-masha", isActive: true },
+    },
+  ];
+  return { providers, usage, audit };
+}
+
 /** Создаёт изолированное состояние мока (новая вкладка/тест — свой мир). */
 export function createMockStore(): MockStore {
   const db = createSeedDb();
   const accessTokens = new Map<string, string>();
   const refreshTokens = new Map<string, string>();
+  const admin = createAdminSeed();
 
   const persisted = readPersistedRefresh();
   if (persisted) {
@@ -219,6 +383,9 @@ export function createMockStore(): MockStore {
         createdAt: new Date(Date.now() - 2000).toISOString(),
       },
     ],
+    providers: admin.providers,
+    usage: admin.usage,
+    audit: admin.audit,
     readRefreshToken: () => {
       const saved = readPersistedRefresh();
       return saved && refreshTokens.has(saved.token) ? saved.token : null;
@@ -533,7 +700,148 @@ function toProgress(store: MockStore, studentId: string): Progress {
   return { studentId, items, total: items.length, averageMastery: average };
 }
 
+function toAdminUser(user: MockUserRecord): AdminUser {
+  return {
+    id: user.id,
+    role: user.role,
+    displayName: user.displayName,
+    email: user.email,
+    login: user.login ?? null,
+    isActive: user.isActive,
+    createdAt: user.createdAt,
+  };
+}
+
+const PROVIDER_KINDS: ProviderKind[] = [
+  "openai",
+  "ollama",
+  "lmstudio",
+  "yandexgpt",
+  "gigachat",
+];
+
+const ADMIN_ROLES: Role[] = ["student", "teacher", "parent", "admin"];
+
+/** Маска write-only ключа: `sk-***last4`, полный ключ не покидает мок. */
+function maskApiKey(raw: string): string {
+  if (!raw) {
+    return "";
+  }
+  const last4 = raw.slice(-4);
+  return `sk-***${last4}`;
+}
+
+function toLlmProvider(record: MockProviderRecord): LlmProvider {
+  return {
+    id: record.id,
+    kind: record.kind,
+    name: record.name,
+    baseUrl: record.baseUrl,
+    model: record.model,
+    apiKeyMasked: maskApiKey(record.apiKey),
+    enabled: record.enabled,
+    priority: record.priority,
+    monthlyBudgetRub: record.monthlyBudgetRub,
+    monthlyTokenLimit: record.monthlyTokenLimit,
+    extra: record.extra,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  };
+}
+
+function toProviderQuota(store: MockStore, provider: MockProviderRecord): ProviderQuota {
+  const usage = store.usage.find((item) => item.providerId === provider.id);
+  const tokensIn = usage?.tokensIn ?? 0;
+  const tokensOut = usage?.tokensOut ?? 0;
+  const tokensTotal = tokensIn + tokensOut;
+  const costRub = usage?.costRub ?? 0;
+  return {
+    providerId: provider.id,
+    providerName: provider.name,
+    tokensIn,
+    tokensOut,
+    tokensTotal,
+    costRub,
+    calls: usage?.calls ?? 0,
+    budgetLimitRub: provider.monthlyBudgetRub,
+    budgetRemainingRub: Math.max(0, provider.monthlyBudgetRub - costRub),
+    tokenLimit: provider.monthlyTokenLimit,
+    tokensRemaining: Math.max(0, provider.monthlyTokenLimit - tokensTotal),
+    overBudget:
+      (provider.monthlyBudgetRub > 0 && costRub > provider.monthlyBudgetRub) ||
+      (provider.monthlyTokenLimit > 0 && tokensTotal > provider.monthlyTokenLimit),
+  };
+}
+
+function pushAudit(
+  store: MockStore,
+  actorId: string,
+  action: string,
+  target: string,
+  meta: Record<string, unknown>,
+): void {
+  store.audit.unshift({
+    id: `aud-${makeToken("access")}`,
+    actorId,
+    action,
+    target,
+    at: new Date().toISOString(),
+    meta,
+  });
+}
+
+function numberField(body: Record<string, unknown>, key: string): number | undefined {
+  const value = body[key];
+  if (value === undefined) {
+    return undefined;
+  }
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : Number.NaN;
+}
+
+function adminOnly(store: MockStore, accessToken: string | null): MockUserRecord | MockResult {
+  const user = resolveUser(store, accessToken);
+  if (!user) {
+    return unauthorized();
+  }
+  if (user.role !== "admin") {
+    return fail(403, "forbidden", "Админ-панель доступна только администратору");
+  }
+  return user;
+}
+
+function isMockResult(value: MockUserRecord | MockResult): value is MockResult {
+  return "envelope" in value;
+}
+
+function clampLimit(raw: string | null | undefined, fallback: number): number {
+  if (raw === null || raw === undefined || raw.trim() === "") {
+    return fallback;
+  }
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed)) {
+    return fallback;
+  }
+  return Math.min(Math.max(Math.trunc(parsed), 1), 100);
+}
+
+function clampOffset(raw: string | null | undefined): number {
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.trunc(parsed) : 0;
+}
+
+function readExtra(value: unknown): Record<string, unknown> | null {
+  if (value === undefined) {
+    return {};
+  }
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return null;
+  }
+  return value as Record<string, unknown>;
+}
+
 const MOCK_COURSE_ID = "course-math-1";
+
 const MOCK_DUE_SOON = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
 
 function toCourseSummaries(): CourseSummary[] {
@@ -610,6 +918,8 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
       email,
       password,
       ageGroup: "adult",
+      isActive: true,
+      createdAt: new Date().toISOString(),
     };
     store.db.users.push(user);
     return issueSession(store, user);
@@ -649,6 +959,9 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
     if (!user || user.role === "student") {
       return invalidEmailLogin();
     }
+    if (!user.isActive) {
+      return fail(403, "forbidden", "Учётная запись отключена администратором");
+    }
     return issueSession(store, user);
   }
 
@@ -678,6 +991,347 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
   if (method === "GET" && (path === "/me" || path === "/auth/me")) {
     const user = resolveUser(store, request.accessToken);
     return user ? ok(toProfile(user)) : unauthorized();
+  }
+
+  // --- Админка S-19a/S-19b ---
+
+  if (method === "GET" && path === "/admin/users") {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const role = request.query?.get("role") ?? "";
+    const q = (request.query?.get("q") ?? "").trim().toLowerCase();
+    if (role && !ADMIN_ROLES.includes(role as Role)) {
+      return fail(422, "validation_error", "Неизвестная роль");
+    }
+    const filtered = store.db.users.filter((user) => {
+      if (role && user.role !== role) {
+        return false;
+      }
+      if (!q) {
+        return true;
+      }
+      return (
+        user.displayName.toLowerCase().includes(q) ||
+        (user.email ?? "").toLowerCase().includes(q) ||
+        (user.login ?? "").toLowerCase().includes(q)
+      );
+    });
+    const limit = clampLimit(request.query?.get("limit"), 20);
+    const offset = clampOffset(request.query?.get("offset"));
+    const items = filtered.slice(offset, offset + limit).map(toAdminUser);
+    const result: AdminUserList = { items, total: filtered.length, limit, offset };
+    return ok(result);
+  }
+
+  const adminUserMatch = /^\/admin\/users\/([^/]+)$/.exec(path);
+  if (method === "PATCH" && adminUserMatch) {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const targetId = safeDecode(adminUserMatch[1]);
+    const target = store.db.users.find((user) => user.id === targetId);
+    if (!target) {
+      return fail(404, "user_not_found", "Пользователь не найден");
+    }
+    if (target.id === admin.id) {
+      return fail(403, "self_protection", "Нельзя изменить собственную учётную запись");
+    }
+    const body = asRecord(request.body);
+    const changes: Record<string, unknown> = {};
+    if (body.role !== undefined) {
+      const role = str(body, "role");
+      if (!ADMIN_ROLES.includes(role as Role)) {
+        return fail(422, "validation_error", "Неизвестная роль");
+      }
+      target.role = role as Role;
+      changes.role = role;
+    }
+    if (body.isActive !== undefined) {
+      if (typeof body.isActive !== "boolean") {
+        return fail(422, "validation_error", "isActive — логическое значение");
+      }
+      target.isActive = body.isActive;
+      changes.isActive = body.isActive;
+    }
+    if (Object.keys(changes).length === 0) {
+      return fail(422, "validation_error", "Нет полей для изменения");
+    }
+    pushAudit(store, admin.id, "admin.user.updated", target.id, {
+      userId: target.id,
+      ...changes,
+    });
+    return ok(toAdminUser(target));
+  }
+
+  if (method === "GET" && path === "/admin/classes") {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const items = store.db.classes.map((cls) => ({
+      id: cls.id,
+      name: cls.name,
+      grade: cls.grade,
+      ownerTeacherId: cls.teacherId,
+      memberCount: store.db.memberships.filter(
+        (membership) => membership.classId === cls.id,
+      ).length,
+    }));
+    const result: AdminClassList = { items, total: items.length };
+    return ok(result);
+  }
+
+  if (method === "GET" && path === "/admin/providers") {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const items = store.providers
+      .slice()
+      .sort((first, second) => first.priority - second.priority)
+      .map(toLlmProvider);
+    const result: LlmProviderList = { items, total: items.length };
+    return ok(result);
+  }
+
+  if (method === "POST" && path === "/admin/providers") {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const body = asRecord(request.body);
+    const kind = str(body, "kind");
+    if (!PROVIDER_KINDS.includes(kind as ProviderKind)) {
+      return fail(422, "invalid_provider_kind", "Неизвестный тип провайдера");
+    }
+    const name = str(body, "name").trim();
+    const baseUrl = str(body, "baseUrl").trim();
+    const model = str(body, "model").trim();
+    if (name.length < 2) {
+      return fail(422, "validation_error", "Название — не короче 2 символов");
+    }
+    if (!/^https?:\/\//.test(baseUrl)) {
+      return fail(422, "invalid_provider_url", "Укажите http(s)-адрес");
+    }
+    if (!model) {
+      return fail(422, "validation_error", "Укажите модель");
+    }
+    const extra = readExtra(body.extra);
+    if (!extra) {
+      return fail(422, "validation_error", "extra должен быть JSON-объектом");
+    }
+    const budget = numberField(body, "monthlyBudgetRub");
+    const tokens = numberField(body, "monthlyTokenLimit");
+    if (
+      (budget !== undefined && (!Number.isFinite(budget) || budget < 0)) ||
+      (tokens !== undefined && (!Number.isFinite(tokens) || tokens < 0))
+    ) {
+      return fail(422, "validation_error", "Лимиты не могут быть отрицательными");
+    }
+    const now = new Date().toISOString();
+    const provider: MockProviderRecord = {
+      id: `p-${makeToken("access")}`,
+      kind: kind as ProviderKind,
+      name,
+      baseUrl,
+      model,
+      apiKey: str(body, "apiKey"),
+      enabled: body.enabled === undefined ? true : body.enabled === true,
+      priority: Number.isInteger(Number(body.priority)) ? Number(body.priority) : 100,
+      monthlyBudgetRub: budget ?? 0,
+      monthlyTokenLimit: tokens ?? 0,
+      extra,
+      createdAt: now,
+      updatedAt: now,
+    };
+    store.providers.push(provider);
+    store.usage.push({
+      providerId: provider.id,
+      tokensIn: 0,
+      tokensOut: 0,
+      calls: 0,
+      costRub: 0,
+    });
+    pushAudit(store, admin.id, "admin.provider.created", provider.id, {
+      providerId: provider.id,
+      kind: provider.kind,
+    });
+    return ok(toLlmProvider(provider), 201);
+  }
+
+  const adminProviderMatch = /^\/admin\/providers\/([^/]+)$/.exec(path);
+  if ((method === "PUT" || method === "DELETE") && adminProviderMatch) {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const providerId = safeDecode(adminProviderMatch[1]);
+    const provider = store.providers.find((item) => item.id === providerId);
+    if (!provider) {
+      return fail(404, "provider_not_found", "Провайдер не найден");
+    }
+
+    if (method === "DELETE") {
+      provider.enabled = false;
+      provider.updatedAt = new Date().toISOString();
+      pushAudit(store, admin.id, "admin.provider.updated", provider.id, {
+        providerId: provider.id,
+        enabled: false,
+        softDeleted: true,
+      });
+      return ok(toLlmProvider(provider));
+    }
+
+    const body = asRecord(request.body);
+    let keyRotated = false;
+    if (Object.prototype.hasOwnProperty.call(body, "apiKey")) {
+      const apiKey = str(body, "apiKey");
+      if (apiKey.trim() === "") {
+        return fail(422, "validation_error", "Ключ не может быть пустым");
+      }
+      provider.apiKey = apiKey;
+      keyRotated = true;
+    }
+    if (body.kind !== undefined) {
+      const kind = str(body, "kind");
+      if (!PROVIDER_KINDS.includes(kind as ProviderKind)) {
+        return fail(422, "invalid_provider_kind", "Неизвестный тип провайдера");
+      }
+      provider.kind = kind as ProviderKind;
+    }
+    if (body.name !== undefined) {
+      const name = str(body, "name").trim();
+      if (name.length < 2) {
+        return fail(422, "validation_error", "Название — не короче 2 символов");
+      }
+      provider.name = name;
+    }
+    if (body.baseUrl !== undefined) {
+      const baseUrl = str(body, "baseUrl").trim();
+      if (!/^https?:\/\//.test(baseUrl)) {
+        return fail(422, "invalid_provider_url", "Укажите http(s)-адрес");
+      }
+      provider.baseUrl = baseUrl;
+    }
+    if (body.model !== undefined) {
+      const model = str(body, "model").trim();
+      if (!model) {
+        return fail(422, "validation_error", "Укажите модель");
+      }
+      provider.model = model;
+    }
+    if (body.enabled !== undefined) {
+      provider.enabled = body.enabled === true;
+    }
+    if (body.priority !== undefined) {
+      const priority = Number(body.priority);
+      if (!Number.isInteger(priority) || priority < 0) {
+        return fail(422, "validation_error", "Приоритет — целое неотрицательное число");
+      }
+      provider.priority = priority;
+    }
+    const budget = numberField(body, "monthlyBudgetRub");
+    const tokens = numberField(body, "monthlyTokenLimit");
+    if (
+      (budget !== undefined && (!Number.isFinite(budget) || budget < 0)) ||
+      (tokens !== undefined && (!Number.isFinite(tokens) || tokens < 0))
+    ) {
+      return fail(422, "validation_error", "Лимиты не могут быть отрицательными");
+    }
+    if (budget !== undefined) {
+      provider.monthlyBudgetRub = budget;
+    }
+    if (tokens !== undefined) {
+      provider.monthlyTokenLimit = tokens;
+    }
+    if (body.extra !== undefined) {
+      const extra = readExtra(body.extra);
+      if (!extra) {
+        return fail(422, "validation_error", "extra должен быть JSON-объектом");
+      }
+      provider.extra = extra;
+    }
+    provider.updatedAt = new Date().toISOString();
+    pushAudit(
+      store,
+      admin.id,
+      keyRotated ? "admin.provider.key_rotated" : "admin.provider.updated",
+      provider.id,
+      keyRotated ? { providerId: provider.id } : { providerId: provider.id },
+    );
+    return ok(toLlmProvider(provider));
+  }
+
+  if (method === "GET" && path === "/admin/quotas") {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const items = store.providers
+      .slice()
+      .sort((first, second) => first.priority - second.priority)
+      .map((provider) => toProviderQuota(store, provider));
+    const now = new Date();
+    const periodStart = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1),
+    ).toISOString();
+    const result: QuotaList = { items, total: items.length, periodStart };
+    return ok(result);
+  }
+
+  const adminQuotaMatch = /^\/admin\/quotas\/([^/]+)$/.exec(path);
+  if (method === "PUT" && adminQuotaMatch) {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const providerId = safeDecode(adminQuotaMatch[1]);
+    const provider = store.providers.find((item) => item.id === providerId);
+    if (!provider) {
+      return fail(404, "provider_not_found", "Провайдер не найден");
+    }
+    const body = asRecord(request.body);
+    const budget = numberField(body, "monthlyBudgetRub");
+    const tokens = numberField(body, "monthlyTokenLimit");
+    if (
+      (budget !== undefined && (!Number.isFinite(budget) || budget < 0)) ||
+      (tokens !== undefined && (!Number.isFinite(tokens) || tokens < 0))
+    ) {
+      return fail(422, "validation_error", "Лимиты не могут быть отрицательными");
+    }
+    if (budget !== undefined) {
+      provider.monthlyBudgetRub = budget;
+    }
+    if (tokens !== undefined) {
+      provider.monthlyTokenLimit = tokens;
+    }
+    provider.updatedAt = new Date().toISOString();
+    pushAudit(store, admin.id, "admin.quota.updated", provider.id, {
+      providerId: provider.id,
+      monthlyBudgetRub: provider.monthlyBudgetRub,
+      monthlyTokenLimit: provider.monthlyTokenLimit,
+    });
+    return ok(toProviderQuota(store, provider));
+  }
+
+  if (method === "GET" && path === "/admin/audit") {
+    const admin = adminOnly(store, request.accessToken);
+    if (isMockResult(admin)) {
+      return admin;
+    }
+    const action = request.query?.get("action") ?? "";
+    const actorId = request.query?.get("actorId") ?? "";
+    const filtered = store.audit.filter(
+      (entry) =>
+        (!action || entry.action === action) && (!actorId || entry.actorId === actorId),
+    );
+    const limit = clampLimit(request.query?.get("limit"), 20);
+    const offset = clampOffset(request.query?.get("offset"));
+    const items = filtered.slice(offset, offset + limit);
+    return ok({ items, total: filtered.length, limit, offset });
   }
 
   if (method === "GET" && path === "/classes") {

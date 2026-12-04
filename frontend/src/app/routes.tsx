@@ -27,6 +27,7 @@ const LessonPage = lazyPage(() => import("../pages/LessonPage"), "LessonPage");
 const HomeworkPage = lazyPage(() => import("../pages/HomeworkPage"), "HomeworkPage");
 const ProgressPage = lazyPage(() => import("../pages/ProgressPage"), "ProgressPage");
 const TeacherPage = lazyPage(() => import("../pages/TeacherPage"), "TeacherPage");
+const AdminPage = lazyPage(() => import("../pages/AdminPage"), "AdminPage");
 const NotFoundPage = lazyPage(() => import("../pages/NotFoundPage"), "NotFoundPage");
 
 /** Маршруты MVP: публичные auth-экраны и защищённые разделы. */
@@ -77,6 +78,14 @@ export function AppRoutes() {
           element={
             <RequireAuth roles={["teacher", "admin"]}>
               <TeacherPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <RequireAuth roles={["admin"]}>
+              <AdminPage />
             </RequireAuth>
           }
         />

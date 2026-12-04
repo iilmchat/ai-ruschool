@@ -17,6 +17,12 @@ describe("маппинг ошибок API", () => {
     expect(errorText(new ApiError(401, "invalid_credentials", "no"), translate)).toBe(
       "Неверный логин или пароль.",
     );
+    expect(errorText(new ApiError(403, "self_protection", "no"), translate)).toBe(
+      "Нельзя изменить собственную учётную запись.",
+    );
+    expect(errorText(new ApiError(429, "rate_limited", "slow"), translate)).toContain(
+      "Слишком много запросов",
+    );
   });
 
   it("для неизвестного кода показывает сообщение backend", () => {

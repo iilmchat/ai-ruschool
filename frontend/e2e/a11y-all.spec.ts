@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
-import { LESSON_URL, loginStudent } from "./helpers";
+import { LESSON_URL, loginAdmin, loginStudent } from "./helpers";
 
 /**
  * A11y-ворота S-11a: axe на всех маршрутах (гость/ученик/учитель),
@@ -98,4 +98,17 @@ test("axe: учитель — кабинет с дашбордом и очере
 
   await page.getByRole("tab", { name: /Очередь ревью/ }).click();
   await scan(page, "/teacher (review)");
+});
+
+test("axe: админ — все пять табов", async ({ page }) => {
+  test.setTimeout(180_000);
+  await loginAdmin(page);
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { level: 1, name: "Админ-панель" })).toBeVisible();
+
+  await scan(page, "/admin (users)");
+  for (const tab of [/Классы/, /Провайдеры LLM/, /Квоты/, /Аудит/]) {
+    await page.getByRole("tab", { name: tab }).click();
+    await scan(page, `/admin (${String(tab)})`);
+  }
 });
