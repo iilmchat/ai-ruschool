@@ -75,6 +75,11 @@ class Settings(BaseSettings):
     ratelimit_ai_hint_attempt_limit: int = 20
     ratelimit_ai_hint_attempt_window_s: int = 60
     ai_hint_max_per_exercise: int = 3
+    ratelimit_ai_review_teacher_limit: int = 20
+    ratelimit_ai_review_teacher_window_s: int = 60
+    ai_review_low_effort_bytes: int = 10_000
+    ai_review_fast_submission_s: int = 30
+    ai_review_history_limit: int = 20
 
     # --- Parental consent ---
     consent_policy_version: str = "2026-12-01"

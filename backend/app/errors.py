@@ -153,6 +153,13 @@ def ai_unavailable(
     return ApiError(503, "ai_unavailable", detail)
 
 
+def submission_not_ready(
+    detail: str = "Работа не готова к AI-анализу",
+) -> ApiError:
+    """409: работа уже проверена; нужен force для повторного анализа."""
+    return ApiError(409, "submission_not_ready", detail)
+
+
 #: Код по HTTP-статусу для ошибок, поднятых вне наших хелперов (роутинг и т.п.).
 STATUS_CODES: dict[int, str] = {
     400: "validation_error",

@@ -19,6 +19,19 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-21a (`POST /ai/review-assist`, ADR-011; BackEnd):**
+  - `backend/domains/ai/review.py` — AI-учитель: BOLA/force (reviewed), текст
+    задания/метаданные/история попыток без отправки изображения, prompt-политика
+    JSON, локальные флаги low_effort/plagiarism/profile_mismatch, флаги
+    провайдера только из белого списка (ai_assistance — только от провайдера);
+  - пост-фильтр JSON: analysis ≤500 без HTML/script, confidence 0..1,
+    неизвестные флаги отбрасываются; вердикт submission не меняется;
+  - 503 `ai_unavailable` при недоступном шлюзе/таймауте, 409
+    `submission_not_ready` для reviewed без force, rate-limit 20/мин teacher;
+  - аудит `ai.review.assisted` (submissionId/teacherId/provider/flags/tokens)
+    без текста анализа; тесты `test_ai_review_assist.py` (fake gateway);
+    CHANGELOG/SPEC §6, отчёт `docs/sprint-reports/S-21a-2026-12-04.md`,
+    TASK-S-21a ✅.
 - (пустая секция — изменения следующего релиза)
 
 ### Documented

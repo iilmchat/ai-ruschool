@@ -39,6 +39,9 @@ AUDIT_META_ALLOWLIST: frozenset[str] = frozenset(
         "provider",
         "tokens",
         "hintsUsed",
+        "submissionId",
+        "teacherId",
+        "flags",
     }
 )
 
@@ -77,6 +80,13 @@ def sanitize_meta(meta: Mapping[str, Any] | None) -> dict[str, Any]:
             result[key] = value
         elif isinstance(value, str):
             result[key] = mask_text(value)[:MAX_META_STRING]
+        elif (
+            key == "flags"
+            and isinstance(value, list)
+            and all(isinstance(item, str) for item in value)
+        ):
+            # Коды античит-флагов — не ПДн; ограничиваем длину/число.
+            result[key] = [mask_text(item)[:64] for item in value[:20]]
         # dict/list и прочие объекты в аудит не попадают.
     return result
 
