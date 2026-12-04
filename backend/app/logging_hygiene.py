@@ -30,10 +30,15 @@ AUDIT_META_ALLOWLIST: frozenset[str] = frozenset(
         "mime",
         "size",
         "attemptId",
+        "exerciseId",
         "jobId",
         "verdict",
         "status",
         "accountHash",
+        "blocked",
+        "provider",
+        "tokens",
+        "hintsUsed",
     }
 )
 

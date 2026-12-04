@@ -69,6 +69,13 @@ class Settings(BaseSettings):
     llm_input_cost_per_1k_rub: float = 0.0
     llm_output_cost_per_1k_rub: float = 0.0
 
+    # --- AI hint (S-20b, ADR-011) ---
+    ratelimit_ai_hint_student_limit: int = 10
+    ratelimit_ai_hint_student_window_s: int = 60
+    ratelimit_ai_hint_attempt_limit: int = 20
+    ratelimit_ai_hint_attempt_window_s: int = 60
+    ai_hint_max_per_exercise: int = 3
+
     # --- Parental consent ---
     consent_policy_version: str = "2026-12-01"
     consent_ttl_days: int = 7

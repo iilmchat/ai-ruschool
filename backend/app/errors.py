@@ -146,6 +146,13 @@ def internal_error(detail: str = "Внутренняя ошибка сервер
     return ApiError(500, "internal_error", detail)
 
 
+def ai_unavailable(
+    detail: str = "Подсказка временно недоступна — попробуй подсказку урока",
+) -> ApiError:
+    """503: LLM-шлюз недоступен или квота исчерпана."""
+    return ApiError(503, "ai_unavailable", detail)
+
+
 #: Код по HTTP-статусу для ошибок, поднятых вне наших хелперов (роутинг и т.п.).
 STATUS_CODES: dict[int, str] = {
     400: "validation_error",
@@ -158,6 +165,7 @@ STATUS_CODES: dict[int, str] = {
     422: "validation_error",
     429: "rate_limited",
     500: "internal_error",
+    503: "ai_unavailable",
 }
 
 
