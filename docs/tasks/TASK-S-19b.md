@@ -5,6 +5,20 @@
 **Отчёт:** —
 **Коммит/ветка:** feat/s-19b-admin-ui (создать при старте от origin/main; worktree ai-ruschool-ui)
 
+## Фактические контракты S-19a (для UI)
+
+Все пути под `/api/v1`; ошибки — конверт `{success:false,data:{code}}`: `forbidden`, `unauthorized`, `rate_limited`, `self_protection`, `provider_not_found`, `invalid_provider_kind`.
+
+- `GET /admin/users?role=&q=&limit=&offset=` → `{items:[{id, role, displayName, email, login, isActive, createdAt}], total, limit, offset}`;
+  `PATCH /admin/users/{id}` `{role?, isActive?}` (self → 403 `self_protection`).
+- `GET /admin/classes` → `{items:[{id, name, grade, ownerTeacherId, memberCount}], total}`.
+- `GET /admin/providers` → `{items:[{id, kind, name, baseUrl, model, apiKeyMasked, enabled, priority, monthlyBudgetRub, monthlyTokenLimit, extra, createdAt, updatedAt}], total}`;
+  `POST /admin/providers` `{kind, name, baseUrl, model, apiKey?, enabled?, priority?, monthlyBudgetRub?, monthlyTokenLimit?, extra?}`;
+  `PUT /admin/providers/{id}` — те же поля опционально; **`apiKey` отсутствует = ключ не меняется**, `apiKey` пустой → 422; `DELETE` — soft (`enabled=false`).
+- `GET /admin/quotas` → `{items:[{providerId, providerName, tokensIn, tokensOut, tokensTotal, costRub, calls, budgetLimitRub, budgetRemainingRub, tokenLimit, tokensRemaining, overBudget}], total, periodStart}`;
+  `PUT /admin/quotas/{id}` `{monthlyBudgetRub?, monthlyTokenLimit?}`.
+- `GET /admin/audit?action=&actorId=&limit=&offset=` → `{items:[{id, actorId, action, target, at, meta}], total, limit, offset}`; `action` — **точное** имя (`admin.provider.created`, `admin.provider.updated`, `admin.provider.key_rotated`, `admin.quota.updated`, `admin.user.updated`).
+
 ## Текст задачи (скопировать агенту)
 
 Ты — UI-агент проекта ai-ruschool. Рабочая директория: C:\Projects\AI\ai-ruschool-ui (git). Ветку создай сам при старте: `git fetch origin; git checkout -b feat/s-19b-admin-ui origin/main` — и больше не переключай.
