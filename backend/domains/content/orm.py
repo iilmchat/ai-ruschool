@@ -27,14 +27,20 @@ courses = Table(
     Column("id", UUID(as_uuid=True), primary_key=True),
     Column("subject", Text(), nullable=False),
     Column("grade", Integer(), nullable=False),
+    Column("level", Text(), nullable=False, default="base"),
     Column("version", Text(), nullable=False, default="1.0"),
     Column("title", Text(), nullable=False),
     Column("textbook_refs", JSONB(), nullable=False, default=list),
     Column(
         "created_at", DateTime(timezone=True), nullable=False, server_default=func.now()
     ),
-    UniqueConstraint("subject", "grade", name="uq_courses_subject_grade"),
+    UniqueConstraint(
+        "subject", "grade", "level", name="uq_courses_subject_grade_level"
+    ),
     CheckConstraint("grade BETWEEN 1 AND 11", name="ck_courses_grade"),
+    CheckConstraint(
+        "level IN ('base', 'advanced')", name="ck_courses_level"
+    ),
 )
 
 units = Table(
