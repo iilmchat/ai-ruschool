@@ -19,6 +19,16 @@
 ## [Unreleased]
 
 ### Added
+- **M2 (контент: пилот углублённой алгебры 7 класса `proof-basics`, 5 уроков):**
+  - `content/math/grade-07/unit-17/` — `math-adv-g7-u1-l01..l05`,
+    `level: advanced`, `line: techno-breakthrough`: доказательство,
+    равносильные преобразования, параметр, метод интервалов, синтез;
+  - 45 заданий (25 классных + 20 домашних), 90 баллов; `expression` — 4,
+    `manual_review` — 5, `text_input` — 10; одна фигура `number_line`;
+  - критерии advanced: блок «Почему это работает» в каждом уроке,
+    25/45 заданий с объяснением (55,6 %), 17/45 нестандартных (37,8 %);
+  - advanced-курс: **30 курсов** (29 base + 1 advanced), всего
+    **535 уроков**; валидатор зелёный.
 - **Sprint S-22a (уровневые курсы base/advanced, ADR-015; BackEnd):**
   - `lesson.v1` v1.4: top-level `lesson.level` (`base|advanced`, default base),
     Pydantic `Lesson.level`; `textbookRefs[].level` сохранён;
