@@ -19,6 +19,17 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-20b (`POST /ai/hint`, ADR-011; BackEnd):**
+  - `backend/domains/ai/` — сократическая подсказка владельцу in_progress-попытки:
+    BOLA/consent/статус, system-политика (без готового ответа/решения, ≤2
+    предложений/300 символов), task=hint/maxTokens≤200;
+  - пост-фильтр engine `correctAnswer`/`solutionSteps` (text_norm + numeric) →
+    безопасный шаблон, лог `ai.hint.blocked` без текста; hintsUsed +1 (cap 3);
+  - 503 `ai_unavailable` при недоступном шлюзе/квоте, rate-limit 10/мин student
+    и 20/мин attempt, аудит `ai.hint.issued` без текстов;
+  - тесты `test_ai_hint.py` (fake gateway, утечка эталона, BOLA/consent/status,
+    cap hintsUsed, rate-limit, caplog); CHANGELOG/SPEC §6, отчёт
+    `docs/sprint-reports/S-20b-2026-12-04.md`, TASK-S-20b ✅.
 - **Sprint S-20a (ядро LLM-шлюза, ADR-010; BackEnd):**
   - `backend/domains/llm/` — DTO/ошибки, HTTP-адаптеры без SDK:
     `openai_compat`, `yandexgpt` (`extra.folder_id`), `gigachat`
