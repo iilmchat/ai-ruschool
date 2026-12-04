@@ -18,6 +18,7 @@ const TITLE_BY_PATH: Record<string, TranslationKey> = {
   "/progress": "progress.title",
   "/teacher": "teacher.title",
   "/admin": "admin.title",
+  "/catalog": "catalog.title",
 };
 
 function navLinkClass({ isActive }: { isActive: boolean }): string {
@@ -60,7 +61,9 @@ export function AppLayout() {
 
   const titleKey: TranslationKey = location.pathname.startsWith("/lesson/")
     ? "lesson.title"
-    : (TITLE_BY_PATH[location.pathname] ?? "app.name");
+    : location.pathname.startsWith("/courses/")
+      ? "catalog.courseTitle"
+      : (TITLE_BY_PATH[location.pathname] ?? "app.name");
 
   useEffect(() => {
     document.title = `${t(titleKey)} · ${t("app.name")}`;
@@ -103,6 +106,9 @@ export function AppLayout() {
               <>
                 <NavLink to="/dashboard" className={navLinkClass}>
                   {t("nav.dashboard")}
+                </NavLink>
+                <NavLink to="/catalog" className={navLinkClass}>
+                  {t("nav.catalog")}
                 </NavLink>
                 {user.role === "student" ? (
                   <NavLink to="/homework" className={navLinkClass}>

@@ -23,10 +23,13 @@ export interface JoinClassPayload {
   inviteCode: string;
 }
 
+export type CourseLevel = "base" | "advanced";
+
 export interface CourseSummary {
   id: string;
   subject: string;
   grade: number;
+  level: CourseLevel;
   version: string;
   title: string;
   unitsCount: number;
@@ -51,6 +54,7 @@ export interface CourseDetail {
   id: string;
   subject: string;
   grade: number;
+  level: CourseLevel;
   version: string;
   title: string;
   units: CourseUnit[];

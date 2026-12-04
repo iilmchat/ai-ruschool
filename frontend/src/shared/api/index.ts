@@ -90,6 +90,7 @@ export type {
   ClassSummary,
   CourseDetail,
   CourseLesson,
+  CourseLevel,
   CourseSummary,
   CourseUnit,
   CreateAssignmentPayload,

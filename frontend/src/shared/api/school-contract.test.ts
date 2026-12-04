@@ -52,13 +52,35 @@ describe("классы и каталог (S-09, реальные формы)", (
     const api = makeApi();
     await loginTeacher(api);
     const courses = await api.listCourses();
-    expect(courses).toHaveLength(1);
+    expect(courses).toHaveLength(30);
+    expect(courses[0]).toMatchObject({
+      id: "course-math-1",
+      level: "base",
+      title: "Математика, 1 класс",
+    });
 
     const course = await api.getCourse(courses[0].id);
+    expect(course.level).toBe("base");
     expect(course.units[0].lessons[0]).toMatchObject({
       slug: LESSON_ID,
       title: expect.stringContaining("Счёт"),
     });
+
+    const base = await api.listCourses("base");
+    expect(base).toHaveLength(29);
+    expect(base.every((item) => item.level === "base")).toBe(true);
+
+    const advanced = await api.listCourses("advanced");
+    expect(advanced).toHaveLength(1);
+    expect(advanced[0]).toMatchObject({
+      id: "course-math-7-advanced",
+      level: "advanced",
+      grade: 7,
+      title: "Математика, 7 класс (углублённый)",
+    });
+    const advancedDetail = await api.getCourse(advanced[0].id);
+    expect(advancedDetail.level).toBe("advanced");
+    expect(advancedDetail.units[0].lessons).toHaveLength(5);
   });
 });
 

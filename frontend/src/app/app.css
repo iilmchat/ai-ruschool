@@ -127,6 +127,18 @@
   margin-bottom: 1.5rem;
 }
 
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.dashboard-header .ui-button {
+  flex: 0 0 auto;
+}
+
 .page-header h1 {
   font-size: clamp(1.7rem, 4vw, 2.15rem);
   margin-bottom: 0.35rem;

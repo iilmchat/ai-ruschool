@@ -32,6 +32,7 @@ import type {
   ClassDashboard,
   ClassSummary,
   CourseDetail,
+  CourseLevel,
   CourseSummary,
   CreateAssignmentPayload,
   CreateClassPayload,
@@ -65,7 +66,7 @@ export interface Api {
   joinClass(payload: JoinClassPayload): Promise<ClassSummary>;
   getClassDashboard(classId: string): Promise<ClassDashboard>;
 
-  listCourses(): Promise<CourseSummary[]>;
+  listCourses(level?: CourseLevel): Promise<CourseSummary[]>;
   getCourse(courseId: string): Promise<CourseDetail>;
 
   getLesson(lessonId: string): Promise<LessonDetail>;
@@ -206,9 +207,11 @@ export function createApi(options: CreateApiOptions): Api {
     getClassDashboard: (classId) =>
       client.request<ClassDashboard>(`/classes/${encodeURIComponent(classId)}/dashboard`),
 
-    listCourses: () =>
+    listCourses: (level) =>
       client
-        .request<{ items: CourseSummary[]; total: number }>("/courses")
+        .request<{ items: CourseSummary[]; total: number }>("/courses", {
+          query: { level },
+        })
         .then(unwrapList),
     getCourse: (courseId) =>
       client.request<CourseDetail>(`/courses/${encodeURIComponent(courseId)}`),

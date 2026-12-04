@@ -19,6 +19,24 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-22c (UI уровней курсов base/advanced, ADR-015; Frontend):**
+  - `/catalog` — каталог 30 курсов (29 base + 1 advanced) с фильтром
+    «Все / Базовый / Углублённый», счётчиками 30/29/1 и состоянием в
+    `?level=base|advanced` (сохраняется при возврате из курса);
+  - бейджи уровня на карточках, в заголовке курса и в списке уроков:
+    «углублённый» (info) и «базовый» (neutral), текст + токены темы;
+  - `/courses/:courseId` — страница курса с уровнем, модулями, уроками и
+    возвратом в каталог с сохранённым фильтром; advanced-курс
+    «Математика, 7 класс (углублённый)» отделён от base-секции;
+  - мок-каталог: 29 base (math/rus 1–11, литература 5–11) и advanced
+    math 7, `GET /courses?level=`, детали курса с 5 advanced-уроками;
+    `CourseSummary.level`/`CourseDetail.level`; контрактные тесты;
+  - пункт «Каталог» в навигации и кнопка на дашборде (доступно и на
+    375 px), lazy-чанки каталога/курса;
+  - Vitest: бейджи, фильтры и счётчики, состояние из query, страница
+    advanced/base; e2e: фильтр, бейдж, переход в advanced-курс,
+    сохранение состояния, axe light/dark, 375 px;
+  - CHANGELOG/отчёт `docs/sprint-reports/S-22c-2026-12-04.md`, TASK-S-22c ✅.
 - **M2 (контент: пилот углублённой алгебры 7 класса `proof-basics`, 5 уроков):**
   - `content/math/grade-07/unit-17/` — `math-adv-g7-u1-l01..l05`,
     `level: advanced`, `line: techno-breakthrough`: доказательство,

@@ -91,8 +91,8 @@
 | [TASK-S-22a](TASK-S-22a.md) | Уровневые курсы base/advanced (ADR-015) | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-22a-2026-12-04.md](../sprint-reports/S-22a-2026-12-04.md) |
 | [TASK-M2](TASK-M2.md) | Пилот углублённой алгебры 7: adv-7-proof (5 уроков) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M2-2026-12-04.md](../sprint-reports/M2-2026-12-04.md) |
 | [TASK-S-22b](TASK-S-22b.md) | PII-маскирование LLM + FinOps-точность (KI-011) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
-| [TASK-S-22c](TASK-S-22c.md) | UI: бейдж «углублённый» и фильтр уровня в каталоге | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
-| [TASK-M3](TASK-M3.md) | Углублённая геометрия 7: dv-7-geometry (8 уроков) + рубрика доказательств | методист | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-S-22c](TASK-S-22c.md) | UI: бейдж «углублённый» и фильтр уровня в каталоге | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-22c-2026-12-04.md](../sprint-reports/S-22c-2026-12-04.md) |
+| [TASK-M3](TASK-M3.md) | Углублённая геометрия 7: adv-7-geometry (8 уроков) + рубрика доказательств | методист | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
 | [TASK-M1](TASK-M1.md) | Методист: концепция и план углублённых курсов | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M1-2026-12-04.md](../sprint-reports/M1-2026-12-04.md) |
 
 

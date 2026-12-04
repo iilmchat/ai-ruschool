@@ -16,6 +16,17 @@ const axeScript = readFileSync(
 
 async function scan(page: Page, route: string): Promise<void> {
   await expect(page.locator("main#main")).toBeVisible();
+  // Стабилизировать цвета перед axe: без transition/animation (иначе axe ловит
+  // промежуточные значения при смене темы и даёт ложный color-contrast).
+  await page.addStyleTag({
+    content:
+      "*,*::before,*::after{transition:none!important;animation:none!important}",
+  });
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() =>
+      requestAnimationFrame(() => resolve(null)),
+    )),
+  );
   await page.addScriptTag({ content: axeScript });
   const results = (await page.evaluate(
     `axe.run(document, { tags: ['wcag2a', 'wcag2aa'] })`,

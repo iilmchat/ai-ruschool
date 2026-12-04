@@ -24,6 +24,7 @@ import type {
   AssignmentKind,
   ClassDashboard,
   CourseDetail,
+  CourseLevel,
   CourseSummary,
   Progress,
   Submission,
@@ -842,38 +843,113 @@ function readExtra(value: unknown): Record<string, unknown> | null {
 }
 
 const MOCK_COURSE_ID = "course-math-1";
+const MOCK_ADVANCED_COURSE_ID = "course-math-7-advanced";
 
 const MOCK_DUE_SOON = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
 
-function toCourseSummaries(): CourseSummary[] {
+const ADVANCED_LESSONS = [
+  "Что такое доказательство",
+  "Прямое доказательство",
+  "Обратное доказательство",
+  "Метод от противного",
+  "Разбор задач",
+].map((title, index) => ({
+  id: `adv-7-proof-${String(index + 1).padStart(2, "0")}`,
+  slug: `adv-7-proof-${String(index + 1).padStart(2, "0")}`,
+  title,
+}));
+
+/** 29 base-курсов (math/rus 1–11, лит 5–11) + 1 advanced (math 7). */
+function buildCourseCatalog(): CourseSummary[] {
+  const base: CourseSummary[] = [];
+  const subjects: Array<{ key: string; title: string; grades: number[] }> = [
+    { key: "math", title: "Математика", grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+    { key: "russian", title: "Русский язык", grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+    { key: "literature", title: "Литература", grades: [5, 6, 7, 8, 9, 10, 11] },
+  ];
+  for (const subject of subjects) {
+    for (const grade of subject.grades) {
+      base.push({
+        id: `course-${subject.key}-${grade}`,
+        subject: subject.key,
+        grade,
+        level: "base",
+        version: "v1",
+        title: `${subject.title}, ${grade} класс`,
+        unitsCount: 1,
+        lessonsCount: 1,
+      });
+    }
+  }
   return [
+    ...base,
     {
-      id: MOCK_COURSE_ID,
+      id: MOCK_ADVANCED_COURSE_ID,
       subject: "math",
-      grade: 1,
+      grade: 7,
+      level: "advanced",
       version: "v1",
-      title: "Математика, 1 класс",
+      title: "Математика, 7 класс (углублённый)",
       unitsCount: 1,
-      lessonsCount: 1,
+      lessonsCount: ADVANCED_LESSONS.length,
     },
   ];
 }
 
-function toCourseDetail(): CourseDetail {
-  const lesson = buildMockLesson();
+function toCourseSummaries(level?: CourseLevel): CourseSummary[] {
+  const courses = buildCourseCatalog();
+  return level ? courses.filter((course) => course.level === level) : courses;
+}
+
+function toCourseDetail(courseId: string): CourseDetail | null {
+  const summary = buildCourseCatalog().find((course) => course.id === courseId);
+  if (!summary) {
+    return null;
+  }
+  if (courseId === MOCK_COURSE_ID) {
+    const lesson = buildMockLesson();
+    return {
+      ...summary,
+      units: [
+        {
+          id: "unit-1",
+          slug: lesson.unit,
+          order: 1,
+          title: "Числа от 1 до 10",
+          lessons: [{ id: lesson.id, slug: lesson.id, title: lesson.title }],
+        },
+      ],
+    };
+  }
+  if (summary.level === "advanced") {
+    return {
+      ...summary,
+      units: [
+        {
+          id: "unit-advanced-proof",
+          slug: "proof-basics",
+          order: 1,
+          title: "Основы доказательств",
+          lessons: ADVANCED_LESSONS,
+        },
+      ],
+    };
+  }
   return {
-    id: MOCK_COURSE_ID,
-    subject: "math",
-    grade: 1,
-    version: "v1",
-    title: "Математика, 1 класс",
+    ...summary,
     units: [
       {
-        id: "unit-1",
-        slug: lesson.unit,
+        id: `unit-${summary.id}`,
+        slug: `${summary.id}-unit-1`,
         order: 1,
-        title: "Числа от 1 до 10",
-        lessons: [{ id: lesson.id, slug: lesson.id, title: lesson.title }],
+        title: "Основной курс",
+        lessons: [
+          {
+            id: `${summary.id}-l01`,
+            slug: `${summary.id}-l01`,
+            title: "Вводный урок",
+          },
+        ],
       },
     ],
   };
@@ -1688,7 +1764,11 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
     if (!user) {
       return unauthorized();
     }
-    const items = toCourseSummaries();
+    const rawLevel = request.query?.get("level") ?? "";
+    if (rawLevel && rawLevel !== "base" && rawLevel !== "advanced") {
+      return fail(422, "validation_error", "Уровень курса: base или advanced");
+    }
+    const items = toCourseSummaries(rawLevel ? (rawLevel as CourseLevel) : undefined);
     return ok({ items, total: items.length });
   }
 
@@ -1698,10 +1778,11 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
     if (!user) {
       return unauthorized();
     }
-    if (safeDecode(courseMatch[1]) !== MOCK_COURSE_ID) {
+    const course = toCourseDetail(safeDecode(courseMatch[1]));
+    if (!course) {
       return fail(404, "not_found", "Курс не найден");
     }
-    return ok(toCourseDetail());
+    return ok(course);
   }
 
   if (method === "GET" && path === "/progress/my") {

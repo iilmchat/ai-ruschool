@@ -207,15 +207,22 @@ export function DashboardPage() {
 
   return (
     <section>
-      <header className="page-header">
-        <h1>{t("dashboard.title")}</h1>
+      <header className="page-header dashboard-header">
+        <div>
+          <h1>{t("dashboard.title")}</h1>
+          {user ? (
+            <p className="page-subtitle">
+              {t("user.greeting", { name: user.displayName })} {t(leadKey)}
+            </p>
+          ) : (
+            <p className="page-subtitle">{t(leadKey)}</p>
+          )}
+        </div>
         {user ? (
-          <p className="page-subtitle">
-            {t("user.greeting", { name: user.displayName })} {t(leadKey)}
-          </p>
-        ) : (
-          <p className="page-subtitle">{t(leadKey)}</p>
-        )}
+          <Link className="ui-button ui-button--secondary" to="/catalog">
+            {t("nav.catalog")}
+          </Link>
+        ) : null}
       </header>
 
       {isStudent ? <StudentDashboard /> : null}
