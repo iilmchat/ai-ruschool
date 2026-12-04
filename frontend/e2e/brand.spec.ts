@@ -98,7 +98,7 @@ test.describe("тёмная тема", () => {
     expect(attrPrimary).toBe("#D0BCFF");
   });
 
-  test("axe dark: публичные страницы, ученик и учитель", async ({ page }) => {
+  test("axe dark: публичные страницы, ученик, учитель и админ", async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto("/");
     await scan(page, "dark /");
@@ -130,5 +130,20 @@ test.describe("тёмная тема", () => {
 
     await page.getByRole("tab", { name: /Очередь ревью/ }).click();
     await scan(page, "dark /teacher (review)");
+
+    await page.getByRole("button", { name: "Выйти" }).click();
+    await page.getByRole("link", { name: "Войти", exact: true }).click();
+    await page.getByLabel("Электронная почта").fill("admin@ruschool.dev");
+    await page.getByLabel("Пароль").fill("admin123");
+    await page.getByRole("button", { name: "Войти", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Моя главная" })).toBeVisible();
+    await page.goto("/admin");
+    await expect(page.getByRole("heading", { level: 1, name: "Админ-панель" })).toBeVisible();
+    await scan(page, "dark /admin (users)");
+
+    for (const tab of [/Классы/, /Провайдеры LLM/, /Квоты/, /Аудит/]) {
+      await page.getByRole("tab", { name: tab }).click();
+      await scan(page, `dark /admin (${String(tab)})`);
+    }
   });
 });

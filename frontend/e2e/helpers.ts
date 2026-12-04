@@ -13,6 +13,15 @@ export async function loginStudent(page: Page): Promise<void> {
   await page.waitForURL(/\/dashboard$/);
 }
 
+/** Вход администратора (мок-фикстуры S-19b). */
+export async function loginAdmin(page: Page): Promise<void> {
+  await page.goto("/login");
+  await page.getByLabel("Электронная почта").fill("admin@ruschool.dev");
+  await page.getByLabel("Пароль").fill("admin123");
+  await page.getByRole("button", { name: "Войти", exact: true }).click();
+  await page.waitForURL(/\/dashboard$/);
+}
+
 /** Минимальный PNG 1×1 для проверки выбора ручной работы. */
 export const PNG_1X1 = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
