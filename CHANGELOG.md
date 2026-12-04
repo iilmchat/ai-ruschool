@@ -262,6 +262,10 @@
   - self-hosted `.woff2` — KI-028 (не входит).
 
 ### Documented
+- **ADR-015** — уровневые курсы base/advanced: `lesson.level` (верхний уровень,
+  default base), `courses.level`, уникальность `(subject, grade, level)`,
+  суффикс «(углублённый)», импорт по level; миграция с сохранением id базовых
+  курсов. Методист: план углублённых курсов (M1, Петерсон/вертикаль/профиль).
 - **ADR-014** — админка и управление LLM-провайдерами: роль admin, `llm_providers`
   (kind openai/ollama/lmstudio/yandexgpt/gigachat), ключи write-only + Fernet
   (`LLM_KEK`), маска `sk-***last4`, квоты/FinOps, аудит `admin.*`, self-protection
