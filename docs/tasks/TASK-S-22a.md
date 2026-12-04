@@ -1,9 +1,9 @@
 # TASK S-22a — BackEnd: уровневые курсы base/advanced (ADR-015)
 
-**Статус:** ⬜ Готова к старту (после S-21a — тот же worktree)
+**Статус:** ✅ Готово
 **Владелец:** BackEnd · **Зависимости:** ADR-015, v0.8.0
-**Отчёт:** —
-**Коммит/ветка:** feat/s-22a-level-courses (создать при старте от origin/main)
+**Отчёт:** [S-22a-2026-12-04.md](../sprint-reports/S-22a-2026-12-04.md)
+**Коммит/ветка:** feat/s-22a-level-courses
 **Worktree:** `C:\Projects\AI\ai-ruschool-be`
 
 ## Текст задачи (скопировать агенту)

@@ -5,7 +5,7 @@
 """
 
 import uuid
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Query
 from sqlalchemy import func, select
@@ -25,6 +25,7 @@ class CourseSummaryOut(CamelModel):
     id: str
     subject: str
     grade: int
+    level: str
     version: str
     title: str
     units_count: int
@@ -62,6 +63,7 @@ class CourseDetailOut(CamelModel):
     id: str
     subject: str
     grade: int
+    level: str
     version: str
     title: str
     units: list[UnitOut]
@@ -98,19 +100,25 @@ async def list_courses(
     session: DbSession,
     subject: str | None = Query(default=None, max_length=32),
     grade: Annotated[int | None, Query(ge=1, le=11)] = None,
+    level: Literal["base", "advanced"] | None = Query(default=None),
 ) -> Envelope[CourseListOut]:
     """Каталог курсов с числом юнитов и опубликованных уроков."""
-    statement = select(courses).order_by(courses.c.subject, courses.c.grade)
+    statement = select(courses).order_by(
+        courses.c.subject, courses.c.grade, courses.c.level
+    )
     if subject is not None:
         statement = statement.where(courses.c.subject == subject)
     if grade is not None:
         statement = statement.where(courses.c.grade == grade)
+    if level is not None:
+        statement = statement.where(courses.c.level == level)
     rows = (await session.execute(statement)).mappings().all()
     items = [
         CourseSummaryOut(
             id=str(row["id"]),
             subject=row["subject"],
             grade=row["grade"],
+            level=row["level"],
             version=row["version"],
             title=row["title"],
             units_count=await _units_count(session, row["id"]),
@@ -172,6 +180,7 @@ async def get_course(
             id=str(course["id"]),
             subject=course["subject"],
             grade=course["grade"],
+            level=course["level"],
             version=course["version"],
             title=course["title"],
             units=unit_items,

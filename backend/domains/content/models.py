@@ -219,6 +219,7 @@ class Lesson(_StrictModel):
     id: Slug
     subject: Subject
     grade: Annotated[int, Field(ge=1, le=11)]
+    level: Level = "base"
     unit: Slug
     title: Annotated[str, StringConstraints(min_length=1)]
     blocks: list[Block]

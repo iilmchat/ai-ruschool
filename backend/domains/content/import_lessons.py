@@ -49,13 +49,13 @@ def lesson_row_id(lesson_id: str) -> uuid.UUID:
 def _collect_catalog(
     root: Path,
 ) -> tuple[
-    dict[tuple[str, int], dict[str, Any]],
     dict[tuple[str, int, str], dict[str, Any]],
+    dict[tuple[str, int, str, str], dict[str, Any]],
     list[dict[str, Any]],
 ]:
-    """Собрать курсы, юниты и строки уроков из файлов контента."""
-    course_refs: dict[tuple[str, int], dict[str, dict[str, Any]]] = {}
-    unit_slugs: dict[tuple[str, int], list[str]] = {}
+    """Собрать курсы/юниты по (subject, grade, level) и строки уроков."""
+    course_refs: dict[tuple[str, int, str], dict[str, dict[str, Any]]] = {}
+    unit_slugs: dict[tuple[str, int, str], list[str]] = {}
     lesson_rows: list[dict[str, Any]] = []
 
     for path in iter_lesson_files(root):
@@ -63,7 +63,8 @@ def _collect_catalog(
         subject = str(data["subject"])
         grade = int(data["grade"])
         unit = str(data["unit"])
-        course_key = (subject, grade)
+        level = str(data.get("level") or "base")
+        course_key = (subject, grade, level)
 
         refs = course_refs.setdefault(course_key, {})
         raw_refs = data.get("textbookRefs", [])
@@ -78,8 +79,8 @@ def _collect_catalog(
         lesson_rows.append(
             {
                 "id": lesson_row_id(str(data["id"])),
-                "course_id": course_row_id(subject, grade),
-                "unit_id": unit_row_id(subject, grade, unit),
+                "course_id": course_row_id(subject, grade, level),
+                "unit_id": unit_row_id(subject, grade, unit, level),
                 "slug": str(data["id"]),
                 "title": str(data["title"]),
                 "content_json": data,
@@ -87,26 +88,29 @@ def _collect_catalog(
             }
         )
 
-    course_rows: dict[tuple[str, int], dict[str, Any]] = {}
-    for (subject, grade), refs in course_refs.items():
-        course_rows[(subject, grade)] = {
-            "id": course_row_id(subject, grade),
+    course_rows: dict[tuple[str, int, str], dict[str, Any]] = {}
+    for (subject, grade, level), refs in course_refs.items():
+        course_rows[(subject, grade, level)] = {
+            "id": course_row_id(subject, grade, level),
             "subject": subject,
             "grade": grade,
+            "level": level,
             "version": COURSE_VERSION,
-            "title": course_title(subject, grade),
+            "title": course_title(subject, grade, level),
             "textbook_refs": list(refs.values()),
         }
 
-    unit_rows: dict[tuple[str, int, str], dict[str, Any]] = {}
-    for (subject, grade), slugs in unit_slugs.items():
+    unit_rows: dict[tuple[str, int, str, str], dict[str, Any]] = {}
+    for (subject, grade, level), slugs in unit_slugs.items():
         for index, unit in enumerate(slugs):
-            unit_rows[(subject, grade, unit)] = {
-                "id": unit_row_id(subject, grade, unit),
-                "course_id": course_row_id(subject, grade),
-                "order": unit_order(subject, grade, unit, 100 + index),
+            unit_rows[(subject, grade, level, unit)] = {
+                "id": unit_row_id(subject, grade, unit, level),
+                "course_id": course_row_id(subject, grade, level),
+                "order": unit_order(
+                    subject, grade, unit, 100 + index, level
+                ),
                 "slug": unit,
-                "title": unit_title(subject, grade, unit),
+                "title": unit_title(subject, grade, unit, level),
             }
     return course_rows, unit_rows, lesson_rows
 
@@ -136,6 +140,7 @@ async def import_lessons(
                     index_elements=[courses.c.id],
                     set_={
                         "title": values["title"],
+                        "level": values["level"],
                         "version": values["version"],
                         "textbook_refs": values["textbook_refs"],
                     },
