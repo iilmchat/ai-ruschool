@@ -133,6 +133,7 @@ class QuotaOut(CamelModel):
     token_limit: int
     tokens_remaining: int
     over_budget: bool
+    budget_warning: bool
 
 
 class QuotaListOut(CamelModel):

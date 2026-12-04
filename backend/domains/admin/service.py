@@ -2,7 +2,7 @@
 
 import uuid
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 from urllib.parse import urlparse
 
@@ -370,13 +370,18 @@ async def list_quotas(session: AsyncSession) -> tuple[list[QuotaOut], str]:
         )
     ).all()
     usage = {
-        provider_id: (int(tokens_in), int(tokens_out), float(cost), int(calls))
+        provider_id: (
+            int(tokens_in),
+            int(tokens_out),
+            cost if isinstance(cost, Decimal) else Decimal(str(cost)),
+            int(calls),
+        )
         for provider_id, tokens_in, tokens_out, cost, calls in rows
     }
     items: list[QuotaOut] = []
     for provider in providers:
         tokens_in, tokens_out, cost, calls = usage.get(
-            provider.id, (0, 0, 0.0, 0)
+            provider.id, (0, 0, Decimal("0"), 0)
         )
         budget = (
             float(provider.monthly_budget_rub)
@@ -389,6 +394,14 @@ async def list_quotas(session: AsyncSession) -> tuple[list[QuotaOut], str]:
             else settings.llm_monthly_token_limit
         )
         total_tokens = tokens_in + tokens_out
+        budget_dec = Decimal(str(budget))
+        cost_display = float(
+            cost.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        )
+        remaining = max(Decimal("0"), budget_dec - cost)
+        budget_warning = (
+            budget_dec > 0 and cost > budget_dec * Decimal("0.8")
+        )
         items.append(
             QuotaOut(
                 provider_id=str(provider.id),
@@ -396,13 +409,16 @@ async def list_quotas(session: AsyncSession) -> tuple[list[QuotaOut], str]:
                 tokens_in=tokens_in,
                 tokens_out=tokens_out,
                 tokens_total=total_tokens,
-                cost_rub=round(cost, 4),
+                cost_rub=cost_display,
                 calls=calls,
                 budget_limit_rub=budget,
-                budget_remaining_rub=max(0.0, round(budget - cost, 4)),
+                budget_remaining_rub=float(
+                    remaining.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                ),
                 token_limit=token_limit,
                 tokens_remaining=max(0, token_limit - total_tokens),
-                over_budget=cost > budget or total_tokens > token_limit,
+                over_budget=cost > budget_dec or total_tokens > token_limit,
+                budget_warning=budget_warning,
             )
         )
     return items, start.isoformat()

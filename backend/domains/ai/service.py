@@ -30,6 +30,7 @@ from domains.llm.models import (
     NoProviderAvailable,
     QuotaExceeded,
 )
+from domains.llm.pii import mask_meta, mask_text
 from engine import Answer as EngineAnswer
 from engine import check
 from engine.errors import EngineError
@@ -158,6 +159,16 @@ def _safe_hint(hint: str) -> str:
     return cleaned[:MAX_HINT_LENGTH]
 
 
+def _mask_user_text(text: str, user: User) -> str:
+    """Замаскировать ПДн текущего ученика, не трогая условие/математику."""
+    return mask_text(
+        text,
+        names=(user.display_name,) if user.display_name else (),
+        logins=(user.login,) if user.login else (),
+        emails=(user.email,) if user.email else (),
+    )
+
+
 def _build_messages(
     *,
     subject: str,
@@ -165,6 +176,7 @@ def _build_messages(
     prompt: str,
     hints_used: int,
     question: str | None,
+    user: User,
 ) -> list[LLMMessage]:
     context = (
         f"Предмет: {subject}. Класс: {grade}. "
@@ -174,7 +186,7 @@ def _build_messages(
         context += f" Вопрос ученика: {question}"
     return [
         LLMMessage(role="system", content=SYSTEM_PROMPT),
-        LLMMessage(role="user", content=context),
+        LLMMessage(role="user", content=_mask_user_text(context, user)),
     ]
 
 
@@ -219,6 +231,7 @@ async def generate_hint(
             prompt=exercise.prompt,
             hints_used=hints_used,
             question=question,
+            user=student,
         ),
         task="hint",
         max_tokens=200,
@@ -265,14 +278,16 @@ async def generate_hint(
         student,
         "ai.hint.issued",
         target=f"attempt:{attempt.id}",
-        meta={
-            "attemptId": str(attempt.id),
-            "exerciseId": exercise_id,
-            "provider": response.provider,
-            "blocked": blocked,
-            "tokens": tokens,
-            "hintsUsed": hints_used,
-        },
+        meta=mask_meta(
+            {
+                "attemptId": str(attempt.id),
+                "exerciseId": exercise_id,
+                "provider": response.provider,
+                "blocked": blocked,
+                "tokens": tokens,
+                "hintsUsed": hints_used,
+            }
+        ),
     )
     return HintResult(
         hint=hint,
