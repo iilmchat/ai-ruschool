@@ -38,7 +38,13 @@ CANONICAL_UNITS: Final[dict[tuple[str, int, str, str], tuple[int, str]]] = {
 #: Канонические юниты advanced (пока пусто; заполняется контентом S-22+).
 ADVANCED_CANONICAL_UNITS: Final[
     dict[tuple[str, int, str, str], tuple[int, str]]
-] = {}
+] = {
+    # Пилот M2 (углублённая алгебра 7): доказательство и равносильные преобразования.
+    ("math", 7, "proof-basics", "advanced"): (
+        1,
+        "Доказательство и равносильные преобразования",
+    ),
+}
 
 #: Версия курса по умолчанию (контент lesson.v1 пока единственная).
 COURSE_VERSION: Final[str] = "1.0"
