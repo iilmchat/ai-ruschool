@@ -1,6 +1,18 @@
 import { HttpApiClient, type ApiClientOptions } from "./client";
 import { toClassSummary, toLessonDetail, type ClassOutRaw } from "./adapters";
 import type {
+  AdminAuditList,
+  AdminClassList,
+  AdminUser,
+  AdminUserList,
+  LlmProvider,
+  LlmProviderList,
+  ProviderPayload,
+  QuotaList,
+  UpdateAdminUserPayload,
+  UpdateQuotaPayload,
+} from "./adminTypes";
+import type {
   AnswerItem,
   AnswerPayload,
   AnswersBatchResponse,
@@ -75,6 +87,27 @@ export interface Api {
   ): Promise<Submission>;
 
   getMyProgress(): Promise<Progress>;
+
+  listAdminUsers(params?: {
+    role?: string;
+    q?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<AdminUserList>;
+  updateAdminUser(id: string, payload: UpdateAdminUserPayload): Promise<AdminUser>;
+  listAdminClasses(): Promise<AdminClassList>;
+  listAdminProviders(): Promise<LlmProviderList>;
+  createAdminProvider(payload: ProviderPayload): Promise<LlmProvider>;
+  updateAdminProvider(id: string, payload: Partial<ProviderPayload>): Promise<LlmProvider>;
+  deleteAdminProvider(id: string): Promise<LlmProvider>;
+  listAdminQuotas(): Promise<QuotaList>;
+  updateAdminQuota(id: string, payload: UpdateQuotaPayload): Promise<QuotaList["items"][number]>;
+  listAdminAudit(params?: {
+    action?: string;
+    actorId?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<AdminAuditList>;
 
   getAccessToken(): string | null;
   setAccessToken(token: string | null): void;
@@ -249,6 +282,49 @@ export function createApi(options: CreateApiOptions): Api {
       ),
 
     getMyProgress: () => client.request<Progress>("/progress/my"),
+
+    listAdminUsers: (params = {}) =>
+      client.request<AdminUserList>("/admin/users", {
+        query: {
+          role: params.role || undefined,
+          q: params.q || undefined,
+          limit: params.limit,
+          offset: params.offset,
+        },
+      }),
+    updateAdminUser: (id, payload) =>
+      client.request<AdminUser>(`/admin/users/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body: payload,
+      }),
+    listAdminClasses: () => client.request<AdminClassList>("/admin/classes"),
+    listAdminProviders: () => client.request<LlmProviderList>("/admin/providers"),
+    createAdminProvider: (payload) =>
+      client.request<LlmProvider>("/admin/providers", { method: "POST", body: payload }),
+    updateAdminProvider: (id, payload) =>
+      client.request<LlmProvider>(`/admin/providers/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        body: payload,
+      }),
+    deleteAdminProvider: (id) =>
+      client.request<LlmProvider>(`/admin/providers/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      }),
+    listAdminQuotas: () => client.request<QuotaList>("/admin/quotas"),
+    updateAdminQuota: (id, payload) =>
+      client.request<QuotaList["items"][number]>(
+        `/admin/quotas/${encodeURIComponent(id)}`,
+        { method: "PUT", body: payload },
+      ),
+    listAdminAudit: (params = {}) =>
+      client.request<AdminAuditList>("/admin/audit", {
+        query: {
+          action: params.action || undefined,
+          actorId: params.actorId || undefined,
+          limit: params.limit,
+          offset: params.offset,
+        },
+      }),
 
     getAccessToken: () => client.getAccessToken(),
     setAccessToken: (token) => client.setAccessToken(token),

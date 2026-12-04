@@ -193,3 +193,103 @@ describe("загрузка работы и ревью учителя", () => {
     ).rejects.toMatchObject({ status: 422, code: "invalid_file_type" });
   });
 });
+
+describe("админка S-19a/S-19b (моки)", () => {
+  async function loginAdmin(api: Api): Promise<void> {
+    await api.login({ email: "admin@ruschool.dev", password: "admin123" });
+  }
+
+  it("ищет пользователей, защищает себя и пишет аудит", async () => {
+    const api = makeApi();
+    await loginAdmin(api);
+
+    const found = await api.listAdminUsers({ q: "маша", role: "student" });
+    expect(found.total).toBe(1);
+    expect(found.items[0]).toMatchObject({
+      id: "u-masha",
+      role: "student",
+      isActive: true,
+    });
+
+    const updated = await api.updateAdminUser("u-petya", { isActive: true, role: "student" });
+    expect(updated.isActive).toBe(true);
+
+    await expect(api.updateAdminUser("u-admin", { isActive: false })).rejects.toMatchObject({
+      status: 403,
+      code: "self_protection",
+    });
+
+    const audit = await api.listAdminAudit({ action: "admin.user.updated", actorId: "u-admin" });
+    expect(audit.items.length).toBeGreaterThanOrEqual(2);
+    expect(audit.items[0]).toMatchObject({
+      action: "admin.user.updated",
+      target: "u-petya",
+    });
+    expect(JSON.stringify(audit.items)).not.toContain("admin123");
+  });
+
+  it("маскирует ключ, не трогает его без apiKey и делает soft delete", async () => {
+    const api = makeApi();
+    await loginAdmin(api);
+
+    const before = await api.listAdminProviders();
+    const openai = before.items.find((item) => item.id === "p-openai");
+    expect(openai?.apiKeyMasked).toBe("sk-***1234");
+    expect(JSON.stringify(before)).not.toContain("sk-demo-openai-1234");
+
+    const renamed = await api.updateAdminProvider("p-openai", { name: "OpenAI mini" });
+    expect(renamed.name).toBe("OpenAI mini");
+    expect(renamed.apiKeyMasked).toBe("sk-***1234");
+
+    await expect(
+      api.updateAdminProvider("p-openai", { apiKey: "" }),
+    ).rejects.toMatchObject({ status: 422 });
+
+    const rotated = await api.updateAdminProvider("p-openai", { apiKey: "sk-new-secret-9876" });
+    expect(rotated.apiKeyMasked).toBe("sk-***9876");
+    const rotatedAudit = await api.listAdminAudit({
+      action: "admin.provider.key_rotated",
+    });
+    expect(rotatedAudit.items[0].target).toBe("p-openai");
+    expect(JSON.stringify(rotatedAudit.items)).not.toContain("sk-new-secret-9876");
+
+    const created = await api.createAdminProvider({
+      kind: "lmstudio",
+      name: "LM Studio",
+      baseUrl: "http://localhost:1234/v1",
+      model: "local-model",
+      apiKey: "sk-create-secret-1111",
+      extra: { folderId: "demo" },
+    });
+    expect(created.apiKeyMasked).toBe("sk-***1111");
+
+    const deleted = await api.deleteAdminProvider(created.id);
+    expect(deleted.enabled).toBe(false);
+  });
+
+  it("отдаёт квоты и фильтрует аудит с пагинацией", async () => {
+    const api = makeApi();
+    await loginAdmin(api);
+
+    const quotas = await api.listAdminQuotas();
+    const openai = quotas.items.find((item) => item.providerId === "p-openai");
+    expect(openai).toMatchObject({
+      tokensTotal: 165_000,
+      calls: 320,
+      budgetLimitRub: 1000,
+      overBudget: false,
+    });
+    const yandex = quotas.items.find((item) => item.providerId === "p-yandex");
+    expect(yandex?.overBudget).toBe(true);
+    expect(yandex?.tokensRemaining).toBe(0);
+    expect(quotas.periodStart).toMatch(/^\d{4}-\d{2}-01T/);
+
+    const page = await api.listAdminAudit({ limit: 2, offset: 0 });
+    expect(page.items).toHaveLength(2);
+    expect(page.total).toBeGreaterThan(2);
+
+    const filtered = await api.listAdminAudit({ action: "admin.provider.created" });
+    expect(filtered.items).toHaveLength(1);
+    expect(filtered.items[0].action).toBe("admin.provider.created");
+  });
+});
