@@ -4,6 +4,16 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v0.8.0 (2026-12-04)
+
+| Проверка | Результат |
+| :--- | :--- |
+| `/ai/hint` live: нет провайдера → 503 `ai_unavailable`, чужой attempt → 403, завершённая → 409, anon → 401 | ✅ 4/4 |
+| Guardrails (эталон не утекает), hintsUsed cap 3, rate-limit, аудит без текстов | ✅ unit (fake gateway) |
+| Контент / Backend / Frontend | 530/530 / 236 passed / 193 tests |
+
+Протокол — [S-20b-release-2026-12-04.md](../sprint-reports/S-20b-release-2026-12-04.md).
+
 ## Результаты приёмки v0.7.0 (2026-12-04)
 
 | Проверка | Результат |

@@ -19,6 +19,13 @@
 ## [Unreleased]
 
 ### Added
+- (пустая секция — изменения следующего релиза)
+
+## [0.8.0] — 2026-12-04
+
+**Девятый релиз: LLM-шлюз и AI-подсказки (`/ai/hint`).**
+
+### Added
 - **Sprint S-20b (`POST /ai/hint`, ADR-011; BackEnd):**
   - `backend/domains/ai/` — сократическая подсказка владельцу in_progress-попытки:
     BOLA/consent/статус, system-политика (без готового ответа/решения, ≤2
@@ -31,31 +38,6 @@
     cap hintsUsed, rate-limit, caplog); CHANGELOG/SPEC §6, отчёт
     `docs/sprint-reports/S-20b-2026-12-04.md`, TASK-S-20b ✅.
 
-## [0.7.0] — 2026-12-04
-
-**Восьмой релиз: админка (API + UI) — провайдеры LLM, ключи, квоты, аудит.**
-
-### Added
-- **Sprint S-19b (UI-админка, ADR-014; Frontend):**
-  - `features/admin/` — маршрут `/admin` только для роли admin, пункт
-    навигации только у admin; учитель/ученик не видят пункт и
-    перенаправляются с маршрута;
-  - пять табов «Пользователи/Классы/Провайдеры LLM/Квоты/Аудит» с
-    `role="tablist"`, `aria-selected`, roving tabindex и ←/→/Home/End;
-  - пользователи: поиск q, фильтр по роли, смена роли и isActive с
-    подтверждением, self-protection (disabled + подсказка), ошибки 403;
-  - классы: агрегаты без ПДн (название/класс/ownerTeacherId/участники);
-  - провайдеры LLM: маска `sk-***last4`, форма kind/name/baseUrl/model/
-    apiKey (write-only, пустой ключ не меняет прежний), enabled/priority/
-    лимиты, JSON-редактор extra, soft delete с подтверждением;
-  - квоты: токены/стоимость/вызовы, лимиты и остатки, прогресс-бары
-    shared `ProgressBar`, предупреждение >80 %, период, PUT лимитов;
-  - аудит: точные action, фильтр actorId, пагинация, meta без секретов;
-  - мок-слой admin: пользователи/классы/провайдеры/квоты/аудит, PATCH,
-    POST/PUT/DELETE, PUT quota, admin-логин и seed-данные;
-  - Vitest: табы, поиск/фильтры, маска и отсутствие плейнтекста,
-    self-disable, подтверждения, квоты/бары, безопасный meta, ошибки;
-    e2e: admin flow, 360–420 px, axe light/dark, редирект не-админа.
 - **Sprint S-20a (ядро LLM-шлюза, ADR-010; BackEnd):**
   - `backend/domains/llm/` — DTO/ошибки, HTTP-адаптеры без SDK:
     `openai_compat`, `yandexgpt` (`extra.folder_id`), `gigachat`
@@ -82,6 +64,31 @@
   - отчёт `docs/sprint-reports/S-19a-2026-12-03.md`, TASK-S-19a ✅.
 - (пустая секция — изменения следующего релиза)
 
+## [0.7.0] — 2026-12-04
+
+**Восьмой релиз: админка (API + UI) — провайдеры LLM, ключи, квоты, аудит.**
+
+### Added
+- **Sprint S-19b (UI-админка, ADR-014; Frontend):**
+  - `features/admin/` — маршрут `/admin` только для роли admin, пункт
+    навигации только у admin; учитель/ученик не видят пункт и
+    перенаправляются с маршрута;
+  - пять табов «Пользователи/Классы/Провайдеры LLM/Квоты/Аудит» с
+    `role="tablist"`, `aria-selected`, roving tabindex и ←/→/Home/End;
+  - пользователи: поиск q, фильтр по роли, смена роли и isActive с
+    подтверждением, self-protection (disabled + подсказка), ошибки 403;
+  - классы: агрегаты без ПДн (название/класс/ownerTeacherId/участники);
+  - провайдеры LLM: маска `sk-***last4`, форма kind/name/baseUrl/model/
+    apiKey (write-only, пустой ключ не меняет прежний), enabled/priority/
+    лимиты, JSON-редактор extra, soft delete с подтверждением;
+  - квоты: токены/стоимость/вызовы, лимиты и остатки, прогресс-бары
+    shared `ProgressBar`, предупреждение >80 %, период, PUT лимитов;
+  - аудит: точные action, фильтр actorId, пагинация, meta без секретов;
+  - мок-слой admin: пользователи/классы/провайдеры/квоты/аудит, PATCH,
+    POST/PUT/DELETE, PUT quota, admin-логин и seed-данные;
+  - Vitest: табы, поиск/фильтры, маска и отсутствие плейнтекста,
+    self-disable, подтверждения, квоты/бары, безопасный meta, ошибки;
+    e2e: admin flow, 360–420 px, axe light/dark, редирект не-админа.
 ## [0.6.0] — 2026-12-03
 
 **Седьмой релиз: литература 5–11 (третий предмет) и прогресс ученика.**
