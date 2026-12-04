@@ -61,6 +61,13 @@ class Settings(BaseSettings):
     llm_kek: str | None = None
     llm_monthly_budget_rub: float = 10_000.0
     llm_monthly_token_limit: int = 10_000_000
+    llm_timeout_s: float = 20.0
+    llm_retries: int = 2
+    llm_circuit_fail_threshold: int = 3
+    llm_circuit_window_s: int = 60
+    llm_circuit_open_s: int = 60
+    llm_input_cost_per_1k_rub: float = 0.0
+    llm_output_cost_per_1k_rub: float = 0.0
 
     # --- Parental consent ---
     consent_policy_version: str = "2026-12-01"
