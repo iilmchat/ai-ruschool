@@ -84,7 +84,8 @@
 | S-17f | UI-долг: фильтр прогресса для литературы, порог «освоено» в константу | — | UI |
 | S-19a | Админка-API: users/classes/providers/quotas/audit, шифрование ключей (ADR-014) — ✅ выполнено | — | BackEnd |
 | S-19b | UI-админка: 5 табов, маска ключей, self-protection, квоты, аудит | — | UI |
-| S-20a | Ядро LLM-шлюза: адаптеры openai-compat/yandexgpt/gigachat, роутер, fallback, circuit, квоты | — | BackEnd |
+| S-20a | Ядро LLM-шлюза: адаптеры openai-compat/yandexgpt/gigachat, роутер, fallback, circuit, квоты — ✅ выполнено | — | BackEnd |
+| S-20b | /ai/hint — сократическая подсказка, guardrails, hintsUsed, аудит | — | BackEnd |
 | S-19 | География 5–9: карты/matching/media-вопросы; v0.5.0 | — | Lead + UI |
 | S-20 | Информатика 5–11: code-песочница (RestrictedPython из ai_chessclass), assert-тесты, античит-флаги; v0.6.0 | — | BackEnd |
 | S-21 | Физика 7–11: units-чекер (размерности), formula (CAS); v0.7.0 | — | BackEnd + Lead |
@@ -130,3 +131,4 @@
 2. Задачи спринта не меняются задним числом; новые задачи — новый спринт или KI.
 3. Отчёты завершённых спринтов — в `docs/sprint-reports/`.
 4. Перенос KI между спринтами — с обоснованием в отчёте и в TODO_KI.md.
+
