@@ -88,4 +88,4 @@
 | [TASK-S-20b](TASK-S-20b.md) | `/ai/hint` — сократическая подсказка + guardrails | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-20b-2026-12-04.md](../sprint-reports/S-20b-2026-12-04.md) |
 | [TASK-S-21a](TASK-S-21a.md) | `/ai/review-assist` — AI-учитель, флаги античита (без автовердикта) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-22a](TASK-S-22a.md) | Уровневые курсы base/advanced (ADR-015) | BackEnd | ⬜ Готова после S-21a (worktree ai-ruschool-be) | — |
-| [TASK-M1](TASK-M1.md) | Методист: концепция и план углублённых курсов | методист | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-M1](TASK-M1.md) | Методист: концепция и план углублённых курсов | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M1-2026-12-04.md](../sprint-reports/M1-2026-12-04.md) |
