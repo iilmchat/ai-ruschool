@@ -135,6 +135,7 @@ async def create_provider(
         priority=payload.priority,
         monthly_budget_rub=payload.monthly_budget_rub,
         monthly_token_limit=payload.monthly_token_limit,
+        extra=payload.extra,
     )
     return Envelope(data=provider)
 
