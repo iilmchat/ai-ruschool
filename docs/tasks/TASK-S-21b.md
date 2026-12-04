@@ -1,9 +1,9 @@
 # TASK S-21b — UI: AI-анализ работы и флаги античита в кабинете учителя
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена (отчёт: [S-21b-2026-12-04.md](../sprint-reports/S-21b-2026-12-04.md))
 **Владелец:** UI · **Зависимости:** S-21a ✅ (`/ai/review-assist`), S-17t (ReviewTab)
-**Отчёт:** —
-**Коммит/ветка:** feat/s-21b-ai-review-ui (создать при старте от origin/main; worktree ai-ruschool-ui)
+**Отчёт:** [S-21b-2026-12-04.md](../sprint-reports/S-21b-2026-12-04.md)
+**Коммит/ветка:** feat/s-21b-ai-review-ui (worktree ai-ruschool-ui)
 
 ## Текст задачи (скопировать агенту)
 

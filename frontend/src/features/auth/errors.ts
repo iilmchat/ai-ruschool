@@ -33,6 +33,8 @@ const CODE_KEYS: Record<string, TranslationKey> = {
   invalid_provider_kind: "error.invalid_provider_kind",
   invalid_provider_url: "error.invalid_provider_url",
   rate_limited: "error.rate_limited",
+  ai_unavailable: "error.ai_unavailable",
+  submission_not_ready: "error.submission_not_ready",
 };
 
 export function errorText(

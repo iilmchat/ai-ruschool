@@ -1,6 +1,10 @@
 import { HttpApiClient, type ApiClientOptions } from "./client";
 import { toClassSummary, toLessonDetail, type ClassOutRaw } from "./adapters";
 import type {
+  ReviewAssistPayload,
+  ReviewAssistResult,
+} from "./aiTypes";
+import type {
   AdminAuditList,
   AdminClassList,
   AdminUser,
@@ -87,6 +91,8 @@ export interface Api {
   ): Promise<Submission>;
 
   getMyProgress(): Promise<Progress>;
+
+  reviewAssist(payload: ReviewAssistPayload): Promise<ReviewAssistResult>;
 
   listAdminUsers(params?: {
     role?: string;
@@ -282,6 +288,12 @@ export function createApi(options: CreateApiOptions): Api {
       ),
 
     getMyProgress: () => client.request<Progress>("/progress/my"),
+
+    reviewAssist: (payload) =>
+      client.request<ReviewAssistResult>("/ai/review-assist", {
+        method: "POST",
+        body: payload,
+      }),
 
     listAdminUsers: (params = {}) =>
       client.request<AdminUserList>("/admin/users", {

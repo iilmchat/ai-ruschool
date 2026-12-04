@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, type ReviewVerdict, type Submission } from "../../shared/api";
 import { formatDate, useT } from "../../shared/i18n";
 import { Alert, Button, SpinnerBlock } from "../../shared/ui";
+import { AiReviewAssist } from "./AiReviewAssist";
 import type { QueueFilter } from "./teacherUtils";
 
 interface ReviewTabProps {
@@ -231,6 +232,8 @@ export function ReviewTab({
                   >
                     {t("teacher.review.openFile")}
                   </a>
+
+                  <AiReviewAssist submission={selected} />
 
                   {selected.status === "uploaded" ? (
                     <>

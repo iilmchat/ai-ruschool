@@ -19,6 +19,24 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-21b (AI-анализ работы в кабинете учителя, ADR-011; Frontend):**
+  - `features/teacher/AiReviewAssist` в карточке ревью: кнопка «Помочь
+    проверить»/«Повторить анализ» (teacher/admin), loading/error, повторный
+    запрос с `force`, ошибки 503 `ai_unavailable`, 409
+    `submission_not_ready`, 429 `rate_limited` без блокировки ручного ревью;
+  - результат: экранированный `analysis`, `confidence` 0–100 %, бейджи
+    `low_effort`/`plagiarism_suspected`/`ai_assistance_suspected`/
+    `profile_mismatch` с расшифровкой, неизвестные флаги скрываются,
+    `aria-live` и подпись «Сигнал, а не вердикт — решение за учителем»;
+  - вердикт accepted/rejected и комментарий остаются ручными; блок остаётся
+    доступным после ревью (для reviewed запрос идёт с `force`), результат
+    сбрасывается при выборе другой работы;
+  - mock `POST /ai/review-assist` (успех, 503/429 по mock-сценарию, force)
+    и контрактные тесты; Vitest на анализ/флаги/уверенность/unknown/ошибки/
+    роль student/manual verdict; e2e на 375 px и axe light/dark;
+  - контраст secondary-кнопки в тёмной теме исправлен на токен
+    `surface-container-highest`;
+  - CHANGELOG/отчёт `docs/sprint-reports/S-21b-2026-12-04.md`, TASK-S-21b ✅.
 - **Sprint S-21a (`POST /ai/review-assist`, ADR-011; BackEnd):**
   - `backend/domains/ai/review.py` — AI-учитель: BOLA/force (reviewed), текст
     задания/метаданные/история попыток без отправки изображения, prompt-политика

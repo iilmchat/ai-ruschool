@@ -1,7 +1,11 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { api, type Submission } from "../../shared/api";
+import { ApiError, api, type Submission } from "../../shared/api";
 import { ReviewTab } from "./ReviewTab";
+
+vi.mock("../auth/AuthProvider", () => ({
+  useAuth: () => ({ user: { id: "u-teacher", role: "teacher" } }),
+}));
 
 function submission(id: string, name: string, status: "uploaded" | "reviewed"): Submission {
   return {
@@ -96,6 +100,36 @@ describe("ReviewTab", () => {
     expect(screen.getByText("Принято")).toBeDefined();
     expect(screen.getByText("Аккуратно")).toBeDefined();
     expect(screen.queryByRole("button", { name: "Принять" })).toBeNull();
+  });
+
+  it("AI-анализ не подставляет вердикт и не блокирует ручное ревью", async () => {
+    const review = vi
+      .spyOn(api, "reviewSubmission")
+      .mockResolvedValue(submission("s-1", "Маша", "reviewed"));
+    vi.spyOn(api, "reviewAssist").mockRejectedValue(
+      new ApiError(503, "ai_unavailable", "AI временно недоступен"),
+    );
+    const onReviewed = vi.fn().mockResolvedValue(undefined);
+    render(
+      <ReviewTab
+        uploaded={[submission("s-1", "Маша", "uploaded")]}
+        reviewed={[]}
+        loading={false}
+        error={false}
+        onRetry={vi.fn()}
+        onReviewed={onReviewed}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Помочь проверить" }));
+    expect(
+      await screen.findByText("AI временно недоступен. Продолжайте проверку вручную."),
+    ).toBeDefined();
+    expect(review).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Принять" }));
+    await waitFor(() => expect(review).toHaveBeenCalledTimes(1));
+    expect(review.mock.calls[0][1]).toEqual({ verdict: "accepted", comment: null });
   });
 
   it("пустая очередь показывает «всё проверено»", () => {

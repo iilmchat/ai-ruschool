@@ -54,6 +54,8 @@ export const ru = {
   "error.invalid_provider_kind": "Неизвестный тип провайдера.",
   "error.invalid_provider_url": "Укажите корректный http(s)-адрес.",
   "error.rate_limited": "Слишком много запросов. Подождите немного и повторите.",
+  "error.ai_unavailable": "AI временно недоступен. Продолжайте проверку вручную.",
+  "error.submission_not_ready": "Работа ещё не готова к AI-анализу.",
 
   // --- Навигация ---
   "nav.label": "Основная навигация",
@@ -451,6 +453,30 @@ export const ru = {
   "teacher.review.errorLoad": "Не удалось загрузить очередь.",
   "teacher.review.retry": "Повторить",
   "teacher.review.allChecked": "Всё проверено",
+
+  // --- AI-анализ работы S-21b ---
+  "teacher.ai.title": "AI-анализ",
+  "teacher.ai.subtitle": "Разбор работы и сигналы античита. Решение остаётся за учителем.",
+  "teacher.ai.action": "Помочь проверить",
+  "teacher.ai.repeat": "Повторить анализ",
+  "teacher.ai.loading": "AI анализирует работу…",
+  "teacher.ai.error": "Не удалось получить AI-анализ. Продолжайте проверку вручную.",
+  "teacher.ai.unavailable": "AI временно недоступен. Продолжайте проверку вручную.",
+  "teacher.ai.rateLimited": "AI перегружен: слишком много запросов. Повторите позже или проверьте вручную.",
+  "teacher.ai.notReady": "Работа ещё не готова к AI-анализу.",
+  "teacher.ai.confidence": "Уверенность AI: {percent} %",
+  "teacher.ai.flags": "Сигналы античита",
+  "teacher.ai.disclaimer": "Сигнал, а не вердикт — решение за учителем",
+  "teacher.ai.provider": "Провайдер: {provider}",
+  "teacher.ai.flagConfidence": "уверенность {percent} %",
+  "teacher.ai.flag.low_effort.label": "Мало усилий",
+  "teacher.ai.flag.low_effort.description": "Работа слишком короткая или почти пустая.",
+  "teacher.ai.flag.plagiarism_suspected.label": "Возможное совпадение",
+  "teacher.ai.flag.plagiarism_suspected.description": "Есть признаки сходства с другой работой.",
+  "teacher.ai.flag.ai_assistance_suspected.label": "Возможно, помогал ИИ",
+  "teacher.ai.flag.ai_assistance_suspected.description": "Стиль или данные указывают на помощь ИИ.",
+  "teacher.ai.flag.profile_mismatch.label": "Не похоже на профиль",
+  "teacher.ai.flag.profile_mismatch.description": "Работа не совпадает с обычным профилем ученика.",
 
   // --- Админка S-19b ---
   "admin.title": "Админ-панель",

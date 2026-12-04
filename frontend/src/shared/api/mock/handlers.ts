@@ -11,6 +11,7 @@ import type {
   ProviderQuota,
   QuotaList,
 } from "../adminTypes";
+import type { ReviewAssistResult } from "../aiTypes";
 import type {
   Attempt,
   AttemptAnswer,
@@ -1841,6 +1842,45 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
       return fail(403, "forbidden", "Нет доступа к загрузке");
     }
     return ok(toSubmission(record));
+  }
+
+  if (method === "POST" && path === "/ai/review-assist") {
+    const user = resolveUser(store, request.accessToken);
+    if (!user) {
+      return unauthorized();
+    }
+    if (user.role !== "teacher" && user.role !== "admin") {
+      return fail(403, "forbidden", "AI-анализ доступен учителю и администратору");
+    }
+    const body = asRecord(request.body);
+    const submissionId = str(body, "submissionId");
+    const record = store.submissions.find((item) => item.id === submissionId);
+    if (!record) {
+      return fail(404, "submission_not_found", "Загрузка не найдена");
+    }
+    const force = body.force === true;
+    if (record.status !== "uploaded" && !(record.status === "reviewed" && force)) {
+      return fail(409, "submission_not_ready", "Работа уже проверена; нужен force");
+    }
+    if (record.originalName.includes("ai-503")) {
+      return fail(503, "ai_unavailable", "AI временно недоступен");
+    }
+    if (record.originalName.includes("ai-429")) {
+      return fail(429, "rate_limited", "Слишком много запросов к AI");
+    }
+    const result: ReviewAssistResult = {
+      analysis:
+        "Работа выглядит аккуратной: ученик показал ход решения и не пропустил обязательные шаги. Проверьте оформление и объяснение ответа.",
+      flags: [
+        { code: "low_effort", confidence: 0.55 },
+        { code: "plagiarism_suspected", confidence: 0.32 },
+        { code: "ai_assistance_suspected", confidence: 0.24 },
+        { code: "profile_mismatch", confidence: 0.4 },
+      ],
+      confidence: 0.62,
+      provider: "mock-local",
+    };
+    return ok(result);
   }
 
   return fail(404, "not_found", "Такой запрос не поддерживается мок-API");

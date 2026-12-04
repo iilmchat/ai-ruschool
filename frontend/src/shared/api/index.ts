@@ -76,6 +76,12 @@ export type {
   UpdateQuotaPayload,
 } from "./adminTypes";
 export type {
+  ReviewAssistFlag,
+  ReviewAssistFlagCode,
+  ReviewAssistPayload,
+  ReviewAssistResult,
+} from "./aiTypes";
+export type {
   Assignment,
   AssignmentKind,
   AssignmentStatus,

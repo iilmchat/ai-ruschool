@@ -87,6 +87,6 @@
 | [TASK-S-20a](TASK-S-20a.md) | Ядро LLM-шлюза: адаптеры, роутер, fallback, circuit, квоты | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-20a-2026-12-04.md](../sprint-reports/S-20a-2026-12-04.md) |
 | [TASK-S-20b](TASK-S-20b.md) | `/ai/hint` — сократическая подсказка + guardrails | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-20b-2026-12-04.md](../sprint-reports/S-20b-2026-12-04.md) |
 | [TASK-S-21a](TASK-S-21a.md) | `/ai/review-assist` — AI-учитель, флаги античита (без автовердикта) | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-21a-2026-12-04.md](../sprint-reports/S-21a-2026-12-04.md) |
-| [TASK-S-21b](TASK-S-21b.md) | UI: AI-анализ и флаги античита в кабинете учителя | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
+| [TASK-S-21b](TASK-S-21b.md) | UI: AI-анализ и флаги античита в кабинете учителя | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-21b-2026-12-04.md](../sprint-reports/S-21b-2026-12-04.md) |
 | [TASK-S-22a](TASK-S-22a.md) | Уровневые курсы base/advanced (ADR-015) | BackEnd | ⬜ Готова после S-21a (worktree ai-ruschool-be) | — |
 | [TASK-M1](TASK-M1.md) | Методист: концепция и план углублённых курсов | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M1-2026-12-04.md](../sprint-reports/M1-2026-12-04.md) |

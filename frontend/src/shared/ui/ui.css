@@ -52,7 +52,7 @@
 }
 
 .ui-button--secondary:hover:not(:disabled) {
-  background: #dbe6ff;
+  background: var(--md-sys-color-surface-container-highest);
 }
 
 .ui-button--ghost {
