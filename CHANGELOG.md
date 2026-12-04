@@ -37,6 +37,21 @@
     advanced/base; e2e: фильтр, бейдж, переход в advanced-курс,
     сохранение состояния, axe light/dark, 375 px;
   - CHANGELOG/отчёт `docs/sprint-reports/S-22c-2026-12-04.md`, TASK-S-22c ✅.
+- **M3 (контент: углублённая геометрия 7 `adv-7-geometry`, 8 уроков):**
+  - `content/math/grade-07/unit-18/` — `math-adv-g7-u2-l01..l08`,
+    `level: advanced`, `line: techno-breakthrough`: признаки равенства,
+    равнобедренный треугольник, параллельные прямые, сумма углов,
+    построения, площади, окружность, разбор доказательств;
+  - 72 задания (40 классных + 32 домашних), 138 баллов; `text_input` — 16,
+    `single_choice` — 14, `numeric_input` — 9, `ordering` — 8,
+    `matching` — 8, `multi_choice` — 8, `manual_review` — 8,
+    `expression` — 1; 9 фигур с `alt`/`desc`;
+  - критерии advanced: 40/72 заданий с объяснением (55,6 %),
+    21/72 нестандартных (29,2 %);
+  - рубрика `docs/METHODOLOGY-PROOF-RUBRIC.md` (5 критериев, 0–3,
+    зачёт/незачёт);
+  - advanced-курс: **30 курсов** (29 base + 1 advanced), всего
+    **543 урока**; валидатор зелёный.
 - **M2 (контент: пилот углублённой алгебры 7 класса `proof-basics`, 5 уроков):**
   - `content/math/grade-07/unit-17/` — `math-adv-g7-u1-l01..l05`,
     `level: advanced`, `line: techno-breakthrough`: доказательство,
