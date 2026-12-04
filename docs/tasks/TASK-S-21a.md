@@ -1,9 +1,9 @@
 # TASK S-21a — BackEnd: AI-учитель `/ai/review-assist` (анализ решений + флаги античита)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Готово
 **Владелец:** BackEnd · **Зависимости:** S-20a ✅ (шлюз), S-20b ✅ (guardrails/аудит), ADR-011, ADR-014
-**Отчёт:** —
-**Коммит/ветка:** feat/s-21a-ai-review-assist (создать при старте от origin/main)
+**Отчёт:** [S-21a-2026-12-04.md](../sprint-reports/S-21a-2026-12-04.md)
+**Коммит/ветка:** feat/s-21a-ai-review-assist
 **Worktree:** `C:\Projects\AI\ai-ruschool-be`
 
 ## Текст задачи (скопировать агенту)
