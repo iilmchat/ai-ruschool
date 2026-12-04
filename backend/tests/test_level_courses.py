@@ -73,7 +73,8 @@ async def test_advanced_course_appears_only_with_content(
     advanced_before = await client.get(
         "/api/v1/courses?level=advanced", headers=headers
     )
-    assert advanced_before.json()["data"]["total"] == 0
+    # В каталоге уже может быть advanced-контент (M2): фиксируем базовое число.
+    advanced_total_before = advanced_before.json()["data"]["total"]
 
     _, lesson_id, unit_slug, level = _make_advanced_lesson(tmp_path)
     await engine.dispose()
@@ -84,8 +85,12 @@ async def test_advanced_course_appears_only_with_content(
         )
         assert advanced.status_code == 200
         data = advanced.json()["data"]
-        assert data["total"] == 1
-        course = data["items"][0]
+        assert data["total"] == advanced_total_before + 1
+        course = next(
+            item
+            for item in data["items"]
+            if item["title"] == "Математика, 1 класс (углублённый)"
+        )
         assert course["level"] == "advanced"
         assert course["title"] == "Математика, 1 класс (углублённый)"
         assert course["lessonsCount"] == 1
@@ -107,7 +112,10 @@ async def test_advanced_course_appears_only_with_content(
         )
 
         all_courses = await client.get("/api/v1/courses", headers=headers)
-        assert all_courses.json()["data"]["total"] == 30
+        assert (
+            all_courses.json()["data"]["total"]
+            == base_after.json()["data"]["total"] + advanced_total_before + 1
+        )
     finally:
         async with engine.begin() as connection:
             await connection.execute(
