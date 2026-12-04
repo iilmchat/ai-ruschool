@@ -4,6 +4,16 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v0.7.0 (2026-12-04)
+
+| Проверка | Результат |
+| :--- | :--- |
+| Admin API live: users/classes без ПДн, provider create/PUT (маска `sk-***1234`, без плейнтекста), аудит key_rotated без секрета, квоты, 403/401, self-protection, soft-delete, `extra.folderId` | ✅ 10/10 |
+| UI-админка: 5 табов, доступ admin-only, маска ключа в DOM, axe light/dark, мобильный | ✅ (e2e 32) |
+| Контент / Backend / Frontend | 530/530 / 227 passed / 193 tests |
+
+Протокол — [S-19b-release-2026-12-04.md](../sprint-reports/S-19b-release-2026-12-04.md).
+
 ## Результаты приёмки v0.6.0 (2026-12-03)
 
 | Проверка | Результат |
