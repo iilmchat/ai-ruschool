@@ -4,6 +4,17 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v1.0.0 (2026-12-04)
+
+| Проверка | Результат |
+| :--- | :--- |
+| Live: каталог 30 = 29 base + 1 advanced; advanced 13 уроков / 2 юнита; квоты `costRub` 2 знака + `budgetWarning`; провайдер с ценами `extra` | ✅ 4/4 |
+| Live ранее: admin API 10/10; `/ai/hint` 4/4; `/ai/review-assist` 6/6 | ✅ |
+| Контент | 543/543 валидны; 30 курсов |
+| Backend / Frontend | 253 passed (94.33 %) / 212 tests (203 defs), 34 e2e, axe 0 |
+
+Протокол — [v1.0.0-2026-12-04.md](../sprint-reports/v1.0.0-2026-12-04.md).
+
 ## Результаты приёмки v0.9.0 (2026-12-04)
 
 | Проверка | Результат |
