@@ -4,6 +4,16 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v0.9.0 (2026-12-04)
+
+| Проверка | Результат |
+| :--- | :--- |
+| `/ai/review-assist` live: 503 без провайдера, 403 студент, 404 нет работы, 409 без force, 503 с force | ✅ 6/6 |
+| UI: AI-анализ, флаги/расшифровки, «сигнал, не вердикт», 503/429, студенту скрыто, axe light/dark, 375 px | ✅ (e2e 33) |
+| Контент / Backend / Frontend | 530/530 / 243 passed / 203 tests |
+
+Протокол — [S-21b-release-2026-12-04.md](../sprint-reports/S-21b-release-2026-12-04.md).
+
 ## Результаты приёмки v0.8.0 (2026-12-04)
 
 | Проверка | Результат |
