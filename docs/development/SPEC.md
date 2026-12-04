@@ -248,6 +248,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-12-04 | S-20b | `POST /api/v1/ai/hint` (student, owner attempt): `{attemptId, exerciseId, question?≤500}` → `{hint, hintsUsed, provider}`; BOLA/consent/status in_progress; system-политика ADR-011 (без готового ответа/решения, ≤2 предложений/300 символов, русский); task=hint, maxTokens≤200; ответ 503 `ai_unavailable` при `NoProviderAvailable`/`QuotaExceeded`; пост-фильтр engine `correctAnswer`/`solutionSteps` (text_norm/numeric) → безопасный шаблон + `ai.hint.blocked`; hintsUsed +1 (cap 3, если строка ответа есть); rate-limit 10/мин student, 20/мин attempt (429 `rate_limited`); аудит `ai.hint.issued` без текстов. Предложение Lead: перенести в § 7 |
 | 2026-12-04 | S-21a | `POST /api/v1/ai/review-assist` (teacher/admin, teacher — свой класс): `{submissionId, force?}` → `{analysis≤500, flags:[{code,confidence?}], confidence 0..1, provider}`; изображение не отправляется (только prompt/метаданные/история, OCR — S-22); флаги только `low_effort`, `plagiarism_suspected`, `ai_assistance_suspected` (только от провайдера), `profile_mismatch`; reviewed без force → 409 `submission_not_ready`; 503 `ai_unavailable` при недоступном шлюзе/таймауте; rate-limit 20/мин teacher (429 `rate_limited`); аудит `ai.review.assisted` без текста анализа/работы; вердикт не меняется. Предложение Lead: перенести в § 7 |
 | 2026-12-04 | S-22a | `lesson.v1` v1.4 (аддитивно): top-level `lesson.level ∈ {base, advanced}` (default base; `textbookRefs[].level` остаётся); `courses.level` + уникальность `(subject, grade, level)`, base id/uuid5 не меняются, advanced — отдельный курс «(углублённый)»; импорт по `(subject, grade, level)`; `GET /courses?level=base|advanced`, `CourseOut/CourseDetailOut.level`; base 530 уроков остаются base, advanced-курс появляется только при advanced-уроках. Предложение Lead: перенести поля/фильтр в § 2/§ 5 |
+| 2026-12-04 | S-22b | PII-маскирование LLM-промптов (KI-011, в объёме промптов): `domains/llm/pii.py` `mask_text`/`mask_meta` — email→`[email]`, login→`[login]`, ФИО/displayName→`[name]`, телефон→`[phone]`, адрес→`[address]`, имя файла→`[file].png`; `ai/hint` маскирует вопрос/контекст, `ai/review-assist` — задание/историю и передаёт только `ext`+размер (без `original_name`); математика/ответы не меняются; FinOps: цены prompt/completion за 1K из `LlmProvider.extra` с fallback на env, `llm_usage.cost_rub` точно до 4 знаков, `GET /admin/quotas.costRub` — 2 знака, `budgetWarning` при >80 % бюджета без блокировки. Предложение Lead: перенести в § 7 |
 | 2026-12-01 | S-11b | security-hardening: API-заголовки (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), CSP и HSTS на prod-edge; rate-limit/lockout параметризованы `RATELIMIT_*` (дефолты S-04 без изменений); код ошибки 429 в конверте — **`rate_limited`** (предложение Lead: добавить в § 1 рядом с остальными кодами) |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
@@ -270,3 +271,14 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 Guardrails ассистента (ADR-011): ответ не содержит готового решения/ответа,
 не повторяет теорию урока; промпт-политика + пост-фильтр. Флаги античита —
 только сигнал, итоговое решение за учителем-человеком.
+
+**Предложение S-22b (PII/FinOps — перенести в § 7 и § 2):**
+- перед внешним LLM-вызовом промпт и метаданные проходят `mask_text`/`mask_meta`
+  (`email`, `login`, `displayName/ФИО`, телефон, адрес → плейсхолдеры; имя
+  файла → `[file].png`); учебный текст/математика/ответы не маскируются;
+  `review-assist` не отправляет `original_name` — только `ext` и размер;
+- FinOps: цены за 1K prompt/completion токенов задаются в `LlmProvider.extra`
+  (`inputCostPer1kRub`/`outputCostPer1kRub`) с fallback на
+  `LLM_INPUT_COST_PER_1K_RUB`/`LLM_OUTPUT_COST_PER_1K_RUB`;
+  `GET /admin/quotas` отдаёт `costRub` с 2 знаками и `budgetWarning=true`
+  при расходе >80 % месячного бюджета (предупреждение, не блокировка).

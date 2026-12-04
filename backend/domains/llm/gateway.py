@@ -8,7 +8,7 @@ priority; circuit breaker в Redis; месячная квота (llm_usage vs л
 import logging
 import uuid
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Final
 
 import httpx
@@ -138,12 +138,53 @@ class LLMGateway:
         )
         return budget, tokens
 
-    def _cost(self, tokens_in: int, tokens_out: int) -> float:
-        cost = (
-            tokens_in / 1000.0 * self.config.llm_input_cost_per_1k_rub
-            + tokens_out / 1000.0 * self.config.llm_output_cost_per_1k_rub
+    def _provider_rate(
+        self,
+        provider: LlmProvider,
+        keys: tuple[str, ...],
+        fallback: float,
+    ) -> Decimal:
+        """Цена за 1K токенов: extra провайдера, иначе env-настройка."""
+        extra = provider.extra or {}
+        for key in keys:
+            raw = extra.get(key)
+            if raw is None:
+                continue
+            try:
+                return Decimal(str(raw))
+            except (InvalidOperation, TypeError, ValueError):
+                continue
+        return Decimal(str(fallback))
+
+    def _cost(
+        self, provider: LlmProvider, tokens_in: int, tokens_out: int
+    ) -> float:
+        """Точная стоимость: prompt/completion отдельно, 4 знака."""
+        input_rate = self._provider_rate(
+            provider,
+            (
+                "inputCostPer1kRub",
+                "promptCostPer1kRub",
+                "input_cost_per_1k_rub",
+                "prompt_cost_per_1k_rub",
+            ),
+            self.config.llm_input_cost_per_1k_rub,
         )
-        return round(cost, 4)
+        output_rate = self._provider_rate(
+            provider,
+            (
+                "outputCostPer1kRub",
+                "completionCostPer1kRub",
+                "output_cost_per_1k_rub",
+                "completion_cost_per_1k_rub",
+            ),
+            self.config.llm_output_cost_per_1k_rub,
+        )
+        cost = (
+            Decimal(tokens_in) * input_rate
+            + Decimal(tokens_out) * output_rate
+        ) / Decimal(1000)
+        return float(cost.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
 
     async def _record_usage(
         self, provider: LlmProvider, response: LLMResponse
@@ -225,7 +266,9 @@ class LLMGateway:
                         type(exc).__name__,
                     )
                     continue
-                cost = self._cost(response.tokens_in, response.tokens_out)
+                cost = self._cost(
+                    provider, response.tokens_in, response.tokens_out
+                )
                 response = response.model_copy(update={"cost_rub": cost})
                 await self._record_usage(provider, response)
                 await self._record_success(provider)

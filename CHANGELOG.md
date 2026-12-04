@@ -52,6 +52,20 @@
     зачёт/незачёт);
   - advanced-курс: **30 курсов** (29 base + 1 advanced), всего
     **543 урока**; валидатор зелёный.
+- **Sprint S-22b (PII-маскирование LLM-промптов + FinOps-точность, KI-011; BackEnd):**
+  - `backend/domains/llm/pii.py`: `mask_text`/`mask_meta` — email → `[email]`,
+    login → `[login]`, ФИО/displayName → `[name]`, телефон → `[phone]`,
+    адрес → `[address]`, имя файла → `[file].png` (только расширение);
+    математика, текст задания и ответы не заменяются;
+  - `ai/hint` и `ai/review-assist` маскируют prompt/вопрос/историю до отправки
+    провайдеру; review-assist передаёт только `ext` и размер (без
+    `original_name`); логи/аудит — после маскирования;
+  - FinOps: цены за 1K токенов prompt/completion из `LlmProvider.extra`
+    (`inputCostPer1kRub`/`outputCostPer1kRub`) с fallback на env,
+    `llm_usage.cost_rub` точно до 4 знаков, `/admin/quotas.costRub` — 2 знака,
+    `budgetWarning` при >80 % бюджета (без блокировки);
+  - тесты PII/математики/идемпотентности, `original_name`, точной стоимости,
+    `budgetWarning`; KI-011 Fixed (в объёме LLM-промптов), SPEC §6/§7, отчёт.
 - **M2 (контент: пилот углублённой алгебры 7 класса `proof-basics`, 5 уроков):**
   - `content/math/grade-07/unit-17/` — `math-adv-g7-u1-l01..l05`,
     `level: advanced`, `line: techno-breakthrough`: доказательство,

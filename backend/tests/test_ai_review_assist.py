@@ -59,6 +59,7 @@ async def _setup_submission(
     *,
     with_answer: bool = True,
     large: bool = False,
+    filename: str = "work.png",
 ) -> dict[str, Any]:
     setup = await classroom_with_student(client)
     student_token = setup["student"]["accessToken"]
@@ -87,6 +88,7 @@ async def _setup_submission(
         attempt_id=attempt_id,
         exercise_id=_MANUAL,
         content=content,
+        filename=filename,
     )
     assert uploaded.status_code == 201, uploaded.text
     return {
@@ -191,6 +193,51 @@ async def test_review_assist_success_and_json_filter(
     assert rows[0].meta["tokens"] == 50
     assert "Анализ решения" not in str(rows[0].meta)
     assert "<script>" not in caplog.text
+
+
+async def test_review_assist_masks_pii_and_omits_original_name(
+    client: AsyncClient,
+    catalog: AsyncIterator[None],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """PII в ответе маскируется; original_name не уходит в промпт."""
+    captured: dict[str, Any] = {}
+
+    async def fake_complete(
+        self: LLMGateway, request: LLMRequest
+    ) -> LLMResponse:
+        captured["request"] = request
+        return _response(
+            {
+                "analysis": (
+                    "Ученик ivan@example.com, тел +7 999 123-45-67."
+                ),
+                "flags": [],
+                "confidence": 0.5,
+            }
+        )
+
+    monkeypatch.setattr(LLMGateway, "complete", fake_complete)
+    caplog.set_level(logging.DEBUG)
+    setup = await _setup_submission(
+        client, filename="ivan-petrov-passport.png"
+    )
+    response = await _review(
+        client, setup["teacher"]["accessToken"], setup["submission_id"]
+    )
+    assert response.status_code == 200, response.text
+    analysis = response.json()["data"]["analysis"]
+    assert "ivan@example.com" not in analysis
+    assert "123-45-67" not in analysis
+    assert "[email]" in analysis
+    assert "[phone]" in analysis
+
+    user_message = captured["request"].messages[1].content
+    assert "ivan-petrov-passport" not in user_message
+    assert "ext=png" in user_message
+    assert "ivan-petrov-passport" not in caplog.text
+    assert "ivan@example.com" not in caplog.text
 
 
 async def test_review_assist_low_effort_from_metadata(

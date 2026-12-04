@@ -148,6 +148,51 @@ async def test_hint_success_prompt_and_audit(
     assert "Как начать" not in str(rows[0].meta)
 
 
+async def test_hint_masks_pii_and_keeps_math(
+    client: AsyncClient,
+    catalog: AsyncIterator[None],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Вопрос маскируется (name/login/email/phone), математика сохраняется."""
+    captured: dict[str, Any] = {}
+
+    async def fake_complete(
+        self: LLMGateway, request: LLMRequest
+    ) -> LLMResponse:
+        captured["request"] = request
+        return _response()
+
+    monkeypatch.setattr(LLMGateway, "complete", fake_complete)
+    caplog.set_level(logging.DEBUG)
+    setup = await classroom_with_student(client)
+    token = setup["student"]["accessToken"]
+    attempt_id = await _start(client, token)
+    display_name = setup["student"]["user"]["displayName"]
+    login = setup["student"]["login"]
+    question = (
+        f"Меня зовут {display_name}, логин {login}, "
+        "email ivan@example.com, тел +7 999 123-45-67; "
+        "помоги с 2x+1 и x^2"
+    )
+    response = await _hint(client, token, attempt_id, question=question)
+    assert response.status_code == 200, response.text
+
+    content = captured["request"].messages[1].content
+    assert display_name not in content
+    assert login not in content
+    assert "ivan@example.com" not in content
+    assert "123-45-67" not in content
+    assert "[name]" in content
+    assert "[login]" in content
+    assert "[email]" in content
+    assert "[phone]" in content
+    assert "2x+1" in content
+    assert "x^2" in content
+    assert "ivan@example.com" not in caplog.text
+    assert "123-45-67" not in caplog.text
+
+
 async def test_hint_blocks_reference_answer(
     client: AsyncClient,
     catalog: AsyncIterator[None],

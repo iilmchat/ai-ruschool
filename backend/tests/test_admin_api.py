@@ -284,6 +284,46 @@ async def test_quotas_and_audit_filters(client: AsyncClient) -> None:
     assert "sk-test" not in by_actor.text
 
 
+async def test_quota_budget_warning_and_cost_precision(
+    client: AsyncClient,
+) -> None:
+    """costRub — 2 знака; >80 % бюджета → budgetWarning без блокировки."""
+    admin = await register_admin(client)
+    headers = auth(admin["accessToken"])
+    created = await _create_provider(
+        client,
+        admin["accessToken"],
+        monthlyBudgetRub=100,
+        monthlyTokenLimit=100000,
+    )
+    provider_id = created.json()["data"]["id"]
+    await _add_usage(
+        provider_id,
+        tokens_in=100,
+        tokens_out=50,
+        cost="80.555",
+        calls=1,
+    )
+
+    quotas = await client.get("/api/v1/admin/quotas", headers=headers)
+    assert quotas.status_code == 200
+    item = quotas.json()["data"]["items"][0]
+    assert item["costRub"] == 80.56
+    assert item["budgetRemainingRub"] == 19.45
+    assert item["budgetWarning"] is True
+    assert item["overBudget"] is False
+
+    updated = await client.put(
+        f"/api/v1/admin/quotas/{provider_id}",
+        json={"monthlyBudgetRub": 200},
+        headers=headers,
+    )
+    assert updated.status_code == 200, updated.text
+    relaxed = updated.json()["data"]["items"][0]
+    assert relaxed["budgetWarning"] is False
+    assert relaxed["costRub"] == 80.56
+
+
 async def test_admin_rate_limit(
     client: AsyncClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:

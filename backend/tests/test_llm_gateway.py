@@ -45,6 +45,7 @@ async def _add_provider(
     api_key: str | None = None,
     monthly_token_limit: int | None = None,
     monthly_budget_rub: Decimal | None = None,
+    extra: dict[str, Any] | None = None,
 ) -> uuid.UUID:
     async with db_context(None, "admin"):
         async with SessionLocal() as session:
@@ -59,6 +60,7 @@ async def _add_provider(
                 priority=priority,
                 monthly_token_limit=monthly_token_limit,
                 monthly_budget_rub=monthly_budget_rub,
+                extra=extra or {},
             )
             session.add(provider)
             await session.flush()
@@ -174,6 +176,45 @@ async def test_fallback_on_5xx_and_usage_written(
     assert usage.tokens_in == 100
     assert usage.tokens_out == 50
     assert usage.calls == 1
+
+
+async def test_provider_prices_and_exact_cost(
+    redis: Redis, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Цены extra провайдера важнее env; cost_rub точен до 4 знаков."""
+    monkeypatch.setattr(settings, "llm_retries", 0)
+    monkeypatch.setattr(settings, "llm_input_cost_per_1k_rub", 9.0)
+    monkeypatch.setattr(settings, "llm_output_cost_per_1k_rub", 9.0)
+    provider_id = await _add_provider(
+        name="priced",
+        base_url="https://priced.test/v1",
+        extra={
+            "inputCostPer1kRub": 0.5,
+            "outputCostPer1kRub": 1.5,
+        },
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": "ok"}}],
+                "usage": {"prompt_tokens": 1234, "completion_tokens": 567},
+            },
+        )
+
+    cipher = KeyCipher(None, env="development")
+    async with _client(handler) as client:
+        async with SessionLocal() as session:
+            gateway = _gateway(session, redis, client, cipher)
+            response = await gateway.complete(_request())
+            await session.commit()
+
+    assert response.provider == "priced"
+    assert response.cost_rub == 1.4675
+    usage = await _usage(provider_id)
+    assert usage is not None
+    assert usage.cost_rub == Decimal("1.4675")
 
 
 async def test_circuit_opens_and_resets(

@@ -33,6 +33,7 @@ from domains.llm.models import (
     ProviderTimeout,
     QuotaExceeded,
 )
+from domains.llm.pii import file_extension, mask_meta, mask_text
 from domains.submissions import service as submissions_svc
 from domains.submissions.models import Submission
 
@@ -85,7 +86,7 @@ def _sanitize_analysis(raw: Any) -> str:
     text = _TAG_RE.sub(" ", text)
     text = _CONTROL_RE.sub("", text)
     text = " ".join(text.split()).strip()
-    return text[:MAX_ANALYSIS]
+    return mask_text(text)[:MAX_ANALYSIS]
 
 
 def _confidence(raw: Any) -> float:
@@ -231,11 +232,13 @@ def _build_messages(
     exercise_prompt: str,
     history: str,
 ) -> list[LLMMessage]:
+    extension = file_extension(submission.original_name) or "unknown"
+    task_text = mask_text(exercise_prompt) or "(задание не привязано)"
     context = (
-        f"Задание: {exercise_prompt or '(задание не привязано)'}\n"
+        f"Задание: {task_text}\n"
         f"Файл: mime={submission.mime}, size={submission.size_bytes}, "
-        f"name={submission.original_name}.\n"
-        f"История ученика:\n{history}"
+        f"ext={extension}.\n"
+        f"История ученика:\n{mask_text(history)}"
     )
     return [
         LLMMessage(role="system", content=SYSTEM_REVIEW),
@@ -313,13 +316,15 @@ async def review_assist(
         teacher,
         "ai.review.assisted",
         target=f"submission:{submission.id}",
-        meta={
-            "submissionId": str(submission.id),
-            "teacherId": str(teacher.id),
-            "provider": response.provider,
-            "flags": [item.code for item in flags],
-            "tokens": tokens,
-        },
+        meta=mask_meta(
+            {
+                "submissionId": str(submission.id),
+                "teacherId": str(teacher.id),
+                "provider": response.provider,
+                "flags": [item.code for item in flags],
+                "tokens": tokens,
+            }
+        ),
     )
     logger.info(
         "ai.review.assisted submission=%s flags=%s",
