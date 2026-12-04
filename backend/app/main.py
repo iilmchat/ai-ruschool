@@ -25,6 +25,7 @@ from app.security_headers import SecurityHeadersMiddleware
 from app.storage import build_storage
 from db.session import engine
 from domains.admin.router import router as admin_api_router
+from domains.ai.router import router as ai_router
 from domains.assignments.router import router as assignments_router
 from domains.attempts.router import router as attempts_router
 from domains.auth.router import admin_router
@@ -76,6 +77,7 @@ app.include_router(api_router)
 app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(admin_api_router)
+app.include_router(ai_router)
 app.include_router(classes_router)
 app.include_router(consent_router)
 app.include_router(courses_router)
