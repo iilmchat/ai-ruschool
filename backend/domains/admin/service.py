@@ -178,6 +178,7 @@ def _provider_out(provider: LlmProvider, cipher: KeyCipher) -> ProviderOut:
             else None
         ),
         monthly_token_limit=provider.monthly_token_limit,
+        extra=provider.extra or {},
         created_at=provider.created_at,
         updated_at=provider.updated_at,
     )
@@ -221,6 +222,7 @@ async def create_provider(
     priority: int,
     monthly_budget_rub: float | None,
     monthly_token_limit: int | None,
+    extra: dict[str, Any] | None = None,
 ) -> ProviderOut:
     """Создать провайдера; ключ шифруется, в аудит не попадает."""
     _validate_provider(kind, base_url)
@@ -237,6 +239,7 @@ async def create_provider(
         priority=priority,
         monthly_budget_rub=monthly_budget_rub,
         monthly_token_limit=monthly_token_limit,
+        extra=extra or {},
     )
     session.add(provider)
     await session.flush()
@@ -287,6 +290,8 @@ async def update_provider(
         provider.monthly_budget_rub = fields["monthly_budget_rub"]
     if "monthly_token_limit" in fields:
         provider.monthly_token_limit = fields["monthly_token_limit"]
+    if "extra" in fields and fields["extra"] is not None:
+        provider.extra = fields["extra"]
 
     rotated = False
     if fields.get("api_key") is not None:

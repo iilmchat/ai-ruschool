@@ -68,6 +68,7 @@ class ProviderCreateIn(CamelModel):
     priority: int = Field(default=100, ge=0, le=10_000)
     monthly_budget_rub: float | None = Field(default=None, ge=0)
     monthly_token_limit: int | None = Field(default=None, ge=0)
+    extra: dict[str, Any] = Field(default_factory=dict)
 
 
 class ProviderUpdateIn(CamelModel):
@@ -82,6 +83,7 @@ class ProviderUpdateIn(CamelModel):
     priority: int | None = Field(default=None, ge=0, le=10_000)
     monthly_budget_rub: float | None = Field(default=None, ge=0)
     monthly_token_limit: int | None = Field(default=None, ge=0)
+    extra: dict[str, Any] | None = None
 
 
 class ProviderOut(CamelModel):
@@ -97,6 +99,7 @@ class ProviderOut(CamelModel):
     priority: int
     monthly_budget_rub: float | None
     monthly_token_limit: int | None
+    extra: dict[str, Any]
     created_at: datetime
     updated_at: datetime
 
