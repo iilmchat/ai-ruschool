@@ -19,6 +19,18 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-22a (уровневые курсы base/advanced, ADR-015; BackEnd):**
+  - `lesson.v1` v1.4: top-level `lesson.level` (`base|advanced`, default base),
+    Pydantic `Lesson.level`; `textbookRefs[].level` сохранён;
+  - миграция `s22_level_courses`: `courses.level` (default base), уникальность
+    `(subject, grade, level)`, base-курсы/уроки/назначения не меняются;
+  - каталог/импорт: base uuid5 без изменений, advanced — отдельные course/unit
+    id, title «(углублённый)», группировка по `(subject, grade, level)`;
+  - API: `CourseOut.level`, `CourseDetailOut.level`, фильтр
+    `GET /courses?level=base|advanced`; advanced-курс появляется только при
+    advanced-уроках; тесты уровней/стабильности base id;
+  - CHANGELOG/SPEC §6, отчёт `docs/sprint-reports/S-22a-2026-12-04.md`,
+    TASK-S-22a ✅.
 - **Sprint S-21a (`POST /ai/review-assist`, ADR-011; BackEnd):**
   - `backend/domains/ai/review.py` — AI-учитель: BOLA/force (reviewed), текст
     задания/метаданные/история попыток без отправки изображения, prompt-политика
