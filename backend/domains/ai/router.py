@@ -14,12 +14,14 @@ from app.deps import DbSession, require_role
 from app.errors import internal_error
 from app.ratelimit import enforce_rate_limit
 from app.schemas import Envelope
+from domains.ai import review as review_svc
 from domains.ai import service as ai_svc
 from domains.auth.models import User
 from domains.llm.gateway import LLMGateway
 
 router = APIRouter(prefix="/api/v1/ai", tags=["ai"])
 StudentOnly = Annotated[User, Depends(require_role("student"))]
+TeacherOnly = Annotated[User, Depends(require_role("teacher"))]
 
 
 class HintIn(CamelModel):
@@ -35,6 +37,29 @@ class HintOut(CamelModel):
 
     hint: str
     hints_used: int
+    provider: str | None
+
+
+class ReviewAssistIn(CamelModel):
+    """Запрос AI-анализа работы учителем."""
+
+    submission_id: uuid.UUID
+    force: bool = False
+
+
+class ReviewFlagOut(CamelModel):
+    """Флаг античита (только сигнал)."""
+
+    code: str
+    confidence: float | None = None
+
+
+class ReviewAssistOut(CamelModel):
+    """AI-анализ решения; вердикт не выставляется."""
+
+    analysis: str
+    flags: list[ReviewFlagOut]
+    confidence: float
     provider: str | None
 
 
@@ -88,6 +113,42 @@ async def hint(
         data=HintOut(
             hint=result.hint,
             hints_used=result.hints_used,
+            provider=result.provider,
+        )
+    )
+
+
+@router.post("/review-assist", response_model=Envelope[ReviewAssistOut])
+async def review_assist(
+    payload: ReviewAssistIn,
+    request: Request,
+    teacher: TeacherOnly,
+    session: DbSession,
+    gateway: GatewayDep,
+) -> Envelope[ReviewAssistOut]:
+    """AI-анализ решения учителем своего класса; вердикт не меняется."""
+    redis = _redis(request)
+    await enforce_rate_limit(
+        redis,
+        f"ai:review:teacher:{teacher.id}",
+        settings.ratelimit_ai_review_teacher_limit,
+        settings.ratelimit_ai_review_teacher_window_s,
+    )
+    result = await review_svc.review_assist(
+        session,
+        teacher,
+        gateway,
+        submission_id=payload.submission_id,
+        force=payload.force,
+    )
+    return Envelope(
+        data=ReviewAssistOut(
+            analysis=result.analysis,
+            flags=[
+                ReviewFlagOut(code=item.code, confidence=item.confidence)
+                for item in result.flags
+            ],
+            confidence=result.confidence,
             provider=result.provider,
         )
     )
