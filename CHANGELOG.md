@@ -19,6 +19,18 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-20a (ядро LLM-шлюза, ADR-010; BackEnd):**
+  - `backend/domains/llm/` — DTO/ошибки, HTTP-адаптеры без SDK:
+    `openai_compat`, `yandexgpt` (`extra.folder_id`), `gigachat`
+    (OAuth + кэш токена); ретраи только timeout/5xx, таймауты из settings;
+  - `LLMGateway` — порядок по priority/task (hint → локальные, review → сильные),
+    fallback, circuit breaker в Redis, месячные квоты (`llm_usage` vs
+    `monthly_*`/env) с hard-stop, запись usage (токены/стоимость/вызовы);
+  - `llm_providers.extra` JSONB (миграция `s20_llm_extra`) для folder_id/scope;
+  - ключи расшифровываются только на вызов, не логируются; тесты на
+    `httpx.MockTransport` (успех/5xx/timeout/401), fallback/circuit/квоты/usage;
+  - CHANGELOG/SPEC §6, отчёт `docs/sprint-reports/S-20a-2026-12-04.md`,
+    TASK-S-20a ✅.
 - **Sprint S-19a (админ-API и LLM-провайдеры, ADR-014; BackEnd):**
   - миграция `s19_llm_admin`: `llm_providers` (kind/name/base_url/model/
     api_key_enc/enabled/priority/лимиты) и `llm_usage` (дневные токены/стоимость/

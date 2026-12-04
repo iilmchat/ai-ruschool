@@ -1,9 +1,9 @@
 # TASK S-20a — BackEnd: ядро LLM-шлюза (провайдеры, маршруты, fallback, квоты)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Готово
 **Владелец:** BackEnd · **Зависимости:** S-19a ✅ (`llm_providers`/`llm_usage`, Fernet), ADR-010, ADR-014
-**Отчёт:** —
-**Коммит/ветка:** feat/s-20a-llm-gateway (создать при старте от origin/main)
+**Отчёт:** [S-20a-2026-12-04.md](../sprint-reports/S-20a-2026-12-04.md)
+**Коммит/ветка:** feat/s-20a-llm-gateway
 **Worktree:** `C:\Projects\AI\ai-ruschool-be`
 **Примечание:** AI-эндпоинты (`/ai/hint`, `/ai/review-assist`) — S-20b/S-21; здесь только ядро шлюза.
 
