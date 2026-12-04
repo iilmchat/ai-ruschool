@@ -71,16 +71,20 @@ async def test_advanced_course_appears_only_with_content(
     base_id = course_row_id("math", 1)
 
     advanced_before = await client.get(
-        "/api/v1/courses?level=advanced", headers=headers
+        "/api/v1/courses?subject=math&grade=1&level=advanced",
+        headers=headers,
     )
     assert advanced_before.json()["data"]["total"] == 0
+    all_before = await client.get("/api/v1/courses", headers=headers)
+    all_total_before = all_before.json()["data"]["total"]
 
     _, lesson_id, unit_slug, level = _make_advanced_lesson(tmp_path)
     await engine.dispose()
     await import_lessons(tmp_path, "published", engine)
     try:
         advanced = await client.get(
-            "/api/v1/courses?level=advanced", headers=headers
+            "/api/v1/courses?subject=math&grade=1&level=advanced",
+            headers=headers,
         )
         assert advanced.status_code == 200
         data = advanced.json()["data"]
@@ -107,7 +111,7 @@ async def test_advanced_course_appears_only_with_content(
         )
 
         all_courses = await client.get("/api/v1/courses", headers=headers)
-        assert all_courses.json()["data"]["total"] == 30
+        assert all_courses.json()["data"]["total"] == all_total_before + 1
     finally:
         async with engine.begin() as connection:
             await connection.execute(
