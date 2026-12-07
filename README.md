@@ -4,7 +4,7 @@
 автоматическая проверка тестами и загрузка решений школьников.**
 Классы 1–11. Старт — с математики.
 
-**Версия:** v1.1.0 — 3 предмета + advanced 7–9 (577 уроков, 32 курса), self-hosted шрифты, роль auditor
+**Версия:** v1.2.0 — 3 предмета + advanced 1–4/7–9 (673 урока, 36 курсов), Петерсон 1–4, изолированный CI
 · **© 2026 RuChating (iilmchat) · ai-ruschool**
 
 [![ci](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml)
@@ -146,6 +146,7 @@ pytest), `pwsh scripts/e2e.ps1 test` (Playwright + axe, mock, порт 3221),
 Все изменения — по [docs/development/RULES.md](docs/development/RULES.md):
 русский язык документации, conventional commits, спринт-отчёты, гейты качества,
 реестр KI, документация в том же коммите, что и код.
+
 
 
 
