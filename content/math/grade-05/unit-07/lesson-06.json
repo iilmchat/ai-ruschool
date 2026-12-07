@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g5-u3-l06",
+  "subject": "math",
+  "grade": 5,
+  "level": "advanced",
+  "unit": "adv-5-geometry",
+  "title": "Итог: окружность и конструкции",
+  "objectives": [
+    "Ученик различает радиус и диаметр",
+    "Ученик строит окружность",
+    "Ученик объясняет свойства"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: углубленный уровень: учебник в 2 частях; 1-е издание",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Окружность"
+      ],
+      "pages": "с. 44–51 (окружность)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Радиус соединяет центр с точкой окружности. Диаметр проходит через центр и равен двум радиусам."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Если радиус 3, то диаметр 6."
+    },
+    {
+      "type": "figure",
+      "content": "Окружность с центром O.",
+      "figure": {
+        "kind": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 3,
+        "labels": [
+          "O"
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 0,
+            "label": "A"
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "label": "B"
+          }
+        ],
+        "arc": {
+          "startDeg": 0,
+          "endDeg": 90
+        },
+        "alt": "Окружность с центром O, радиусом OA",
+        "desc": "OA — радиус, AB — дуга окружности; диаметр равен двум радиусам."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Все точки окружности находятся на одинаковом расстоянии от центра."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Чему равен диаметр, если радиус 5?",
+      "options": [
+        "2,5",
+        "5",
+        "10",
+        "25"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Диаметр равен двум радиусам."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Радиус окружности 5. Найди диаметр.",
+      "check": {
+        "kind": "numeric",
+        "value": 10,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5 · 2 = 10."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги построения окружности по порядку.",
+      "items": [
+        "провести окружность",
+        "отметить центр",
+        "задать радиус"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "отметить центр",
+          "задать радиус",
+          "провести окружность"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Центр, радиус, окружность."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини термин и определение.",
+      "pairs": [
+        {
+          "left": "радиус",
+          "right": "от центра до окружности"
+        },
+        {
+          "left": "диаметр",
+          "right": "через центр, два радиуса"
+        },
+        {
+          "left": "центр",
+          "right": "точка, равноудалённая от окружности"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "радиус",
+            "от центра до окружности"
+          ],
+          [
+            "диаметр",
+            "через центр, два радиуса"
+          ],
+          [
+            "центр",
+            "точка, равноудалённая от окружности"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Вспомни определения."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько радиусов в диаметре? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "2"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Диаметр равен двум радиусам."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "диаметр в два раза больше радиуса",
+        "радиус в два раза меньше диаметра",
+        "у окружности есть центр",
+        "диаметр равен радиусу"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Радиус окружности 7. Найди диаметр.",
+      "check": {
+        "kind": "numeric",
+        "value": 14,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 · 2 = 14."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Радиус 4. Чему равен диаметр?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 · 2 = 8."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Построй окружность радиусом 4 см и нарисуй симметричный узор. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Отметь центр и отложи радиус."
+      ]
+    }
+  ]
+}
