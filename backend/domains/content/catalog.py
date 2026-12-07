@@ -79,7 +79,10 @@ ADVANCED_CANONICAL_UNITS: Final[
     ("math", 9, "adv-9-algebra", "advanced"): (1, "Углублённая алгебра 9"),
     ("math", 9, "adv-9-geometry", "advanced"): (2, "Углублённая геометрия 9"),
     ("math", 9, "adv-9-functions", "advanced"): (3, "Функции и графики 9 (углублённо)"),
-    ("math", 9, "adv-9-probability-project", "advanced"): (4, "Вероятность и комбинаторика (углублённо)"),
+    ("math", 9, "adv-9-probability-project", "advanced"): (
+        4,
+        "Вероятность и комбинаторика (углублённо)",
+    ),
 }
 
 #: Версия курса по умолчанию (контент lesson.v1 пока единственная).
