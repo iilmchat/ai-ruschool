@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g10-u1-l08",
+  "subject": "math",
+  "grade": 10,
+  "level": "advanced",
+  "unit": "adv-10-algebra",
+  "title": "Итог: алгебра",
+  "objectives": [
+    "Ученик применяет преобразования",
+    "Ученик решает уравнения и неравенства",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва: 10-й класс: углублённый уровень: учебник по алгебре и началам математического анализа для физико-математических классов: в 2 частях; 1-е издание",
+      "authors": "Пратусевич М.Я., Столбов К.М., Головин А.Н.",
+      "publisher": "Просвещение",
+      "line": "pratusevich",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 74–83 (итог)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Алгебраические методы связаны: преобразования помогают решать уравнения, неравенства и системы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $x^2-4=0$ имеет корни −2 и 2; $(x+2)^2-(x-2)^2=8x$."
+    },
+    {
+      "type": "figure",
+      "content": "Парабола y = x² − 4.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^2-4",
+        "domain": [
+          -3,
+          3
+        ],
+        "yDomain": [
+          -4,
+          6
+        ],
+        "alt": "График функции y = x^2 - 4",
+        "desc": "Корни уравнения x² − 4 = 0 равны −2 и 2."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** График подтверждает число корней."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Каковы корни уравнения $x^2-4=0$?",
+      "options": [
+        "−2 и 2",
+        "0 и 4",
+        "2",
+        "−4 и 4"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "x² = 4, x = ±2."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "expression",
+      "prompt": "Упрости: $(x+2)^2-(x-2)^2$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "8*x",
+        "variables": [
+          "x"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Раскрой скобки, получится 8x."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения по порядку.",
+      "items": [
+        "записать ответ",
+        "выбрать метод",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "выбрать метод",
+          "записать ответ",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Метод, ответ, проверка."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини тему и формулу.",
+      "pairs": [
+        {
+          "left": "квадрат суммы",
+          "right": "$(a+b)^2$"
+        },
+        {
+          "left": "разность квадратов",
+          "right": "$a^2-b^2$"
+        },
+        {
+          "left": "дискриминант",
+          "right": "$b^2-4ac$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "квадрат суммы",
+            "$(a+b)^2$"
+          ],
+          [
+            "разность квадратов",
+            "$a^2-b^2$"
+          ],
+          [
+            "дискриминант",
+            "$b^2-4ac$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Вспомни формулы."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько корней имеет уравнение $x^2=-1$? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "0"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Квадрат не равен −1."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "x²−4=0 имеет корни ±2",
+        "x²+1=0 не имеет корней",
+        "D=b²−4ac",
+        "x²+1=0 имеет два корня"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди сумму корней уравнения $x^2=9$.",
+      "check": {
+        "kind": "numeric",
+        "value": 0,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Корни −3 и 3, сумма 0."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равен дискриминант выражения $x^2-6x+9$?",
+      "options": [
+        "0",
+        "9",
+        "36",
+        "72"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "D=36−36=0."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь итоговую карточку по алгебре 10 класса. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Включи формулы и пример."
+      ]
+    }
+  ]
+}
