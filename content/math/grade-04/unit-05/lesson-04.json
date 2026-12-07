@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u1-l04",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-numbers",
+  "title": "Смешанные числа",
+  "objectives": [
+    "Ученик читает смешанные числа",
+    "Ученик переводит в неправильную дробь",
+    "Ученик объясняет целую и дробную часть"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Смешанные числа"
+      ],
+      "pages": "с. 28–35 (смешанные числа)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Смешанное число состоит из целой и дробной части: $2\\frac{1}{4} = 2 + \\frac{1}{4}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2\\frac{1}{3} = \\frac{2 \\cdot 3 + 1}{3} = \\frac{7}{3}$."
+    },
+    {
+      "type": "figure",
+      "content": "Смешанные числа на луче.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "1",
+          "$1\\frac{1}{2}$",
+          "2",
+          "$2\\frac{1}{4}$",
+          "3"
+        ],
+        "domain": [
+          0,
+          3
+        ],
+        "alt": "Числовой луч со смешанными числами",
+        "desc": "Смешанное число стоит между целыми числами."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Целая часть показывает, сколько целых единиц взяли."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что означает число $2\\frac{1}{4}$?",
+      "options": [
+        "2 целых и 1/4",
+        "2 целых и 4/2",
+        "1 целая и 2/4",
+        "24"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 целых и одна четвёртая."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Запиши $3\\frac{1}{2}$ в виде неправильной дроби.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 7,
+        "denominator": 2,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(3 · 2 + 1)/2 = 7/2."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по возрастанию: 1 1/2, 2 1/4, 1 3/4.",
+      "items": [
+        "$1\\frac{1}{2}$",
+        "$2\\frac{1}{4}$",
+        "$1\\frac{3}{4}$"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "$1\\frac{1}{2}$",
+          "$1\\frac{3}{4}$",
+          "$2\\frac{1}{4}$"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала 1 1/2, затем 1 3/4, затем 2 1/4."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини смешанное число и неправильную дробь.",
+      "pairs": [
+        {
+          "left": "$2\\frac{1}{3}$",
+          "right": "$\\frac{7}{3}$"
+        },
+        {
+          "left": "$1\\frac{3}{4}$",
+          "right": "$\\frac{7}{4}$"
+        },
+        {
+          "left": "$3\\frac{1}{2}$",
+          "right": "$\\frac{7}{2}$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$2\\frac{1}{3}$",
+            "$\\frac{7}{3}$"
+          ],
+          [
+            "$1\\frac{3}{4}$",
+            "$\\frac{7}{4}$"
+          ],
+          [
+            "$3\\frac{1}{2}$",
+            "$\\frac{7}{2}$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Умножь целую часть на знаменатель и прибавь числитель."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько целых в числе $\\frac{9}{4}$? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "2"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9/4 = 2 1/4, целых 2."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери смешанные числа, которые больше 2.",
+      "options": [
+        "$2\\frac{1}{2}$",
+        "$1\\frac{3}{4}$",
+        "$3\\frac{1}{3}$",
+        "$2\\frac{1}{4}$"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Смотри на целую часть."
+      ],
+      "solutionSteps": [
+        "2 1/2, 3 1/3 и 2 1/4 больше 2."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Запиши $4\\frac{1}{3}$ в виде неправильной дроби.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 13,
+        "denominator": 3,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(4 · 3 + 1)/3 = 13/3."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое смешанное число соответствует $\\frac{7}{3}$?",
+      "options": [
+        "$1\\frac{1}{3}$",
+        "$2\\frac{1}{3}$",
+        "$3\\frac{1}{3}$",
+        "$2\\frac{2}{3}$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7/3 = 2 1/3."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй модель числа $2\\frac{1}{2}$ и объясни, что означают целая и дробная части. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Две целые фигуры и половина третьей."
+      ]
+    }
+  ]
+}

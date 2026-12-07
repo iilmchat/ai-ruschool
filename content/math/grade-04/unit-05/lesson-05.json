@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u1-l05",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-numbers",
+  "title": "Оценка дробей",
+  "objectives": [
+    "Ученик сравнивает дробь с 1/2",
+    "Ученик оценивает величину",
+    "Ученик объясняет выбор"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Оценка дробей"
+      ],
+      "pages": "с. 36–43 (оценка дробей)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Чтобы быстро оценить дробь, сравни её с $\\frac{1}{2}$. Если числитель меньше половины знаменателя, дробь меньше $\\frac{1}{2}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{3}{8} < \\frac{1}{2}$, а $\\frac{5}{8} > \\frac{1}{2}$."
+    },
+    {
+      "type": "figure",
+      "content": "Сравнение с половиной.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "3/8",
+            "value": 3
+          },
+          {
+            "label": "4/8",
+            "value": 4
+          },
+          {
+            "label": "5/8",
+            "value": 5
+          }
+        ],
+        "alt": "Столбцы: 3/8, 4/8 и 5/8",
+        "desc": "4/8 — половина; 3/8 меньше половины, 5/8 больше."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Оценка помогает проверить ответ без точного сравнения."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "К какому числу ближе $\\frac{7}{8}$?",
+      "options": [
+        "0",
+        "$\\frac{1}{2}$",
+        "1",
+        "2"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7/8 близко к 1."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Какая дробь больше $\\frac{1}{2}$: $\\frac{2}{5}$ или $\\frac{3}{5}$? Запиши её.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 3,
+        "denominator": 5,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3/5 > 1/2."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь дроби по возрастанию: 3/4, 1/4, 2/4.",
+      "items": [
+        "$\\frac{3}{4}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{2}{4}$"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "$\\frac{1}{4}$",
+          "$\\frac{2}{4}$",
+          "$\\frac{3}{4}$"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "1/4, 2/4, 3/4."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини дробь и сравнение с $\\frac{1}{2}$.",
+      "pairs": [
+        {
+          "left": "$\\frac{1}{4}$",
+          "right": "меньше"
+        },
+        {
+          "left": "$\\frac{3}{4}$",
+          "right": "больше"
+        },
+        {
+          "left": "$\\frac{2}{4}$",
+          "right": "равна"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$\\frac{1}{4}$",
+            "меньше"
+          ],
+          [
+            "$\\frac{3}{4}$",
+            "больше"
+          ],
+          [
+            "$\\frac{2}{4}$",
+            "равна"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни с 2/4."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сравни $\\frac{4}{9}$ с $\\frac{1}{2}$. Запиши слово: больше или меньше.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "меньше"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4/9 < 1/2."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери дроби, которые больше $\\frac{1}{2}$.",
+      "options": [
+        "$\\frac{3}{5}$",
+        "$\\frac{4}{8}$",
+        "$\\frac{7}{10}$",
+        "$\\frac{2}{6}$"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни числитель с половиной знаменателя."
+      ],
+      "solutionSteps": [
+        "3/5 и 7/10 больше 1/2."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Запиши дробь со знаменателем 8, равную $\\frac{1}{2}$.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 4,
+        "denominator": 8,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "1/2 = 4/8."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какая дробь ближе всего к 1?",
+      "options": [
+        "$\\frac{7}{8}$",
+        "$\\frac{3}{8}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{1}{8}$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7/8 ближе всего к 1."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши пять дробей и сравни каждую с $\\frac{1}{2}$. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни числитель с половиной знаменателя."
+      ]
+    }
+  ]
+}

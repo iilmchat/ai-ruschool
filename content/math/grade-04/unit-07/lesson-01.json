@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u3-l01",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-geometry",
+  "title": "Углы",
+  "objectives": [
+    "Ученик различает виды углов",
+    "Ученик измеряет углы",
+    "Ученик объясняет свойства"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Углы"
+      ],
+      "pages": "с. 4–11 (углы)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Угол измеряют в градусах. Прямой угол равен 90°, острый меньше 90°, тупой больше 90°, но меньше 180°."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 45° — острый угол, 90° — прямой, 120° — тупой."
+    },
+    {
+      "type": "figure",
+      "content": "Прямой угол AOB.",
+      "figure": {
+        "kind": "angle",
+        "vertices": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "labels": [
+          "A",
+          "O",
+          "B"
+        ],
+        "marks": [
+          "90°"
+        ],
+        "alt": "Прямой угол AOB",
+        "desc": "Угол AOB равен 90 градусам, поэтому он прямой."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Сумма смежных углов равна 180°."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько градусов в прямом угле?",
+      "options": [
+        "45",
+        "90",
+        "120",
+        "180"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Прямой угол равен 90°."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Один из смежных углов равен 60°. Найди второй.",
+      "check": {
+        "kind": "numeric",
+        "value": 120,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "180 − 60 = 120."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь углы по возрастанию: 45°, 90°, 120°.",
+      "items": [
+        "90°",
+        "45°",
+        "120°"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "45°",
+          "90°",
+          "120°"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "45, 90, 120."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини угол и его вид.",
+      "pairs": [
+        {
+          "left": "45°",
+          "right": "острый"
+        },
+        {
+          "left": "90°",
+          "right": "прямой"
+        },
+        {
+          "left": "120°",
+          "right": "тупой"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "45°",
+            "острый"
+          ],
+          [
+            "90°",
+            "прямой"
+          ],
+          [
+            "120°",
+            "тупой"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни с 90°."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько градусов в развёрнутом угле? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "180"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Развёрнутый угол равен 180°."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери острые углы.",
+      "options": [
+        "30°",
+        "45°",
+        "90°",
+        "60°"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Острый угол меньше 90°."
+      ],
+      "solutionSteps": [
+        "30°, 45° и 60° острые."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Один из смежных углов равен 70°. Найди второй.",
+      "check": {
+        "kind": "numeric",
+        "value": 110,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "180 − 70 = 110."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какой угол тупой?",
+      "options": [
+        "30°",
+        "60°",
+        "90°",
+        "120°"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 3
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "120° больше 90°."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй острый, прямой и тупой углы. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Подпиши виды углов."
+      ]
+    }
+  ]
+}

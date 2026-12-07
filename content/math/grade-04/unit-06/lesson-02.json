@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u2-l02",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-fractions",
+  "title": "Вычитание дробей с одинаковыми знаменателями",
+  "objectives": [
+    "Ученик вычитает дроби",
+    "Ученик объясняет правило",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Вычитание дробей"
+      ],
+      "pages": "с. 12–19 (вычитание дробей)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** При одинаковых знаменателях вычитают числители, а знаменатель оставляют прежним: $\\frac{7}{9} - \\frac{4}{9} = \\frac{3}{9}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{8}{11} - \\frac{5}{11} = \\frac{3}{11}$."
+    },
+    {
+      "type": "figure",
+      "content": "Модель вычитания дробей.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "7/9",
+            "value": 7
+          },
+          {
+            "label": "4/9",
+            "value": 4
+          },
+          {
+            "label": "3/9",
+            "value": 3
+          }
+        ],
+        "alt": "Столбцы: 7/9, 4/9 и 3/9",
+        "desc": "Из семи девятых вычли четыре девятых, осталось три девятых."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Вычитаем части одного и того же целого."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как вычесть дроби с одинаковыми знаменателями?",
+      "options": [
+        "вычесть числители, знаменатель оставить",
+        "вычесть знаменатели",
+        "вычесть и числители, и знаменатели",
+        "разделить числители"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Вычитаем только числители."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{9}{11} - \\frac{5}{11}$.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 4,
+        "denominator": 11,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 − 5 = 4, знаменатель 11."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги вычитания дробей по порядку.",
+      "items": [
+        "записать ответ",
+        "вычесть числители",
+        "проверить знаменатель"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "вычесть числители",
+          "проверить знаменатель",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Вычитаем числители, сохраняем знаменатель, записываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и разность.",
+      "pairs": [
+        {
+          "left": "$\\frac{8}{10} - \\frac{3}{10}$",
+          "right": "$\\frac{5}{10}$"
+        },
+        {
+          "left": "$\\frac{6}{7} - \\frac{2}{7}$",
+          "right": "$\\frac{4}{7}$"
+        },
+        {
+          "left": "$\\frac{9}{12} - \\frac{5}{12}$",
+          "right": "$\\frac{4}{12}$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$\\frac{8}{10} - \\frac{3}{10}$",
+            "$\\frac{5}{10}$"
+          ],
+          [
+            "$\\frac{6}{7} - \\frac{2}{7}$",
+            "$\\frac{4}{7}$"
+          ],
+          [
+            "$\\frac{9}{12} - \\frac{5}{12}$",
+            "$\\frac{4}{12}$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Вычти числители."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Что остаётся неизменным при вычитании дробей с одинаковыми знаменателями? Запиши слово.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "знаменатель"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Знаменатель не меняется."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные разности.",
+      "options": [
+        "$\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6}$",
+        "$\\frac{7}{8} - \\frac{4}{8} = \\frac{3}{8}$",
+        "$\\frac{9}{10} - \\frac{5}{10} = \\frac{4}{10}$",
+        "$\\frac{6}{9} - \\frac{2}{9} = \\frac{5}{9}$"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Вычитай только числители."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 3-я разности верны; 6/9 − 2/9 = 4/9."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{11}{12} - \\frac{7}{12}$.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 4,
+        "denominator": 12,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "11 − 7 = 4, знаменатель 12."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равна разность $\\frac{8}{9} - \\frac{3}{9}$?",
+      "options": [
+        "$\\frac{5}{9}$",
+        "$\\frac{5}{18}$",
+        "$\\frac{3}{9}$",
+        "$\\frac{11}{9}$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 − 3 = 5."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй модель и вычти две дроби с одинаковыми знаменателями. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Покажи целое и остаток."
+      ]
+    }
+  ]
+}
