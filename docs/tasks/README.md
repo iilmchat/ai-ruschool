@@ -93,6 +93,15 @@
 | [TASK-S-22b](TASK-S-22b.md) | PII-маскирование LLM + FinOps-точность (KI-011) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-22c](TASK-S-22c.md) | UI: бейдж «углублённый» и фильтр уровня в каталоге | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-22c-2026-12-04.md](../sprint-reports/S-22c-2026-12-04.md) |
 | [TASK-M3](TASK-M3.md) | Углублённая геометрия 7: adv-7-geometry (8 уроков) + рубрика доказательств | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M3-2026-12-04.md](../sprint-reports/M3-2026-12-04.md) |
+| [TASK-M4](TASK-M4.md) | Advanced 8: `adv-8-algebra` (10) + `adv-8-geometry` (8) | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-M5](TASK-M5.md) | Advanced 9: `adv-9-algebra` (8) + `adv-9-geometry` (8) | контент-агент | ⬜ Готова после M4 | — |
+| [TASK-M6](TASK-M6.md) | Петерсон 1 класс (24 урока) | контент-агент | ⬜ Готова к старту | — |
+| [TASK-M7](TASK-M7.md) | Петерсон 2 класс (24 урока) | контент-агент | ⬜ Готова после M6 | — |
+| [TASK-M8](TASK-M8.md) | Петерсон 3 класс (24 урока) | контент-агент | ⬜ Готова после M7 | — |
+| [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ⬜ Готова после M8 | — |
+| [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
+| [TASK-S-23b](TASK-S-23b.md) | Роль `auditor` (read-only аудит) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
+| [TASK-S-23c](TASK-S-23c.md) | Диагностика локального `ci.ps1` (флака 543) | BackEnd/Infra | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-M1](TASK-M1.md) | Методист: концепция и план углублённых курсов | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M1-2026-12-04.md](../sprint-reports/M1-2026-12-04.md) |
 
 
