@@ -19,6 +19,21 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-23b (роль `auditor`, read-only аудит; BackEnd):**
+  - `USER_ROLES`/`ck_users_role` += `auditor`; миграция `s23_auditor_role`
+    (существующие роли не меняются); identity staff: email обязателен,
+    login NULL;
+  - auditor: GET `/admin/audit`, `/admin/users`, `/admin/providers`,
+    `/admin/quotas`, `/admin/classes`; любые POST/PUT/PATCH/DELETE → 403
+    `forbidden`; admin — без изменений;
+  - `/admin/users` для auditor — только служебные поля: email/login скрыты,
+    displayName `[name]`, поиск `q` не ищет по ПДн;
+  - RLS: auditor получает только SELECT `class_members` (для memberCount),
+    попытки/решения/согласия недоступны;
+  - JWT несёт роль, dependency `require_auditor_or_admin`; чтение auditor не
+    аудируется (решение MVP, задокументировано);
+  - тесты матрицы прав/JWT/миграции; SPEC §6, CHANGELOG, отчёт,
+    TASK-S-23b ✅.
 - (пустая секция — изменения следующего релиза)
 
 ## [1.0.0] — 2026-12-04
