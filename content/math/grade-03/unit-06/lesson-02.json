@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u2-l02",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-multiplication",
+  "title": "Внетабличное умножение",
+  "objectives": [
+    "Ученик раскладывает множитель",
+    "Ученик умножает по частям",
+    "Ученик объясняет способ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Внетабличное умножение"
+      ],
+      "pages": "с. 12–19 (внетабличное умножение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Число можно разложить на десятки и единицы: 23 · 4 = 20 · 4 + 3 · 4."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 32 · 3 = 30 · 3 + 2 · 3 = 90 + 6 = 96."
+    },
+    {
+      "type": "figure",
+      "content": "Схема умножения по частям.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "30 · 3",
+            "value": 90
+          },
+          {
+            "label": "2 · 3",
+            "value": 6
+          }
+        ],
+        "alt": "Схема: 30 умножить на 3 и 2 умножить на 3",
+        "desc": "32 · 3 = 90 + 6 = 96."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Умножение по частям опирается на распределительный закон."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как вычислить 24 · 3?",
+      "options": [
+        "20 · 3 + 4 · 3",
+        "20 + 4 · 3",
+        "24 + 3",
+        "20 · 4 + 3"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "24 = 20 + 4.",
+        "20 · 3 + 4 · 3 = 72."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 31 · 4?",
+      "check": {
+        "kind": "numeric",
+        "value": 124,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "30 · 4 + 1 · 4 = 120 + 4 = 124."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги умножения по частям по порядку.",
+      "items": [
+        "сложить",
+        "разложить число",
+        "умножить части"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "разложить число",
+          "умножить части",
+          "сложить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Раскладываем, умножаем, складываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и ответ.",
+      "pairs": [
+        {
+          "left": "21 · 3",
+          "right": "63"
+        },
+        {
+          "left": "42 · 2",
+          "right": "84"
+        },
+        {
+          "left": "13 · 5",
+          "right": "65"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "21 · 3",
+            "63"
+          ],
+          [
+            "42 · 2",
+            "84"
+          ],
+          [
+            "13 · 5",
+            "65"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Умножь по частям."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши ответ: 25 · 4.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "100"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "20 · 4 + 5 · 4 = 80 + 20 = 100."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные равенства.",
+      "options": [
+        "23 · 3 = 69",
+        "14 · 5 = 70",
+        "32 · 4 = 128",
+        "21 · 4 = 82"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь умножение по частям."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; 21 · 4 = 84."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 41 · 2?",
+      "check": {
+        "kind": "numeric",
+        "value": 82,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "40 · 2 + 1 · 2 = 82."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Сколько будет 33 · 3?",
+      "options": [
+        "66",
+        "99",
+        "103",
+        "109"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "30 · 3 + 3 · 3 = 90 + 9 = 99."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли 24 · 3 по частям и запиши шаги. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "24 = 20 + 4.",
+        "20 · 3 + 4 · 3 = 72."
+      ]
+    }
+  ]
+}

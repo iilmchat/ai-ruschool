@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u2-l06",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-multiplication",
+  "title": "Текстовые задачи на умножение",
+  "objectives": [
+    "Ученик выбирает действие",
+    "Ученик решает задачу",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Текстовые задачи"
+      ],
+      "pages": "с. 44–51 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Если в задаче несколько равных групп, помогает умножение. Если известно целое и число групп, помогает деление."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В 6 коробках по 8 карандашей: 6 · 8 = 48."
+    },
+    {
+      "type": "figure",
+      "content": "Шесть групп по 8.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "1",
+            "value": 8
+          },
+          {
+            "label": "2",
+            "value": 8
+          },
+          {
+            "label": "3",
+            "value": 8
+          },
+          {
+            "label": "4",
+            "value": 8
+          },
+          {
+            "label": "5",
+            "value": 8
+          },
+          {
+            "label": "6",
+            "value": 8
+          }
+        ],
+        "alt": "Шесть групп по 8 карандашей",
+        "desc": "6 · 8 = 48 карандашей."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Проверка помогает понять, подходит ли ответ."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "В 4 коробках по 7 карандашей. Какое действие нужно?",
+      "options": [
+        "умножение",
+        "деление",
+        "вычитание",
+        "сравнение"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Равные группы — умножение."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В 7 коробках по 9 карандашей. Сколько карандашей?",
+      "check": {
+        "kind": "numeric",
+        "value": 63,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 · 9 = 63."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения задачи по порядку.",
+      "items": [
+        "решить",
+        "прочитать",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "прочитать",
+          "решить",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Читаем, решаем, проверяем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и выражение.",
+      "pairs": [
+        {
+          "left": "5 пакетов по 6",
+          "right": "5 · 6"
+        },
+        {
+          "left": "48 разделили на 6",
+          "right": "48 : 6"
+        },
+        {
+          "left": "3 ряда по 9",
+          "right": "3 · 9"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "5 пакетов по 6",
+            "5 · 6"
+          ],
+          [
+            "48 разделили на 6",
+            "48 : 6"
+          ],
+          [
+            "3 ряда по 9",
+            "3 · 9"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Выбери действие."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши ответ: 8 · 7.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "56"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 · 7 = 56."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери задачи, которые решаются умножением.",
+      "options": [
+        "4 коробки по 7",
+        "36 разделили на 6",
+        "5 пакетов по 8",
+        "9 рядов по 3"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Ищи равные группы."
+      ],
+      "solutionSteps": [
+        "1-я, 3-я и 4-я задачи."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 6 · 9?",
+      "check": {
+        "kind": "numeric",
+        "value": 54,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 · 9 = 54."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Семерым детям дали по 4 наклейки. Сколько наклеек всего?",
+      "options": [
+        "11",
+        "24",
+        "28",
+        "32"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 · 4 = 28."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на умножение и реши её. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Запиши условие и решение."
+      ]
+    }
+  ]
+}

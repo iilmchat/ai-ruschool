@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u3-l02",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-geometry",
+  "title": "Периметр и площадь",
+  "objectives": [
+    "Ученик различает периметр и площадь",
+    "Ученик вычисляет обе величины",
+    "Ученик объясняет разницу"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Периметр и площадь"
+      ],
+      "pages": "с. 12–19 (периметр и площадь)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Периметр — длина границы, площадь — число квадратных единиц внутри. Это разные величины."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Прямоугольник 7 на 4: P = 7 + 4 + 7 + 4 = 22, S = 7 · 4 = 28."
+    },
+    {
+      "type": "figure",
+      "content": "Прямоугольник 7 на 4.",
+      "figure": {
+        "kind": "polygon",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "marks": [
+          "right_angle:A",
+          "right_angle:B",
+          "right_angle:C",
+          "right_angle:D"
+        ],
+        "closed": true,
+        "alt": "Прямоугольник ABCD со сторонами 7 и 4",
+        "desc": "Граница имеет длину 22, а внутри помещается 28 квадратных единиц."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Периметр измеряют в сантиметрах, площадь — в квадратных сантиметрах."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что показывает площадь?",
+      "options": [
+        "число квадратных единиц внутри",
+        "длину границы",
+        "высоту",
+        "объём"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Площадь — это внутренняя часть фигуры."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Прямоугольник 8 на 3. Найди периметр.",
+      "check": {
+        "kind": "numeric",
+        "value": 22,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 + 3 + 8 + 3 = 22."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения по порядку.",
+      "items": [
+        "найти площадь",
+        "найти периметр",
+        "измерить стороны"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "измерить стороны",
+          "найти периметр",
+          "найти площадь"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Измеряем, затем периметр, затем площадь."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини вопрос и ответ.",
+      "pairs": [
+        {
+          "left": "периметр квадрата 3",
+          "right": "12"
+        },
+        {
+          "left": "площадь квадрата 3",
+          "right": "9"
+        },
+        {
+          "left": "периметр прямоугольника 6 и 4",
+          "right": "20"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "периметр квадрата 3",
+            "12"
+          ],
+          [
+            "площадь квадрата 3",
+            "9"
+          ],
+          [
+            "периметр прямоугольника 6 и 4",
+            "20"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Периметр — сумма сторон, площадь — произведение."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Прямоугольник 5 на 8. Запиши площадь.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "40"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5 · 8 = 40."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные равенства.",
+      "options": [
+        "периметр 7 и 3 — 20",
+        "площадь 7 и 3 — 21",
+        "периметр квадрата 6 — 24",
+        "площадь квадрата 6 — 30"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; площадь квадрата 6 равна 36."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Прямоугольник 9 на 5. Найди периметр.",
+      "check": {
+        "kind": "numeric",
+        "value": 28,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 + 5 + 9 + 5 = 28."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Квадрат со стороной 8. Чему равна площадь?",
+      "options": [
+        "16",
+        "32",
+        "64",
+        "80"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 · 8 = 64."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй прямоугольник 8 на 5 и найди его периметр и площадь. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "P = 8 + 5 + 8 + 5 = 26.",
+        "S = 8 · 5 = 40."
+      ]
+    }
+  ]
+}

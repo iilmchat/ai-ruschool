@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u2-l03",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-multiplication",
+  "title": "Распределительный закон",
+  "objectives": [
+    "Ученик применяет закон",
+    "Ученик раскрывает скобки",
+    "Ученик объясняет равенство"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Распределительный закон"
+      ],
+      "pages": "с. 20–27 (распределительный закон)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Распределительный закон: a · (b + c) = a · b + a · c. Число умножается на каждое слагаемое."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 6 · (10 + 2) = 6 · 10 + 6 · 2 = 60 + 12 = 72."
+    },
+    {
+      "type": "figure",
+      "content": "Схема распределительного закона.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "6 · 10",
+            "value": 60
+          },
+          {
+            "label": "6 · 2",
+            "value": 12
+          }
+        ],
+        "alt": "Схема: 6 умножить на 10 и 6 умножить на 2",
+        "desc": "6 · (10 + 2) = 60 + 12 = 72."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Закон позволяет считать большие произведения по частям."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как раскрыть 7 · (10 + 3)?",
+      "options": [
+        "70 + 21",
+        "70 + 3",
+        "7 + 13",
+        "70 · 21"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 · 10 + 7 · 3 = 70 + 21."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 8 · (10 + 4)?",
+      "check": {
+        "kind": "numeric",
+        "value": 112,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "80 + 32 = 112."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги по порядку.",
+      "items": [
+        "сложить",
+        "умножить каждую часть",
+        "разложить число"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "разложить число",
+          "умножить каждую часть",
+          "сложить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Раскладываем, умножаем, складываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и его разложение.",
+      "pairs": [
+        {
+          "left": "5 · (20 + 3)",
+          "right": "100 + 15"
+        },
+        {
+          "left": "4 · (30 + 2)",
+          "right": "120 + 8"
+        },
+        {
+          "left": "6 · (10 + 7)",
+          "right": "60 + 42"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "5 · (20 + 3)",
+            "100 + 15"
+          ],
+          [
+            "4 · (30 + 2)",
+            "120 + 8"
+          ],
+          [
+            "6 · (10 + 7)",
+            "60 + 42"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Умножь на каждое слагаемое."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши ответ: 9 · (10 + 5).",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "135"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "90 + 45 = 135."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные разложения.",
+      "options": [
+        "6 · (10 + 4) = 60 + 24",
+        "7 · (20 + 1) = 140 + 7",
+        "8 · (10 + 5) = 80 + 5",
+        "5 · (30 + 2) = 150 + 10"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Умножь на каждое слагаемое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 4-е верны; 8 · 15 = 80 + 40."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 7 · (20 + 3)?",
+      "check": {
+        "kind": "numeric",
+        "value": 161,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "140 + 21 = 161."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Сколько будет 4 · (30 + 5)?",
+      "options": [
+        "120",
+        "135",
+        "140",
+        "145"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "120 + 20 = 140."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли 6 · 14 с помощью распределительного закона. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "6 · (10 + 4) = 60 + 24 = 84."
+      ]
+    }
+  ]
+}

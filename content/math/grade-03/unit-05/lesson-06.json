@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u1-l06",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-numbers",
+  "title": "Итог: числа и оценка",
+  "objectives": [
+    "Ученик применяет разряды",
+    "Ученик сравнивает и округляет",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 44–51 (итог)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Многозначное число можно разложить, сравнить, округлить и оценить. Выбор действия зависит от вопроса."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 5 600 > 4 990; 3 200 ≈ 3 000."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая для повторения.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "2000",
+          "4000",
+          "6000",
+          "8000"
+        ],
+        "domain": [
+          0,
+          8200
+        ],
+        "alt": "Числовая прямая с числами 2000, 4000, 6000, 8000",
+        "desc": "Повторяем сравнение и округление многозначных чисел."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Оценка помогает проверить точный ответ."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько тысяч в числе 9 876?",
+      "options": [
+        "9",
+        "8",
+        "7",
+        "6"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 876 = 9 000 + 876.",
+        "Тысяч 9."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Запиши число: 6 000 + 500 + 30 + 2.",
+      "check": {
+        "kind": "numeric",
+        "value": 6532,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 000 + 500 + 30 + 2 = 6 532."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по возрастанию: 5 600, 4 990, 6 100.",
+      "items": [
+        "5 600",
+        "4 990",
+        "6 100"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "4 990",
+          "5 600",
+          "6 100"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "4 990, 5 600, 6 100."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и результат округления.",
+      "pairs": [
+        {
+          "left": "3 400",
+          "right": "3 000"
+        },
+        {
+          "left": "3 600",
+          "right": "4 000"
+        },
+        {
+          "left": "8 400",
+          "right": "8 000"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "3 400",
+            "3 000"
+          ],
+          [
+            "3 600",
+            "4 000"
+          ],
+          [
+            "8 400",
+            "8 000"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Смотри на сотни."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Округли 7 800 до тысяч. Запиши результат.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "8000"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Сотен 8, значит 7 800 ≈ 8 000."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "5 600 > 4 990",
+        "9 000 − 4 000 = 5 000",
+        "3 200 ≈ 3 000",
+        "6 700 ≈ 6 000"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; 6 700 ≈ 7 000."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди сумму 4 300 + 2 600.",
+      "check": {
+        "kind": "numeric",
+        "value": 6900,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 300 + 2 600 = 6 900."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое число самое большое?",
+      "options": [
+        "8 070",
+        "8 700",
+        "8 007",
+        "8 770"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 3
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 770 — самое большое."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай три многозначных числа, сравни их и округли. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни и округли каждое число."
+      ]
+    }
+  ]
+}

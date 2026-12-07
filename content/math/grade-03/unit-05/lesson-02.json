@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u1-l02",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-numbers",
+  "title": "Сравнение многозначных чисел",
+  "objectives": [
+    "Ученик сравнивает числа",
+    "Ученик объясняет сравнение",
+    "Ученик находит разницу"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Сравнение чисел"
+      ],
+      "pages": "с. 12–19 (сравнение)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Сначала сравнивают число цифр: больше то число, где цифр больше. Если цифр поровну, сравнивают старшие разряды."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 5 320 > 4 980, потому что 5 тысяч больше 4 тысяч."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая для сравнения.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "1000",
+          "2000",
+          "3000",
+          "4000",
+          "5000",
+          "6000"
+        ],
+        "domain": [
+          0,
+          6200
+        ],
+        "alt": "Числовая прямая от 1000 до 6000",
+        "desc": "Чем правее число, тем оно больше."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Большее число стоит правее на числовой прямой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое число больше: 6 405 или 6 450?",
+      "options": [
+        "6 405",
+        "6 450",
+        "одинаково",
+        "не знаю"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Тысячи равны, сотни равны.",
+        "Сравни десятки: 5 > 0."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "На сколько 7 000 больше 4 000?",
+      "check": {
+        "kind": "numeric",
+        "value": 3000,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 000 − 4 000 = 3 000."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по возрастанию: 3 200, 2 900, 4 100.",
+      "items": [
+        "3 200",
+        "2 900",
+        "4 100"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "2 900",
+          "3 200",
+          "4 100"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "2 900, 3 200, 4 100."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару и знак сравнения.",
+      "pairs": [
+        {
+          "left": "5 320 и 4 980",
+          "right": ">"
+        },
+        {
+          "left": "2 700 и 2 750",
+          "right": "<"
+        },
+        {
+          "left": "6 100 и 6 100",
+          "right": "="
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "5 320 и 4 980",
+            ">"
+          ],
+          [
+            "2 700 и 2 750",
+            "<"
+          ],
+          [
+            "6 100 и 6 100",
+            "="
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни старшие разряды."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "single_choice",
+      "prompt": "Какой знак нужно поставить: 4 899 … 4 901?",
+      "options": [
+        "<",
+        ">",
+        "=",
+        "нельзя сравнить"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 899 меньше 4 901."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные записи.",
+      "options": [
+        "5 300 > 4 999",
+        "7 200 < 7 020",
+        "3 450 = 3 450",
+        "8 100 > 8 010"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни разряды."
+      ],
+      "solutionSteps": [
+        "1-я, 3-я и 4-я записи верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "На сколько 9 000 больше 5 000?",
+      "check": {
+        "kind": "numeric",
+        "value": 4000,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 000 − 5 000 = 4 000."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое число самое большое?",
+      "options": [
+        "7 450",
+        "7 540",
+        "7 405",
+        "7 045"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Сравни сотни: 5 больше 4 и 0."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши три пары многозначных чисел и поставь знаки сравнения. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни тысячи, затем сотни."
+      ]
+    }
+  ]
+}
