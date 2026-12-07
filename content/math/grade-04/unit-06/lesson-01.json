@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u2-l01",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-fractions",
+  "title": "Сложение дробей с одинаковыми знаменателями",
+  "objectives": [
+    "Ученик складывает дроби",
+    "Ученик объясняет правило",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Сложение дробей"
+      ],
+      "pages": "с. 4–11 (сложение дробей)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** При одинаковых знаменателях складывают числители, а знаменатель оставляют прежним: $\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\frac{3}{10} + \\frac{4}{10} = \\frac{7}{10}$."
+    },
+    {
+      "type": "figure",
+      "content": "Модель сложения дробей.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "2/7",
+            "value": 2
+          },
+          {
+            "label": "3/7",
+            "value": 3
+          },
+          {
+            "label": "5/7",
+            "value": 5
+          }
+        ],
+        "alt": "Столбцы: 2/7, 3/7 и 5/7",
+        "desc": "Две седьмых и три седьмых вместе дают пять седьмых."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Знаменатель показывает размер долей, он не меняется."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как сложить дроби с одинаковыми знаменателями?",
+      "options": [
+        "сложить числители, знаменатель оставить",
+        "сложить знаменатели",
+        "сложить и числители, и знаменатели",
+        "умножить числители"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Складываем только числители."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{3}{10} + \\frac{4}{10}$.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 7,
+        "denominator": 10,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 + 4 = 7, знаменатель 10."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги сложения дробей по порядку.",
+      "items": [
+        "записать ответ",
+        "сложить числители",
+        "проверить знаменатель"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "сложить числители",
+          "проверить знаменатель",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Складываем числители, сохраняем знаменатель, записываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и сумму.",
+      "pairs": [
+        {
+          "left": "$\\frac{1}{5} + \\frac{2}{5}$",
+          "right": "$\\frac{3}{5}$"
+        },
+        {
+          "left": "$\\frac{3}{8} + \\frac{2}{8}$",
+          "right": "$\\frac{5}{8}$"
+        },
+        {
+          "left": "$\\frac{4}{9} + \\frac{3}{9}$",
+          "right": "$\\frac{7}{9}$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$\\frac{1}{5} + \\frac{2}{5}$",
+            "$\\frac{3}{5}$"
+          ],
+          [
+            "$\\frac{3}{8} + \\frac{2}{8}$",
+            "$\\frac{5}{8}$"
+          ],
+          [
+            "$\\frac{4}{9} + \\frac{3}{9}$",
+            "$\\frac{7}{9}$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сложи числители."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Как называется число над чертой дроби? Запиши слово.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "числитель"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Над чертой стоит числитель."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные суммы.",
+      "options": [
+        "$\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}$",
+        "$\\frac{4}{9} + \\frac{2}{9} = \\frac{6}{9}$",
+        "$\\frac{3}{5} + \\frac{1}{5} = \\frac{4}{5}$",
+        "$\\frac{2}{8} + \\frac{3}{8} = \\frac{6}{8}$"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Складывай только числители."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 3-я суммы верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $\\frac{5}{12} + \\frac{4}{12}$.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 9,
+        "denominator": 12,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5 + 4 = 9, знаменатель 12."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равна сумма $\\frac{1}{6} + \\frac{4}{6}$?",
+      "options": [
+        "$\\frac{5}{6}$",
+        "$\\frac{5}{12}$",
+        "$\\frac{4}{6}$",
+        "$\\frac{1}{6}$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "1 + 4 = 5."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй модель и сложи две дроби с одинаковыми знаменателями. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Покажи доли и сумму."
+      ]
+    }
+  ]
+}

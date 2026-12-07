@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u2-l03",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-fractions",
+  "title": "Сложение смешанных чисел",
+  "objectives": [
+    "Ученик складывает смешанные числа",
+    "Ученик объясняет порядок",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Смешанные числа"
+      ],
+      "pages": "с. 20–27 (сложение смешанных чисел)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** При сложении смешанных чисел отдельно складывают целые части и дробные части."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2\\frac{1}{5} + 1\\frac{3}{5} = 3\\frac{4}{5}$."
+    },
+    {
+      "type": "figure",
+      "content": "Смешанные числа на луче.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "domain": [
+          0,
+          4
+        ],
+        "alt": "Числовой луч от 0 до 4",
+        "desc": "Сумма смешанных чисел стоит между целыми числами."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Если дробная часть становится больше 1, выделяют целую часть."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как сложить $1\\frac{1}{4}$ и $2\\frac{2}{4}$?",
+      "options": [
+        "сложить целые и дробные части отдельно",
+        "сложить только числители",
+        "сложить только целые",
+        "перемножить части"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Целые и дробные части складывают отдельно."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $1\\frac{2}{5} + 2\\frac{1}{5}$. Запиши неправильной дробью.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 18,
+        "denominator": 5,
+        "requireSimplified": false
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 3/5 = 18/5."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги сложения смешанных чисел по порядку.",
+      "items": [
+        "записать ответ",
+        "сложить целые части",
+        "сложить дробные части"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "сложить целые части",
+          "сложить дробные части",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Складываем целые, затем дробные, затем записываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и результат.",
+      "pairs": [
+        {
+          "left": "$1\\frac{1}{4} + 2\\frac{2}{4}$",
+          "right": "$3\\frac{3}{4}$"
+        },
+        {
+          "left": "$2\\frac{1}{3} + 1\\frac{1}{3}$",
+          "right": "$3\\frac{2}{3}$"
+        },
+        {
+          "left": "$3\\frac{1}{6} + 1\\frac{2}{6}$",
+          "right": "$4\\frac{3}{6}$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$1\\frac{1}{4} + 2\\frac{2}{4}$",
+            "$3\\frac{3}{4}$"
+          ],
+          [
+            "$2\\frac{1}{3} + 1\\frac{1}{3}$",
+            "$3\\frac{2}{3}$"
+          ],
+          [
+            "$3\\frac{1}{6} + 1\\frac{2}{6}$",
+            "$4\\frac{3}{6}$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сложи целые и дробные части."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько целых в числе $2\\frac{3}{4}$? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "2"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Целая часть равна 2."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные суммы.",
+      "options": [
+        "$1\\frac{1}{3} + 2\\frac{1}{3} = 3\\frac{2}{3}$",
+        "$2\\frac{1}{5} + 1\\frac{2}{5} = 3\\frac{3}{5}$",
+        "$3\\frac{1}{8} + 1\\frac{2}{8} = 4\\frac{3}{8}$",
+        "$1\\frac{1}{2} + 1\\frac{1}{2} = 4$"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сложи целые и дробные части."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 3-я суммы верны; 1 1/2 + 1 1/2 = 3."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "fraction",
+      "prompt": "Вычисли: $2\\frac{1}{6} + 1\\frac{3}{6}$. Запиши сокращённой дробью.",
+      "check": {
+        "kind": "fraction",
+        "numerator": 11,
+        "denominator": 3,
+        "requireSimplified": true
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 4/6 = 3 2/3 = 11/3."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равна сумма $3\\frac{1}{4} + 1\\frac{2}{4}$?",
+      "options": [
+        "$4\\frac{3}{4}$",
+        "$4\\frac{1}{4}$",
+        "$5\\frac{3}{4}$",
+        "$3\\frac{3}{4}$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 + 1 = 4; 1/4 + 2/4 = 3/4."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй модели смешанных чисел и сложи их. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Покажи целые и дробные части."
+      ]
+    }
+  ]
+}
