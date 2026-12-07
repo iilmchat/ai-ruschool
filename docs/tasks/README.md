@@ -98,7 +98,7 @@
 | [TASK-M6](TASK-M6.md) | Петерсон 1 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M6-2026-12-07.md](../sprint-reports/M6-2026-12-07.md) |
 | [TASK-M7](TASK-M7.md) | Петерсон 2 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M7-2026-12-07.md](../sprint-reports/M7-2026-12-07.md) |
 | [TASK-M8](TASK-M8.md) | Петерсон 3 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M8-2026-12-07.md](../sprint-reports/M8-2026-12-07.md) |
-| [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ⬜ Готова после M8 | — |
+| [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M9-2026-12-07.md](../sprint-reports/M9-2026-12-07.md) |
 | [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md) |
 | [TASK-S-23b](TASK-S-23b.md) | Роль `auditor` (read-only аудит) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-23c](TASK-S-23c.md) | Диагностика локального `ci.ps1` (флака 543) | BackEnd/Infra | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
