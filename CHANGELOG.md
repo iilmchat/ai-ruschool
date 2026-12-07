@@ -412,6 +412,8 @@
 - (пустая секция — изменения следующего релиза)
 
 ### Documented
+- **Advanced 7–9 (закрытие плана M1):** задачи M15–M17 — functions/data
+  (7, 8) и functions/probability (9), по 10–12 уроков; после них advanced — 290 уроков.
 - **Advanced 10–11:** канонические юниты профиля (algebra/analysis/geometry/
   probability/project) и задачи M12–M13 (по 30 уроков); M14 — сверка изданий
   и страниц ФПУ (KI-017).
