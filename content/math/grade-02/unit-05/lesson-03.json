@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u1-l03",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-numbers",
+  "title": "Модели числа",
+  "objectives": [
+    "Ученик показывает число моделями",
+    "Ученик сравнивает модели",
+    "Ученик объясняет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Модели числа"
+      ],
+      "pages": "с. 20–27 (модели)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Число можно показать десятками и единицами, точками, палочками и диаграммой."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 34 — это 3 десятка и 4 единицы."
+    },
+    {
+      "type": "figure",
+      "content": "Диаграмма числа предметов.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "десятки",
+            "value": 3
+          },
+          {
+            "label": "единицы",
+            "value": 4
+          }
+        ],
+        "alt": "Диаграмма: 3 десятка и 4 единицы",
+        "desc": "3 десятка и 4 единицы дают число 34."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Модель показывает состав числа."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько точек в модели: 3 десятка?",
+      "options": [
+        "3",
+        "10",
+        "30",
+        "33"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 десятка — это 30."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Число 56 — это 50 и сколько?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "56 − 50 = 6."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь модели по возрастанию: 20, 50, 30.",
+      "items": [
+        "20",
+        "50",
+        "30"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "20",
+          "30",
+          "50"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "20, 30, 50."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и модель.",
+      "pairs": [
+        {
+          "left": "42",
+          "right": "4 дес. 2 ед."
+        },
+        {
+          "left": "25",
+          "right": "2 дес. 5 ед."
+        },
+        {
+          "left": "70",
+          "right": "7 дес."
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "42",
+            "4 дес. 2 ед."
+          ],
+          [
+            "25",
+            "2 дес. 5 ед."
+          ],
+          [
+            "70",
+            "7 дес."
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Разложи."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько единиц в числе 38?",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "8"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "38 = 30 + 8."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери модели числа 45.",
+      "options": [
+        "4 дес. 5 ед.",
+        "40 + 5",
+        "5 дес. 4 ед.",
+        "45 единиц"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "45 = 40 + 5."
+      ],
+      "solutionSteps": [
+        "1-й, 2-й и 4-й."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Число 81 — это 80 и сколько?",
+      "check": {
+        "kind": "numeric",
+        "value": 1,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "81 − 80 = 1."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "На диаграмме 6 десятков и 3 единицы. Какое число?",
+      "options": [
+        "36",
+        "63",
+        "9",
+        "60"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "60 + 3 = 63."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй число 52 десятками и единицами. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "5 десятков и 2 единицы."
+      ]
+    }
+  ]
+}

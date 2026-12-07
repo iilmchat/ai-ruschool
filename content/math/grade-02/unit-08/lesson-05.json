@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u4-l05",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-logic-data",
+  "title": "Итог: логика и данные",
+  "objectives": [
+    "Ученик читает данные",
+    "Ученик находит закономерность",
+    "Ученик делает вывод"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 36–43 (итог)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Данные помогают отвечать на вопросы. Сначала читаем, потом сравниваем и делаем вывод."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** По диаграмме видно, что больше всего книг у Миши."
+    },
+    {
+      "type": "figure",
+      "content": "Итоговая диаграмма с книгами.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "Катя",
+            "value": 5
+          },
+          {
+            "label": "Миша",
+            "value": 8
+          },
+          {
+            "label": "Оля",
+            "value": 6
+          }
+        ],
+        "alt": "Итоговая диаграмма с книгами Кати, Миши и Оли",
+        "desc": "У Кати 5 книг, у Миши 8, у Оли 6. Больше всего у Миши."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Вывод проверяем по данным."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "У кого больше всего книг?",
+      "options": [
+        "Катя",
+        "Миша",
+        "Оля",
+        "одинаково"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 — самое большое число."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "По таблице найди сумму книг у Кати и Оли. Сравни с 12.",
+      "check": {
+        "kind": "numeric",
+        "value": 11,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5 + 6 = 11.",
+        "11 < 12."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь детей по числу книг от меньшего к большему.",
+      "items": [
+        "Миша",
+        "Катя",
+        "Оля"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "Катя",
+          "Оля",
+          "Миша"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "5, 6, 8."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини ребёнка и число книг.",
+      "pairs": [
+        {
+          "left": "Катя",
+          "right": "5"
+        },
+        {
+          "left": "Миша",
+          "right": "8"
+        },
+        {
+          "left": "Оля",
+          "right": "6"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "Катя",
+            "5"
+          ],
+          [
+            "Миша",
+            "8"
+          ],
+          [
+            "Оля",
+            "6"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди имя на диаграмме."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Продолжи ряд: 2, 4, 6, 8, … Запиши следующее число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "10"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Шаг равен 2.",
+        "8 + 2 = 10."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные выводы.",
+      "options": [
+        "у Миши больше всех книг",
+        "у Кати меньше всех книг",
+        "у Оли 6 книг",
+        "у Миши 6 книг"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни числа."
+      ],
+      "solutionSteps": [
+        "5 < 6 < 8."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "У Миши 8 книг, у Кати 5. На сколько больше у Миши?",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 − 5 = 3."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У Кати 5 книг, у Оли 6. У кого меньше?",
+      "options": [
+        "у Кати",
+        "у Оли",
+        "одинаково",
+        "не знаю"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5 меньше 6."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь таблицу с тремя именами и числом книг, сделай вывод. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Заполни таблицу.",
+        "Сравни числа.",
+        "Запиши вывод."
+      ]
+    }
+  ]
+}

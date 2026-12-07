@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u1-l04",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-numbers",
+  "title": "Оценка и прикидка",
+  "objectives": [
+    "Ученик оценивает результат",
+    "Ученик объясняет прикидку",
+    "Ученик проверяет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Оценка"
+      ],
+      "pages": "с. 28–35 (оценка)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Иногда точный ответ не нужен: достаточно оценить, больше или меньше число. Это помогает проверить решение."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 48 + 31 примерно 50 + 30 = 80."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая для оценки.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "50",
+          "60",
+          "70",
+          "80",
+          "90"
+        ],
+        "domain": [
+          45,
+          95
+        ],
+        "alt": "Числовая прямая от 50 до 90",
+        "desc": "Оценка показывает, около какого числа находится ответ."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Прикидка не заменяет точный счёт, но ловит грубые ошибки."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что такое прикидка?",
+      "options": [
+        "примерная оценка",
+        "точный ответ",
+        "проверка умножением",
+        "сравнение"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Прикидка — оценка."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько примерно будет 48 + 31? Выбери ближайшее: 70, 80, 90.",
+      "check": {
+        "kind": "numeric",
+        "value": 80,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "50 + 30 = 80."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги: сравнить, округлить, записать.",
+      "items": [
+        "сравнить",
+        "округлить",
+        "записать"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "округлить",
+          "сравнить",
+          "записать"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала округляем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и оценку.",
+      "pairs": [
+        {
+          "left": "48 + 31",
+          "right": "около 80"
+        },
+        {
+          "left": "19 + 22",
+          "right": "около 40"
+        },
+        {
+          "left": "61 − 29",
+          "right": "около 30"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "48 + 31",
+            "около 80"
+          ],
+          [
+            "19 + 22",
+            "около 40"
+          ],
+          [
+            "61 − 29",
+            "около 30"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Округли числа."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько примерно 39 + 41? Запиши десятками: 40 + 40.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "80"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "40 + 40 = 80."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные прикидки.",
+      "options": [
+        "49 + 30 ≈ 80",
+        "21 + 19 ≈ 40",
+        "70 − 29 ≈ 40",
+        "10 + 10 ≈ 100"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Округли числа."
+      ],
+      "solutionSteps": [
+        "1-й, 2-й и 3-й."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько примерно 52 + 28? Запиши ближайший десяток.",
+      "check": {
+        "kind": "numeric",
+        "value": 80,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "50 + 30 = 80."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У Пети 48 конфет, у Оли 31. Примерно сколько вместе?",
+      "options": [
+        "70",
+        "80",
+        "90",
+        "100"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "50 + 30 = 80."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай пример и сделай прикидку. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Округли и сложи."
+      ]
+    }
+  ]
+}

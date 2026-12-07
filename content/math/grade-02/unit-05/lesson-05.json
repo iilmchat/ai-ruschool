@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u1-l05",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-numbers",
+  "title": "Чётные и нечётные числа до 100",
+  "objectives": [
+    "Ученик различает чётные и нечётные",
+    "Ученик объясняет признак",
+    "Ученик проверяет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Чётные и нечётные"
+      ],
+      "pages": "с. 36–43 (чётность)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Чётное число делится на 2 без остатка. Смотри на последнюю цифру: 0, 2, 4, 6, 8."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 46 — чётное, 47 — нечётное."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая с чётными числами.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "20",
+          "30",
+          "40",
+          "50",
+          "60"
+        ],
+        "domain": [
+          15,
+          65
+        ],
+        "alt": "Числовая прямая с чётными десятками",
+        "desc": "Чётные числа заканчиваются на 0, 2, 4, 6 или 8."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Последняя цифра помогает быстро проверить чётность."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое число чётное?",
+      "options": [
+        "37",
+        "42",
+        "55",
+        "69"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "42 заканчивается на 2."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сложи 24 и 24. Чётное ли получилось число? Запиши результат.",
+      "check": {
+        "kind": "numeric",
+        "value": 48,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "24 + 24 = 48.",
+        "48 заканчивается на 8, значит число чётное."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь чётные числа по порядку: 36, 22, 48.",
+      "items": [
+        "36",
+        "22",
+        "48"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "22",
+          "36",
+          "48"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "22, 36, 48."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и признак.",
+      "pairs": [
+        {
+          "left": "54",
+          "right": "чётное"
+        },
+        {
+          "left": "63",
+          "right": "нечётное"
+        },
+        {
+          "left": "80",
+          "right": "чётное, круглое"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "54",
+            "чётное"
+          ],
+          [
+            "63",
+            "нечётное"
+          ],
+          [
+            "80",
+            "чётное, круглое"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Смотри на последнюю цифру."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Число 75 чётное или нечётное? Запиши слово.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "нечётное"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "75 заканчивается на 5."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери чётные числа.",
+      "options": [
+        "28",
+        "35",
+        "44",
+        "61"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Последняя цифра."
+      ],
+      "solutionSteps": [
+        "28 и 44."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 30 + 30?",
+      "check": {
+        "kind": "numeric",
+        "value": 60,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "30 + 30 = 60."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У Ани 46 наклеек. Это число чётное?",
+      "options": [
+        "да",
+        "нет",
+        "не знаю",
+        "иногда"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "46 заканчивается на 6."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши три чётных и три нечётных числа. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверь последнюю цифру."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u2-l06",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-operations",
+  "title": "Проверка и обратные задачи",
+  "objectives": [
+    "Ученик проверяет ответ",
+    "Ученик решает обратную задачу",
+    "Ученик объясняет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Проверка"
+      ],
+      "pages": "с. 44–51 (проверка)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Обратная задача помогает проверить ответ: если 4 · 6 = 24, то 24 : 6 = 4."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Было 24, разделили на 6 групп — по 4."
+    },
+    {
+      "type": "figure",
+      "content": "Схема проверки деления.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "всего",
+            "value": 24
+          },
+          {
+            "label": "группа",
+            "value": 4
+          }
+        ],
+        "alt": "Схема: всего 24, в группе 4",
+        "desc": "24 : 6 = 4, проверка 6 · 4 = 24."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Проверка — часть решения."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как проверить 24 : 6 = 4?",
+      "options": [
+        "6 · 4 = 24",
+        "24 + 6 = 30",
+        "24 − 4 = 20",
+        "6 + 4 = 10"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Умножением."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Если 7 · 5 = 35, сколько будет 35 : 5?",
+      "check": {
+        "kind": "numeric",
+        "value": 7,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "35 : 5 = 7."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги: проверить, решить, записать.",
+      "items": [
+        "проверить",
+        "решить",
+        "записать"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "решить",
+          "записать",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Решаем, записываем, проверяем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и проверку.",
+      "pairs": [
+        {
+          "left": "36 : 6 = 6",
+          "right": "6 · 6 = 36"
+        },
+        {
+          "left": "45 : 5 = 9",
+          "right": "9 · 5 = 45"
+        },
+        {
+          "left": "28 : 4 = 7",
+          "right": "7 · 4 = 28"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "36 : 6 = 6",
+            "6 · 6 = 36"
+          ],
+          [
+            "45 : 5 = 9",
+            "9 · 5 = 45"
+          ],
+          [
+            "28 : 4 = 7",
+            "7 · 4 = 28"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Обратное действие."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши ответ: 48 : 8.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "6"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 · 6 = 48."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные проверки.",
+      "options": [
+        "32:4=8 и 4·8=32",
+        "27:3=9 и 9·3=27",
+        "40:5=7 и 7·5=35",
+        "54:6=9 и 9·6=54"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь умножением."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 4-я."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Если 8 · 7 = 56, сколько будет 56 : 7?",
+      "check": {
+        "kind": "numeric",
+        "value": 8,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "56 : 7 = 8."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "В 6 коробках 42 карандаша. Сколько в каждой?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "42 : 6 = 7."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши задачу на деление и проверь её умножением. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Деление и проверка."
+      ]
+    }
+  ]
+}

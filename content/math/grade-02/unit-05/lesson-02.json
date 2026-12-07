@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u1-l02",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-numbers",
+  "title": "Сравнение чисел до 100",
+  "objectives": [
+    "Ученик сравнивает числа",
+    "Ученик ставит знаки",
+    "Ученик объясняет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Сравнение"
+      ],
+      "pages": "с. 12–19 (сравнение)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Сначала сравнивают десятки. Если десятков поровну, сравнивают единицы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 64 > 58, потому что 6 десятков больше 5."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая до 100.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "10",
+          "30",
+          "50",
+          "70",
+          "90",
+          "100"
+        ],
+        "domain": [
+          0,
+          105
+        ],
+        "alt": "Числовая прямая с числами 10, 30, 50, 70, 90, 100",
+        "desc": "Чем правее число, тем оно больше."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Большее число стоит правее."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое число больше: 64 или 58?",
+      "options": [
+        "64",
+        "58",
+        "одинаково",
+        "не знаю"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 десятков больше 5."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "На сколько 70 больше 40?",
+      "check": {
+        "kind": "numeric",
+        "value": 30,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "70 − 40 = 30."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по порядку: 45, 18, 72.",
+      "items": [
+        "45",
+        "18",
+        "72"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "18",
+          "45",
+          "72"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала 18."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару и знак.",
+      "pairs": [
+        {
+          "left": "56 и 65",
+          "right": "56 < 65"
+        },
+        {
+          "left": "80 и 79",
+          "right": "80 > 79"
+        },
+        {
+          "left": "40 и 40",
+          "right": "40 = 40"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "56 и 65",
+            "56 < 65"
+          ],
+          [
+            "80 и 79",
+            "80 > 79"
+          ],
+          [
+            "40 и 40",
+            "40 = 40"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни десятки."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Поставь знак: 72 _ 68.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          ">"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "72 больше 68."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные записи.",
+      "options": [
+        "45 < 54",
+        "80 > 78",
+        "30 > 50",
+        "99 = 99"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни десятки."
+      ],
+      "solutionSteps": [
+        "45<54, 80>78, 99=99."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "На сколько 90 больше 60?",
+      "check": {
+        "kind": "numeric",
+        "value": 30,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "90 − 60 = 30."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У Коли 63 марки, у Оли 58. У кого больше?",
+      "options": [
+        "у Коли",
+        "у Оли",
+        "одинаково",
+        "не знаю"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "63 больше 58."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши три пары чисел и поставь знаки сравнения. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни каждую пару."
+      ]
+    }
+  ]
+}
