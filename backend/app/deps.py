@@ -50,3 +50,10 @@ def require_role(*allowed: str) -> Callable[..., Awaitable[User]]:
         return user
 
     return checker
+
+
+async def require_auditor_or_admin(user: CurrentUser) -> User:
+    """Read-only админ-доступ: auditor или admin (мутации — только admin)."""
+    if user.role not in {"auditor", "admin"}:
+        raise forbidden("Недостаточно прав")
+    return user

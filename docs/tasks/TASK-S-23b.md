@@ -1,9 +1,9 @@
 # TASK S-23b — BackEnd: роль `auditor` (read-only аудит)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Готово
 **Владелец:** BackEnd · **Зависимости:** S-19a ✅ (admin API), ADR-014
-**Отчёт:** —
-**Коммит/ветка:** feat/s-23b-auditor-role (создать при старте от origin/main; worktree ai-ruschool-be)
+**Отчёт:** [S-23b-2026-12-07.md](../sprint-reports/S-23b-2026-12-07.md)
+**Коммит/ветка:** feat/s-23b-auditor-role
 
 ## Текст задачи (скопировать агенту)
 

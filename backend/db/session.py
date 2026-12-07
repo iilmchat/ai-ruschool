@@ -32,7 +32,7 @@ from app.config import settings
 
 #: Роли, которым разрешено попадать в RLS-контекст. ``anonymous`` — fail-closed.
 ALLOWED_DB_ROLES: Final[frozenset[str]] = frozenset(
-    {"student", "teacher", "parent", "admin", "anonymous"}
+    {"student", "teacher", "parent", "admin", "auditor", "anonymous"}
 )
 
 #: Непривилегированная роль БД для runtime-запросов (создаётся миграцией s04).

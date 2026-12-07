@@ -105,8 +105,10 @@ async def register(
         limit=settings.ratelimit_register_limit,
         window_s=settings.ratelimit_register_window_s,
     )
-    if payload.role == "admin" and settings.env == "production":
-        raise forbidden("Регистрация администратора в production отключена")
+    if payload.role in {"admin", "auditor"} and settings.env == "production":
+        raise forbidden(
+            "Регистрация привилегированной роли в production отключена"
+        )
 
     # Контекст admin нужен только на время создания ученика и class_members
     # (RLS WITH CHECK для вставки членства). Транзакция ещё не начата.

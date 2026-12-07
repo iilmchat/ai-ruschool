@@ -21,12 +21,12 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from db.base import Base
 
-USER_ROLES = ("student", "teacher", "parent", "admin")
+USER_ROLES = ("student", "teacher", "parent", "admin", "auditor")
 AGE_GROUPS = ("child", "teen", "adult", "unknown")
 
 
 class User(Base):
-    """Пользователь платформы: ученик, учитель, родитель или администратор."""
+    """Пользователь платформы: ученик, учитель, родитель, админ или аудитор."""
 
     __tablename__ = "users"
 
@@ -46,7 +46,7 @@ class User(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "role IN ('student', 'teacher', 'parent', 'admin')",
+            "role IN ('student', 'teacher', 'parent', 'admin', 'auditor')",
             name="ck_users_role",
         ),
         CheckConstraint(

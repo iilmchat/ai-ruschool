@@ -7,7 +7,7 @@ from pydantic import Field
 
 from app.base import CamelModel
 
-Role = Literal["student", "teacher", "parent", "admin"]
+Role = Literal["student", "teacher", "parent", "admin", "auditor"]
 ProviderKind = Literal["openai", "ollama", "lmstudio", "yandexgpt", "gigachat"]
 
 
