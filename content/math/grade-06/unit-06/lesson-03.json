@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u2-l03",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-ratios",
+  "title": "Проценты",
+  "objectives": [
+    "Ученик понимает процент",
+    "Ученик находит процент числа",
+    "Ученик объясняет перевод"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Проценты"
+      ],
+      "pages": "с. 20–27 (проценты)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Процент — одна сотая часть числа. 50% — половина, 25% — четверть, 10% — десятая часть."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 25% от 80: 80 : 4 = 20."
+    },
+    {
+      "type": "figure",
+      "content": "Проценты от числа 80.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "10%",
+            "value": 8
+          },
+          {
+            "label": "25%",
+            "value": 20
+          },
+          {
+            "label": "50%",
+            "value": 40
+          },
+          {
+            "label": "100%",
+            "value": 80
+          }
+        ],
+        "alt": "Столбцы: 10%, 25%, 50% и 100% от 80",
+        "desc": "10% от 80 — это 8, 25% — 20, 50% — 40, 100% — 80."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Процент можно заменить дробью: 25% = 1/4."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько процентов составляет половина?",
+      "options": [
+        "10%",
+        "25%",
+        "50%",
+        "100%"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Половина — 50%."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди 25% от 80.",
+      "check": {
+        "kind": "numeric",
+        "value": 20,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "80 : 4 = 20."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги нахождения процента по порядку.",
+      "items": [
+        "умножить",
+        "перевести процент в дробь",
+        "записать ответ"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "перевести процент в дробь",
+          "умножить",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Переводим, умножаем, записываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини процент и дробь.",
+      "pairs": [
+        {
+          "left": "10%",
+          "right": "$\\frac{1}{10}$"
+        },
+        {
+          "left": "25%",
+          "right": "$\\frac{1}{4}$"
+        },
+        {
+          "left": "50%",
+          "right": "$\\frac{1}{2}$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "10%",
+            "$\\frac{1}{10}$"
+          ],
+          [
+            "25%",
+            "$\\frac{1}{4}$"
+          ],
+          [
+            "50%",
+            "$\\frac{1}{2}$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Процент — сотая часть."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько процентов в целом? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "100"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Целое — 100%."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные равенства.",
+      "options": [
+        "20% от 50 — 10",
+        "10% от 200 — 20",
+        "50% от 30 — 15",
+        "25% от 40 — 12"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Переведи процент в дробь."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; 25% от 40 = 10."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди 10% от 250.",
+      "check": {
+        "kind": "numeric",
+        "value": 25,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "250 : 10 = 25."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равно 75% от 40?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "35"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "40 : 4 · 3 = 30."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на проценты и реши её. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Переведи процент в дробь."
+      ]
+    }
+  ]
+}

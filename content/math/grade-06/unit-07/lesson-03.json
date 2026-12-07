@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u3-l03",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-geometry",
+  "title": "Многоугольники",
+  "objectives": [
+    "Ученик называет элементы многоугольника",
+    "Ученик находит периметр",
+    "Ученик объясняет свойства"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Многоугольники"
+      ],
+      "pages": "с. 20–27 (многоугольники)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** У многоугольника есть стороны и вершины. Периметр — сумма длин всех сторон."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Периметр треугольника со сторонами 3, 4 и 5 равен 12."
+    },
+    {
+      "type": "figure",
+      "content": "Пятиугольник ABCDE.",
+      "figure": {
+        "kind": "polygon",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            -1,
+            3
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "closed": true,
+        "alt": "Пятиугольник ABCDE",
+        "desc": "У пятиугольника пять сторон и пять вершин."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Число сторон равно числу вершин."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько сторон у пятиугольника?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Пятиугольник имеет 5 сторон."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди периметр треугольника со сторонами 3, 4 и 5.",
+      "check": {
+        "kind": "numeric",
+        "value": 12,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 + 4 + 5 = 12."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги нахождения периметра по порядку.",
+      "items": [
+        "записать ответ",
+        "измерить стороны",
+        "сложить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "измерить стороны",
+          "сложить",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Измеряем, складываем, записываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини многоугольник и число сторон.",
+      "pairs": [
+        {
+          "left": "треугольник",
+          "right": "3"
+        },
+        {
+          "left": "четырёхугольник",
+          "right": "4"
+        },
+        {
+          "left": "пятиугольник",
+          "right": "5"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "треугольник",
+            "3"
+          ],
+          [
+            "четырёхугольник",
+            "4"
+          ],
+          [
+            "пятиугольник",
+            "5"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Посчитай стороны."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько вершин у шестиугольника? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "6"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Шесть вершин."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "у треугольника 3 стороны",
+        "у квадрата 4 стороны",
+        "у пятиугольника 5 сторон",
+        "у шестиугольника 7 сторон"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Посчитай стороны."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; у шестиугольника 6 сторон."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди периметр прямоугольника 7 на 3.",
+      "check": {
+        "kind": "numeric",
+        "value": 20,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 + 3 + 7 + 3 = 20."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Сколько сторон у четырёхугольника?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Четыре стороны."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй многоугольник и найди его периметр. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Измерь все стороны."
+      ]
+    }
+  ]
+}

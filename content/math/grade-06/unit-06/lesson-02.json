@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u2-l02",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-ratios",
+  "title": "Пропорции",
+  "objectives": [
+    "Ученик читает пропорцию",
+    "Ученик решает пропорцию",
+    "Ученик проверяет равенство"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Пропорции"
+      ],
+      "pages": "с. 12–19 (пропорции)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Пропорция — равенство двух отношений. В верной пропорции произведение крайних членов равно произведению средних."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 2 : 3 = 4 : 6, потому что 2 · 6 = 3 · 4."
+    },
+    {
+      "type": "figure",
+      "content": "Пропорциональные отрезки на луче.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "domain": [
+          0,
+          9
+        ],
+        "alt": "Числовая прямая с числами 0, 2, 4, 6, 8",
+        "desc": "Отношение 2 : 4 равно отношению 4 : 8."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Пропорцию можно проверить умножением крест-накрест."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая запись является пропорцией?",
+      "options": [
+        "2 : 3 = 4 : 6",
+        "2 + 3 = 4 + 6",
+        "2 : 3 > 4 : 6",
+        "2 · 3 = 4 · 6"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Пропорция — равенство отношений."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "expression",
+      "prompt": "Найди $x$ из пропорции $\\frac{x}{3} = \\frac{4}{6}$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "2",
+        "variables": []
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "6x = 12, x = 2."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения пропорции по порядку.",
+      "items": [
+        "разделить",
+        "умножить крест-накрест",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "умножить крест-накрест",
+          "разделить",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Крест-накрест, деление, проверка."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пропорцию и значение x.",
+      "pairs": [
+        {
+          "left": "2 : 3 = x : 6",
+          "right": "4"
+        },
+        {
+          "left": "5 : 10 = x : 4",
+          "right": "2"
+        },
+        {
+          "left": "3 : 4 = 6 : x",
+          "right": "8"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "2 : 3 = x : 6",
+            "4"
+          ],
+          [
+            "5 : 10 = x : 4",
+            "2"
+          ],
+          [
+            "3 : 4 = 6 : x",
+            "8"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Умножь крест-накрест."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Каким должно быть произведение крайних членов? Запиши слово: равно или больше.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "равно"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Произведения равны."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные пропорции.",
+      "options": [
+        "2 : 3 = 4 : 6",
+        "5 : 10 = 1 : 2",
+        "3 : 4 = 9 : 12",
+        "4 : 5 = 8 : 12"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь крест-накрест."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 3-я верны; 4·12 ≠ 5·8."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди x: 3 : 5 = x : 15.",
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5x = 45, x = 9."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Найди x: 4 : x = 8 : 10.",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "8"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8x = 40, x = 5."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь и реши две пропорции. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверь крест-накрест."
+      ]
+    }
+  ]
+}

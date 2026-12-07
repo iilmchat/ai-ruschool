@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u1-l03",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-divisibility",
+  "title": "Остатки при делении",
+  "objectives": [
+    "Ученик находит остаток",
+    "Ученик объясняет ограничение",
+    "Ученик проверяет деление"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Остатки"
+      ],
+      "pages": "с. 22–29 (остатки)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** При делении с остатком $a = bq + r$, где $0 \\le r < b$. Остаток всегда меньше делителя."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 17 = 5 · 3 + 2, остаток 2."
+    },
+    {
+      "type": "figure",
+      "content": "Остатки при делении на 3.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "3",
+          "6",
+          "9",
+          "12",
+          "15",
+          "18"
+        ],
+        "domain": [
+          0,
+          20
+        ],
+        "alt": "Числовая прямая с шагом 3",
+        "desc": "Числа между кратными 3 дают остатки 1 или 2."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Остаток не может быть равен делителю или больше него."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какой остаток при делении 17 на 5?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "17 = 5 · 3 + 2."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди остаток при делении 23 на 4.",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "23 = 4 · 5 + 3."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги деления с остатком по порядку.",
+      "items": [
+        "вычесть произведение",
+        "разделить",
+        "умножить неполное частное"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "разделить",
+          "умножить неполное частное",
+          "вычесть произведение"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Делим, умножаем, вычитаем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини деление и остаток.",
+      "pairs": [
+        {
+          "left": "17 : 5",
+          "right": "2"
+        },
+        {
+          "left": "23 : 4",
+          "right": "3"
+        },
+        {
+          "left": "31 : 6",
+          "right": "1"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "17 : 5",
+            "2"
+          ],
+          [
+            "23 : 4",
+            "3"
+          ],
+          [
+            "31 : 6",
+            "1"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Выполни деление с остатком."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Может ли остаток при делении на 5 быть 6? Запиши да или нет.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "нет"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Остаток меньше делителя."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери примеры с остатком 2.",
+      "options": [
+        "14 : 6",
+        "20 : 9",
+        "17 : 5",
+        "23 : 4"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Остаток меньше делителя."
+      ],
+      "solutionSteps": [
+        "14:6, 20:9 и 17:5 дают остаток 2; 23:4 — остаток 3."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди остаток при делении 29 на 7.",
+      "check": {
+        "kind": "numeric",
+        "value": 1,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "29 = 7 · 4 + 1."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какой остаток при делении 38 на 5?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "38 = 5 · 7 + 3."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Выполни пять делений с остатком и проверь их. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверь: a = bq + r."
+      ]
+    }
+  ]
+}

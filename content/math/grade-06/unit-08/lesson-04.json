@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u4-l04",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-data-project",
+  "title": "Гистограммы",
+  "objectives": [
+    "Ученик читает гистограмму",
+    "Ученик находит частоты",
+    "Ученик объясняет данные"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Гистограммы"
+      ],
+      "pages": "с. 28–35 (гистограммы)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Гистограмма показывает, как часто встречаются значения. Высота столбца — это частота."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Значение 3 встретилось 6 раз, значит, его столбец самый высокий."
+    },
+    {
+      "type": "figure",
+      "content": "Гистограмма частот.",
+      "figure": {
+        "kind": "histogram",
+        "data": [
+          {
+            "label": "1",
+            "value": 2
+          },
+          {
+            "label": "2",
+            "value": 4
+          },
+          {
+            "label": "3",
+            "value": 6
+          },
+          {
+            "label": "4",
+            "value": 3
+          },
+          {
+            "label": "5",
+            "value": 1
+          }
+        ],
+        "alt": "Гистограмма частот значений от 1 до 5",
+        "desc": "Значение 3 встречается 6 раз — это самая большая частота."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Сначала считают частоты, потом строят столбцы."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что показывает высота столбца гистограммы?",
+      "options": [
+        "частоту значения",
+        "сумму всех значений",
+        "среднее",
+        "разность"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Высота — частота."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько всего значений в наборе?",
+      "check": {
+        "kind": "numeric",
+        "value": 16,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 + 4 + 6 + 3 + 1 = 16."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги построения гистограммы по порядку.",
+      "items": [
+        "нарисовать столбцы",
+        "собрать данные",
+        "посчитать частоты"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "собрать данные",
+          "посчитать частоты",
+          "нарисовать столбцы"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Собираем, считаем, рисуем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини значение и частоту.",
+      "pairs": [
+        {
+          "left": "1",
+          "right": "2"
+        },
+        {
+          "left": "2",
+          "right": "4"
+        },
+        {
+          "left": "3",
+          "right": "6"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди столбец значения."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Какое значение встречается чаще всего? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "3"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У значения 3 частота 6."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные выводы.",
+      "options": [
+        "значение 3 встречается чаще всего",
+        "значение 5 встречается реже всего",
+        "всего 16 значений",
+        "значение 2 встречается 6 раз"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни частоты."
+      ],
+      "solutionSteps": [
+        "1 < 2 < 3 < 4 < 6; у значения 2 частота 4."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько раз встречается значение 3?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Частота значения 3 равна 6."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У какого значения частота 4?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У значения 2 частота 4."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Собери данные и построй гистограмму частот. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Посчитай частоты и нарисуй столбцы."
+      ]
+    }
+  ]
+}
