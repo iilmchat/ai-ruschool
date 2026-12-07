@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u3-l04",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-geometry",
+  "title": "Конструирование из фигур",
+  "objectives": [
+    "Ученик составляет фигуру из частей",
+    "Ученик считает площадь",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Конструирование"
+      ],
+      "pages": "с. 28–35 (конструирование)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Из маленьких фигур можно составить большую. Площадь целого равна сумме площадей частей."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Квадрат 4 на 4 состоит из 16 клеток."
+    },
+    {
+      "type": "figure",
+      "content": "Квадрат 4 на 4.",
+      "figure": {
+        "kind": "polygon",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "marks": [
+          "right_angle:A",
+          "right_angle:B",
+          "right_angle:C",
+          "right_angle:D"
+        ],
+        "closed": true,
+        "alt": "Квадрат 4 на 4",
+        "desc": "Квадрат можно разделить на 16 маленьких клеток или на несколько частей."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Части не должны перекрываться."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько клеток в квадрате 3 на 3?",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 · 3 = 9."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Прямоугольник составлен из клеток: 2 ряда по 5. Сколько клеток?",
+      "check": {
+        "kind": "numeric",
+        "value": 10,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 · 5 = 10."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги конструирования по порядку.",
+      "items": [
+        "посчитать",
+        "сложить",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "сложить",
+          "посчитать",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Складываем фигуру.",
+        "Считаем части.",
+        "Проверяем результат."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини фигуру и число клеток.",
+      "pairs": [
+        {
+          "left": "квадрат 2",
+          "right": "4"
+        },
+        {
+          "left": "прямоугольник 3 и 2",
+          "right": "6"
+        },
+        {
+          "left": "прямоугольник 4 и 2",
+          "right": "8"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "квадрат 2",
+            "4"
+          ],
+          [
+            "прямоугольник 3 и 2",
+            "6"
+          ],
+          [
+            "прямоугольник 4 и 2",
+            "8"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Умножь стороны."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Фигура составлена из 5 квадратов площадью 1. Запиши её площадь.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "5"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "1 + 1 + 1 + 1 + 1 = 5."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "целое состоит из частей",
+        "площадь целого — сумма площадей частей",
+        "части всегда равны",
+        "из двух треугольников можно сложить квадрат"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Подумай о площади."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 4-е верны; части могут быть разными."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Фигура состоит из 3 рядов по 4 клетки. Сколько клеток?",
+      "check": {
+        "kind": "numeric",
+        "value": 12,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 · 4 = 12."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Квадрат 4 на 4 разделили на клетки 1 на 1. Сколько клеток получилось?",
+      "options": [
+        "8",
+        "12",
+        "16",
+        "20"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 · 4 = 16."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь фигуру из 6 одинаковых квадратов и нарисуй её. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Считай квадраты.",
+        "Площадь равна 6."
+      ]
+    }
+  ]
+}
