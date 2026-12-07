@@ -9,8 +9,8 @@ from httpx import AsyncClient
 from tests.helpers import (
     auth,
     classroom_with_student,
-    import_catalog,
     register_teacher,
+    set_catalog_status,
 )
 
 _LESSON = "math-g1-u1-l01"
@@ -135,7 +135,7 @@ async def test_assign_draft_lesson_is_rejected(
     client: AsyncClient, catalog: AsyncIterator[None]
 ) -> None:
     """Неопубликованный урок нельзя назначить — lesson_not_published."""
-    await import_catalog("draft")
+    await set_catalog_status("draft")
     setup = await classroom_with_student(client)
     response = await _create_assignment(
         client, setup["teacher"]["accessToken"], setup["classroom"]["id"]

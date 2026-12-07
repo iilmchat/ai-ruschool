@@ -5,7 +5,7 @@ import secrets
 from typing import Any
 
 from httpx import AsyncClient
-from sqlalchemy import delete
+from sqlalchemy import delete, update
 
 from db.session import engine
 from domains.content.import_lessons import import_lessons, lesson_row_id
@@ -165,9 +165,19 @@ def _all_lesson_ids() -> list[object]:
 
 
 async def import_catalog(status: str = "published") -> None:
-    """Импортировать весь контент (30 уроков) для теста."""
+    """Импортировать весь контент (one-shot вне session-фикстуры)."""
     await engine.dispose()
     await import_lessons(CONTENT_ROOT, status, engine)
+
+
+async def set_catalog_status(status: str) -> None:
+    """Переключить статус всех уроков без повторного импорта (S-23d)."""
+    if status not in {"draft", "review", "published"}:
+        raise ValueError(f"Недопустимый статус: {status}")
+    await engine.dispose()
+    async with engine.begin() as connection:
+        await connection.execute(update(lessons).values(status=status))
+    await engine.dispose()
 
 
 async def cleanup_catalog() -> None:

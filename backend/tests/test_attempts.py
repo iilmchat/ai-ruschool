@@ -11,10 +11,10 @@ from tests.helpers import (
     classroom_with_student,
     correct_answer,
     create_class,
-    import_catalog,
     load_lesson,
     register_student,
     register_teacher,
+    set_catalog_status,
 )
 
 _LESSON = "math-g1-u1-l01"
@@ -187,7 +187,7 @@ async def test_attempt_requires_published_lesson_and_assignment_membership(
     client: AsyncClient, catalog: AsyncIterator[None]
 ) -> None:
     """Draft-урок → lesson_not_published; чужое назначение → 403."""
-    await import_catalog("draft")
+    await set_catalog_status("draft")
     setup = await classroom_with_student(client)
     student_token = setup["student"]["accessToken"]
 
@@ -196,7 +196,7 @@ async def test_attempt_requires_published_lesson_and_assignment_membership(
     assert draft.json()["data"] == {"code": "lesson_not_published"}
 
     # Вернуть published для сценария назначений.
-    await import_catalog("published")
+    await set_catalog_status("published")
     other_teacher = await register_teacher(client)
     other_class = await create_class(client, other_teacher["accessToken"], name="7Б")
     other_student = await register_student(client, other_class["inviteCode"])
