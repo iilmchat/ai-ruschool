@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g1-u1-l03",
+  "subject": "math",
+  "grade": 1,
+  "level": "advanced",
+  "unit": "adv-1-numbers",
+  "title": "Сравнение чисел",
+  "objectives": [
+    "Ученик сравнивает числа",
+    "Ученик ставит знаки",
+    "Ученик объясняет выбор"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 1-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Сравнение чисел"
+      ],
+      "pages": "с. 20–27 (сравнение)"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** На числовой прямой больше то число, которое правее. Знак «>» показывает большее число."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 8 > 5, потому что 8 стоит правее 5."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая с числами 1–10.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "10"
+        ],
+        "domain": [
+          0,
+          11
+        ],
+        "alt": "Числовая прямая с числами 1, 3, 5, 7, 9, 10",
+        "desc": "Чем правее число, тем оно больше."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Сравнивать можно по расположению на прямой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "У Пети 5 карандашей, у Оли 8. У кого больше?",
+      "options": [
+        "у Пети",
+        "у Оли",
+        "одинаково",
+        "не знаю"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 больше 5."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "На сколько 9 больше 6?",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 − 6 = 3."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа от меньшего к большему: 6, 2, 8.",
+      "items": [
+        "6",
+        "2",
+        "8"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "2",
+          "6",
+          "8"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала 2."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару и знак.",
+      "pairs": [
+        {
+          "left": "8 и 5",
+          "right": "8 > 5"
+        },
+        {
+          "left": "3 и 7",
+          "right": "3 < 7"
+        },
+        {
+          "left": "4 и 4",
+          "right": "4 = 4"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "8 и 5",
+            "8 > 5"
+          ],
+          [
+            "3 и 7",
+            "3 < 7"
+          ],
+          [
+            "4 и 4",
+            "4 = 4"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни числа."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Поставь знак: 6 _ 3.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          ">"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 больше 3."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные записи.",
+      "options": [
+        "5 < 8",
+        "9 > 7",
+        "3 > 6",
+        "10 = 10"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждую пару."
+      ],
+      "solutionSteps": [
+        "5<8, 9>7, 10=10."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "На сколько 10 больше 4?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 − 4 = 6."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У Пети 5 карандашей, у Оли 8. У кого больше?",
+      "options": [
+        "у Пети",
+        "у Оли",
+        "одинаково",
+        "не знаю"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 больше 5."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши в тетради три пары чисел и поставь знаки сравнения. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни каждую пару."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g1-u3-l01",
+  "subject": "math",
+  "grade": 1,
+  "level": "advanced",
+  "unit": "adv-1-geometry",
+  "title": "Формы вокруг нас",
+  "objectives": [
+    "Ученик узнаёт фигуры",
+    "Ученик называет признаки",
+    "Ученик объясняет выбор"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 1-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Геометрические формы"
+      ],
+      "pages": "с. 4–11 (формы)"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** У фигур есть форма и размер. Круг круглый, у квадрата четыре равные стороны."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Мяч похож на круг, окно — на квадрат."
+    },
+    {
+      "type": "figure",
+      "content": "Квадрат ABCD.",
+      "figure": {
+        "kind": "polygon",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "marks": [
+          "right_angle:A",
+          "right_angle:B",
+          "right_angle:C",
+          "right_angle:D"
+        ],
+        "closed": true,
+        "alt": "Квадрат ABCD",
+        "desc": "У квадрата четыре стороны и четыре прямых угла."
+      }
+    },
+    {
+      "type": "figure",
+      "content": "Круг с центром O.",
+      "figure": {
+        "kind": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 3,
+        "labels": [
+          "O"
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 0,
+            "label": "A"
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "label": "B"
+          }
+        ],
+        "arc": {
+          "startDeg": 0,
+          "endDeg": 90
+        },
+        "alt": "Круг с центром O и точками A и B",
+        "desc": "У круга нет углов; все точки окружности находятся на одинаковом расстоянии от центра O."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Форма помогает узнавать предметы."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "У какой фигуры нет углов?",
+      "options": [
+        "круг",
+        "квадрат",
+        "треугольник",
+        "прямоугольник"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У круга нет углов."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько сторон у треугольника?",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Три стороны."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь фигуры по числу сторон.",
+      "items": [
+        "треугольник",
+        "квадрат",
+        "круг"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "круг",
+          "треугольник",
+          "квадрат"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "0, 3, 4."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини фигуру и признак.",
+      "pairs": [
+        {
+          "left": "круг",
+          "right": "нет углов"
+        },
+        {
+          "left": "треугольник",
+          "right": "3 стороны"
+        },
+        {
+          "left": "квадрат",
+          "right": "4 стороны"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "круг",
+            "нет углов"
+          ],
+          [
+            "треугольник",
+            "3 стороны"
+          ],
+          [
+            "квадрат",
+            "4 стороны"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Посчитай стороны."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько углов у квадрата? Запиши цифрой.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "4"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Четыре угла."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери фигуры с четырьмя сторонами.",
+      "options": [
+        "квадрат",
+        "прямоугольник",
+        "круг",
+        "треугольник"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Считай стороны."
+      ],
+      "solutionSteps": [
+        "Квадрат и прямоугольник."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько углов у треугольника?",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Три."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какая фигура похожа на колесо?",
+      "options": [
+        "круг",
+        "квадрат",
+        "треугольник",
+        "прямоугольник"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Колесо круглое."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй в тетради круг, квадрат и треугольник. Подпиши число сторон. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Считай стороны."
+      ]
+    }
+  ]
+}

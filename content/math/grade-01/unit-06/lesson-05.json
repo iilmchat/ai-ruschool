@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g1-u2-l05",
+  "subject": "math",
+  "grade": 1,
+  "level": "advanced",
+  "unit": "adv-1-arithmetic",
+  "title": "Схемы задач",
+  "objectives": [
+    "Ученик составляет схему",
+    "Ученик выбирает действие",
+    "Ученик объясняет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 1-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Схемы задач"
+      ],
+      "pages": "с. 36–43 (схемы)"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Схема показывает, что известно и что нужно найти. Она помогает выбрать действие."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** На схеме 3 и 4. Всего 7."
+    },
+    {
+      "type": "figure",
+      "content": "Столбчатая схема: 3 и 4.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "часть",
+            "value": 3
+          },
+          {
+            "label": "часть",
+            "value": 4
+          },
+          {
+            "label": "всего",
+            "value": 7
+          }
+        ],
+        "alt": "Схема из двух частей и целого",
+        "desc": "Две части 3 и 4 вместе дают 7."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Целое находится сложением, часть — вычитанием."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как найти целое по двум частям?",
+      "options": [
+        "сложить",
+        "вычесть",
+        "сравнить",
+        "разделить"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Целое — сумма частей."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Части 2 и 5. Найдите целое.",
+      "check": {
+        "kind": "numeric",
+        "value": 7,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 + 5 = 7."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги: выбрать действие, прочитать, записать.",
+      "items": [
+        "выбрать действие",
+        "прочитать",
+        "записать"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "прочитать",
+          "выбрать действие",
+          "записать"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Читаем, выбираем, записываем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини схему и действие.",
+      "pairs": [
+        {
+          "left": "2 и 3 — всего",
+          "right": "2 + 3"
+        },
+        {
+          "left": "7 — часть 2",
+          "right": "7 − 2"
+        },
+        {
+          "left": "4 и 4 — всего",
+          "right": "4 + 4"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "2 и 3 — всего",
+            "2 + 3"
+          ],
+          [
+            "7 — часть 2",
+            "7 − 2"
+          ],
+          [
+            "4 и 4 — всего",
+            "4 + 4"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Целое или часть."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Целое 9, часть 4. Найди вторую часть.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "5"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 − 4 = 5."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные действия.",
+      "options": [
+        "целое — сложение",
+        "часть — вычитание",
+        "сравнение — вычитание",
+        "часть — сложение"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Часть меньше целого."
+      ],
+      "solutionSteps": [
+        "Целое складываем, часть вычитаем."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Части 6 и 3. Найдите целое.",
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 + 3 = 9."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Целое 10, часть 6. Как найти вторую часть?",
+      "options": [
+        "10 + 6",
+        "10 − 6",
+        "6 − 10",
+        "10 + 10"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 − 6 = 4."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Нарисуй схему к задаче: 5 красных и 3 синих шарика. Запиши решение. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "5 + 3 = 8."
+      ]
+    }
+  ]
+}

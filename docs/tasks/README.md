@@ -95,7 +95,7 @@
 | [TASK-M3](TASK-M3.md) | Углублённая геометрия 7: adv-7-geometry (8 уроков) + рубрика доказательств | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M3-2026-12-04.md](../sprint-reports/M3-2026-12-04.md) |
 | [TASK-M4](TASK-M4.md) | Advanced 8: `adv-8-algebra` (10) + `adv-8-geometry` (8) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M4-2026-12-07.md](../sprint-reports/M4-2026-12-07.md) |
 | [TASK-M5](TASK-M5.md) | Advanced 9: `adv-9-algebra` (8) + `adv-9-geometry` (8) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M5-2026-12-07.md](../sprint-reports/M5-2026-12-07.md) |
-| [TASK-M6](TASK-M6.md) | Петерсон 1 класс (24 урока) | контент-агент | ⬜ Готова к старту | — |
+| [TASK-M6](TASK-M6.md) | Петерсон 1 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M6-2026-12-07.md](../sprint-reports/M6-2026-12-07.md) |
 | [TASK-M7](TASK-M7.md) | Петерсон 2 класс (24 урока) | контент-агент | ⬜ Готова после M6 | — |
 | [TASK-M8](TASK-M8.md) | Петерсон 3 класс (24 урока) | контент-агент | ⬜ Готова после M7 | — |
 | [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ⬜ Готова после M8 | — |
