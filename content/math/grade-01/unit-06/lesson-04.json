@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g1-u2-l04",
+  "subject": "math",
+  "grade": 1,
+  "level": "advanced",
+  "unit": "adv-1-arithmetic",
+  "title": "Обратные задачи",
+  "objectives": [
+    "Ученик решает обратную задачу",
+    "Ученик объясняет выбор действия",
+    "Ученик проверяет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 1-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Обратные задачи"
+      ],
+      "pages": "с. 28–35 (обратные задачи)"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** В обратной задаче известно то, что раньше искали. Поэтому действие меняется на обратное."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Было 5, стало 8. Сколько добавили? 8 − 5 = 3."
+    },
+    {
+      "type": "figure",
+      "content": "Схема: было, добавили, стало.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "было",
+            "value": 5
+          },
+          {
+            "label": "стало",
+            "value": 8
+          }
+        ],
+        "alt": "Схема: было 5, стало 8",
+        "desc": "Чтобы найти добавленное, вычитаем: 8 − 5 = 3."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Схема помогает увидеть, что известно."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Было 4, стало 7. Что искали?",
+      "options": [
+        "сколько добавили",
+        "сколько осталось",
+        "сколько всего",
+        "что больше"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Ищем добавленное."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Было 6, стало 9. Сколько добавили?",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 − 6 = 3."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения: вычесть, прочитать, записать.",
+      "items": [
+        "вычесть",
+        "прочитать",
+        "записать"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "прочитать",
+          "вычесть",
+          "записать"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала читаем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и действие.",
+      "pairs": [
+        {
+          "left": "было 5, стало 8",
+          "right": "8 − 5"
+        },
+        {
+          "left": "было 7, убрали 2",
+          "right": "7 − 2"
+        },
+        {
+          "left": "было 3, добавили 4",
+          "right": "3 + 4"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "было 5, стало 8",
+            "8 − 5"
+          ],
+          [
+            "было 7, убрали 2",
+            "7 − 2"
+          ],
+          [
+            "было 3, добавили 4",
+            "3 + 4"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Выбери действие."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Было 10, стало 6. Сколько убрали?",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "4"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 − 6 = 4."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери обратные задачи.",
+      "options": [
+        "было 3, стало 7 — сколько добавили",
+        "было 7, убрали 2 — сколько осталось",
+        "было 5, добавили 2 — сколько стало",
+        "было 8, стало 5 — сколько убрали"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Ищем изменение."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 4-я."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Было 8, стало 10. Сколько добавили?",
+      "check": {
+        "kind": "numeric",
+        "value": 2,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 − 8 = 2."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Было 9, стало 4. Что произошло?",
+      "options": [
+        "добавили 5",
+        "убрали 5",
+        "ничего",
+        "стало больше"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 − 4 = 5."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай обратную задачу про конфеты и реши её. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Было, стало, сколько добавили."
+      ]
+    }
+  ]
+}
