@@ -1,9 +1,9 @@
 # TASK S-23c — Infra/BackEnd: диагностика локального `ci.ps1` (флака на 543)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнено (ветка `feat/s-23c-ci-diagnostics`, worktree ai-ruschool-be)
 **Владелец:** BackEnd/Infra · **Зависимости:** v1.0.0 ✅
-**Отчёт:** —
-**Коммит/ветка:** feat/s-23c-ci-diagnostics (создать при старте от origin/main; worktree ai-ruschool-be)
+**Отчёт:** [S-23c-2026-12-07](../sprint-reports/S-23c-2026-12-07.md)
+**Коммит/ветка:** feat/s-23c-ci-diagnostics (запушена; в main не вливалась)
 
 ## Контекст (факты)
 

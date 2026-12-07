@@ -101,6 +101,24 @@
     валидатор зелёный.
 
 ### Fixed
+- **S-23c (детерминированный локальный CI и диагностика; BackEnd/Infra):**
+  - `scripts/ci.ps1` запускает pytest против отдельной БД **`ruschool_test`**
+    (`DROP`/`CREATE` + `alembic upgrade head`) и Redis DB `15`; dev-БД
+    `ruschool` не читается и не изменяется, seeds в тестовую БД не нужны;
+  - причина флаки на 543+ уроках: dev-БД накапливала `courses`/`units` от
+    прерванных/частичных прогонов (очистка тестов удаляет не всё), из-за чего
+    `test_courses`/`test_level_courses` видели лишние курсы; на GitHub БД всегда
+    свежая;
+  - preflight: отказ при незавершённых `ruschool-*-run-*` (+ `-CleanupStale`);
+  `finally` удаляет контейнеры прогона, дропает тестовую БД и снимает lock —
+    в том числе при ошибке/Ctrl+C; параллельный `ci.ps1` блокируется lock-файлом;
+  - диагностика: `artifacts/ci-<timestamp>/` (`ci.log`, `pytest.log` с
+    `--tb=short --durations=15`, `docker-infra.log`, `docker-ps.txt`), краткий
+    вывод упавшего шага/тестов; явные таймауты pytest/docker-шагов;
+  - `docs/CONTRIBUTING.md` — как запускать контур, разбирать падения и почему
+    dev-БД не трогается; отчёт `docs/sprint-reports/S-23c-2026-12-07.md`,
+    TASK-S-23c ✅; заведён KI-029 (время полного прогона ~30 мин, кэш импорта
+    контента — отдельная задача).
 - **S-23a (self-hosted шрифты, KI-028 → Fixed; Frontend):**
   - `frontend/public/brand/fonts/` — 14 woff2-сабсетов Inter (400/600/700),
     Montserrat (600/700) и Manrope (500/600) для Latin + Cyrillic, собраны
