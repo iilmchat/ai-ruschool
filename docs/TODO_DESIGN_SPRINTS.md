@@ -101,6 +101,9 @@
 | M12 | Advanced 10 (профиль/Физтех), 30 уроков | — | контент-агент |
 | M13 | Advanced 11 (Физтех/вертикаль), 30 уроков | — | контент-агент |
 | M14 | Сверка изданий/страниц ФПУ (KI-017) — ✅ выполнено (остаток в KI-017) | — | методист |
+| M15 | Advanced 7: functions 6 + data 4 | — | контент-агент |
+| M16 | Advanced 8: functions 6 + data 4 | — | контент-агент |
+| M17 | Advanced 9: functions 6 + probability 6 | — | контент-агент |
 | S-23d | Ускорение полного прогона тестов (KI-029), цель <10 мин | — | BackEnd |
 | S-23a | Self-hosted шрифты Inter/Montserrat/Manrope (KI-028) | — | UI |
 | S-23b | Роль `auditor`: read-only аудит (GET admin, 403 на мутации) | — | BackEnd |
