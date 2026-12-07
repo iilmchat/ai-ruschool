@@ -35,13 +35,14 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
-def user_out(user: User) -> AdminUserOut:
+def user_out(user: User, *, include_pii: bool = True) -> AdminUserOut:
+    """DTO пользователя; auditor получает только служебные поля (без ПДн)."""
     return AdminUserOut(
         id=str(user.id),
         role=user.role,
-        display_name=user.display_name,
-        email=user.email,
-        login=user.login,
+        display_name=user.display_name if include_pii else "[name]",
+        email=user.email if include_pii else None,
+        login=user.login if include_pii else None,
         is_active=user.is_active,
         created_at=user.created_at,
     )
@@ -54,6 +55,7 @@ async def list_users(
     q: str | None,
     limit: int,
     offset: int,
+    include_pii: bool = True,
 ) -> tuple[list[AdminUserOut], int]:
     """Пользователи с фильтрами role/q и пагинацией."""
     conditions = []
@@ -61,13 +63,17 @@ async def list_users(
         conditions.append(User.role == role)
     if q:
         pattern = f"%{q.strip()}%"
-        conditions.append(
-            or_(
-                User.display_name.ilike(pattern),
-                User.email.ilike(pattern),
-                User.login.ilike(pattern),
+        if include_pii:
+            conditions.append(
+                or_(
+                    User.display_name.ilike(pattern),
+                    User.email.ilike(pattern),
+                    User.login.ilike(pattern),
+                )
             )
-        )
+        else:
+            # auditor: поиск только по служебному полю role, без ПДн.
+            conditions.append(User.role.ilike(pattern))
     total = int(
         await session.scalar(
             select(func.count()).select_from(User).where(*conditions)
@@ -83,7 +89,7 @@ async def list_users(
             .offset(offset)
         )
     ).scalars()
-    return [user_out(user) for user in rows], total
+    return [user_out(user, include_pii=include_pii) for user in rows], total
 
 
 async def update_user(

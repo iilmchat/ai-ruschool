@@ -8,7 +8,7 @@ from pydantic import EmailStr, Field
 from app.base import CamelModel
 from domains.auth.models import User
 
-Role = Literal["student", "teacher", "parent", "admin"]
+Role = Literal["student", "teacher", "parent", "admin", "auditor"]
 AgeGroup = Literal["child", "teen", "adult", "unknown"]
 
 

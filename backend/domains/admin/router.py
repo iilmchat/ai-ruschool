@@ -11,7 +11,7 @@ from fastapi import APIRouter, Depends, Query, Request
 
 from app.config import settings
 from app.crypto import KeyCipher, get_cipher
-from app.deps import DbSession, require_role
+from app.deps import DbSession, require_auditor_or_admin, require_role
 from app.errors import internal_error, unprocessable
 from app.ratelimit import enforce_rate_limit
 from app.schemas import Envelope
@@ -34,8 +34,21 @@ from domains.auth.models import User
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
 
-UserRole = Literal["student", "teacher", "parent", "admin"]
+UserRole = Literal["student", "teacher", "parent", "admin", "auditor"]
 CipherDep = Annotated[KeyCipher, Depends(get_cipher)]
+
+
+async def _enforce_admin_rate_limit(request: Request, user: User) -> None:
+    """Общий rate-limit для admin/auditor на /admin/*."""
+    redis = getattr(request.app.state, "redis", None)
+    if redis is None:
+        raise internal_error("Redis недоступен")
+    await enforce_rate_limit(
+        redis,
+        f"admin:{user.id}",
+        settings.ratelimit_admin_limit,
+        settings.ratelimit_admin_window_s,
+    )
 
 
 async def admin_guard(
@@ -43,33 +56,40 @@ async def admin_guard(
     admin: Annotated[User, Depends(require_role("admin"))],
 ) -> User:
     """Проверить admin и применить rate-limit на /admin/*."""
-    redis = getattr(request.app.state, "redis", None)
-    if redis is None:
-        raise internal_error("Redis недоступен")
-    await enforce_rate_limit(
-        redis,
-        f"admin:{admin.id}",
-        settings.ratelimit_admin_limit,
-        settings.ratelimit_admin_window_s,
-    )
+    await _enforce_admin_rate_limit(request, admin)
     return admin
 
 
+async def auditor_guard(
+    request: Request,
+    user: Annotated[User, Depends(require_auditor_or_admin)],
+) -> User:
+    """Проверить auditor/admin (только GET) и применить rate-limit."""
+    await _enforce_admin_rate_limit(request, user)
+    return user
+
+
 Admin = Annotated[User, Depends(admin_guard)]
+Auditor = Annotated[User, Depends(auditor_guard)]
 
 
 @router.get("/users", response_model=Envelope[AdminUserListOut])
 async def list_users(
-    admin: Admin,
+    actor: Auditor,
     session: DbSession,
     role: UserRole | None = Query(default=None),
     q: str | None = Query(default=None, max_length=100),
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> Envelope[AdminUserListOut]:
-    """Пользователи с фильтрами role/q и пагинацией."""
+    """Пользователи с фильтрами role/q; auditor видит только служебные поля."""
     items, total = await admin_svc.list_users(
-        session, role=role, q=q, limit=limit, offset=offset
+        session,
+        role=role,
+        q=q,
+        limit=limit,
+        offset=offset,
+        include_pii=actor.role == "admin",
     )
     return Envelope(
         data=AdminUserListOut(
@@ -98,7 +118,7 @@ async def update_user(
 
 @router.get("/classes", response_model=Envelope[AdminClassListOut])
 async def list_classes(
-    admin: Admin, session: DbSession
+    actor: Auditor, session: DbSession
 ) -> Envelope[AdminClassListOut]:
     """Классы с числом учеников, без ПДн."""
     items = await admin_svc.list_classes(session)
@@ -107,7 +127,7 @@ async def list_classes(
 
 @router.get("/providers", response_model=Envelope[ProviderListOut])
 async def list_providers(
-    admin: Admin, session: DbSession, cipher: CipherDep
+    actor: Auditor, session: DbSession, cipher: CipherDep
 ) -> Envelope[ProviderListOut]:
     """Список провайдеров; ключи — только маска."""
     items = await admin_svc.list_providers(session, cipher)
@@ -172,7 +192,7 @@ async def delete_provider(
 
 @router.get("/quotas", response_model=Envelope[QuotaListOut])
 async def list_quotas(
-    admin: Admin, session: DbSession
+    actor: Auditor, session: DbSession
 ) -> Envelope[QuotaListOut]:
     """FinOps-сводка за текущий месяц по провайдерам."""
     items, period_start = await admin_svc.list_quotas(session)
@@ -225,7 +245,7 @@ async def update_quota(
 
 @router.get("/audit", response_model=Envelope[AuditListOut])
 async def list_audit(
-    admin: Admin,
+    actor: Auditor,
     session: DbSession,
     action: str | None = Query(default=None, max_length=120),
     actor_id: uuid.UUID | None = Query(default=None, alias="actorId"),
