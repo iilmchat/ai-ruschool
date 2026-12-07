@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g1-u1-l08",
+  "subject": "math",
+  "grade": 1,
+  "level": "advanced",
+  "unit": "adv-1-numbers",
+  "title": "Итог: числа и модели",
+  "objectives": [
+    "Ученик применяет числа",
+    "Ученик выбирает модель",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 1-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 60–67 (итог)"
+    }
+  ],
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Число можно показать моделью, сравнить и использовать в задаче. Выбор модели зависит от вопроса."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Чтобы сравнить 6 и 9, можно посмотреть на числовую прямую."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая для повторения.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "domain": [
+          0,
+          11
+        ],
+        "alt": "Числовая прямая с чётными числами",
+        "desc": "Повторяем порядок чисел и сравнение."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Модель помогает объяснить ответ."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "У Коли 8 машин, у Вити 6. На сколько больше у Коли?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 − 6 = 2."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 6 + 3?",
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 + 3 = 9."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по порядку: 9, 4, 7.",
+      "items": [
+        "9",
+        "4",
+        "7"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "4",
+          "7",
+          "9"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "4, 7, 9."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и модель.",
+      "pairs": [
+        {
+          "left": "5",
+          "right": "●●●●●"
+        },
+        {
+          "left": "7",
+          "right": "●●●●●●●"
+        },
+        {
+          "left": "3",
+          "right": "●●●"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "5",
+            "●●●●●"
+          ],
+          [
+            "7",
+            "●●●●●●●"
+          ],
+          [
+            "3",
+            "●●●"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Посчитай точки."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько десятков в числе 12? Запиши цифрой.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "1"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "12 = 10 + 2."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "8 больше 5",
+        "10 — чётное",
+        "7 — чётное",
+        "12 = 10 + 2"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "8>5, 10 чётное, 12=10+2."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько будет 9 − 4?",
+      "check": {
+        "kind": "numeric",
+        "value": 5,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 − 4 = 5."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "У Коли 6 машин, у Вити 4. На сколько больше у Коли?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 − 4 = 2."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай и запиши в тетради задачу с числами до 10. Нарисуй модель. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Придумай вопрос и реши."
+      ]
+    }
+  ]
+}
