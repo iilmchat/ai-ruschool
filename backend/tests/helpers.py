@@ -79,6 +79,22 @@ async def register_admin(client: AsyncClient) -> dict[str, Any]:
     return dict(response.json()["data"])
 
 
+async def register_auditor(client: AsyncClient) -> dict[str, Any]:
+    """Зарегистрировать auditor (dev: регистрация auditor разрешена)."""
+    email = f"{unique('auditor')}@example.com"
+    response = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "role": "auditor",
+            "email": email,
+            "password": PASSWORD,
+            "displayName": "Тестовый аудитор",
+        },
+    )
+    assert response.status_code == 201, response.text
+    return dict(response.json()["data"])
+
+
 async def create_class(
     client: AsyncClient, token: str, *, grade: int = 6, name: str = "6А"
 ) -> dict[str, Any]:

@@ -61,6 +61,8 @@ async def test_rls_isolates_class_members(client: AsyncClient) -> None:
     assert await _member_pairs(other["user"]["id"], "teacher") == expected_b
     assert await _member_pairs(None, "anonymous") == set()
     assert await _member_pairs(None, "admin") == expected_a | expected_b
+    # auditor видит членство только для агрегатов /admin/classes (S-23b).
+    assert await _member_pairs(None, "auditor") == expected_a | expected_b
 
 
 async def test_rls_isolates_consents(client: AsyncClient) -> None:
@@ -103,3 +105,5 @@ async def test_rls_isolates_consents(client: AsyncClient) -> None:
     assert await _consent_count(parent["user"]["id"], "parent") == 1
     assert await _consent_count(None, "anonymous") == 0
     assert await _consent_count(None, "admin") == 1
+    # auditor не получает доступ к согласиям/ПДн (S-23b).
+    assert await _consent_count(None, "auditor") == 0
