@@ -4,6 +4,17 @@
 **Статус:** актуализирован для v0.1.0 (2026-12-01); сценарии MVP реализованы.
 **Связанные документы:** [TESTING_STRATEGY.md](TESTING_STRATEGY.md) · [../development/v0.1/DESIGN.md](../development/v0.1/DESIGN.md) § 2 · [../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) · [../sprint-reports/S-12-2026-12-01.md](../sprint-reports/S-12-2026-12-01.md)
 
+## Результаты приёмки v1.1.0 (2026-12-07)
+
+| Проверка | Результат |
+| :--- | :--- |
+| Self-hosted шрифты: `/brand/fonts/inter-latin-400.woff2` → 200 `font/woff2` 32 КБ, OFL 200 | ✅ |
+| auditor: GET audit/users/classes/providers/quotas = 200; POST provider = 403 | ✅ 7/7 |
+| Контент | 577/577; 32 курса (29 base + 3 advanced) |
+| Backend / Frontend | 257 passed / 215 tests (206 defs), 35 e2e |
+
+Протокол — [v1.1.0-2026-12-07.md](../sprint-reports/v1.1.0-2026-12-07.md).
+
 ## Результаты приёмки v1.0.0 (2026-12-04)
 
 | Проверка | Результат |

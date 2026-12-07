@@ -1,6 +1,7 @@
 """Пакет приложения ai-ruschool (FastAPI)."""
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
+
 
 
 
