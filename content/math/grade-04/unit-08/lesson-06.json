@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g4-u4-l06",
+  "subject": "math",
+  "grade": 4,
+  "level": "advanced",
+  "unit": "adv-4-data",
+  "title": "Итог: среднее и данные",
+  "objectives": [
+    "Ученик находит среднее",
+    "Ученик читает гистограмму",
+    "Ученик делает вывод"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 4-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 44–51 (итог)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Данные можно описать средним, таблицей, диаграммой или гистограммой. Выбор зависит от вопроса."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Среднее чисел 4, 6, 8 равно 6; на гистограмме видно, какое значение встречается чаще."
+    },
+    {
+      "type": "figure",
+      "content": "Гистограмма частот для итога.",
+      "figure": {
+        "kind": "histogram",
+        "data": [
+          {
+            "label": "2",
+            "value": 3
+          },
+          {
+            "label": "4",
+            "value": 2
+          },
+          {
+            "label": "6",
+            "value": 1
+          }
+        ],
+        "alt": "Гистограмма частот значений 2, 4 и 6",
+        "desc": "Значение 2 встречается 3 раза, значение 4 — 2 раза, значение 6 — 1 раз."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Среднее и частоты отвечают на разные вопросы."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Чему равно среднее чисел 4, 6, 8?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(4 + 6 + 8) : 3 = 6."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько всего значений на гистограмме?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 + 2 + 1 = 6."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги работы с данными по порядку.",
+      "items": [
+        "сделать вывод",
+        "собрать данные",
+        "посчитать частоты"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "собрать данные",
+          "посчитать частоты",
+          "сделать вывод"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Собираем, считаем, выводим."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини значение и частоту.",
+      "pairs": [
+        {
+          "left": "2",
+          "right": "3"
+        },
+        {
+          "left": "4",
+          "right": "2"
+        },
+        {
+          "left": "6",
+          "right": "1"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "2"
+          ],
+          [
+            "6",
+            "1"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди столбец значения."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Какое значение встречается чаще всего? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "2"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У значения 2 частота 3."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные выводы.",
+      "options": [
+        "значение 2 встречается чаще всего",
+        "значение 6 встречается реже всего",
+        "всего 6 значений",
+        "у значения 4 частота 3"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни частоты."
+      ],
+      "solutionSteps": [
+        "1 < 2 < 3; у значения 4 частота 2."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди среднее чисел 3, 5, 7.",
+      "check": {
+        "kind": "numeric",
+        "value": 5,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(3 + 5 + 7) : 3 = 5."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равно среднее чисел 2, 4, 6, 8?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(2 + 4 + 6 + 8) : 4 = 5."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь таблицу и гистограмму по своим данным, сделай вывод. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Собери данные, посчитай частоты, построй гистограмму."
+      ]
+    }
+  ]
+}
