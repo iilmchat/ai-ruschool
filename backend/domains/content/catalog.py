@@ -70,6 +70,16 @@ ADVANCED_CANONICAL_UNITS: Final[
     ("math", 4, "adv-4-fractions", "advanced"): (2, "Действия с дробями (углублённо)"),
     ("math", 4, "adv-4-geometry", "advanced"): (3, "Углы, площади, объём (углублённо)"),
     ("math", 4, "adv-4-data", "advanced"): (4, "Среднее и данные (углублённо)"),
+    # 5 класс (Дорофеев/Петерсон, M10).
+    ("math", 5, "adv-5-natural", "advanced"): (1, "Натуральные числа (углублённо)"),
+    ("math", 5, "adv-5-fractions", "advanced"): (2, "Дроби и проценты (углублённо)"),
+    ("math", 5, "adv-5-geometry", "advanced"): (3, "Площади и объёмы (углублённо)"),
+    ("math", 5, "adv-5-data-project", "advanced"): (4, "Данные и проект (углублённо)"),
+    # 6 класс (М11).
+    ("math", 6, "adv-6-divisibility", "advanced"): (1, "Делимость и остатки (углублённо)"),
+    ("math", 6, "adv-6-ratios", "advanced"): (2, "Отношения и пропорции (углублённо)"),
+    ("math", 6, "adv-6-geometry", "advanced"): (3, "Геометрия 6 (углублённо)"),
+    ("math", 6, "adv-6-data-project", "advanced"): (4, "Статистика и проект (углублённо)"),
     # 8 класс (технологический прорыв, M4).
     ("math", 8, "adv-8-algebra", "advanced"): (1, "Углублённая алгебра 8"),
     ("math", 8, "adv-8-geometry", "advanced"): (2, "Углублённая геометрия 8"),
