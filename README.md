@@ -105,11 +105,12 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 > Порты ai-ruschool выделены отдельным ADR: pg **5441**, redis **6388**, api **8040**,
 > web **3210**, minio **9040/9041**. Чужие контейнеры не трогать (RULES § 5).
 
-## Состояние каркаса (S-23b)
+## Состояние каркаса (S-23d)
 
 | Показатель | Значение |
 | :--- | :--- |
 | Тесты backend | **221 passed** |
+| Полный pytest | **1:52** (было 34:23, KI-029 Fixed) |
 | Тесты frontend | **206 passed** |
 | E2E Playwright (моки) | **22 passed** + axe 0 critical |
 | Alembic head | **s23_auditor_role** (13) |

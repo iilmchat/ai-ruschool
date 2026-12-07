@@ -21,6 +21,19 @@
 ### Added
 - (пустая секция — изменения следующего релиза)
 
+### Changed
+- **Sprint S-23d (ускорение полного pytest, KI-029; BackEnd/Infra):**
+  - `catalog_session` импортирует 673 урока один раз за сессию; функция
+    `catalog` больше не импортирует и не удаляет контент;
+  - autouse `reset_catalog` перед тестами с БД возвращает `published` и
+    удаляет временные курсы/юниты/уроки; `draft`/`review` переключаются
+    дешёвым `set_catalog_status` (`UPDATE`);
+  - `test_import_lessons` проверяет session-импорт и upsert одного урока,
+    без двух полных импортов; Argon2 в тестах — time_cost=1/memory=8 MiB;
+  - полный прогон: **34:23 → 1:52** (257 passed, coverage 94,33 %);
+  - CONTRIBUTING § 5.1 (runbook), KI-029 Fixed, отчёт
+    `docs/sprint-reports/S-23d-2026-12-07.md`.
+
 ## [1.2.0] — 2026-12-07
 
 **Двенадцатый релиз: Петерсон 1–4 (advanced), изолированный CI, KI-029.**
