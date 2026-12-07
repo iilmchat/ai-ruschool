@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u4-l03",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-data",
+  "title": "Диаграммы",
+  "objectives": [
+    "Ученик читает диаграмму",
+    "Ученик сравнивает столбцы",
+    "Ученик объясняет данные"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Диаграммы"
+      ],
+      "pages": "с. 20–27 (диаграммы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** На столбчатой диаграмме высота столбца показывает число. Чем выше столбец, тем больше значение."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** На диаграмме: понедельник — 6, вторник — 10, среда — 8."
+    },
+    {
+      "type": "figure",
+      "content": "Диаграмма по дням.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "понедельник",
+            "value": 6
+          },
+          {
+            "label": "вторник",
+            "value": 10
+          },
+          {
+            "label": "среда",
+            "value": 8
+          }
+        ],
+        "alt": "Столбчатая диаграмма: понедельник 6, вторник 10, среда 8",
+        "desc": "Самый высокий столбец у вторника, самый низкий — у понедельника."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Сначала читаем подписи, потом сравниваем высоту."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "В какой день значение самое большое?",
+      "options": [
+        "в понедельник",
+        "во вторник",
+        "в среду",
+        "одинаково"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 — самое большое число."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько всего за три дня?",
+      "check": {
+        "kind": "numeric",
+        "value": 24,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 + 10 + 8 = 24."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь дни по возрастанию значений.",
+      "items": [
+        "вторник",
+        "понедельник",
+        "среда"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "понедельник",
+          "среда",
+          "вторник"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "6, 8, 10."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини день и число.",
+      "pairs": [
+        {
+          "left": "понедельник",
+          "right": "6"
+        },
+        {
+          "left": "вторник",
+          "right": "10"
+        },
+        {
+          "left": "среда",
+          "right": "8"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "понедельник",
+            "6"
+          ],
+          [
+            "вторник",
+            "10"
+          ],
+          [
+            "среда",
+            "8"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди подпись на диаграмме."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "На сколько вторник больше понедельника? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "4"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 − 6 = 4."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные выводы.",
+      "options": [
+        "во вторник больше всего",
+        "в понедельник меньше всего",
+        "всего 24",
+        "разница между вторником и понедельником 3"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни столбцы."
+      ],
+      "solutionSteps": [
+        "10 > 8 > 6; разница 4."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "На сколько вторник больше среды?",
+      "check": {
+        "kind": "numeric",
+        "value": 2,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "10 − 8 = 2."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какой столбец показывает 8?",
+      "options": [
+        "понедельник",
+        "вторник",
+        "среда",
+        "нет такого"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У среды значение 8."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай данные за три дня и нарисуй столбчатую диаграмму. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Подпиши столбцы.",
+        "Укажи значения."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u4-l04",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-data",
+  "title": "Выводы по данным",
+  "objectives": [
+    "Ученик сравнивает данные",
+    "Ученик делает вывод",
+    "Ученик проверяет утверждение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Выводы"
+      ],
+      "pages": "с. 28–35 (выводы)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** Вывод должен опираться на данные. Если число выросло, можно сказать, на сколько оно увеличилось."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Было 12, стало 18. Стало больше на 6."
+    },
+    {
+      "type": "figure",
+      "content": "Диаграмма: было и стало.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "было",
+            "value": 12
+          },
+          {
+            "label": "стало",
+            "value": 18
+          }
+        ],
+        "alt": "Столбчатая диаграмма: было 12, стало 18",
+        "desc": "Столбец «стало» выше на 6."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Сравниваем два числа и находим разницу."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что можно сказать по данным?",
+      "options": [
+        "стало больше на 6",
+        "стало меньше на 6",
+        "ничего не изменилось",
+        "стало 30"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "18 − 12 = 6."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "На сколько увеличилось число?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "18 − 12 = 6."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги вывода по порядку.",
+      "items": [
+        "сделать вывод",
+        "прочитать данные",
+        "сравнить числа"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "прочитать данные",
+          "сравнить числа",
+          "сделать вывод"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Читаем, сравниваем, выводим."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини вопрос и ответ.",
+      "pairs": [
+        {
+          "left": "на сколько выросло",
+          "right": "6"
+        },
+        {
+          "left": "сколько стало",
+          "right": "18"
+        },
+        {
+          "left": "сколько было",
+          "right": "12"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "на сколько выросло",
+            "6"
+          ],
+          [
+            "сколько стало",
+            "18"
+          ],
+          [
+            "сколько было",
+            "12"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди числа на диаграмме."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Какое число больше: 12 или 18? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "18"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "18 больше 12."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные выводы.",
+      "options": [
+        "стало больше, чем было",
+        "число выросло на 6",
+        "всего 30",
+        "было 18"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравни 12 и 18."
+      ],
+      "solutionSteps": [
+        "18 > 12; 18 − 12 = 6; 12 + 18 = 30."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько всего, если было 12 и стало 18?",
+      "check": {
+        "kind": "numeric",
+        "value": 30,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "12 + 18 = 30."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "На сколько выросло число?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "18 − 12 = 6."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Собери данные «до» и «после» и сделай вывод. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Запиши два числа.",
+        "Найди разницу.",
+        "Сделай вывод."
+      ]
+    }
+  ]
+}
