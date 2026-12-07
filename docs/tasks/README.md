@@ -99,7 +99,7 @@
 | [TASK-M7](TASK-M7.md) | Петерсон 2 класс (24 урока) | контент-агент | ⬜ Готова после M6 | — |
 | [TASK-M8](TASK-M8.md) | Петерсон 3 класс (24 урока) | контент-агент | ⬜ Готова после M7 | — |
 | [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ⬜ Готова после M8 | — |
-| [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
+| [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md) |
 | [TASK-S-23b](TASK-S-23b.md) | Роль `auditor` (read-only аудит) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-23c](TASK-S-23c.md) | Диагностика локального `ci.ps1` (флака 543) | BackEnd/Infra | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-M1](TASK-M1.md) | Методист: концепция и план углублённых курсов | методист | ✅ Выполнена (worktree ai-ruschool-content) | [M1-2026-12-04.md](../sprint-reports/M1-2026-12-04.md) |

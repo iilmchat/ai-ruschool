@@ -387,15 +387,17 @@
   оценить вес/лицензии/152-ФЗ (локально, без внешних вызовов).
 
 ### KI-028 — Шрифты бренда не self-hosted (нет .woff2)
-- **Приоритет:** 🟢 Low | **Статус:** Open
+- **Приоритет:** 🟢 Low | **Статус:** ✅ Fixed (S-23a, 2026-12-07)
 - **Обнаружено:** 2026-12-03 (S-17u, бренд ai-brand)
 - **Описание:** бренд рекомендует Inter/Montserrat/Manrope, но в
   бренд-ките нет `.woff2`; UI использует стеки с system fallback без
   сетевых запросов (приватность/152-ФЗ).
-- **Решение:** добавить локальные `.woff2` (`@font-face`, `font-display:
-  swap`) после юридической проверки лицензий шрифтов (OFL) и замера
-  бюджета.
-- **План:** v0.4.x (после русского 1–4).
+- **Решение:** добавлены локальные `.woff2` (Inter 400/600/700,
+  Montserrat 600/700, Manrope 500/600; Latin + Cyrillic) из официальных
+  OFL-шрифтов Google Fonts, `@font-face` с `font-display: swap` и
+  `unicode-range`, preload Inter 400/Montserrat 700; внешних
+  font-доменов нет, OFL-лицензии в `public/brand/fonts/`.
+- **План:** выполнено в S-23a (v1.0.x).
 
 ---
 
@@ -430,7 +432,7 @@
 | KI-025 | 🟡 Medium | Fixed | S-16i-k (юнит circle) |
 | KI-026 | 🟡 Medium | Fixed | S-16j (16 matching; baseline удалён) |
 | KI-027 | 🟡 Medium | Documented | v0.5+ (NLP для разборов) |
-| KI-028 | 🟢 Low | Open | v0.4.x (self-hosted шрифты) |
+| KI-028 | 🟢 Low | Fixed | S-23a (self-hosted Inter/Montserrat/Manrope) |
 
 
 

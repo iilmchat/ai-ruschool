@@ -73,6 +73,48 @@ test("бренд-ассеты доступны, шапка не ломается
   expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth + 1);
 });
 
+test("self-hosted шрифты: нет внешних запросов, Inter/Montserrat/Manrope загружаются", async ({
+  page,
+}) => {
+  const requested: string[] = [];
+  page.on("request", (request) => requested.push(request.url()));
+
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await Promise.all([
+      document.fonts.load("400 16px Inter"),
+      document.fonts.load("700 16px Montserrat"),
+      document.fonts.load("500 16px Manrope"),
+    ]);
+    await document.fonts.ready;
+  });
+
+  const loaded = await page.evaluate(() => ({
+    inter: document.fonts.check("400 16px Inter"),
+    montserrat: document.fonts.check("700 16px Montserrat"),
+    manrope: document.fonts.check("500 16px Manrope"),
+  }));
+  expect(loaded).toEqual({ inter: true, montserrat: true, manrope: true });
+
+  expect(
+    requested.filter((url) => /fonts\.(googleapis|gstatic)\.com/.test(url)),
+  ).toEqual([]);
+  const resources = await page.evaluate(() =>
+    performance
+      .getEntriesByType("resource")
+      .map((entry) => entry.name)
+      .filter((name) => name.includes("/brand/fonts/")),
+  );
+  expect(resources.length).toBeGreaterThan(0);
+
+  const preloads = page.locator('link[rel="preload"][as="font"]');
+  await expect(preloads).toHaveCount(2);
+  await expect(preloads.first()).toHaveAttribute(
+    "href",
+    "/brand/fonts/inter-cyrillic-400.woff2",
+  );
+});
+
 test.describe("тёмная тема", () => {
   test.use({ colorScheme: "dark" });
 

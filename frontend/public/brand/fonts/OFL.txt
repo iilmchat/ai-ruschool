@@ -1,0 +1,14 @@
+Self-hosted fonts in this directory are licensed under the SIL Open Font License 1.1.
+
+- Inter (Copyright 2020 The Inter Project Authors, https://github.com/rsms/inter)
+- Montserrat (Copyright 2024 The Montserrat.Git Project Authors, https://github.com/JulietaUla/Montserrat.git)
+- Manrope (Copyright 2018 The Manrope Project Authors, https://github.com/googlefonts/manrope)
+
+Full license texts are provided per family:
+- OFL-Inter.txt
+- OFL-Montserrat.txt
+- OFL-Manrope.txt
+
+The files were generated from the official Google Fonts repository
+(https://github.com/google/fonts, branch main) by instancing the variable
+fonts at the required weights and subsetting to Latin and Cyrillic ranges.

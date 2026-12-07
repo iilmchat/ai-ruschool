@@ -1,9 +1,9 @@
 # TASK S-23a — UI: self-hosted шрифты (KI-028)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена (отчёт: [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md))
 **Владелец:** UI · **Зависимости:** v1.0.0 ✅
-**Отчёт:** —
-**Коммит/ветка:** feat/s-23a-self-hosted-fonts (создать при старте от origin/main; worktree ai-ruschool-ui)
+**Отчёт:** [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md)
+**Коммит/ветка:** feat/s-23a-self-hosted-fonts (worktree ai-ruschool-ui)
 
 ## Текст задачи (скопировать агенту)
 

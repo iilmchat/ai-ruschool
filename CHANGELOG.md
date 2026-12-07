@@ -18,6 +18,23 @@
 
 ## [Unreleased]
 
+### Fixed
+- **S-23a (self-hosted шрифты, KI-028 → Fixed; Frontend):**
+  - `frontend/public/brand/fonts/` — 14 woff2-сабсетов Inter (400/600/700),
+    Montserrat (600/700) и Manrope (500/600) для Latin + Cyrillic, собраны
+    из официальных variable-шрифтов Google Fonts (OFL); лицензии
+    `OFL.txt` + `OFL-Inter/Montserrat/Manrope.txt`;
+  - `@font-face` с `font-display: swap`, `unicode-range` и локальными
+    путями `/brand/fonts/*.woff2`; `--font-base`/`--font-heading` и
+    fallback-стек сохранены;
+  - `index.html` — preload Inter 400 Cyrillic и Montserrat 700 Cyrillic
+    с `crossorigin`; внешних `fonts.googleapis.com`/`fonts.gstatic.com`
+    нет;
+  - Vitest проверяет @font-face/пути/OFL/preload; e2e — отсутствие внешних
+    font-запросов и `document.fonts.check` для Inter/Montserrat/Manrope;
+  - KI-028 переведён в Fixed; отчёт
+    `docs/sprint-reports/S-23a-2026-12-07.md`, TASK-S-23a ✅.
+
 ### Added
 - **M4 (контент: углублённая математика 8 класса, 18 уроков):**
   - `content/math/grade-08/unit-10/` — `math-adv-g8-u1-l01..l10`
