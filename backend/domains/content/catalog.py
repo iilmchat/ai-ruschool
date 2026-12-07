@@ -80,6 +80,18 @@ ADVANCED_CANONICAL_UNITS: Final[
     ("math", 6, "adv-6-ratios", "advanced"): (2, "Отношения и пропорции (углублённо)"),
     ("math", 6, "adv-6-geometry", "advanced"): (3, "Геометрия 6 (углублённо)"),
     ("math", 6, "adv-6-data-project", "advanced"): (4, "Статистика и проект (углублённо)"),
+    # 10 класс (профиль/Физтех, M12).
+    ("math", 10, "adv-10-algebra", "advanced"): (1, "Алгебра 10 (углублённо)"),
+    ("math", 10, "adv-10-analysis", "advanced"): (2, "Начала анализа 10 (углублённо)"),
+    ("math", 10, "adv-10-geometry", "advanced"): (3, "Стереометрия 10 (углублённо)"),
+    ("math", 10, "adv-10-probability", "advanced"): (4, "Вероятность 10 (углублённо)"),
+    ("math", 10, "adv-10-project", "advanced"): (5, "Проект 10"),
+    # 11 класс (M13).
+    ("math", 11, "adv-11-algebra", "advanced"): (1, "Алгебра 11 (углублённо)"),
+    ("math", 11, "adv-11-analysis", "advanced"): (2, "Интеграл и функции 11 (углублённо)"),
+    ("math", 11, "adv-11-geometry", "advanced"): (3, "Тела вращения 11 (углублённо)"),
+    ("math", 11, "adv-11-probability", "advanced"): (4, "Вероятность 11 (углублённо)"),
+    ("math", 11, "adv-11-exam-project", "advanced"): (5, "Итоговый проект 11"),
     # 8 класс (технологический прорыв, M4).
     ("math", 8, "adv-8-algebra", "advanced"): (1, "Углублённая алгебра 8"),
     ("math", 8, "adv-8-geometry", "advanced"): (2, "Углублённая геометрия 8"),

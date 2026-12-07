@@ -102,6 +102,9 @@
 | [TASK-M10](TASK-M10.md) | Advanced 5 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M10-2026-12-07.md](../sprint-reports/M10-2026-12-07.md) |
 | [TASK-M11](TASK-M11.md) | Advanced 6 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M11-2026-12-07.md](../sprint-reports/M11-2026-12-07.md) |
 | [TASK-S-23d](TASK-S-23d.md) | Ускорение тестов (KI-029): цель <10 мин | BackEnd | ⬜ Готова к старту | — |
+| [TASK-M12](TASK-M12.md) | Advanced 10 (профиль/Физтех), 30 уроков | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-M13](TASK-M13.md) | Advanced 11 (Физтех/вертикаль), 30 уроков | контент-агент | ⬜ Готова после M12 | — |
+| [TASK-M14](TASK-M14.md) | Сверка изданий/страниц ФПУ (KI-017) | методист | ⬜ Готова к старту (worktree ai-ruschool-meta) | — |
 | [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md) |
 | [TASK-S-23b](TASK-S-23b.md) | Роль `auditor` (read-only аудит) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
 | [TASK-S-23c](TASK-S-23c.md) | Диагностика локального `ci.ps1` (флака 543) | BackEnd/Infra | ✅ Выполнено (S-23c) | — |

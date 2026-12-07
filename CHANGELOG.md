@@ -372,6 +372,9 @@
 - (пустая секция — изменения следующего релиза)
 
 ### Documented
+- **Advanced 10–11:** канонические юниты профиля (algebra/analysis/geometry/
+  probability/project) и задачи M12–M13 (по 30 уроков); M14 — сверка изданий
+  и страниц ФПУ (KI-017).
 - **Advanced 5–6:** канонические юниты Дорофеева/Петерсона (5: natural/fractions/
   geometry/data-project; 6: divisibility/ratios/geometry/data-project) и задачи
   M10–M11 (по 26 уроков).
