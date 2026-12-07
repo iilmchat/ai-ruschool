@@ -79,6 +79,23 @@ async def test_advanced_course_appears_only_with_content(
     all_before = await client.get("/api/v1/courses", headers=headers)
     all_total_before = all_before.json()["data"]["total"]
 
+    # Курс advanced 1 класса уже может существовать (Петерсон): фиксируем счётчики.
+    existing = next(
+        (
+            item
+            for item in advanced_before.json()["data"]["items"]
+            if item["title"] == "Математика, 1 класс (углублённый)"
+        ),
+        None,
+    )
+    existing_lessons = existing["lessonsCount"] if existing else 0
+    existing_units = 0
+    if existing is not None:
+        existing_detail = await client.get(
+            f"/api/v1/courses/{existing['id']}", headers=headers
+        )
+        existing_units = len(existing_detail.json()["data"]["units"])
+
     _, lesson_id, unit_slug, level = _make_advanced_lesson(tmp_path)
     await engine.dispose()
     await import_lessons(tmp_path, "published", engine)
@@ -89,7 +106,8 @@ async def test_advanced_course_appears_only_with_content(
         )
         assert advanced.status_code == 200
         data = advanced.json()["data"]
-        assert data["total"] == advanced_total_before + 1
+        expected_total = advanced_total_before + (0 if existing else 1)
+        assert data["total"] == expected_total
         course = next(
             item
             for item in data["items"]
@@ -97,14 +115,14 @@ async def test_advanced_course_appears_only_with_content(
         )
         assert course["level"] == "advanced"
         assert course["title"] == "Математика, 1 класс (углублённый)"
-        assert course["lessonsCount"] == 1
+        assert course["lessonsCount"] == existing_lessons + 1
 
         detail = await client.get(
             f"/api/v1/courses/{course['id']}", headers=headers
         )
         assert detail.status_code == 200
         assert detail.json()["data"]["level"] == "advanced"
-        assert len(detail.json()["data"]["units"]) == 1
+        assert len(detail.json()["data"]["units"]) == existing_units + 1
 
         base_after = await client.get(
             "/api/v1/courses?level=base", headers=headers
@@ -116,7 +134,8 @@ async def test_advanced_course_appears_only_with_content(
         )
 
         all_courses = await client.get("/api/v1/courses", headers=headers)
-        assert all_courses.json()["data"]["total"] == all_total_before + 1
+        expected_all = all_total_before + (0 if existing else 1)
+        assert all_courses.json()["data"]["total"] == expected_all
     finally:
         async with engine.begin() as connection:
             await connection.execute(

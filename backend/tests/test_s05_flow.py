@@ -33,7 +33,7 @@ async def test_full_learning_flow(
     course = next(
         item
         for item in courses.json()["data"]["items"]
-        if item["subject"] == "math" and item["grade"] == 1
+        if item["subject"] == "math" and item["grade"] == 1 and item["level"] == "base"
     )
     assert course["lessonsCount"] == 30
     detail = await client.get(

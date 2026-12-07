@@ -14,7 +14,7 @@ async def test_catalog_lists_course_with_counts(
     """Каталог отдаёт курс математики 1 класса: 4 юнита, 30 уроков."""
     teacher = await register_teacher(client)
     response = await client.get(
-        "/api/v1/courses?subject=math&grade=1",
+        "/api/v1/courses?subject=math&grade=1&level=base",
         headers=auth(teacher["accessToken"]),
     )
     assert response.status_code == 200, response.text
@@ -38,7 +38,7 @@ async def test_course_detail_has_canonical_units(
     course_id = next(
         item["id"]
         for item in listing.json()["data"]["items"]
-        if item["subject"] == "math" and item["grade"] == 1
+        if item["subject"] == "math" and item["grade"] == 1 and item["level"] == "base"
     )
 
     response = await client.get(f"/api/v1/courses/{course_id}", headers=headers)
