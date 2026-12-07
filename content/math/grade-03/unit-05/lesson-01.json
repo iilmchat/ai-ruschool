@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g3-u1-l01",
+  "subject": "math",
+  "grade": 3,
+  "level": "advanced",
+  "unit": "adv-3-numbers",
+  "title": "Многозначные числа",
+  "objectives": [
+    "Ученик читает многозначные числа",
+    "Ученик раскладывает число по разрядам",
+    "Ученик объясняет значение цифры"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 3-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Многозначные числа"
+      ],
+      "pages": "с. 4–11 (многозначные числа)"
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** В многозначном числе значение цифры зависит от разряда. В числе 3 450 цифра 3 означает 3 тысячи, а 4 — 4 сотни."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 2 708 = 2 000 + 700 + 8."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая с тысячами.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "1000",
+          "2000",
+          "3000",
+          "4000",
+          "5000"
+        ],
+        "domain": [
+          0,
+          5200
+        ],
+        "alt": "Числовая прямая с тысячами от 0 до 5000",
+        "desc": "Тысячи стоят через равные промежутки: 1000, 2000, 3000 и так далее."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Каждый разряд в 10 раз больше соседнего справа."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Сколько тысяч в числе 4 250?",
+      "options": [
+        "4",
+        "2",
+        "5",
+        "4 250"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 250 = 4 000 + 200 + 50.",
+        "Тысяч 4."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Запиши число: 3 000 + 400 + 50.",
+      "check": {
+        "kind": "numeric",
+        "value": 3450,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 000 + 400 + 50 = 3 450."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по возрастанию: 2 450, 1 980, 3 200.",
+      "items": [
+        "2 450",
+        "1 980",
+        "3 200"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "1 980",
+          "2 450",
+          "3 200"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сравни тысячи.",
+        "1 980, 2 450, 3 200."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и его разложение.",
+      "pairs": [
+        {
+          "left": "2 708",
+          "right": "2 000 + 700 + 8"
+        },
+        {
+          "left": "5 040",
+          "right": "5 000 + 40"
+        },
+        {
+          "left": "1 236",
+          "right": "1 000 + 200 + 30 + 6"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "2 708",
+            "2 000 + 700 + 8"
+          ],
+          [
+            "5 040",
+            "5 000 + 40"
+          ],
+          [
+            "1 236",
+            "1 000 + 200 + 30 + 6"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Разложи число по разрядам."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши цифрами: шесть тысяч двадцать пять.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "6025"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "6 000 + 25 = 6 025."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери числа, в которых 3 тысячи.",
+      "options": [
+        "3 120",
+        "2 350",
+        "3 004",
+        "5 300"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Смотри на цифру тысяч."
+      ],
+      "solutionSteps": [
+        "3 120 и 3 004."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Запиши число: 7 000 + 200 + 5.",
+      "check": {
+        "kind": "numeric",
+        "value": 7205,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "7 000 + 200 + 5 = 7 205."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Сколько сотен в числе 8 406?",
+      "options": [
+        "8",
+        "4",
+        "0",
+        "6"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 406 = 8 000 + 400 + 6.",
+        "Сотен 4."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Запиши три многозначных числа и разложи каждое по разрядам. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Например, 4 305 = 4 000 + 300 + 5."
+      ]
+    }
+  ]
+}
