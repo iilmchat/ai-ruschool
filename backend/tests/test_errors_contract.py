@@ -9,7 +9,7 @@ from tests.helpers import (
     PASSWORD,
     auth,
     classroom_with_student,
-    import_catalog,
+    set_catalog_status,
     unique,
 )
 
@@ -133,7 +133,7 @@ async def test_lesson_not_published_code(
     client: AsyncClient, catalog: AsyncIterator[None]
 ) -> None:
     """Draft-урок при старте попытки — lesson_not_published."""
-    await import_catalog("draft")
+    await set_catalog_status("draft")
     setup = await classroom_with_student(client)
     response = await client.post(
         "/api/v1/attempts",

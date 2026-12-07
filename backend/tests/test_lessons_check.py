@@ -1,41 +1,29 @@
 """API-тесты уроков: RBAC, consent enforcement и скрытие ответов (S-03/S-04)."""
 
 import uuid
-from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import delete
 
-from db.session import SessionLocal, db_context, engine
+from db.session import SessionLocal, db_context
 from domains.consent.models import ParentLink
-from domains.content.import_lessons import import_lessons, lesson_row_id
-from domains.content.orm import lessons
-from domains.content.schema import CONTENT_ROOT
 from tests.helpers import (
     auth,
     create_class,
     register_parent,
     register_student,
     register_teacher,
+    set_catalog_status,
 )
 
-_LESSON_ID = lesson_row_id("math-g1-u1-l01")
+_LESSON_ID = "math-g1-u1-l01"
 
 
 @pytest.fixture
-async def published_lesson() -> AsyncIterator[str]:
-    """Импортировать пример урока как published и убрать строку после теста."""
-    # Пул мог остаться от предыдущего event loop — начинаем с чистого.
-    await engine.dispose()
-    await import_lessons(CONTENT_ROOT, "published", engine)
-    try:
-        yield str(_LESSON_ID)
-    finally:
-        async with engine.begin() as connection:
-            await connection.execute(delete(lessons).where(lessons.c.id == _LESSON_ID))
-        await engine.dispose()
+def published_lesson(catalog_session: None) -> str:
+    """Session-scoped каталог уже содержит опубликованный пример урока."""
+    return _LESSON_ID
 
 
 @pytest.fixture
@@ -196,27 +184,22 @@ async def test_unpublished_lesson_is_not_available(
     client: AsyncClient, auths: dict[str, Any]
 ) -> None:
     """Draft не отдаётся ученику, но доступен учителю."""
-    await engine.dispose()
-    await import_lessons(CONTENT_ROOT, "draft", engine)
-    try:
-        student = await client.post(
-            _url("math-g1-u1-l01"),
-            json={"exerciseId": "ex-02", "type": "numeric_input", "value": "5"},
-            headers=auths["student"],
-        )
-        assert student.status_code == 404
+    await set_catalog_status("draft")
+    student = await client.post(
+        _url("math-g1-u1-l01"),
+        json={"exerciseId": "ex-02", "type": "numeric_input", "value": "5"},
+        headers=auths["student"],
+    )
+    assert student.status_code == 404
 
-        teacher = await client.post(
-            _url("math-g1-u1-l01"),
-            json={"exerciseId": "ex-02", "type": "numeric_input", "value": "5"},
-            headers=auths["teacher"],
-        )
-        assert teacher.status_code == 200
-        assert teacher.json()["data"]["verdict"] == "correct"
-    finally:
-        async with engine.begin() as connection:
-            await connection.execute(delete(lessons).where(lessons.c.id == _LESSON_ID))
-        await engine.dispose()
+    teacher = await client.post(
+        _url("math-g1-u1-l01"),
+        json={"exerciseId": "ex-02", "type": "numeric_input", "value": "5"},
+        headers=auths["teacher"],
+    )
+    assert teacher.status_code == 200
+    assert teacher.json()["data"]["verdict"] == "correct"
+    # Статус published восстановит autouse reset_catalog (S-23d).
 
 
 async def test_get_lesson_hides_answers(

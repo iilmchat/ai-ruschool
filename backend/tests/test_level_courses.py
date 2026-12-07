@@ -148,9 +148,10 @@ async def test_advanced_course_appears_only_with_content(
                     units.c.id == unit_row_id("math", 1, unit_slug, level)
                 )
             )
-            await connection.execute(
-                delete(courses).where(
-                    courses.c.id == course_row_id("math", 1, level)
+            if existing is None:
+                await connection.execute(
+                    delete(courses).where(
+                        courses.c.id == course_row_id("math", 1, level)
+                    )
                 )
-            )
         await engine.dispose()
