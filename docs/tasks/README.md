@@ -99,7 +99,7 @@
 | [TASK-M7](TASK-M7.md) | Петерсон 2 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M7-2026-12-07.md](../sprint-reports/M7-2026-12-07.md) |
 | [TASK-M8](TASK-M8.md) | Петерсон 3 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M8-2026-12-07.md](../sprint-reports/M8-2026-12-07.md) |
 | [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M9-2026-12-07.md](../sprint-reports/M9-2026-12-07.md) |
-| [TASK-M10](TASK-M10.md) | Advanced 5 (Дорофеев/Петерсон), 26 уроков | контент-агент | ⬜ Готова к старту | — |
+| [TASK-M10](TASK-M10.md) | Advanced 5 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M10-2026-12-07.md](../sprint-reports/M10-2026-12-07.md) |
 | [TASK-M11](TASK-M11.md) | Advanced 6 (Дорофеев/Петерсон), 26 уроков | контент-агент | ⬜ Готова после M10 | — |
 | [TASK-S-23d](TASK-S-23d.md) | Ускорение тестов (KI-029): цель <10 мин | BackEnd | ⬜ Готова к старту | — |
 | [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md) |
