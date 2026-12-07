@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u3-l06",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-geometry",
+  "title": "Длина окружности",
+  "objectives": [
+    "Ученик применяет формулу длины окружности",
+    "Ученик использует π",
+    "Ученик проверяет результат"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Длина окружности"
+      ],
+      "pages": "с. 44–51 (длина окружности)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Длина окружности равна $C = 2\\pi r$. Для оценок часто берут $\\pi \\approx 3$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** При $r = 5$ и $\\pi \\approx 3$: $C \\approx 2 \\cdot 3 \\cdot 5 = 30$."
+    },
+    {
+      "type": "figure",
+      "content": "Окружность радиуса 5.",
+      "figure": {
+        "kind": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 5,
+        "labels": [
+          "O"
+        ],
+        "points": [
+          {
+            "x": 5,
+            "y": 0,
+            "label": "A"
+          }
+        ],
+        "arc": {
+          "startDeg": 0,
+          "endDeg": 90
+        },
+        "alt": "Окружность радиуса 5",
+        "desc": "Радиус 5; длина окружности примерно 30 при π ≈ 3."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Диаметр равен двум радиусам, поэтому $C = \\pi d$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как найти длину окружности?",
+      "options": [
+        "$C = 2\\pi r$",
+        "$C = \\pi r^2$",
+        "$C = 2r$",
+        "$C = \\pi + r$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Длина окружности равна 2πr."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Радиус 10, π ≈ 3. Найди длину окружности.",
+      "check": {
+        "kind": "numeric",
+        "value": 60,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 · 3 · 10 = 60."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги вычисления по порядку.",
+      "items": [
+        "умножить",
+        "записать формулу",
+        "подставить радиус"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "записать формулу",
+          "подставить радиус",
+          "умножить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Формула, подстановка, вычисление."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини радиус и длину окружности при π ≈ 3.",
+      "pairs": [
+        {
+          "left": "2",
+          "right": "12"
+        },
+        {
+          "left": "3",
+          "right": "18"
+        },
+        {
+          "left": "4",
+          "right": "24"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "2",
+            "12"
+          ],
+          [
+            "3",
+            "18"
+          ],
+          [
+            "4",
+            "24"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "C = 2 · 3 · r."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши целое приближение числа π.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "3"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "π ≈ 3."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "C = 2πr",
+        "π ≈ 3",
+        "при r = 5 длина окружности примерно 30",
+        "C = πr"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь формулу."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; C = 2πr."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Радиус 7, π ≈ 3. Найди длину окружности.",
+      "check": {
+        "kind": "numeric",
+        "value": 42,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 · 3 · 7 = 42."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Радиус 6, π ≈ 3. Чему равна длина окружности?",
+      "options": [
+        "18",
+        "36",
+        "54",
+        "108"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2 · 3 · 6 = 36."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Измерь радиус круглого предмета и оцени длину окружности. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Измерь радиус и умножь на 2π."
+      ]
+    }
+  ]
+}
