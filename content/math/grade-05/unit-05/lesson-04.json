@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g5-u1-l04",
+  "subject": "math",
+  "grade": 5,
+  "level": "advanced",
+  "unit": "adv-5-natural",
+  "title": "Простые и составные числа",
+  "objectives": [
+    "Ученик различает простые и составные числа",
+    "Ученик находит делители",
+    "Ученик объясняет признак"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: углубленный уровень: учебник в 2 частях; 1-е издание",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Простые и составные числа"
+      ],
+      "pages": "с. 30–37 (простые числа)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Простое число имеет ровно два делителя: 1 и само число. У составного числа делителей больше."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 7 — простое число, 9 — составное: 9 = 3 · 3."
+    },
+    {
+      "type": "figure",
+      "content": "Простые числа на числовой прямой.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "2",
+          "3",
+          "5",
+          "7",
+          "11",
+          "13",
+          "17",
+          "19"
+        ],
+        "domain": [
+          0,
+          20
+        ],
+        "alt": "Числовая прямая с простыми числами до 19",
+        "desc": "Простые числа выделены: 2, 3, 5, 7, 11, 13, 17, 19."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Единица не является ни простым, ни составным числом."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какое число простое?",
+      "options": [
+        "9",
+        "11",
+        "15",
+        "21"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "11 делится только на 1 и на 11."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Сколько делителей у числа 12?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "1, 2, 3, 4, 6, 12 — шесть делителей."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги проверки простого числа по порядку.",
+      "items": [
+        "сделать вывод",
+        "проверить делители",
+        "взять число 2"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "взять число 2",
+          "проверить делители",
+          "сделать вывод"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверяем делители, начиная с 2."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и его вид.",
+      "pairs": [
+        {
+          "left": "13",
+          "right": "простое"
+        },
+        {
+          "left": "21",
+          "right": "составное"
+        },
+        {
+          "left": "1",
+          "right": "ни простое, ни составное"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "13",
+            "простое"
+          ],
+          [
+            "21",
+            "составное"
+          ],
+          [
+            "1",
+            "ни простое, ни составное"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверь делители."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Какое наименьшее простое число? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "2"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Наименьшее простое число — 2."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери простые числа.",
+      "options": [
+        "2",
+        "9",
+        "17",
+        "23"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2,
+          3
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "У простого числа только два делителя."
+      ],
+      "solutionSteps": [
+        "2, 17 и 23 простые."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Сколько делителей у числа 18?",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "1, 2, 3, 6, 9, 18."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какое число составное?",
+      "options": [
+        "17",
+        "19",
+        "27",
+        "29"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "27 = 3 · 9."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Разложи число 36 на простые множители. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "36 = 2 · 2 · 3 · 3."
+      ]
+    }
+  ]
+}

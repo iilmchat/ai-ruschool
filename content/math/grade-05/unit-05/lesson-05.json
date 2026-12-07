@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g5-u1-l05",
+  "subject": "math",
+  "grade": 5,
+  "level": "advanced",
+  "unit": "adv-5-natural",
+  "title": "НОД и НОК",
+  "objectives": [
+    "Ученик находит НОД",
+    "Ученик находит НОК",
+    "Ученик объясняет разницу"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: углубленный уровень: учебник в 2 частях; 1-е издание",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "НОД и НОК"
+      ],
+      "pages": "с. 38–45 (НОД и НОК)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** НОД — наибольший общий делитель, НОК — наименьшее общее кратное. Их удобно находить через разложение на простые множители."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для 12 и 18: НОД = 6, НОК = 36."
+    },
+    {
+      "type": "figure",
+      "content": "Кратные 6 на числовой прямой.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "6",
+          "12",
+          "18",
+          "24",
+          "30",
+          "36"
+        ],
+        "domain": [
+          0,
+          38
+        ],
+        "alt": "Числовая прямая с числами, кратными 6",
+        "desc": "Числа 6, 12, 18, 24, 30, 36 — общие кратные 6 и 12."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** НОД не больше каждого числа, а НОК не меньше каждого числа."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Чему равен НОД(12, 18)?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "36"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Общие делители: 1, 2, 3, 6.",
+        "Наибольший — 6."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(6, 8).",
+      "check": {
+        "kind": "numeric",
+        "value": 24,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Кратные 6: 6, 12, 18, 24; кратные 8: 8, 16, 24.",
+        "НОК = 24."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги нахождения НОД по порядку.",
+      "items": [
+        "выбрать общие множители",
+        "разложить числа",
+        "перемножить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "разложить числа",
+          "выбрать общие множители",
+          "перемножить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Раскладываем, выбираем общие, перемножаем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару чисел и их НОД.",
+      "pairs": [
+        {
+          "left": "12 и 18",
+          "right": "6"
+        },
+        {
+          "left": "8 и 12",
+          "right": "4"
+        },
+        {
+          "left": "15 и 25",
+          "right": "5"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "12 и 18",
+            "6"
+          ],
+          [
+            "8 и 12",
+            "4"
+          ],
+          [
+            "15 и 25",
+            "5"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди общие делители."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Чему равен НОК(4, 6)? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "12"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Кратные 4: 4, 8, 12; кратные 6: 6, 12.",
+        "НОК = 12."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери пары с НОД 6.",
+      "options": [
+        "18 и 24",
+        "12 и 30",
+        "6 и 36",
+        "10 и 15"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Найди общие делители."
+      ],
+      "solutionSteps": [
+        "В первых трёх парах НОД 6; у 10 и 15 НОД 5."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(9, 12).",
+      "check": {
+        "kind": "numeric",
+        "value": 36,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Кратные 9: 9, 18, 27, 36; кратные 12: 12, 24, 36.",
+        "НОК = 36."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равен НОД(20, 30)?",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "60"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Общие делители: 1, 2, 5, 10."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Найди НОД и НОК двух чисел и объясни способ. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Разложи числа на простые множители."
+      ]
+    }
+  ]
+}

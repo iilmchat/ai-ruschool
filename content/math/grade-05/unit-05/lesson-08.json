@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g5-u1-l08",
+  "subject": "math",
+  "grade": 5,
+  "level": "advanced",
+  "unit": "adv-5-natural",
+  "title": "Итог: натуральные числа",
+  "objectives": [
+    "Ученик применяет разряды",
+    "Ученик использует делимость",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 5-й класс: углубленный уровень: учебник в 2 частях; 1-е издание",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 62–69 (итог)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Натуральные числа можно сравнивать, раскладывать по разрядам, проверять на делимость и оценивать. Выбор способа зависит от вопроса."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 84 305: 8 десятков тысяч, 4 тысячи, 3 сотни, 0 десятков, 5 единиц."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая для повторения.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "20000",
+          "40000",
+          "60000",
+          "80000"
+        ],
+        "domain": [
+          0,
+          82000
+        ],
+        "alt": "Числовая прямая с десятками тысяч",
+        "desc": "Повторяем сравнение и округление натуральных чисел."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Оценка и признаки делимости помогают быстро проверить ответ."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая цифра стоит в разряде тысяч числа 84 305?",
+      "options": [
+        "8",
+        "4",
+        "3",
+        "0"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "84 305 = 80 000 + 4 000 + 300 + 5."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОК(6, 8).",
+      "check": {
+        "kind": "numeric",
+        "value": 24,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Кратные 6: 6, 12, 18, 24; кратные 8: 8, 16, 24."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь числа по возрастанию: 45 600, 39 900, 51 000.",
+      "items": [
+        "45 600",
+        "39 900",
+        "51 000"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "39 900",
+          "45 600",
+          "51 000"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "39 900, 45 600, 51 000."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини число и его свойство.",
+      "pairs": [
+        {
+          "left": "4 320",
+          "right": "делится на 10"
+        },
+        {
+          "left": "4 521",
+          "right": "делится на 3"
+        },
+        {
+          "left": "13",
+          "right": "простое"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "4 320",
+            "делится на 10"
+          ],
+          [
+            "4 521",
+            "делится на 3"
+          ],
+          [
+            "13",
+            "простое"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверь последнюю цифру и сумму цифр."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько делителей у числа 10? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "4"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "1, 2, 5, 10."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "4 320 делится на 10",
+        "1 245 делится на 3",
+        "13 — простое число",
+        "21 — простое число"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; 21 = 3 · 7."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(18, 24).",
+      "check": {
+        "kind": "numeric",
+        "value": 6,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Общие делители: 1, 2, 3, 6."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равен НОК(4, 6)?",
+      "options": [
+        "8",
+        "10",
+        "12",
+        "24"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Кратные 4: 4, 8, 12; кратные 6: 6, 12."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь итоговую карточку по теме «Натуральные числа». Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Включи разряды, делимость и пример."
+      ]
+    }
+  ]
+}
