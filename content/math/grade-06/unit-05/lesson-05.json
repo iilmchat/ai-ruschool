@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u1-l05",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-divisibility",
+  "title": "Оценка и прикидка",
+  "objectives": [
+    "Ученик оценивает результат",
+    "Ученик объясняет прикидку",
+    "Ученик проверяет ответ"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Оценка"
+      ],
+      "pages": "с. 38–45 (оценка)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Прикидка заменяет числа близкими круглыми значениями. Она помогает проверить порядок ответа."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 4 980 + 2 020 ≈ 5 000 + 2 000 = 7 000."
+    },
+    {
+      "type": "figure",
+      "content": "Числовая прямая для оценки.",
+      "figure": {
+        "kind": "number_line",
+        "marks": [
+          "0",
+          "2000",
+          "4000",
+          "6000",
+          "8000"
+        ],
+        "domain": [
+          0,
+          8200
+        ],
+        "alt": "Числовая прямая от 0 до 8000",
+        "desc": "Округлённые числа помогают оценить сумму."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Если точный ответ сильно отличается от прикидки, в решении есть ошибка."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Что такое прикидка?",
+      "options": [
+        "примерная оценка",
+        "точный ответ",
+        "проверка умножением",
+        "сравнение"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Прикидка — примерный результат."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Оцени сумму 3 980 + 2 010 до тысяч.",
+      "check": {
+        "kind": "numeric",
+        "value": 6000,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 000 + 2 000 = 6 000."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги прикидки по порядку.",
+      "items": [
+        "сложить",
+        "округлить",
+        "сравнить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "округлить",
+          "сложить",
+          "сравнить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Округляем, складываем, сравниваем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пример и прикидку.",
+      "pairs": [
+        {
+          "left": "4 900 + 3 100",
+          "right": "около 8 000"
+        },
+        {
+          "left": "7 200 − 2 900",
+          "right": "около 4 000"
+        },
+        {
+          "left": "5 050 + 1 950",
+          "right": "около 7 000"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "4 900 + 3 100",
+            "около 8 000"
+          ],
+          [
+            "7 200 − 2 900",
+            "около 4 000"
+          ],
+          [
+            "5 050 + 1 950",
+            "около 7 000"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Округли числа до тысяч."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Оцени разность 8 100 − 3 900 до тысяч. Запиши результат.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "4000"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 000 − 4 000 = 4 000."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные прикидки.",
+      "options": [
+        "4 900 + 2 100 ≈ 7 000",
+        "6 000 − 2 900 ≈ 3 000",
+        "3 100 + 4 100 ≈ 7 000",
+        "5 000 + 5 000 ≈ 1 000"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Округли числа."
+      ],
+      "solutionSteps": [
+        "1-я, 2-я и 3-я прикидки верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Оцени сумму 7 950 + 2 050 до тысяч.",
+      "check": {
+        "kind": "numeric",
+        "value": 10000,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "8 000 + 2 000 = 10 000."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Оцени разность 9 100 − 4 900 до тысяч.",
+      "options": [
+        "3 000",
+        "4 000",
+        "5 000",
+        "6 000"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "9 000 − 5 000 = 4 000."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай два примера и сделай прикидку. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Округли числа и вычисли."
+      ]
+    }
+  ]
+}

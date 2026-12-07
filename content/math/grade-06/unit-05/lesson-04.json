@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g6-u1-l04",
+  "subject": "math",
+  "grade": 6,
+  "level": "advanced",
+  "unit": "adv-6-divisibility",
+  "title": "Взаимно простые числа",
+  "objectives": [
+    "Ученик понимает взаимную простоту",
+    "Ученик находит НОД",
+    "Ученик объясняет признак"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 6-й класс: углубленный уровень: учебник в 3 частях; 1-е издание, переработанное",
+      "authors": "Дорофеев Г.В., Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "dorofeev-peterson",
+      "level": "advanced",
+      "edition": "1-е издание, переработанное",
+      "parts": 3,
+      "sections": [
+        "Взаимно простые числа"
+      ],
+      "pages": "с. 30–37 (взаимно простые числа)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Числа взаимно просты, если их наибольший общий делитель равен 1."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** 8 и 15 взаимно просты: у них нет общих делителей, кроме 1."
+    },
+    {
+      "type": "figure",
+      "content": "Прямоугольник 8 на 3.",
+      "figure": {
+        "kind": "polygon",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "closed": true,
+        "alt": "Прямоугольник 8 на 3",
+        "desc": "Если стороны взаимно просты, прямоугольник нельзя разбить на одинаковые квадраты больше 1×1."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Взаимная простота помогает сокращать дроби и решать задачи на делимость."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая пара чисел взаимно простая?",
+      "options": [
+        "8 и 12",
+        "8 и 15",
+        "9 и 12",
+        "14 и 21"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У 8 и 15 общий делитель только 1."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(9, 14).",
+      "check": {
+        "kind": "numeric",
+        "value": 1,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Общих делителей, кроме 1, нет."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги проверки взаимной простоты по порядку.",
+      "items": [
+        "сделать вывод",
+        "найти делители",
+        "найти общие делители"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "найти делители",
+          "найти общие делители",
+          "сделать вывод"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Делители, общие, вывод."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини пару и её НОД.",
+      "pairs": [
+        {
+          "left": "8 и 15",
+          "right": "1"
+        },
+        {
+          "left": "12 и 18",
+          "right": "6"
+        },
+        {
+          "left": "9 и 12",
+          "right": "3"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "8 и 15",
+            "1"
+          ],
+          [
+            "12 и 18",
+            "6"
+          ],
+          [
+            "9 и 12",
+            "3"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Найди общие делители."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Чему равен НОД взаимно простых чисел? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "1"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Только 1."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери взаимно простые пары.",
+      "options": [
+        "7 и 9",
+        "10 и 21",
+        "8 и 15",
+        "12 и 18"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "У взаимно простых НОД 1."
+      ],
+      "solutionSteps": [
+        "7 и 9, 10 и 21, 8 и 15 взаимно просты; у 12 и 18 НОД 6."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди НОД(14, 25).",
+      "check": {
+        "kind": "numeric",
+        "value": 1,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Общих делителей, кроме 1, нет."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какая пара не является взаимно простой?",
+      "options": [
+        "7 и 9",
+        "8 и 15",
+        "12 и 18",
+        "10 и 21"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "У 12 и 18 общий делитель 6."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Приведи три примера взаимно простых чисел и объясни. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Проверь НОД."
+      ]
+    }
+  ]
+}
