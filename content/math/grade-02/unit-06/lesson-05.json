@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g2-u2-l05",
+  "subject": "math",
+  "grade": 2,
+  "level": "advanced",
+  "unit": "adv-2-operations",
+  "title": "Текстовые задачи",
+  "objectives": [
+    "Ученик выбирает действие",
+    "Ученик решает задачу",
+    "Ученик объясняет"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика: 2-й класс: углубленный уровень: учебник: в 3 частях; 1-е издание",
+      "authors": "Петерсон Л.Г.",
+      "publisher": "Просвещение",
+      "line": "peterson",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 3,
+      "sections": [
+        "Задачи"
+      ],
+      "pages": "с. 36–43 (задачи)"
+    }
+  ],
+  "estimatedMinutes": 35,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему так?** В задаче важно понять, что известно. Если группы равные, помогает умножение или деление."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** В 4 коробках по 6 карандашей: 4 · 6 = 24."
+    },
+    {
+      "type": "figure",
+      "content": "Четыре группы по 6.",
+      "figure": {
+        "kind": "bar_chart",
+        "data": [
+          {
+            "label": "1",
+            "value": 6
+          },
+          {
+            "label": "2",
+            "value": 6
+          },
+          {
+            "label": "3",
+            "value": 6
+          },
+          {
+            "label": "4",
+            "value": 6
+          }
+        ],
+        "alt": "Четыре группы по 6 карандашей",
+        "desc": "4 · 6 = 24 карандаша."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему так?** Проверка помогает понять, подходит ли ответ."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "В 4 коробках по 6 карандашей. Какое действие?",
+      "options": [
+        "умножение",
+        "деление",
+        "вычитание",
+        "сравнение"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Равные группы — умножение."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "В 3 пакетах по 8 яблок. Сколько яблок?",
+      "check": {
+        "kind": "numeric",
+        "value": 24,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3 · 8 = 24."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги: решить, прочитать, проверить.",
+      "items": [
+        "решить",
+        "прочитать",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "прочитать",
+          "решить",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Читаем, решаем, проверяем."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини задачу и действие.",
+      "pairs": [
+        {
+          "left": "4 группы по 6",
+          "right": "4 · 6"
+        },
+        {
+          "left": "18 разделили на 3",
+          "right": "18 : 3"
+        },
+        {
+          "left": "было 9, убрали 4",
+          "right": "9 − 4"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "4 группы по 6",
+            "4 · 6"
+          ],
+          [
+            "18 разделили на 3",
+            "18 : 3"
+          ],
+          [
+            "было 9, убрали 4",
+            "9 − 4"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Выбери действие."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Запиши ответ: 24 : 4.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "6"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4 · 6 = 24."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери задачи на умножение.",
+      "options": [
+        "3 коробки по 5",
+        "12 разделили на 4",
+        "6 пакетов по 2",
+        "было 8, убрали 3"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Равные группы."
+      ],
+      "solutionSteps": [
+        "1-я и 3-я."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "В 5 пакетах по 4 груши. Сколько груш?",
+      "check": {
+        "kind": "numeric",
+        "value": 20,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "5 · 4 = 20."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "18 конфет разделили на 6 детей. Сколько каждому?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "18 : 6 = 3."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Придумай задачу на умножение или деление и реши её. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Запиши условие и решение."
+      ]
+    }
+  ]
+}
