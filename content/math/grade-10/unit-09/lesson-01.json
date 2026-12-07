@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g10-u1-l01",
+  "subject": "math",
+  "grade": 10,
+  "level": "advanced",
+  "unit": "adv-10-algebra",
+  "title": "Тождественные преобразования",
+  "objectives": [
+    "Ученик применяет формулы сокращённого умножения",
+    "Ученик доказывает тождества",
+    "Ученик проверяет преобразования"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва: 10-й класс: углублённый уровень: учебник по алгебре и началам математического анализа для физико-математических классов: в 2 частях; 1-е издание",
+      "authors": "Пратусевич М.Я., Столбов К.М., Головин А.Н.",
+      "publisher": "Просвещение",
+      "line": "pratusevich",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Тождественные преобразования"
+      ],
+      "pages": "с. 4–13 (преобразования)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Тождество верно при всех допустимых значениях переменных. Формулы сокращённого умножения позволяют заменять выражение равным ему."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $(a+b)^2-(a-b)^2 = (a^2+2ab+b^2)-(a^2-2ab+b^2)=4ab$."
+    },
+    {
+      "type": "figure",
+      "content": "График квадратичной функции.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^2",
+        "domain": [
+          -3,
+          3
+        ],
+        "yDomain": [
+          0,
+          9
+        ],
+        "alt": "График функции y = x^2",
+        "desc": "Квадратичная функция помогает проверять тождества с квадратами на числовых примерах."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** После раскрытия скобок подобные слагаемые сокращаются."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Чему равно $(a+b)^2$?",
+      "options": [
+        "$a^2+2ab+b^2$",
+        "$a^2+b^2$",
+        "$a^2-2ab+b^2$",
+        "$2ab$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Квадрат суммы раскрывается по формуле."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "expression",
+      "prompt": "Упрости: $(a+b)^2-(a-b)^2$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "4*a*b",
+        "variables": [
+          "a",
+          "b"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Раскрой обе скобки.",
+        "Подобные слагаемые дают 4ab."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги преобразования по порядку.",
+      "items": [
+        "привести подобные",
+        "раскрыть скобки",
+        "записать результат"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "раскрыть скобки",
+          "привести подобные",
+          "записать результат"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Скобки, подобные, результат."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини выражение и результат.",
+      "pairs": [
+        {
+          "left": "$(a+b)^2$",
+          "right": "$a^2+2ab+b^2$"
+        },
+        {
+          "left": "$(a-b)(a+b)$",
+          "right": "$a^2-b^2$"
+        },
+        {
+          "left": "$(a-b)^2$",
+          "right": "$a^2-2ab+b^2$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$(a+b)^2$",
+            "$a^2+2ab+b^2$"
+          ],
+          [
+            "$(a-b)(a+b)$",
+            "$a^2-b^2$"
+          ],
+          [
+            "$(a-b)^2$",
+            "$a^2-2ab+b^2$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Вспомни формулы."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Чему равно $(a+b)^2$ при $a=1$, $b=2$? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "9"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(1+2)^2 = 9."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные тождества.",
+      "options": [
+        "$(a+b)^2=a^2+2ab+b^2$",
+        "$(a-b)(a+b)=a^2-b^2$",
+        "$(a-b)^2=a^2-2ab+b^2$",
+        "$(a+b)^2=a^2+b^2$"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь формулы."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "expression",
+      "prompt": "Упрости: $(x+1)(x-1)$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "x^2-1",
+        "variables": [
+          "x"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Это разность квадратов."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равно $(a-b)^2$?",
+      "options": [
+        "$a^2-b^2$",
+        "$a^2-2ab+b^2$",
+        "$a^2+2ab+b^2$",
+        "$a^2+b^2$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Квадрат разности."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Докажи тождество $(a+b)^2-(a-b)^2=4ab$ и объясни каждый шаг. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждый шаг и область допустимых значений."
+      ],
+      "solutionSteps": [
+        "Раскрой скобки и приведи подобные."
+      ]
+    }
+  ]
+}
