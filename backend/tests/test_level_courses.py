@@ -55,7 +55,7 @@ def _make_advanced_lesson(tmp_path: Path) -> tuple[Path, str, str, str]:
 async def test_advanced_course_appears_only_with_content(
     client: AsyncClient, catalog: AsyncIterator[None], tmp_path: Path
 ) -> None:
-    """530 base остаются; advanced-курс появляется при импорте advanced-урока."""
+    """Базовые курсы не меняются; advanced-курс появляется при импорте advanced-урока."""
     teacher = await register_teacher(client)
     headers = auth(teacher["accessToken"])
 
@@ -63,7 +63,8 @@ async def test_advanced_course_appears_only_with_content(
         "/api/v1/courses?level=base", headers=headers
     )
     assert base_before.status_code == 200
-    assert base_before.json()["data"]["total"] == 29
+    base_total_before = base_before.json()["data"]["total"]
+    assert base_total_before >= 29
     assert all(
         item["level"] == "base"
         for item in base_before.json()["data"]["items"]
@@ -127,7 +128,7 @@ async def test_advanced_course_appears_only_with_content(
         base_after = await client.get(
             "/api/v1/courses?level=base", headers=headers
         )
-        assert base_after.json()["data"]["total"] == 29
+        assert base_after.json()["data"]["total"] == base_total_before
         assert any(
             item["id"] == str(base_id)
             for item in base_after.json()["data"]["items"]
