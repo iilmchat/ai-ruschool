@@ -106,7 +106,7 @@
 | [TASK-M13](TASK-M13.md) | Advanced 11 (Физтех/вертикаль), 30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M13-2026-12-08.md](../sprint-reports/M13-2026-12-08.md) |
 | [TASK-M14](TASK-M14.md) | Сверка изданий/страниц ФПУ (KI-017) | методист | ✅ Выполнена (worktree ai-ruschool-meta) | [M14-2026-12-07.md](../sprint-reports/M14-2026-12-07.md) |
 | [TASK-M15](TASK-M15.md) | Advanced 7: functions (6) + data (4) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M15-2026-12-08.md](../sprint-reports/M15-2026-12-08.md) |
-| [TASK-M16](TASK-M16.md) | Advanced 8: functions (6) + data (4) | контент-агент | ⬜ Готова после M15 | — |
+| [TASK-M16](TASK-M16.md) | Advanced 8: functions (6) + data (4) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M16-2026-12-08.md](../sprint-reports/M16-2026-12-08.md) |
 | [TASK-M17](TASK-M17.md) | Advanced 9: functions (6) + probability (6) | контент-агент | ⬜ Готова после M16 | — |
 | [TASK-S-23a](TASK-S-23a.md) | Self-hosted шрифты (KI-028) | UI | ✅ Выполнена (worktree ai-ruschool-ui) | [S-23a-2026-12-07.md](../sprint-reports/S-23a-2026-12-07.md) |
 | [TASK-S-23b](TASK-S-23b.md) | Роль `auditor` (read-only аудит) | BackEnd | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
