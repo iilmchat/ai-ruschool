@@ -153,6 +153,13 @@ def ai_unavailable(
     return ApiError(503, "ai_unavailable", detail)
 
 
+def sandbox_unavailable(
+    detail: str = "Песочница временно недоступна — попробуй позже",
+) -> ApiError:
+    """503: runner песочницы недоступен или не ответил вовремя."""
+    return ApiError(503, "sandbox_unavailable", detail)
+
+
 def submission_not_ready(
     detail: str = "Работа не готова к AI-анализу",
 ) -> ApiError:

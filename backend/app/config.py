@@ -81,6 +81,13 @@ class Settings(BaseSettings):
     ai_review_fast_submission_s: int = 30
     ai_review_history_limit: int = 20
 
+    # --- Sandbox исполнения кода (S-25, ADR-016) ---
+    sandbox_url: str = "http://sandbox:8000"
+    sandbox_timeout_s: float = 8.0
+    sandbox_max_code_bytes: int = 20 * 1024
+    ratelimit_sandbox_student_limit: int = 10
+    ratelimit_sandbox_student_window_s: int = 60
+
     # --- Parental consent ---
     consent_policy_version: str = "2026-12-01"
     consent_ttl_days: int = 7

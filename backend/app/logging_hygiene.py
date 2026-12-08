@@ -42,6 +42,11 @@ AUDIT_META_ALLOWLIST: frozenset[str] = frozenset(
         "submissionId",
         "teacherId",
         "flags",
+        "assignmentId",
+        "language",
+        "exitCode",
+        "durationMs",
+        "truncated",
     }
 )
 

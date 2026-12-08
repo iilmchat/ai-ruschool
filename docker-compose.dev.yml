@@ -39,6 +39,41 @@ services:
       retries: 30
     networks: [ruschool-net]
 
+  sandbox:
+    # S-25/ADR-016: изолированный runner. Published ports отсутствуют,
+    # sandbox-net — internal (без выхода в интернет), read-only rootfs.
+    build:
+      context: ./sandbox
+    image: ruschool/sandbox:dev
+    container_name: ruschool-sandbox
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      HOME: /tmp
+      TMPDIR: /tmp
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks: [sandbox-net]
+
   minio:
     # MinIO прекратил публикацию официальных контейнерных образов (репозиторий
     # minio/minio на Docker Hub удалён, quay-тегов нет). Dev — замороженный пакет
@@ -79,6 +114,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       S3_ENDPOINT: http://minio:9000
       RUSCHOOL_CONTENT_ROOT: /srv/content
+      SANDBOX_URL: http://sandbox:8000
     ports:
       - "8040:8040"
     depends_on:
@@ -86,7 +122,7 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    networks: [ruschool-net]
+    networks: [ruschool-net, sandbox-net]
 
   worker:
     build:
@@ -180,3 +216,6 @@ volumes:
 networks:
   ruschool-net:
     name: ruschool-net
+  sandbox-net:
+    name: ruschool-sandbox-net
+    internal: true
