@@ -1,8 +1,8 @@
 # TASK M16 — Контент: advanced 8 — functions + data (`adv-8-functions` 6, `adv-8-data-project` 4)
 
-**Статус:** ⬜ Готова после M15
+**Статус:** ✅ Выполнена
 **Владелец:** контент-агент · **Зависимости:** M4 ✅ (8 алгебра/геометрия), M15 ✅
-**Отчёт:** —
+**Отчёт:** [M16-2026-12-08.md](../sprint-reports/M16-2026-12-08.md)
 **Коммит/ветка:** feat/m16-adv-8-functions (worktree ai-ruschool-content)
 
 ## Промпт
