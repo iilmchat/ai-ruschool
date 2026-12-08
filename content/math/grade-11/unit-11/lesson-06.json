@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g11-u3-l06",
+  "subject": "math",
+  "grade": 11,
+  "level": "advanced",
+  "unit": "adv-11-geometry",
+  "title": "Итог: геометрия",
+  "objectives": [
+    "Ученик применяет формулы объёма",
+    "Ученик различает тела",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математическая вертикаль: 11 класс: углублённый уровень: учебник по геометрии для физико-математических классов: в 2 частях; 1-е издание. Самсонов П.И., Шестаков С.А.; под редакцией Ященко И.В.",
+      "authors": "Самсонов П.И., Шестаков С.А.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vertical",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 54–63 (итог)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Для тел вращения важны радиус, высота и формулы объёма; проверяй единицы."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Шар радиуса 3 при π≈3 имеет объём 108."
+    },
+    {
+      "type": "figure",
+      "content": "Шар с центром O.",
+      "figure": {
+        "kind": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 3,
+        "labels": [
+          "O"
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 0,
+            "label": "A"
+          }
+        ],
+        "arc": {
+          "startDeg": 0,
+          "endDeg": 90
+        },
+        "alt": "Шар с центром O",
+        "desc": "Повторяем радиус, диаметр и объём шара."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Формулы тел вращения связаны с площадью основания и высотой."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как найти объём конуса?",
+      "options": [
+        "$\\frac{1}{3}\\pi r^2h$",
+        "$\\pi r^2h$",
+        "$\\frac{4}{3}\\pi r^3$",
+        "$2\\pi rh$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Треть цилиндра."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Радиус 3, π≈3. Найди объём шара.",
+      "check": {
+        "kind": "numeric",
+        "value": 108,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(4/3)·3·27=108."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения по порядку.",
+      "items": [
+        "записать ответ",
+        "выбрать формулу",
+        "подставить размеры"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "выбрать формулу",
+          "подставить размеры",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Формула, подстановка, ответ."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини тело и формулу.",
+      "pairs": [
+        {
+          "left": "цилиндр",
+          "right": "$\\pi r^2h$"
+        },
+        {
+          "left": "конус",
+          "right": "$\\frac{1}{3}\\pi r^2h$"
+        },
+        {
+          "left": "шар",
+          "right": "$\\frac{4}{3}\\pi r^3$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "цилиндр",
+            "$\\pi r^2h$"
+          ],
+          [
+            "конус",
+            "$\\frac{1}{3}\\pi r^2h$"
+          ],
+          [
+            "шар",
+            "$\\frac{4}{3}\\pi r^3$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Вспомни формулы."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Сколько осей у цилиндра? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "1"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Одна ось."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные равенства.",
+      "options": [
+        "V цилиндра = πr²h",
+        "V конуса = πr²h/3",
+        "V шара = 4πr³/3",
+        "V шара = πr²h"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь формулы."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Радиус 2, π≈3. Найди объём шара.",
+      "check": {
+        "kind": "numeric",
+        "value": 32,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "(4/3)·3·8=32."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Радиус 2, высота 6, π≈3. Чему равен объём цилиндра?",
+      "options": [
+        "24",
+        "36",
+        "72",
+        "144"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 2
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3·4·6=72."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь итоговую карточку по телам вращения. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Включи формулы и пример."
+      ]
+    }
+  ]
+}
