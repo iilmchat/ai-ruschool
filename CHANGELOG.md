@@ -33,6 +33,24 @@
     Ладыженская 8–9, Лебедев 11, вероятность 10–11 (требует решения Lead).
 
 ### Added
+- **M17 (контент: advanced 9, functions + probability, 12 уроков):**
+  - `content/math/grade-09/unit-12/` — `math-adv-g9-u3-l01..l06`
+    (`adv-9-functions`): область определения/значений, чётность и симметрия,
+    монотонность, нули и метод интервалов, исследование по графику,
+    связи представлений;
+  - `unit-13/` — `math-adv-g9-u4-l01..l06` (`adv-9-probability-project`):
+    правило суммы/произведения, перестановки и размещения, сочетания,
+    вероятность с комбинаторикой, повторные испытания, мини-проект;
+  - 108 заданий (60 классных + 48 домашних), 148 баллов; `text_input` — 24,
+    `numeric_input` — 21, `single_choice`/`matching`/`ordering`/
+    `multi_choice`/`manual_review` — по 12, `expression` — 3;
+  - фигуры с `alt`/`desc`: `function_plot` — 3, `coordinate_points` — 2,
+    `bar_chart` — 1, `histogram` — 1;
+  - `textbookRefs`: «Математика технологического прорыва. Алгебра: 9-й класс»
+    (ФПУ 2.1.2.4.4.3), `line: techno-breakthrough`, `level: advanced`;
+  - критерии advanced: в каждом уроке 5/9 заданий с объяснением,
+    блок «Почему это работает», `manual_review` в каждом ДЗ;
+  - 2 юнита 9 класса; всего **817 уроков**; валидатор зелёный.
 - **M16 (контент: advanced 8, functions + data, 10 уроков):**
   - `content/math/grade-08/unit-12/` — `math-adv-g8-u3-l01..l06`
     (`adv-8-functions`): квадратичная функция, сдвиги графика, вершина и ось

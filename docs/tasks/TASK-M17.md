@@ -1,8 +1,8 @@
 # TASK M17 — Контент: advanced 9 — functions + probability (`adv-9-functions` 6, `adv-9-probability-project` 6)
 
-**Статус:** ⬜ Готова после M16
+**Статус:** ✅ Выполнена
 **Владелец:** контент-агент · **Зависимости:** M5 ✅ (9 алгебра/геометрия), M16 ✅
-**Отчёт:** —
+**Отчёт:** [M17-2026-12-08.md](../sprint-reports/M17-2026-12-08.md)
 **Коммит/ветка:** feat/m17-adv-9-functions (worktree ai-ruschool-content)
 
 ## Промпт
