@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g9-u3-l02",
+  "subject": "math",
+  "grade": 9,
+  "level": "advanced",
+  "unit": "adv-9-functions",
+  "title": "Чётность, нечётность и симметрия графика",
+  "objectives": [
+    "Ученик проверяет функцию на чётность",
+    "Ученик связывает чётность с симметрией",
+    "Ученик приводит контрпример"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва. Алгебра: 9-й класс: углубленный уровень: учебник; 1-е издание",
+      "authors": "Семенов А.В., Трепалин А.С., Ященко И.В.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "techno-breakthrough",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 1,
+      "sections": [
+        "Чётность и нечётность функции"
+      ],
+      "pages": "нет точных страниц (см. sections)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Функция чётная, если $f(-x)=f(x)$: график симметричен оси $y$. Нечётная, если $f(-x)=-f(x)$: график симметричен началу координат. Если не выполняется ни то, ни другое, функция общего вида."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $y=x^2$ чётная, $y=x^3$ нечётная, $y=x^2+x$ — ни чётная, ни нечётная."
+    },
+    {
+      "type": "figure",
+      "content": "График $y=x^3$.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^3",
+        "domain": [
+          -2,
+          2
+        ],
+        "grid": true,
+        "alt": "Кубическая парабола y равно x в кубе",
+        "desc": "График симметричен началу координат: f(-x) равно минус f(x)."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какая функция чётная?",
+      "options": [
+        "$y=x^2$",
+        "$y=x^3$",
+        "$y=x+1$",
+        "$y=1/x$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Подставьте $-x$."
+      ],
+      "solutionSteps": [
+        "$( -x)^2=x^2$, остальные меняют знак или вид."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Для $f(x)=x^2$ найдите $f(-3)$.",
+      "check": {
+        "kind": "numeric",
+        "value": 9,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Квадрат убирает минус."
+      ],
+      "solutionSteps": [
+        "$(-3)^2=9$."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "matching",
+      "prompt": "Соедините функцию и её свойство.",
+      "pairs": [
+        {
+          "left": "$y=x^2$",
+          "right": "чётная"
+        },
+        {
+          "left": "$y=x^3$",
+          "right": "нечётная"
+        },
+        {
+          "left": "$y=x^2+x$",
+          "right": "ни чётная, ни нечётная"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$y=x^2$",
+            "чётная"
+          ],
+          [
+            "$y=x^3$",
+            "нечётная"
+          ],
+          [
+            "$y=x^2+x$",
+            "ни чётная, ни нечётная"
+          ]
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Сравните $f(-x)$ с $f(x)$."
+      ],
+      "solutionSteps": [
+        "$x^2$ не меняется, $x^3$ меняет знак, $x^2+x$ не подходит ни под одно."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "text_input",
+      "prompt": "Что означает чётность функции?",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "f(-x)=f(x)",
+          "график симметричен относительно оси y",
+          "значение не меняется при смене знака x"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Запишите определение."
+      ],
+      "solutionSteps": [
+        "Чётность — равенство $f(-x)=f(x)$."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "ordering",
+      "prompt": "Расставьте шаги проверки чётности.",
+      "items": [
+        "сравнить f(-x) с f(x) и -f(x)",
+        "подставить -x",
+        "упростить",
+        "сделать вывод"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "подставить -x",
+          "упростить",
+          "сравнить f(-x) с f(x) и -f(x)",
+          "сделать вывод"
+        ]
+      },
+      "points": 1,
+      "difficulty": "medium",
+      "hints": [
+        "Начните с подстановки."
+      ],
+      "solutionSteps": [
+        "Подстановка → упрощение → сравнение → вывод."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "О $y=x^3$ верно:",
+      "options": [
+        "нечётная",
+        "проходит через $(0;0)$",
+        "$f(-2)=-8$",
+        "чётная"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [
+        "Проверьте знак при $-x$."
+      ],
+      "solutionSteps": [
+        "$(-x)^3=-x^3$; $(-2)^3=-8$."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "expression",
+      "prompt": "Упростите $(x-2)^2-x^2+4x$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "4",
+        "variables": [
+          "x"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Раскройте квадрат."
+      ],
+      "solutionSteps": [
+        "$x^2-4x+4-x^2+4x=4$."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "text_input",
+      "prompt": "Может ли функция быть одновременно чётной и нечётной?",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "да, только y=0",
+          "только нулевая функция",
+          "да, если f(x)=0"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "medium",
+      "hints": [
+        "Приравняйте $f(x)$ и $-f(x)$."
+      ],
+      "solutionSteps": [
+        "Из $f(-x)=f(x)=-f(x)$ следует $f(x)=0$."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Определите чётность $y=x^4-x^2$, объясните и постройте график. Сфотографируйте.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Подставьте $-x$."
+      ],
+      "solutionSteps": [
+        "$(-x)^4-(-x)^2=x^4-x^2$ — функция чётная."
+      ]
+    }
+  ]
+}
