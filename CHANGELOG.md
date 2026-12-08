@@ -502,6 +502,9 @@
 - (пустая секция — изменения следующего релиза)
 
 ### Documented
+- **География 5–9 (S-24a/b):** линии `alekseev`/`lobzhanidze`/`domogatskikh`,
+  канонические юниты 5–9 (23 юнита); стартуют 5 и 6 классы параллельно
+  (content + meta worktrees). Карты декларативно не поддерживаются — схемы ADR-012.
 - **Advanced 7–9 (закрытие плана M1):** задачи M15–M17 — functions/data
   (7, 8) и functions/probability (9), по 10–12 уроков; после них advanced — 290 уроков.
 - **Advanced 10–11:** канонические юниты профиля (algebra/analysis/geometry/

@@ -33,7 +33,7 @@
           "sections": { "type": "array", "items": { "type": "string" } },
           "pages": { "type": "string" },
           "line": {
-            "enum": ["moro", "peterson", "vilenkin", "dorofeev-peterson", "makarychev", "atanasyan", "vysotsky", "alimov", "kanakina", "ladyzhenskaya", "goltsova", "korovina", "lebedev", "techno-breakthrough", "vertical", "pratusevich", "fiztech", "mordkovich", "barkhudarov", "rybchenkova", "gusarova", "mikhailov", "other"]
+            "enum": ["moro", "peterson", "vilenkin", "dorofeev-peterson", "makarychev", "atanasyan", "vysotsky", "alimov", "kanakina", "ladyzhenskaya", "goltsova", "korovina", "lebedev", "techno-breakthrough", "vertical", "pratusevich", "fiztech", "mordkovich", "barkhudarov", "rybchenkova", "gusarova", "mikhailov", "alekseev", "lobzhanidze", "domogatskikh", "other"]
           },
           "level": { "enum": ["base", "advanced"] }
         }
