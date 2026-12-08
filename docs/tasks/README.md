@@ -103,7 +103,7 @@
 | [TASK-S-24a](TASK-S-24a.md) | География 5 класс: 20 уроков (4 юнита) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-24a-2026-12-08.md](../sprint-reports/S-24a-2026-12-08.md) |
 | [TASK-S-24b](TASK-S-24b.md) | География 6 класс: 20 уроков (4 юнита) | контент-агент | ✅ Выполнена (worktree ai-ruschool-meta) | [S-24b-2026-12-08.md](../sprint-reports/S-24b-2026-12-08.md) |
 | [TASK-S-25](TASK-S-25.md) | Песочница исполнения кода (ADR-016): runner, `/sandbox/run` | BackEnd/Infra | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
-| [TASK-S-24c](TASK-S-24c.md) | География 7 класс: 25 уроков (5 юнитов) | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
+| [TASK-S-24c](TASK-S-24c.md) | География 7 класс: 25 уроков (5 юнитов) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-24c-2026-12-08.md](../sprint-reports/S-24c-2026-12-08.md) |
 | [TASK-M11](TASK-M11.md) | Advanced 6 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M11-2026-12-07.md](../sprint-reports/M11-2026-12-07.md) |
 | [TASK-S-23d](TASK-S-23d.md) | Ускорение тестов (KI-029): цель <10 мин | BackEnd | ⬜ Готова к старту | — |
 | [TASK-M12](TASK-M12.md) | Advanced 10 (профиль/Физтех), 30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M12-2026-12-07.md](../sprint-reports/M12-2026-12-07.md) |
