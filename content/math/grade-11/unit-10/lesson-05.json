@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g11-u2-l05",
+  "subject": "math",
+  "grade": 11,
+  "level": "advanced",
+  "unit": "adv-11-analysis",
+  "title": "Исследование функций",
+  "objectives": [
+    "Ученик находит критические точки",
+    "Ученик определяет экстремумы",
+    "Ученик объясняет знак производной"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва: 11-й класс: углублённый уровень: учебник по алгебре и началам математического анализа для физико-математических классов; 1-е издание",
+      "authors": "Пратусевич М.Я., Столбов К.М., Головин А.Н.",
+      "publisher": "Просвещение",
+      "line": "pratusevich",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "sections": [
+        "Исследование функций"
+      ],
+      "pages": "с. 44–53 (исследование)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Экстремумы ищут в критических точках, где производная равна нулю или не существует, и проверяют смену знака."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Для $f(x)=x^3-3x$ производная $3x^2-3$; критические точки $x=\\pm1$."
+    },
+    {
+      "type": "figure",
+      "content": "График y = x³ − 3x.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "x^3-3*x",
+        "domain": [
+          -3,
+          3
+        ],
+        "yDomain": [
+          -4,
+          4
+        ],
+        "alt": "График функции y = x^3 - 3x",
+        "desc": "Функция имеет две критические точки."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Знак производной показывает рост и убывание."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Где ищут экстремум?",
+      "options": [
+        "в критических точках",
+        "в нуле функции",
+        "в конце графика",
+        "в точке x=1"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Критические точки."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди критическую точку $f(x)=x^2-6x$.",
+      "check": {
+        "kind": "numeric",
+        "value": 3,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2x−6=0, x=3."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги исследования по порядку.",
+      "items": [
+        "определить экстремум",
+        "найти производную",
+        "проверить знаки"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "найти производную",
+          "проверить знаки",
+          "определить экстремум"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Производная, знаки, экстремум."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини функцию и критические точки.",
+      "pairs": [
+        {
+          "left": "$x^2-4x$",
+          "right": "2"
+        },
+        {
+          "left": "$x^2+2x$",
+          "right": "−1"
+        },
+        {
+          "left": "$x^3-3x$",
+          "right": "±1"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$x^2-4x$",
+            "2"
+          ],
+          [
+            "$x^2+2x$",
+            "−1"
+          ],
+          [
+            "$x^3-3x$",
+            "±1"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Приравняй производную к нулю."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Если производная меняет знак с плюса на минус, что это? Запиши слово: максимум.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "максимум"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Переход от роста к убыванию."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "критические точки ищут из f'(x)=0",
+        "у x²−4x критическая точка 2",
+        "у x³−3x критические точки ±1",
+        "у x²−4x критическая точка 4"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь производные."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди критическую точку $f(x)=x^2-8x$.",
+      "check": {
+        "kind": "numeric",
+        "value": 4,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2x−8=0, x=4."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Где минимум $f(x)=x^2+4x$?",
+      "options": [
+        "x=−2",
+        "x=2",
+        "x=0",
+        "x=4"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2x+4=0, x=−2."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Исследуй функцию с помощью производной и нарисуй схему. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Производная, знаки, экстремумы."
+      ]
+    }
+  ]
+}

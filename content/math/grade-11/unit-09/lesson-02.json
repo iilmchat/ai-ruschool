@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g11-u1-l02",
+  "subject": "math",
+  "grade": 11,
+  "level": "advanced",
+  "unit": "adv-11-algebra",
+  "title": "Логарифмы и их свойства",
+  "objectives": [
+    "Ученик понимает логарифм",
+    "Ученик применяет свойства",
+    "Ученик объясняет основание"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва: 11-й класс: углублённый уровень: учебник по алгебре и началам математического анализа для физико-математических классов; 1-е издание",
+      "authors": "Пратусевич М.Я., Столбов К.М., Головин А.Н.",
+      "publisher": "Просвещение",
+      "line": "pratusevich",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "sections": [
+        "Логарифмы"
+      ],
+      "pages": "с. 14–23 (логарифмы)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Логарифм $\\log_a b$ — показатель степени, в которую нужно возвести $a$, чтобы получить $b$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\log_2 8=3$, потому что $2^3=8$."
+    },
+    {
+      "type": "figure",
+      "content": "График логарифмической функции.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "log(x)",
+        "domain": [
+          0.1,
+          10
+        ],
+        "yDomain": [
+          -2,
+          3
+        ],
+        "alt": "График логарифмической функции",
+        "desc": "Логарифмическая функция определена при x > 0."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Логарифм определён только для положительных чисел."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\log_2 8$?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2³ = 8."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "expression",
+      "prompt": "Вычисли $\\log_2 16$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "4",
+        "variables": []
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "2⁴ = 16."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги вычисления логарифма по порядку.",
+      "items": [
+        "записать показатель",
+        "представить число степенью",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "представить число степенью",
+          "записать показатель",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Степень, показатель, проверка."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини логарифм и значение.",
+      "pairs": [
+        {
+          "left": "$\\log_2 8$",
+          "right": "3"
+        },
+        {
+          "left": "$\\log_3 9$",
+          "right": "2"
+        },
+        {
+          "left": "$\\log_5 1$",
+          "right": "0"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$\\log_2 8$",
+            "3"
+          ],
+          [
+            "$\\log_3 9$",
+            "2"
+          ],
+          [
+            "$\\log_5 1$",
+            "0"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Представь число степенью основания."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Чему равен $\\log_a 1$? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "0"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "a⁰ = 1."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные равенства.",
+      "options": [
+        "log₂8=3",
+        "log₃9=2",
+        "log₅1=0",
+        "log₂16=2"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь степени."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны; log₂16=4."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "expression",
+      "prompt": "Вычисли $\\log_3 27$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "3",
+        "variables": []
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "3³=27."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\log_4 16$?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "4²=16."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Вычисли пять логарифмов и объясни каждый. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Представь числа степенями."
+      ]
+    }
+  ]
+}

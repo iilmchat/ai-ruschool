@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g11-u1-l05",
+  "subject": "math",
+  "grade": 11,
+  "level": "advanced",
+  "unit": "adv-11-algebra",
+  "title": "Логарифмические неравенства",
+  "objectives": [
+    "Ученик решает логарифмические неравенства",
+    "Ученик учитывает ОДЗ",
+    "Ученик объясняет интервал"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва: 11-й класс: углублённый уровень: учебник по алгебре и началам математического анализа для физико-математических классов; 1-е издание",
+      "authors": "Пратусевич М.Я., Столбов К.М., Головин А.Н.",
+      "publisher": "Просвещение",
+      "line": "pratusevich",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "sections": [
+        "Логарифмические неравенства"
+      ],
+      "pages": "с. 44–53 (логарифмические неравенства)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** При решении $\\log_a x<b$ учитывают ОДЗ $x>0$ и монотонность логарифма."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $\\log_2 x<3$ даёт $0<x<8$."
+    },
+    {
+      "type": "figure",
+      "content": "График логарифма.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "log(x)",
+        "domain": [
+          0.1,
+          10
+        ],
+        "yDomain": [
+          -2,
+          3
+        ],
+        "alt": "График логарифмической функции",
+        "desc": "Ниже уровня 3 график находится при x < 8."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** ОДЗ и монотонность дают итоговый интервал."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Реши $\\log_2 x<3$.",
+      "options": [
+        "$0<x<8$",
+        "$x<8$",
+        "$x>8$",
+        "$0<x<3$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "x<8 и x>0."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Найди наибольшее целое решение $\\log_2 x<3$.",
+      "check": {
+        "kind": "numeric",
+        "value": 7,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "x<8, наибольшее целое 7."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения по порядку.",
+      "items": [
+        "перейти к степени",
+        "учесть ОДЗ",
+        "записать интервал"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "учесть ОДЗ",
+          "перейти к степени",
+          "записать интервал"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "ОДЗ, степень, интервал."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини неравенство и решение.",
+      "pairs": [
+        {
+          "left": "$\\log_2 x<3$",
+          "right": "$(0;8)$"
+        },
+        {
+          "left": "$\\log_3 x>1$",
+          "right": "$(3;+\\infty)$"
+        },
+        {
+          "left": "$\\log_5 x<0$",
+          "right": "$(0;1)$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "$\\log_2 x<3$",
+            "$(0;8)$"
+          ],
+          [
+            "$\\log_3 x>1$",
+            "$(3;+\\infty)$"
+          ],
+          [
+            "$\\log_5 x<0$",
+            "$(0;1)$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Учти ОДЗ и основание."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Что нужно учитывать кроме неравенства? Запиши слово: область.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "область"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Область допустимых значений."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные решения.",
+      "options": [
+        "log₂x<3 → 0<x<8",
+        "log₃x>1 → x>3",
+        "log₅x<0 → 0<x<1",
+        "log₂x<3 → x<8 без ОДЗ"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь ОДЗ."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Найди наибольшее целое решение $\\log_3 x<2$.",
+      "check": {
+        "kind": "numeric",
+        "value": 8,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "x<9, наибольшее целое 8."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Реши $\\log_2 x>1$.",
+      "options": [
+        "x>2",
+        "x<2",
+        "x>1",
+        "0<x<2"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "x>2."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Реши логарифмические неравенства с ОДЗ. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала ОДЗ, затем интервал."
+      ]
+    }
+  ]
+}

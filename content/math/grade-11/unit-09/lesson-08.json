@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g11-u1-l08",
+  "subject": "math",
+  "grade": 11,
+  "level": "advanced",
+  "unit": "adv-11-algebra",
+  "title": "Итог: алгебра",
+  "objectives": [
+    "Ученик применяет показательные и логарифмические функции",
+    "Ученик решает уравнения",
+    "Ученик объясняет решение"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математика технологического прорыва: 11-й класс: углублённый уровень: учебник по алгебре и началам математического анализа для физико-математических классов; 1-е издание",
+      "authors": "Пратусевич М.Я., Столбов К.М., Головин А.Н.",
+      "publisher": "Просвещение",
+      "line": "pratusevich",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "sections": [
+        "Повторение"
+      ],
+      "pages": "с. 74–83 (итог)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Показательные и логарифмические функции взаимно обратны; это помогает решать уравнения и проверять корни."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** $2^x=32$ даёт $x=5$; $\\log_2 32=5$."
+    },
+    {
+      "type": "figure",
+      "content": "График y = 2^x.",
+      "figure": {
+        "kind": "function_plot",
+        "expr": "2^x",
+        "domain": [
+          -2,
+          6
+        ],
+        "yDomain": [
+          0,
+          64
+        ],
+        "alt": "График показательной функции y = 2^x",
+        "desc": "Показательная функция возрастает и принимает все положительные значения."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Проверка подстановкой подтверждает корень."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Реши $2^x=32$.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "16"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "32=2⁵."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "expression",
+      "prompt": "Вычисли $\\log_2 32$.",
+      "check": {
+        "kind": "expression",
+        "equivalentTo": "5",
+        "variables": []
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "2⁵=32."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги решения по порядку.",
+      "items": [
+        "записать ответ",
+        "выбрать метод",
+        "проверить"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "выбрать метод",
+          "записать ответ",
+          "проверить"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Метод, ответ, проверка."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини тему и формулу.",
+      "pairs": [
+        {
+          "left": "показательное уравнение",
+          "right": "$a^x=b$"
+        },
+        {
+          "left": "логарифм",
+          "right": "$\\log_a b$"
+        },
+        {
+          "left": "основное тождество",
+          "right": "$a^{\\log_a b}=b$"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "показательное уравнение",
+            "$a^x=b$"
+          ],
+          [
+            "логарифм",
+            "$\\log_a b$"
+          ],
+          [
+            "основное тождество",
+            "$a^{\\log_a b}=b$"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Вспомни определения."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Чему равен $\\log_a a$? Запиши число.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "1"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "a¹=a."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "2^5=32",
+        "log₂32=5",
+        "log₃27=3",
+        "log₂32=6"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь степени."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Реши $3^x=243$. Запиши x.",
+      "check": {
+        "kind": "numeric",
+        "value": 5,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "243=3⁵."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Чему равен $\\log_2 64$?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 1
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "2⁶=64."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Составь итоговую карточку по показательным и логарифмическим функциям. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Включи формулы и пример."
+      ]
+    }
+  ]
+}

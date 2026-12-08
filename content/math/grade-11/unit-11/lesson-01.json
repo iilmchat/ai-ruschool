@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "math-adv-g11-u3-l01",
+  "subject": "math",
+  "grade": 11,
+  "level": "advanced",
+  "unit": "adv-11-geometry",
+  "title": "Цилиндр",
+  "objectives": [
+    "Ученик понимает цилиндр",
+    "Ученик вычисляет объём",
+    "Ученик объясняет развёртку"
+  ],
+  "textbookRefs": [
+    {
+      "title": "Математическая вертикаль: 11 класс: углублённый уровень: учебник по геометрии для физико-математических классов: в 2 частях; 1-е издание. Самсонов П.И., Шестаков С.А.; под редакцией Ященко И.В.",
+      "authors": "Самсонов П.И., Шестаков С.А.; под редакцией Ященко И.В.",
+      "publisher": "Просвещение",
+      "line": "vertical",
+      "level": "advanced",
+      "edition": "1-е издание",
+      "parts": 2,
+      "sections": [
+        "Цилиндр"
+      ],
+      "pages": "с. 4–13 (цилиндр)"
+    }
+  ],
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это работает.** Объём цилиндра равен произведению площади основания на высоту: $V=\\pi r^2h$."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** При $r=3$, $h=5$, $\\pi\\approx3$: $V\\approx3\\cdot9\\cdot5=135$."
+    },
+    {
+      "type": "figure",
+      "content": "Развёртка боковой поверхности цилиндра.",
+      "figure": {
+        "kind": "polygon",
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "closed": true,
+        "alt": "Прямоугольник — развёртка боковой поверхности цилиндра",
+        "desc": "Боковая поверхность цилиндра разворачивается в прямоугольник."
+      }
+    },
+    {
+      "type": "note",
+      "content": "**Почему это работает.** Объём измеряют в кубических единицах."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Как найти объём цилиндра?",
+      "options": [
+        "$\\pi r^2h$",
+        "$2\\pi rh$",
+        "$\\pi r^3$",
+        "$\\frac{1}{3}\\pi r^2h$"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Площадь круга умножить на высоту."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Радиус 2, высота 5, π≈3. Найди объём цилиндра.",
+      "check": {
+        "kind": "numeric",
+        "value": 60,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3·4·5=60."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь шаги вычисления по порядку.",
+      "items": [
+        "умножить на высоту",
+        "найти площадь основания",
+        "записать ответ"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "найти площадь основания",
+          "умножить на высоту",
+          "записать ответ"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Основание, высота, ответ."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини размеры и объём при π≈3.",
+      "pairs": [
+        {
+          "left": "r=1, h=3",
+          "right": "9"
+        },
+        {
+          "left": "r=2, h=5",
+          "right": "60"
+        },
+        {
+          "left": "r=3, h=2",
+          "right": "54"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "r=1, h=3",
+            "9"
+          ],
+          [
+            "r=2, h=5",
+            "60"
+          ],
+          [
+            "r=3, h=2",
+            "54"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "V=πr²h."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Что является развёрткой боковой поверхности цилиндра? Запиши слово.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "прямоугольник"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Прямоугольник."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "объём цилиндра πr²h",
+        "боковая поверхность — прямоугольник",
+        "объём измеряется в кубических единицах",
+        "объём цилиндра πr³"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь формулу."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Радиус 3, высота 2, π≈3. Найди объём.",
+      "check": {
+        "kind": "numeric",
+        "value": 54,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "3·9·2=54."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Что лежит в основании цилиндра?",
+      "options": [
+        "круг",
+        "квадрат",
+        "треугольник",
+        "ромб"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Основание — круг."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Измерь цилиндрический предмет и оцени его объём. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь область допустимых значений и каждый шаг."
+      ],
+      "solutionSteps": [
+        "Измерь радиус и высоту."
+      ]
+    }
+  ]
+}
