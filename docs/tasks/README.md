@@ -101,7 +101,7 @@
 | [TASK-M9](TASK-M9.md) | Петерсон 4 класс (24 урока) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M9-2026-12-07.md](../sprint-reports/M9-2026-12-07.md) |
 | [TASK-M10](TASK-M10.md) | Advanced 5 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M10-2026-12-07.md](../sprint-reports/M10-2026-12-07.md) |
 | [TASK-S-24a](TASK-S-24a.md) | География 5 класс: 20 уроков (4 юнита) | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-content) | — |
-| [TASK-S-24b](TASK-S-24b.md) | География 6 класс: 20 уроков (4 юнита) | контент-агент | ⬜ Готова к старту (worktree ai-ruschool-meta) | — |
+| [TASK-S-24b](TASK-S-24b.md) | География 6 класс: 20 уроков (4 юнита) | контент-агент | ✅ Выполнена (worktree ai-ruschool-meta) | [S-24b-2026-12-08.md](../sprint-reports/S-24b-2026-12-08.md) |
 | [TASK-M11](TASK-M11.md) | Advanced 6 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M11-2026-12-07.md](../sprint-reports/M11-2026-12-07.md) |
 | [TASK-S-23d](TASK-S-23d.md) | Ускорение тестов (KI-029): цель <10 мин | BackEnd | ⬜ Готова к старту | — |
 | [TASK-M12](TASK-M12.md) | Advanced 10 (профиль/Физтех), 30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M12-2026-12-07.md](../sprint-reports/M12-2026-12-07.md) |
