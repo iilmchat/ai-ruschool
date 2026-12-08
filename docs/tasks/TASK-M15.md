@@ -1,8 +1,8 @@
 # TASK M15 — Контент: advanced 7 — functions + data (`adv-7-functions` 6, `adv-7-data-project` 4)
 
-**Статус:** ⬜ Готова к старту
+**Статус:** ✅ Выполнена
 **Владелец:** контент-агент · **Зависимости:** M3 (geometry 7) ✅, план M1 § 3.3
-**Отчёт:** —
+**Отчёт:** [M15-2026-12-08.md](../sprint-reports/M15-2026-12-08.md)
 **Коммит/ветка:** feat/m15-adv-7-functions (worktree ai-ruschool-content)
 
 ## Промпт
