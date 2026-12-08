@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "geo-g6-u4-l03",
+  "subject": "geography",
+  "grade": 6,
+  "unit": "geo6-maps-regions",
+  "title": "Географические координаты",
+  "objectives": [
+    "Ученик различает широту и долготу",
+    "Ученик определяет координаты",
+    "Ученик объясняет сетку"
+  ],
+  "textbookRefs": [
+    {
+      "title": "География: 5-6-е классы: учебник; 12-е издание, переработанное",
+      "authors": "Алексеев А.И., Николина В.В., Липкина Е.К. и другие",
+      "publisher": "Просвещение",
+      "line": "alekseev",
+      "level": "base",
+      "edition": "12-е издание, переработанное",
+      "pages": "нет точных страниц (см. sections)",
+      "sections": [
+        "Координаты"
+      ]
+    }
+  ],
+  "estimatedMinutes": 40,
+  "blocks": [
+    {
+      "type": "theory",
+      "content": "**Почему это важно.** Широта показывает расстояние от экватора, долгота — от нулевого меридиана. Вместе они задают положение точки."
+    },
+    {
+      "type": "example",
+      "content": "**Пример.** Точка 40° с.ш., 30° в.д. находится в Северном и Восточном полушариях."
+    },
+    {
+      "type": "figure",
+      "content": "Схема координат точки A.",
+      "figure": {
+        "kind": "coordinate_points",
+        "points": [
+          {
+            "x": 30,
+            "y": 40,
+            "label": "A"
+          }
+        ],
+        "domain": [
+          0,
+          90
+        ],
+        "yDomain": [
+          0,
+          90
+        ],
+        "grid": true,
+        "alt": "Схема: точка A с координатами 30 и 40",
+        "desc": "По горизонтали откладывают долготу, по вертикали — широту."
+      }
+    },
+    {
+      "type": "note",
+      "content": "Широта бывает северной и южной, долгота — западной и восточной."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "type": "single_choice",
+      "prompt": "Какие линии показывают широту?",
+      "options": [
+        "параллели",
+        "меридианы",
+        "изобары",
+        "изотермы"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Параллели."
+      ]
+    },
+    {
+      "id": "ex-02",
+      "type": "numeric_input",
+      "prompt": "Какова широта Северного полюса? Запиши число.",
+      "check": {
+        "kind": "numeric",
+        "value": 90,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "90° с.ш."
+      ]
+    },
+    {
+      "id": "ex-03",
+      "type": "ordering",
+      "prompt": "Поставь линии от экватора к полюсу.",
+      "items": [
+        "полярный круг",
+        "экватор",
+        "тропик"
+      ],
+      "check": {
+        "kind": "order",
+        "correctOrder": [
+          "экватор",
+          "тропик",
+          "полярный круг"
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Экватор, тропик, полярный круг."
+      ]
+    },
+    {
+      "id": "ex-04",
+      "type": "matching",
+      "prompt": "Соедини координату и полушарие.",
+      "pairs": [
+        {
+          "left": "40° с.ш.",
+          "right": "Северное"
+        },
+        {
+          "left": "30° ю.ш.",
+          "right": "Южное"
+        },
+        {
+          "left": "20° в.д.",
+          "right": "Восточное"
+        }
+      ],
+      "check": {
+        "kind": "matching",
+        "correctPairs": [
+          [
+            "40° с.ш.",
+            "Северное"
+          ],
+          [
+            "30° ю.ш.",
+            "Южное"
+          ],
+          [
+            "20° в.д.",
+            "Восточное"
+          ]
+        ]
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Смотри на букву."
+      ]
+    },
+    {
+      "id": "ex-05",
+      "type": "text_input",
+      "prompt": "Как называется линия нулевой широты? Запиши слово.",
+      "check": {
+        "kind": "text",
+        "accepted": [
+          "экватор"
+        ],
+        "normalize": "lower_trim_strip_punct"
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Экватор."
+      ]
+    }
+  ],
+  "homework": [
+    {
+      "id": "hw-01",
+      "type": "multi_choice",
+      "prompt": "Выбери верные утверждения.",
+      "options": [
+        "широта отсчитывается от экватора",
+        "долгота — от нулевого меридиана",
+        "параллели — линии широты",
+        "меридианы — линии широты"
+      ],
+      "check": {
+        "kind": "choice_set",
+        "correctIndexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      "points": 2,
+      "difficulty": "medium",
+      "hints": [
+        "Проверь каждое."
+      ],
+      "solutionSteps": [
+        "1-е, 2-е и 3-е верны."
+      ]
+    },
+    {
+      "id": "hw-02",
+      "type": "numeric_input",
+      "prompt": "Какова долгота нулевого меридиана? Запиши число.",
+      "check": {
+        "kind": "numeric",
+        "value": 0,
+        "tolerance": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "0°."
+      ]
+    },
+    {
+      "id": "hw-03",
+      "type": "single_choice",
+      "prompt": "Какая координата показывает север или юг?",
+      "options": [
+        "широта",
+        "долгота",
+        "масштаб",
+        "высота"
+      ],
+      "check": {
+        "kind": "choice",
+        "correctIndex": 0
+      },
+      "points": 1,
+      "difficulty": "easy",
+      "hints": [],
+      "solutionSteps": [
+        "Широта."
+      ]
+    },
+    {
+      "id": "hw-04",
+      "type": "manual_review",
+      "prompt": "Определи координаты трёх точек по схеме. Сфотографируй работу и загрузи.",
+      "check": {
+        "kind": "manual"
+      },
+      "points": 3,
+      "difficulty": "medium",
+      "hints": [
+        "Прочитай задание и проверь каждый шаг."
+      ],
+      "solutionSteps": [
+        "Сначала широта, затем долгота."
+      ]
+    }
+  ]
+}
