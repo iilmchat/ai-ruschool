@@ -103,7 +103,7 @@
 | [TASK-M11](TASK-M11.md) | Advanced 6 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M11-2026-12-07.md](../sprint-reports/M11-2026-12-07.md) |
 | [TASK-S-23d](TASK-S-23d.md) | Ускорение тестов (KI-029): цель <10 мин | BackEnd | ⬜ Готова к старту | — |
 | [TASK-M12](TASK-M12.md) | Advanced 10 (профиль/Физтех), 30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M12-2026-12-07.md](../sprint-reports/M12-2026-12-07.md) |
-| [TASK-M13](TASK-M13.md) | Advanced 11 (Физтех/вертикаль), 30 уроков | контент-агент | ⬜ Готова после M12 | — |
+| [TASK-M13](TASK-M13.md) | Advanced 11 (Физтех/вертикаль), 30 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M13-2026-12-08.md](../sprint-reports/M13-2026-12-08.md) |
 | [TASK-M14](TASK-M14.md) | Сверка изданий/страниц ФПУ (KI-017) | методист | ✅ Выполнена (worktree ai-ruschool-meta) | [M14-2026-12-07.md](../sprint-reports/M14-2026-12-07.md) |
 | [TASK-M15](TASK-M15.md) | Advanced 7: functions (6) + data (4) | контент-агент | ⬜ Готова к старту | — |
 | [TASK-M16](TASK-M16.md) | Advanced 8: functions (6) + data (4) | контент-агент | ⬜ Готова после M15 | — |
