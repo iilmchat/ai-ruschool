@@ -19,6 +19,21 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-25 (песочница исполнения Python-кода, ADR-016; BackEnd/Infra):**
+  - `sandbox/` — отдельный runner (FastAPI, `POST /run`): non-root,
+    read-only rootfs, tmpfs `/tmp`, внутренняя сеть без egress, без
+    docker.sock; RLIMIT_CPU 3 с, AS 256 МБ, NPROC 32, timeout 5 с, вывод
+    ≤16 КБ (`truncated`), пустой env, cwd во временном каталоге;
+  - compose: сервис `sandbox` (`ruschool-sandbox`) в `sandbox-net`
+    (`internal: true`), без публикации портов, healthcheck; backend получает
+    `SANDBOX_URL=http://sandbox:8000`; `docker.sock` не монтируется;
+  - backend `domains/sandbox/`: `POST /api/v1/sandbox/run` (student, свой
+    attempt/assignment → иначе 403), лимит кода 20 КБ, rate-limit 10/мин,
+    таймаут 8 с, 503 `sandbox_unavailable`, аудит `sandbox.run` без
+    кода/stdout/stderr; ответ `{stdout,stderr,exitCode,durationMs,truncated}`;
+  - тесты на fake runner (без docker): BOLA/404/422/429/503, truncate,
+    exitCode, caplog без кода; runner-тесты на лимиты/truncate/timeout;
+  - SPEC §6/§7, CONTRIBUTING §5.2, отчёт, TASK-S-25 ✅.
 - (пустая секция — изменения следующего релиза)
 
 ## [1.4.0] — 2026-12-08

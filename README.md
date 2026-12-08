@@ -4,7 +4,7 @@
 автоматическая проверка тестами и загрузка решений школьников.**
 Классы 1–11. Старт — с математики.
 
-**Версия:** v1.4.0 — 3 предмета + advanced 1–11 (817 уроков, 40 курсов), advanced-план M1 закрыт
+**Версия:** v1.4.0 — 3 предмета + advanced 1–11 (837 уроков, 41 курс), advanced-план M1 закрыт
 · **© 2026 RuChating (iilmchat) · ai-ruschool**
 
 [![ci](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml/badge.svg)](https://github.com/iilmchat/ai-ruschool/actions/workflows/ci.yml)
@@ -105,19 +105,19 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 > Порты ai-ruschool выделены отдельным ADR: pg **5441**, redis **6388**, api **8040**,
 > web **3210**, minio **9040/9041**. Чужие контейнеры не трогать (RULES § 5).
 
-## Состояние каркаса (S-23d)
+## Состояние каркаса (S-25)
 
 | Показатель | Значение |
 | :--- | :--- |
-| Тесты backend | **221 passed** |
-| Полный pytest | **1:52** (было 34:23, KI-029 Fixed) |
+| Тесты backend | **229 passed** |
+| Полный pytest | **4:40** (837 уроков; было 34:23, KI-029 Fixed) |
 | Тесты frontend | **206 passed** |
 | E2E Playwright (моки) | **22 passed** + axe 0 critical |
 | Alembic head | **s23_auditor_role** (13) |
 | Покрытие engine | **94,33 %** (гейт ≥ 90 %) |
 
-> Счётчик doc-lint считает `def test_*` (221); pytest с параметризацией выполняет
-> 257 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
+> Счётчик doc-lint считает `def test_*` (229); pytest с параметризацией выполняет
+> 266 тест-кейсов. Покрытие engine — `pytest-cov` в `addopts` (`--cov-fail-under=90`).
 
 Гейты: `pwsh scripts/ci.ps1` (backend-контур в контейнере: ruff → mypy → alembic →
 pytest), `pwsh scripts/e2e.ps1 test` (Playwright + axe, mock, порт 3221),

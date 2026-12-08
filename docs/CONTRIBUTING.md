@@ -1,6 +1,6 @@
 # CONTRIBUTING — локальная разработка и контур CI
 
-**Обновлено:** 2026-12-07 (S-23d)
+**Обновлено:** 2026-12-08 (S-25)
 **Связанные документы:** [RULES](development/RULES.md) § 4.5/§ 9 ·
 [TESTING_STRATEGY](qa/TESTING_STRATEGY.md) · [ADR-008](development/ARCHITECTURE.md)
 
@@ -116,6 +116,37 @@ dev-БД не участвует — локальный и GitHub-контуры
   каждым тестом выполняется сброс).
 - Профилирование: `pytest -q --durations=20`; бюджет полного прогона —
   **< 10 мин** (S-23d, KI-029).
+
+## 5.2. Песочница исполнения кода (S-25)
+
+Runner `sandbox/` — отдельный сервис `sandbox` (`container_name:
+ruschool-sandbox`) в compose. Он не публикует порты, подключён только к
+`ruschool-sandbox-net` (`internal: true`, без выхода в интернет), работает
+non-root с read-only rootfs и tmpfs `/tmp`; `docker.sock` не монтируется.
+
+```powershell
+# Проверить compose без запуска dev-стека
+docker compose -f docker-compose.dev.yml config --quiet
+
+# Собрать и поднять только песочницу
+docker compose -f docker-compose.dev.yml up -d --build sandbox
+docker exec ruschool-sandbox python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).read())"
+
+# Из соседнего контейнера (порт наружу не публикуется)
+docker run --rm --network ruschool-sandbox-net ruschool/backend:dev `
+  python -c "import httpx; print(httpx.post('http://ruschool-sandbox:8000/run', json={'language':'python','code':'print(6*7)'}, timeout=10).json())"
+
+# Security-проверки
+docker exec ruschool-sandbox id -u                    # 10001
+docker exec ruschool-sandbox sh -c "touch /x"         # Read-only file system
+docker exec ruschool-sandbox python -c "import socket; socket.create_connection(('1.1.1.1', 80), 2)"  # Network is unreachable
+```
+
+API: `POST /api/v1/sandbox/run` доступен student-у для своего
+`attemptId`/`assignmentId`; backend ходит в runner по `SANDBOX_URL`
+(`http://sandbox:8000`), таймаут 8 с, при недоступности — 503
+`sandbox_unavailable`. В CI песочница не поднимается: backend-тесты
+используют fake runner, проверяется только `docker compose config`.
 
 ## 6. Правила перед коммитом
 
