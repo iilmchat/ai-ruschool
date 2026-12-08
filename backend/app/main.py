@@ -34,6 +34,7 @@ from domains.classes.router import router as classes_router
 from domains.consent.router import router as consent_router
 from domains.courses.router import router as courses_router
 from domains.progress.router import router as progress_router
+from domains.sandbox.router import router as sandbox_router
 from domains.submissions.router import router as submissions_router
 
 logger = logging.getLogger(__name__)
@@ -84,6 +85,7 @@ app.include_router(courses_router)
 app.include_router(assignments_router)
 app.include_router(attempts_router)
 app.include_router(progress_router)
+app.include_router(sandbox_router)
 app.include_router(submissions_router)
 app.include_router(lessons_router)
 
