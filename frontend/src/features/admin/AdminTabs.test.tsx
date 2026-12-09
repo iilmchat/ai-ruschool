@@ -13,7 +13,7 @@ describe("AdminTabs", () => {
     expect(tabs.map((tab) => tab.textContent)).toEqual([
       expect.stringContaining("Пользователи"),
       expect.stringContaining("Классы"),
-      expect.stringContaining("Провайдеры LLM"),
+      expect.stringContaining("Провайдеры ИИ"),
       expect.stringContaining("Квоты"),
       expect.stringContaining("Аудит"),
     ]);

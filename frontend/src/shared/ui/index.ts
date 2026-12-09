@@ -5,6 +5,12 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from ".
 export { Card, type CardProps } from "./Card";
 export { EmptyState } from "./EmptyState";
 export { Input, type InputProps } from "./Input";
+export { MathText } from "./MathText";
+export {
+  MathSelect,
+  type MathSelectOption,
+  type MathSelectProps,
+} from "./MathSelect";
 export { Modal, type ModalProps } from "./Modal";
 export { ProgressBar } from "./ProgressBar";
 export { Spinner, SpinnerBlock, type SpinnerProps, type SpinnerSize } from "./Spinner";

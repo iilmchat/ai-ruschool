@@ -237,7 +237,9 @@ export function LessonPlayer() {
         <p className="lesson-hero__meta">
           {t("lesson.minutes", { minutes: lesson.estimatedMinutes })}
         </p>
-        <h1>{lesson.title}</h1>
+        <h1>
+          <MarkdownMath text={lesson.title} inline />
+        </h1>
         {lesson.objectives.length > 0 ? (
           <section className="lesson-objectives" aria-label={t("lesson.objectives")}>
             <h2>{t("lesson.objectives")}</h2>

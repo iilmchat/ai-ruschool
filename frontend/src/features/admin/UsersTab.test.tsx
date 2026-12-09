@@ -55,7 +55,7 @@ describe("UsersTab", () => {
 
     expect(await screen.findByText("Маша")).toBeDefined();
     expect(
-      screen.getByText("Свою учётную запись менять нельзя (self_protection)."),
+      screen.getByText("Свою учётную запись менять нельзя."),
     ).toBeDefined();
     expect(screen.getByLabelText("Роль: Администратор")).toHaveProperty("disabled", true);
     expect(screen.getAllByRole("button", { name: "Сменить роль" })[0]).toHaveProperty(

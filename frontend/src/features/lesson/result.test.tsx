@@ -113,7 +113,7 @@ describe("экран результата", () => {
 describe("виджет мастерства", () => {
   it("показывает предварительный прогресс", () => {
     render(<MasteryWidget score={2.75} maxScore={3} checked={2} total={2} />);
-    expect(screen.getByRole("heading", { name: "Мастерство" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Освоение" })).toBeDefined();
     const progress = screen.getByRole("progressbar");
     expect(progress.getAttribute("aria-valuenow")).toBe("2.75");
     expect(progress.getAttribute("aria-valuemax")).toBe("3");

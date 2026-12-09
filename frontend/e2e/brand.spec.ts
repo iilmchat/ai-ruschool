@@ -183,7 +183,7 @@ test.describe("тёмная тема", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Админ-панель" })).toBeVisible();
     await scan(page, "dark /admin (users)");
 
-    for (const tab of [/Классы/, /Провайдеры LLM/, /Квоты/, /Аудит/]) {
+    for (const tab of [/Классы/, /Провайдеры ИИ/, /Квоты/, /Аудит/]) {
       await page.getByRole("tab", { name: tab }).click();
       await scan(page, `dark /admin (${String(tab)})`);
     }

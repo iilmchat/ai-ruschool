@@ -30,7 +30,7 @@ describe("AuditTab", () => {
     fireEvent.change(screen.getByLabelText("Действие"), {
       target: { value: "admin.provider.created" },
     });
-    fireEvent.change(screen.getByLabelText("Actor ID"), {
+    fireEvent.change(screen.getByLabelText("Автор"), {
       target: { value: "u-admin" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Применить" }));

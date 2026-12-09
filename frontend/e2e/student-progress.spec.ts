@@ -31,7 +31,7 @@ test("ученик: continue, bottom-nav, задания и прогресс н�
     "page",
   );
 
-  await expect(page.getByText("Средний mastery")).toBeVisible();
+  await expect(page.getByText("Среднее освоение")).toBeVisible();
   await expect(page.locator(".progress-item")).toHaveCount(3);
 
   await page.getByRole("button", { name: "Русский" }).click();

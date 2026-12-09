@@ -196,9 +196,14 @@ services:
     command: sh -c "npm ci --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 3210"
     volumes:
       - ./frontend:/srv/frontend
+      # mock-фикстуры импортируют ../content (vite fs.allow: [".."]).
+      - ./content:/srv/content:ro
       - /srv/frontend/node_modules
     environment:
       API_PROXY: http://api:8040
+      # Стенд работает с реальным backend (не встроенными mock-фикстурами).
+      VITE_API_MODE: real
+      VITE_API_BASE: /api/v1
     ports:
       - "3210:3210"
     depends_on:

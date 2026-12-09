@@ -76,7 +76,7 @@ describe("Оболочка SPA (S-07)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Войти" }));
 
     expect(
-      await screen.findByText("Не получилось войти. Проверьте email и пароль."),
+      await screen.findByText("Не получилось войти. Проверьте почту и пароль."),
     ).toBeDefined();
     expect(screen.getByRole("heading", { level: 1, name: "Вход" })).toBeDefined();
   });

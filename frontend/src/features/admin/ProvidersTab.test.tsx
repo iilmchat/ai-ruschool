@@ -48,7 +48,7 @@ describe("ProvidersTab", () => {
     await screen.findByText("OpenAI GPT-4o mini");
 
     fireEvent.click(screen.getByRole("button", { name: "Редактировать" }));
-    const key = screen.getByLabelText(/API-ключ/);
+    const key = screen.getByLabelText(/Ключ доступа/);
     expect((key as HTMLInputElement).value).toBe("");
     fireEvent.click(screen.getByRole("button", { name: "Сохранить" }));
 
@@ -66,13 +66,13 @@ describe("ProvidersTab", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Добавить провайдера" }));
     fireEvent.change(screen.getByLabelText("Название"), { target: { value: "LM Studio" } });
-    fireEvent.change(screen.getByLabelText("Base URL"), {
+    fireEvent.change(screen.getByLabelText("Базовый адрес"), {
       target: { value: "http://localhost:1234/v1" },
     });
     fireEvent.change(screen.getByLabelText("Модель"), {
       target: { value: "local-model" },
     });
-    fireEvent.change(screen.getByLabelText(/API-ключ/), {
+    fireEvent.change(screen.getByLabelText(/Ключ доступа/), {
       target: { value: "sk-create-secret-9999" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Сохранить" }));

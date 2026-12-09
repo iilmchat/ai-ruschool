@@ -5,10 +5,12 @@ import { formatDate, useT } from "../../shared/i18n";
 import {
   Button,
   EmptyState,
+  MathText,
   ProgressBar,
   SpinnerBlock,
   StatusBadge,
 } from "../../shared/ui";
+import { plainMathText } from "../../shared/lib/plainMath";
 import { errorText } from "../auth/errors";
 import {
   filterProgress,
@@ -46,7 +48,7 @@ function ProgressItemRow({ item }: { item: ProgressItem }) {
       <div className="progress-item__head">
         <h2 className="progress-item__title">
           <Link to={`/lesson/${encodeURIComponent(item.lessonSlug)}`}>
-            {item.lessonTitle}
+            <MathText text={item.lessonTitle} />
           </Link>
         </h2>
         <StatusBadge
@@ -58,14 +60,16 @@ function ProgressItemRow({ item }: { item: ProgressItem }) {
       </div>
       <ProgressBar
         value={item.mastery * 100}
-        label={t("progress.item.masteryLabel", { title: item.lessonTitle })}
+        label={t("progress.item.masteryLabel", {
+          title: plainMathText(item.lessonTitle),
+        })}
         valueText={t("progress.item.mastery", {
           percent: Math.round(item.mastery * 100),
         })}
       />
       <dl className="progress-item__meta">
         <div>
-          <dt>{t("progress.item.mastery")}</dt>
+          <dt>{t("progress.item.masteryShort")}</dt>
           <dd>{Math.round(item.mastery * 100)} %</dd>
         </div>
         <div>

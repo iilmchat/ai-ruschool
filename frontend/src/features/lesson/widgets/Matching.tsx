@@ -1,5 +1,7 @@
 import { useId } from "react";
 import { useT } from "../../../shared/i18n";
+import { MathSelect } from "../../../shared/ui";
+import { plainMathText } from "../../../shared/lib/plainMath";
 import { MarkdownMath } from "../MarkdownMath";
 
 interface MatchingProps {
@@ -10,7 +12,7 @@ interface MatchingProps {
   disabled?: boolean;
 }
 
-/** Соединение пар: для каждого примера — выпадающий список ответов. */
+/** Соединение пар: для каждого примера — список ответов с KaTeX-разметкой. */
 export function Matching({ pairs, value, onChange, disabled }: MatchingProps) {
   const t = useT();
   const groupId = useId();
@@ -32,20 +34,19 @@ export function Matching({ pairs, value, onChange, disabled }: MatchingProps) {
               <label className="matching-row__label" htmlFor={selectId}>
                 <MarkdownMath text={pair.left} inline />
               </label>
-              <select
+              <MathSelect
                 id={selectId}
-                className="ui-input matching-row__select"
+                className="matching-row__select"
                 value={value[pair.left] ?? ""}
-                onChange={(event) => select(pair.left, event.target.value)}
+                options={options.map((option) => ({
+                  value: option,
+                  label: option,
+                }))}
+                placeholder={t("lesson.answer.selectPlaceholder")}
+                onChange={(next) => select(pair.left, next)}
                 disabled={disabled}
-              >
-                <option value="">{t("lesson.answer.selectPlaceholder")}</option>
-                {options.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+                ariaLabel={plainMathText(pair.left)}
+              />
             </li>
           );
         })}

@@ -7,7 +7,7 @@ import {
   type CourseLesson,
 } from "../../shared/api";
 import { useT } from "../../shared/i18n";
-import { Alert, Button, Input } from "../../shared/ui";
+import { Alert, Button, Input, MathSelect } from "../../shared/ui";
 
 interface AssignmentFormProps {
   classes: ClassSummary[];
@@ -81,19 +81,17 @@ export function AssignmentForm({
         <label className="ui-field__label" htmlFor="assignment-lesson">
           {t("teacher.create.lesson")}
         </label>
-        <select
+        <MathSelect
           id="assignment-lesson"
-          className="ui-input"
           value={lessonId}
-          onChange={(event) => setLessonId(event.target.value)}
-          required
-        >
-          {lessons.map((lesson) => (
-            <option key={lesson.id} value={lesson.slug}>
-              {lesson.title}
-            </option>
-          ))}
-        </select>
+          options={lessons.map((lesson) => ({
+            value: lesson.slug,
+            label: lesson.title,
+          }))}
+          placeholder={t("teacher.create.lessonPlaceholder")}
+          onChange={setLessonId}
+          ariaLabel={t("teacher.create.lesson")}
+        />
       </div>
 
       <fieldset className="ui-field teacher-form__kind">

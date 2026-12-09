@@ -53,20 +53,20 @@ describe("ProgressPage", () => {
     vi.spyOn(api, "getMyProgress").mockResolvedValue(progress);
     const { container } = renderPage();
 
-    expect(await screen.findByText("Средний mastery")).toBeDefined();
+    expect(await screen.findByText("Среднее освоение")).toBeDefined();
     expect(screen.getByText("72 %")).toBeDefined();
     expect(screen.getAllByText("Освоено").length).toBeGreaterThan(0);
     expect(screen.getAllByText("В процессе").length).toBeGreaterThan(0);
     expect(container.querySelectorAll(".progress-item")).toHaveLength(3);
     expect(screen.getByText("Счёт от 1 до 10")).toBeDefined();
-    expect(screen.getByText("mastery ≥ 80 %")).toBeDefined();
-    expect(screen.getAllByLabelText("Освоено (mastery ≥ 80 %)").length).toBeGreaterThan(0);
+    expect(screen.getByText("освоение ≥ 80 %")).toBeDefined();
+    expect(screen.getAllByLabelText("Освоено (освоение ≥ 80 %)").length).toBeGreaterThan(0);
   });
 
   it("фильтрует по предметам", async () => {
     vi.spyOn(api, "getMyProgress").mockResolvedValue(progress);
     const { container } = renderPage();
-    await screen.findByText("Средний mastery");
+    await screen.findByText("Среднее освоение");
 
     fireEvent.click(screen.getByRole("button", { name: "Математика" }));
     await waitFor(() => expect(container.querySelectorAll(".progress-item")).toHaveLength(1));

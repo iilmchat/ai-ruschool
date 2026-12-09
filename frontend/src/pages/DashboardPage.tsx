@@ -7,6 +7,7 @@ import {
   Button,
   Card,
   EmptyState,
+  MathText,
   ProgressBar,
   SpinnerBlock,
   StatusBadge,
@@ -72,7 +73,9 @@ function ContinueCard({ target }: { target: ContinueTarget | null }) {
         </Link>
       }
     >
-      <p>{title}</p>
+      <p>
+        <MathText text={title} />
+      </p>
       {target ? null : <p className="muted">{t("dashboard.student.continueFallbackText")}</p>}
     </Card>
   );
@@ -147,7 +150,9 @@ function StudentDashboard() {
             <ul className="upcoming-list">
               {upcoming.map((assignment) => (
                 <li key={assignment.id} className="upcoming-item">
-                  <Link to={assignmentHref(assignment)}>{assignment.lessonTitle}</Link>
+                  <Link to={assignmentHref(assignment)}>
+                    <MathText text={assignment.lessonTitle} />
+                  </Link>
                   <div className="upcoming-item__meta">
                     <span>
                       {assignment.dueAt

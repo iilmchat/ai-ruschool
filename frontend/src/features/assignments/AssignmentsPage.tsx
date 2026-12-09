@@ -9,7 +9,7 @@ import {
   type Progress,
 } from "../../shared/api";
 import { formatDate, useT, type TranslationKey } from "../../shared/i18n";
-import { Alert, Button, Card, SpinnerBlock } from "../../shared/ui";
+import { Alert, Button, Card, MathText, SpinnerBlock } from "../../shared/ui";
 import "./assignments.css";
 
 type PageState =
@@ -114,7 +114,9 @@ export function AssignmentsPage() {
               {state.assignments.map((assignment) => (
                 <li key={assignment.id} className="assignment-item">
                   <div className="assignment-item__head">
-                    <h2 className="assignment-item__title">{assignment.lessonTitle}</h2>
+                    <h2 className="assignment-item__title">
+                <MathText text={assignment.lessonTitle} />
+              </h2>
                     <div className="assignment-item__chips">
                       <span className={`chip chip--${assignment.kind}`}>
                         {t(KIND_LABELS[assignment.kind])}

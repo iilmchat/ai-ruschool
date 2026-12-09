@@ -21,14 +21,14 @@ test("админ: пять табов, self-protection, провайдер с м
   await page.getByRole("tab", { name: /Классы/ }).click();
   await expect(page.getByRole("rowheader", { name: "1 «А»" })).toBeVisible();
 
-  await page.getByRole("tab", { name: /Провайдеры LLM/ }).click();
+  await page.getByRole("tab", { name: /Провайдеры ИИ/ }).click();
   await expect(page.getByText("sk-***1234")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("sk-demo-openai-1234");
 
   await page.getByRole("button", { name: "Добавить провайдера" }).click();
   const dialog = page.getByRole("dialog", { name: "Новый провайдер" });
   await dialog.getByLabel("Название").fill("E2E Local");
-  await dialog.getByLabel("Base URL").fill("http://localhost:1234/v1");
+  await dialog.getByLabel("Базовый адрес").fill("http://localhost:1234/v1");
   await dialog.getByLabel("Модель").fill("e2e-model");
   await dialog.getByLabel(/API-ключ/).fill("sk-e2e-secret-7777");
   await dialog.getByRole("button", { name: "Сохранить" }).click();
@@ -57,7 +57,7 @@ test("админ: 360–420px без горизонтального скролл
 
   for (const width of [360, 375, 420]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const tab of [/Пользователи/, /Классы/, /Провайдеры LLM/, /Квоты/, /Аудит/]) {
+    for (const tab of [/Пользователи/, /Классы/, /Провайдеры ИИ/, /Квоты/, /Аудит/]) {
       await page.getByRole("tab", { name: tab }).click();
       const metrics = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,

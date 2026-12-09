@@ -107,7 +107,7 @@ test("axe: админ — все пять табов", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Админ-панель" })).toBeVisible();
 
   await scan(page, "/admin (users)");
-  for (const tab of [/Классы/, /Провайдеры LLM/, /Квоты/, /Аудит/]) {
+  for (const tab of [/Классы/, /Провайдеры ИИ/, /Квоты/, /Аудит/]) {
     await page.getByRole("tab", { name: tab }).click();
     await scan(page, `/admin (${String(tab)})`);
   }

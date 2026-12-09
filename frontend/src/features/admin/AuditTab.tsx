@@ -129,7 +129,7 @@ export function AuditTab() {
               <thead>
                 <tr>
                   <th scope="col">{t("admin.audit.at")}</th>
-                  <th scope="col">actorId</th>
+                  <th scope="col">{t("admin.audit.actor")}</th>
                   <th scope="col">{t("admin.audit.action")}</th>
                   <th scope="col">{t("admin.audit.target")}</th>
                   <th scope="col">{t("admin.audit.meta")}</th>

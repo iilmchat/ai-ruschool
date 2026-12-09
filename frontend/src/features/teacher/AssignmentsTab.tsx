@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Assignment, ClassSummary, CourseLesson } from "../../shared/api";
 import { formatDate, useT } from "../../shared/i18n";
+import { MathText } from "../../shared/ui";
 import { AssignmentForm } from "./AssignmentForm";
 import {
   assignmentStatus,
@@ -143,7 +144,9 @@ export function AssignmentsTab({
                     className={assignment.id === highlightId ? "assignment-row--new" : undefined}
                     data-highlighted={assignment.id === highlightId || undefined}
                   >
-                    <th scope="row">{assignment.lessonTitle}</th>
+                    <th scope="row">
+                      <MathText text={assignment.lessonTitle} />
+                    </th>
                     <td>
                       {assignment.kind === "homework"
                         ? t("assignments.kind.homework")

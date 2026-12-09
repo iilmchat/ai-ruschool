@@ -1931,7 +1931,7 @@ export function handleMockRequest(store: MockStore, request: MockRequest): MockR
       return unauthorized();
     }
     if (user.role !== "teacher" && user.role !== "admin") {
-      return fail(403, "forbidden", "AI-анализ доступен учителю и администратору");
+      return fail(403, "forbidden", "ИИ-анализ доступен учителю и администратору");
     }
     const body = asRecord(request.body);
     const submissionId = str(body, "submissionId");

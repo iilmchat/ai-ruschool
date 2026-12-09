@@ -66,7 +66,7 @@ test("учитель: AI-анализ и флаги на 375px, axe light/dark",
   await expect(page.getByRole("heading", { level: 3, name: "Ученик: Маша" })).toBeVisible();
 
   await page.getByRole("button", { name: "Помочь проверить" }).click();
-  await expect(page.getByRole("heading", { level: 4, name: "AI-анализ" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 4, name: "ИИ-анализ" })).toBeVisible();
   await expect(page.getByText("Уверенность AI: 62 %")).toBeVisible();
   await expect(page.getByText("Мало усилий")).toBeVisible();
   await expect(page.getByText("Возможное совпадение")).toBeVisible();
@@ -93,6 +93,6 @@ test("учитель: AI-анализ и флаги на 375px, axe light/dark",
 
   // После ревью блок остаётся доступным в «Проверенных».
   await page.getByRole("button", { name: /Проверенные/ }).click();
-  await expect(page.getByRole("heading", { level: 4, name: "AI-анализ" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 4, name: "ИИ-анализ" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Помочь проверить" })).toBeVisible();
 });

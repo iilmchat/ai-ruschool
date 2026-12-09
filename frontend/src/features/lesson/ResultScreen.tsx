@@ -35,7 +35,9 @@ export function ResultScreen({ lesson, exercises, result, onRestart }: ResultScr
         <h1 ref={titleRef} tabIndex={-1}>
           {t("lesson.result.title")}
         </h1>
-        <p className="page-subtitle">{lesson.title}</p>
+        <p className="page-subtitle">
+          <MarkdownMath text={lesson.title} inline />
+        </p>
         <p className="lesson-result__score">
           <span className="lesson-result__value">
             {t("lesson.result.score", {

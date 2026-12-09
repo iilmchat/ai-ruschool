@@ -384,6 +384,82 @@
   gap: 0.5rem;
 }
 
+/* --- MathSelect: выпадающий список с KaTeX-вариантами --- */
+.math-select {
+  position: relative;
+}
+
+.math-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.math-select__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.math-select__value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.math-select__placeholder {
+  color: var(--color-muted);
+}
+
+.math-select__chevron {
+  color: var(--color-muted);
+  flex: none;
+}
+
+.math-select__list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.math-select__option {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.math-select__option:hover,
+.math-select__option:focus-visible {
+  background: var(--color-primary-soft);
+}
+
+.math-select__option--selected {
+  background: var(--color-primary-soft);
+  font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ui-progress__fill {
     transition: none;

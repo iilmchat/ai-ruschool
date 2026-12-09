@@ -99,7 +99,8 @@ describe("виджеты заданий", () => {
         onChange={onChange}
       />,
     );
-    fireEvent.change(screen.getByLabelText("2 + 3"), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("combobox", { name: "2 + 3" }));
+    fireEvent.click(screen.getByRole("option", { name: "5" }));
     expect(onChange).toHaveBeenCalledWith({ "2 + 3": "5" });
   });
 

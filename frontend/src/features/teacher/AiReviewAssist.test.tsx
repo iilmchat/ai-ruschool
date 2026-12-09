@@ -56,7 +56,7 @@ describe("AiReviewAssist", () => {
 
     expect(await screen.findByText("Ученик показал ход решения.")).toBeDefined();
     expect(assist).toHaveBeenCalledWith({ submissionId: "s-1", force: undefined });
-    expect(screen.getByText("Уверенность AI: 62 %")).toBeDefined();
+    expect(screen.getByText("Уверенность ИИ: 62 %")).toBeDefined();
     expect(screen.getByText("Мало усилий")).toBeDefined();
     expect(screen.getByText("Возможное совпадение")).toBeDefined();
     expect(screen.getByText("Возможно, помогал ИИ")).toBeDefined();
@@ -113,19 +113,19 @@ describe("AiReviewAssist", () => {
     const { rerender } = render(<AiReviewAssist submission={submission} />);
     fireEvent.click(screen.getByRole("button", { name: "Помочь проверить" }));
     expect(
-      await screen.findByText("AI временно недоступен. Продолжайте проверку вручную."),
+      await screen.findByText("ИИ временно недоступен. Продолжайте проверку вручную."),
     ).toBeDefined();
 
     assist.mockRejectedValueOnce(new ApiError(429, "rate_limited", "slow"));
     rerender(<AiReviewAssist submission={{ ...submission, id: "s-2" }} />);
     fireEvent.click(screen.getByRole("button", { name: "Помочь проверить" }));
-    expect(await screen.findByText(/AI перегружен/)).toBeDefined();
+    expect(await screen.findByText(/ИИ перегружен/)).toBeDefined();
   });
 
   it("не показывает кнопку ученику", () => {
     auth.role = "student";
     render(<AiReviewAssist submission={submission} />);
     expect(screen.queryByRole("button", { name: "Помочь проверить" })).toBeNull();
-    expect(screen.queryByText("AI-анализ")).toBeNull();
+    expect(screen.queryByText("ИИ-анализ")).toBeNull();
   });
 });

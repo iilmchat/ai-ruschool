@@ -123,7 +123,7 @@ describe("ReviewTab", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Помочь проверить" }));
     expect(
-      await screen.findByText("AI временно недоступен. Продолжайте проверку вручную."),
+      await screen.findByText("ИИ временно недоступен. Продолжайте проверку вручную."),
     ).toBeDefined();
     expect(review).not.toHaveBeenCalled();
 

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { api, type CourseDetail } from "../../shared/api";
 import { useT } from "../../shared/i18n";
-import { Alert, Button, SpinnerBlock } from "../../shared/ui";
+import { Alert, Button, MathText, SpinnerBlock } from "../../shared/ui";
 import { errorText } from "../auth/errors";
 import { CourseLevelBadge } from "./CourseLevelBadge";
 import { parseCourseLevelFilter } from "./courseUtils";
@@ -100,7 +100,9 @@ export function CoursePage() {
                         className="course-lesson"
                         to={`/lesson/${encodeURIComponent(lesson.slug)}`}
                       >
-                        <span>{lesson.title}</span>
+                        <span>
+                          <MathText text={lesson.title} />
+                        </span>
                         <CourseLevelBadge
                           level={state.course.level}
                           className="course-lesson__level"
