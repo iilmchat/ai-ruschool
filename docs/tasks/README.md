@@ -102,7 +102,9 @@
 | [TASK-M10](TASK-M10.md) | Advanced 5 (Дорофеев/Петерсон), 26 уроков | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [M10-2026-12-07.md](../sprint-reports/M10-2026-12-07.md) |
 | [TASK-S-24a](TASK-S-24a.md) | География 5 класс: 20 уроков (4 юнита) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-24a-2026-12-08.md](../sprint-reports/S-24a-2026-12-08.md) |
 | [TASK-S-24b](TASK-S-24b.md) | География 6 класс: 20 уроков (4 юнита) | контент-агент | ✅ Выполнена (worktree ai-ruschool-meta) | [S-24b-2026-12-08.md](../sprint-reports/S-24b-2026-12-08.md) |
-| [TASK-S-25](TASK-S-25.md) | Песочница исполнения кода (ADR-016): runner, `/sandbox/run` | BackEnd/Infra | ⬜ Готова к старту (worktree ai-ruschool-be) | — |
+| [TASK-S-25](TASK-S-25.md) | Песочница исполнения кода (ADR-016): runner, `/sandbox/run` | BackEnd/Infra | ✅ Выполнена (worktree ai-ruschool-be) | [S-25-2026-12-08.md](../sprint-reports/S-25-2026-12-08.md) |
+| [TASK-S-26](TASK-S-26.md) | Тип задания `code`: серверная проверка через песочницу | BackEnd | ✅ Выполнена (worktree ai-ruschool-be) | [S-26-2026-12-09.md](../sprint-reports/S-26-2026-12-09.md) |
+| [TASK-S-27](TASK-S-27.md) | UI: редактор кода для заданий `code` | UI | ⬜ Готова к старту (worktree ai-ruschool-ui) | — |
 | [TASK-S-24c](TASK-S-24c.md) | География 7 класс: 25 уроков (5 юнитов) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-24c-2026-12-08.md](../sprint-reports/S-24c-2026-12-08.md) |
 | [TASK-S-24d](TASK-S-24d.md) | География 8 класс: 25 уроков (5 юнитов) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-24d-2026-12-09.md](../sprint-reports/S-24d-2026-12-09.md) |
 | [TASK-S-24e](TASK-S-24e.md) | География 9 класс: 25 уроков (5 юнитов) | контент-агент | ✅ Выполнена (worktree ai-ruschool-content) | [S-24e-2026-12-09.md](../sprint-reports/S-24e-2026-12-09.md) |
