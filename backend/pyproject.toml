@@ -1,6 +1,6 @@
 [project]
 name = "ruschool-backend"
-version = "1.4.0"
+version = "1.5.0"
 description = "ai-ruschool API — FastAPI-монолит с доменной структурой (ARCHITECTURE § 3)"
 requires-python = ">=3.12"
 dependencies = [
@@ -70,6 +70,7 @@ source = ["engine"]
 [tool.coverage.report]
 fail_under = 90
 show_missing = true
+
 
 
 
