@@ -14,7 +14,7 @@ test("админ: пять табов, self-protection, провайдер с м
 
   const adminRow = page.getByRole("row", { name: /Администратор/ });
   await expect(
-    adminRow.getByText("Свою учётную запись менять нельзя (self_protection)."),
+    adminRow.getByText("Свою учётную запись менять нельзя."),
   ).toBeVisible();
   await expect(adminRow.getByRole("button", { name: "Отключить" })).toBeDisabled();
 
@@ -30,7 +30,7 @@ test("админ: пять табов, self-protection, провайдер с м
   await dialog.getByLabel("Название").fill("E2E Local");
   await dialog.getByLabel("Базовый адрес").fill("http://localhost:1234/v1");
   await dialog.getByLabel("Модель").fill("e2e-model");
-  await dialog.getByLabel(/API-ключ/).fill("sk-e2e-secret-7777");
+  await dialog.getByLabel(/Ключ доступа/).fill("sk-e2e-secret-7777");
   await dialog.getByRole("button", { name: "Сохранить" }).click();
 
   await expect(page.getByText("E2E Local")).toBeVisible();

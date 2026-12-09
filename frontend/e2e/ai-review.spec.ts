@@ -67,7 +67,7 @@ test("учитель: AI-анализ и флаги на 375px, axe light/dark",
 
   await page.getByRole("button", { name: "Помочь проверить" }).click();
   await expect(page.getByRole("heading", { level: 4, name: "ИИ-анализ" })).toBeVisible();
-  await expect(page.getByText("Уверенность AI: 62 %")).toBeVisible();
+  await expect(page.getByText("Уверенность ИИ: 62 %")).toBeVisible();
   await expect(page.getByText("Мало усилий")).toBeVisible();
   await expect(page.getByText("Возможное совпадение")).toBeVisible();
   await expect(page.getByText("Возможно, помогал ИИ")).toBeVisible();

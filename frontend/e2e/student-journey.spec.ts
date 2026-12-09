@@ -64,7 +64,7 @@ test("неверный пароль показывает понятную оши
   await page.getByRole("button", { name: "Войти", exact: true }).click();
 
   await expect(
-    page.getByText("Не получилось войти. Проверьте email и пароль."),
+    page.getByText("Не получилось войти. Проверьте почту и пароль."),
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "Вход" })).toBeVisible();
 });

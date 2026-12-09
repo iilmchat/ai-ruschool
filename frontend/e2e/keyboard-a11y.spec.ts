@@ -29,7 +29,9 @@ test("ошибки формы связаны с полями и объявляю
   await expect(email).toHaveAttribute("aria-invalid", "true");
   const describedBy = await email.getAttribute("aria-describedby");
   expect(describedBy).toBeTruthy();
-  await expect(page.locator(`#${describedBy?.split(" ")[0]}`)).toContainText("Введите email");
+  await expect(page.locator(`#${describedBy?.split(" ")[0]}`)).toContainText(
+    "Введите адрес почты",
+  );
   await expect(email).toBeFocused();
 });
 

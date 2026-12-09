@@ -48,11 +48,16 @@ test("ученик проходит урок, видит подсказку и �
   await ex3.getByRole("button", { name: "Проверить", exact: true }).click();
   await expect(ex3.getByText("Баллы: 2 из 2")).toBeVisible();
 
-  // ex-04: matching через выпадающие списки.
+  // ex-04: matching через выпадающие списки с KaTeX-вариантами.
   const ex4 = page.getByRole("region", { name: "Задание 4" });
-  await ex4.getByLabel("2 + 3").selectOption({ label: "5" });
-  await ex4.getByLabel("4 + 4").selectOption({ label: "8" });
-  await ex4.getByLabel("6 + 1").selectOption({ label: "7" });
+  for (const [left, right] of [
+    ["2 + 3", "5"],
+    ["4 + 4", "8"],
+    ["6 + 1", "7"],
+  ]) {
+    await ex4.getByRole("combobox", { name: left }).click();
+    await ex4.getByRole("option", { name: right, exact: true }).click();
+  }
   await ex4.getByRole("button", { name: "Проверить", exact: true }).click();
   await expect(ex4.getByText("Баллы: 3 из 3")).toBeVisible();
 
