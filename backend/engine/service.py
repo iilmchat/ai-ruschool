@@ -20,7 +20,7 @@ from engine.checkers.numeric import check_numeric
 from engine.checkers.ordering import check_ordering
 from engine.checkers.text import check_text
 from engine.errors import UnsupportedCheckKindError
-from engine.models import Answer, Verdict, VerdictKind
+from engine.models import Answer, CorrectAnswer, Verdict, VerdictKind
 
 Checker = Callable[[Exercise, Answer, str], Outcome]
 
@@ -36,7 +36,7 @@ _CHECKERS: Final[dict[str, Checker]] = {
     "manual": check_manual,
     "expression": check_expression,
 }
-_FEEDBACK: Final[dict[VerdictKind, str]] = {
+_FEEDBACK: Final[dict[str, str]] = {
     "correct": "Верно!",
     "incorrect": "Неверно. Попробуйте ещё раз.",
     "partial": "Частично верно: зачтены не все элементы.",
@@ -63,6 +63,33 @@ def check(
         raise UnsupportedCheckKindError(exercise.check.kind)
 
     outcome = checker(exercise, Answer.from_raw(answer), subject)
+    return make_verdict(
+        exercise,
+        outcome.ratio,
+        hints_used,
+        correct_answer=outcome.correct_answer,
+        reveal_answer=reveal_answer,
+        manual=outcome.manual,
+    )
+
+
+def make_verdict(
+    exercise: Exercise,
+    ratio: float,
+    hints_used: int = 0,
+    *,
+    correct_answer: CorrectAnswer = None,
+    reveal_answer: bool = False,
+    manual: bool = False,
+) -> Verdict:
+    """Собрать Verdict из доли верных элементов (для sync/async чекеров).
+
+    Используется чистым engine и серверным code-чекером (sandbox), чтобы
+    баллы/штрафы/раскрытие ответа считались одинаково.
+    """
+    outcome = Outcome(
+        ratio=ratio, correct_answer=correct_answer, manual=manual
+    )
     verdict, base_score = _evaluate(outcome, exercise.points)
     factor = max(0.0, 1.0 - _HINT_PENALTY * max(0, hints_used))
     score = round(base_score * factor, 4)
@@ -73,6 +100,11 @@ def check(
         feedback=_FEEDBACK[verdict],
         correctAnswer=outcome.correct_answer if reveal_answer else None,
     )
+
+
+def feedback_for(kind: str) -> str:
+    """Безопасное сообщение для вердикта (без раскрытия эталона)."""
+    return _FEEDBACK.get(kind, _FEEDBACK["incorrect"])
 
 
 def _evaluate(outcome: Outcome, points: int) -> tuple[VerdictKind, float]:

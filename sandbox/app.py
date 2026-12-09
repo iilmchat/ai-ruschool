@@ -37,6 +37,7 @@ class RunIn(BaseModel):
     language: str = Field(min_length=1, max_length=32)
     code: str = Field(min_length=1, max_length=MAX_CODE_BYTES)
     stdin: str | None = Field(default=None, max_length=MAX_CODE_BYTES)
+    timeoutS: float | None = Field(default=None, ge=1, le=TIMEOUT_S)
 
 
 class RunOut(BaseModel):
@@ -159,7 +160,11 @@ def run(payload: RunIn) -> RunOut:
         len(payload.stdin.encode("utf-8")) > MAX_CODE_BYTES
     ):
         raise HTTPException(status_code=422, detail="stdin too large")
-    result = execute_python(payload.code, payload.stdin)
+    result = execute_python(
+        payload.code,
+        payload.stdin,
+        timeout_s=payload.timeoutS or TIMEOUT_S,
+    )
     return RunOut(
         stdout=result.stdout,
         stderr=result.stderr,

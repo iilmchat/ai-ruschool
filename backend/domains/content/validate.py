@@ -258,6 +258,56 @@ def iter_lesson_files(root: Path) -> Iterator[Path]:
     yield from sorted(root.rglob("lesson-*.json"))
 
 
+_CODE_MAX_OUTPUT = 2000
+_CODE_MAX_TESTS = 5
+
+
+def _lint_code(
+    label: str, exercise: dict[str, Any], errors: list[str]
+) -> None:
+    """Линт code-задания: language python, 1–5 stdout-тестов, размеры (S-26)."""
+    check = exercise.get("check")
+    if not isinstance(check, dict):
+        return
+    kind = check.get("kind")
+    exercise_type = exercise.get("type")
+    if kind != "code":
+        if exercise_type == "code":
+            errors.append(f"{label}: type=code требует check.kind=code")
+        return
+    if exercise_type != "code":
+        errors.append(f"{label}: check.kind=code требует type=code")
+    if check.get("language") != "python":
+        errors.append(f"{label}: code поддерживает только language=python")
+    tests = check.get("tests")
+    if not isinstance(tests, list) or not (1 <= len(tests) <= _CODE_MAX_TESTS):
+        errors.append(f"{label}: code требует 1–{_CODE_MAX_TESTS} тестов")
+        return
+    for index, test in enumerate(tests):
+        if not isinstance(test, dict):
+            errors.append(f"{label}: tests[{index}] должен быть объектом")
+            continue
+        expected = test.get("expectedStdout")
+        if not isinstance(expected, str):
+            errors.append(f"{label}: tests[{index}].expectedStdout обязателен")
+        elif len(expected) > _CODE_MAX_OUTPUT:
+            errors.append(
+                f"{label}: tests[{index}].expectedStdout > {_CODE_MAX_OUTPUT} символов"
+            )
+        stdin = test.get("stdin")
+        if stdin is not None:
+            if not isinstance(stdin, str):
+                errors.append(f"{label}: tests[{index}].stdin должен быть строкой")
+            elif len(stdin) > _CODE_MAX_OUTPUT:
+                errors.append(
+                    f"{label}: tests[{index}].stdin > {_CODE_MAX_OUTPUT} символов"
+                )
+    timeout = check.get("timeoutS")
+    if timeout is not None:
+        if not _is_number(timeout) or not (1 <= float(timeout) <= 5):
+            errors.append(f"{label}: timeoutS должен быть 1–5 секунд")
+
+
 def _answer_candidates(check: dict[str, Any], exercise: dict[str, Any]) -> list[str]:
     """Извлечь правильные ответы из чек-спецификации для методического линта."""
     candidates: list[str] = []
@@ -456,6 +506,7 @@ def _lint_exercises(data: dict[str, Any], errors: list[str]) -> None:
             _lint_text_exercise(
                 lesson_id, exercise_id, exercise, subject, errors
             )
+        _lint_code(exercise_id, exercise, errors)
 
         prompt = str(exercise.get("prompt", ""))
         options = [str(item) for item in (exercise.get("options") or [])]

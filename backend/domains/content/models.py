@@ -8,7 +8,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")]
 ExerciseId = Annotated[str, StringConstraints(pattern=r"^(ex|hw)-[0-9]{2,}$")]
@@ -66,6 +66,7 @@ ExerciseType = Literal[
     "text_input",
     "expression",
     "manual_review",
+    "code",
 ]
 CheckKind = Literal[
     "choice",
@@ -77,6 +78,7 @@ CheckKind = Literal[
     "text",
     "expression",
     "manual",
+    "code",
 ]
 
 
@@ -184,6 +186,15 @@ class Pair(_StrictModel):
     right: str
 
 
+class CodeTest(_StrictModel):
+    """Один stdout-тест code-задания (S-26)."""
+
+    stdin: Annotated[str, StringConstraints(max_length=2000)] | None = None
+    expectedStdout: Annotated[
+        str, StringConstraints(max_length=2000)
+    ]
+
+
 class CheckSpec(_StrictModel):
     """Спецификация проверки задания для детерминированного engine (ADR-003)."""
 
@@ -201,6 +212,27 @@ class CheckSpec(_StrictModel):
     normalize: str | None = None
     equivalentTo: str | None = None
     variables: list[str] | None = None
+    language: Literal["python"] | None = None
+    tests: list[CodeTest] | None = Field(
+        default=None, min_length=1, max_length=5
+    )
+    timeoutS: float | None = Field(default=None, ge=1, le=5)
+
+    @model_validator(mode="after")
+    def _validate_code(self) -> "CheckSpec":
+        """code-поля обязательны только для kind=code (S-26)."""
+        if self.kind == "code":
+            if self.language != "python":
+                raise ValueError("code: language должен быть python")
+            if not self.tests:
+                raise ValueError("code: нужен 1–5 тестов")
+        elif (
+            self.language is not None
+            or self.tests is not None
+            or self.timeoutS is not None
+        ):
+            raise ValueError("code-поля допустимы только для kind=code")
+        return self
 
 
 class Exercise(_StrictModel):

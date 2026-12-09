@@ -8,20 +8,32 @@ import uuid
 from datetime import datetime
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
+from redis.asyncio import Redis
 
 from app.base import CamelModel
+from app.config import settings
 from app.deps import CurrentUser, DbSession, require_role
+from app.errors import internal_error
+from app.ratelimit import enforce_rate_limit
 from app.schemas import Envelope
 from domains.attempts import service as attempts_svc
 from domains.attempts.schemas import AnswersIn
 from domains.audit import service as audit_svc
 from domains.auth.models import User
 from domains.content.service import load_lesson_row
+from domains.sandbox.deps import SandboxDep
 
 router = APIRouter(prefix="/api/v1/attempts", tags=["attempts"])
 
 StudentOnly = Annotated[User, Depends(require_role("student"))]
+
+
+def _redis(request: Request) -> Redis:
+    client: Redis | None = getattr(request.app.state, "redis", None)
+    if client is None:
+        raise internal_error("Redis недоступен")
+    return client
 
 
 class AttemptStartIn(CamelModel):
@@ -172,12 +184,21 @@ async def start_attempt(
 async def submit_answers(
     attempt_id: uuid.UUID,
     payload: AnswersIn,
+    request: Request,
     student: StudentOnly,
     session: DbSession,
+    sandbox: SandboxDep,
 ) -> Envelope[AnswersOut]:
     """Проверить батч ответов engine и сохранить вердикты (owner only)."""
+    if any(item.code is not None for item in payload.answers):
+        await enforce_rate_limit(
+            _redis(request),
+            f"sandbox:student:{student.id}",
+            settings.ratelimit_sandbox_student_limit,
+            settings.ratelimit_sandbox_student_window_s,
+        )
     verdicts = await attempts_svc.submit_answers(
-        session, student, attempt_id, payload.answers
+        session, student, attempt_id, payload.answers, sandbox
     )
     await audit_svc.record(
         session,

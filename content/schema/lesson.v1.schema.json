@@ -135,7 +135,7 @@
       "required": ["id", "type", "prompt", "check"],
       "properties": {
         "id": { "type": "string", "pattern": "^(ex|hw)-[0-9]{2,}$" },
-        "type": { "enum": ["single_choice", "multi_choice", "numeric_input", "fraction", "ordering", "matching", "text_input", "expression", "manual_review"] },
+        "type": { "enum": ["single_choice", "multi_choice", "numeric_input", "fraction", "ordering", "matching", "text_input", "expression", "manual_review", "code"] },
         "prompt": { "type": "string", "minLength": 1 },
         "points": { "type": "integer", "minimum": 1, "default": 1 },
         "difficulty": { "enum": ["easy", "medium", "hard"], "default": "easy" },
@@ -157,7 +157,7 @@
           "additionalProperties": false,
           "required": ["kind"],
           "properties": {
-            "kind": { "enum": ["choice", "choice_set", "numeric", "fraction", "order", "matching", "text", "expression", "manual"] },
+            "kind": { "enum": ["choice", "choice_set", "numeric", "fraction", "order", "matching", "text", "expression", "manual", "code"] },
             "correctIndex": { "type": "integer", "minimum": 0 },
             "correctIndexes": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
             "value": { "type": ["number", "string"] },
@@ -170,7 +170,23 @@
             "accepted": { "type": "array", "items": { "type": "string" } },
             "normalize": { "type": "string" },
             "equivalentTo": { "type": "string" },
-            "variables": { "type": "array", "items": { "type": "string" } }
+            "variables": { "type": "array", "items": { "type": "string" } },
+            "language": { "const": "python" },
+            "tests": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["expectedStdout"],
+                "properties": {
+                  "stdin": { "type": "string", "maxLength": 2000 },
+                  "expectedStdout": { "type": "string", "maxLength": 2000 }
+                }
+              }
+            },
+            "timeoutS": { "type": "number", "minimum": 1, "maximum": 5 }
           }
         }
       }

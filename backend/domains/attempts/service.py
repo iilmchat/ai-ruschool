@@ -15,6 +15,7 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.errors import (
     attempt_not_found,
     conflict,
@@ -33,8 +34,11 @@ from domains.consent.service import ensure_processing_allowed
 from domains.content.models import Exercise
 from domains.content.service import find_exercise, load_lesson_row
 from domains.progress import service as progress_svc
+from domains.sandbox.checker import check_code
+from domains.sandbox.service import SandboxClient
 from engine import Answer as EngineAnswer
 from engine import CorrectAnswer, Verdict, check
+from engine.service import feedback_for
 
 
 @dataclass(frozen=True)
@@ -75,6 +79,7 @@ def _engine_answer(item: AnswerItem) -> EngineAnswer:
         pairs=item.pairs,
         numerator=item.numerator,
         denominator=item.denominator,
+        code=item.code,
     )
 
 
@@ -168,6 +173,7 @@ async def submit_answers(
     student: User,
     attempt_id: uuid.UUID,
     items: list[AnswerItem],
+    sandbox_client: SandboxClient,
 ) -> list[Verdict]:
     """Проверить батч ответов engine и сохранить вердикты."""
     attempt = await _load(session, attempt_id)
@@ -184,12 +190,25 @@ async def submit_answers(
         if raw is None:
             raise not_found(f"Задание {item.exercise_id} не найдено в уроке")
         exercise = _parse_exercise(raw)
-        verdict = check(
-            exercise,
-            _engine_answer(item),
-            hints_used=item.hints_used,
-            subject=subject,
-        )
+        if exercise.check.kind == "code":
+            code = item.code
+            if code is not None and (
+                len(code.encode("utf-8")) > settings.sandbox_max_code_bytes
+            ):
+                raise unprocessable("Код больше 20 КБ")
+            verdict = await check_code(
+                exercise,
+                _engine_answer(item),
+                sandbox_client,
+                hints_used=item.hints_used,
+            )
+        else:
+            verdict = check(
+                exercise,
+                _engine_answer(item),
+                hints_used=item.hints_used,
+                subject=subject,
+            )
         payload = item.model_dump(by_alias=True, exclude_none=True)
         statement = (
             insert(AnswerRow)
@@ -229,19 +248,31 @@ def _answer_result(
     if raw is not None:
         exercise = _parse_exercise(raw)
         subject = _subject(content)
-        verdict = check(
-            exercise,
-            EngineAnswer.from_raw(row.payload),
-            hints_used=row.hints_used,
-            subject=subject,
-            reveal_answer=reveal,
-        )
-        feedback = verdict.feedback
-        max_score = verdict.maxScore
-        correct_answer = verdict.correctAnswer
-        raw_steps = raw.get("solutionSteps", [])
-        if reveal and isinstance(raw_steps, list):
-            solution_steps = [str(step) for step in raw_steps]
+        if exercise.check.kind == "code":
+            max_score = exercise.points
+            feedback = feedback_for(row.verdict)
+            if reveal:
+                correct_answer = [
+                    test.expectedStdout
+                    for test in (exercise.check.tests or [])
+                ]
+                raw_steps = raw.get("solutionSteps", [])
+                if isinstance(raw_steps, list):
+                    solution_steps = [str(step) for step in raw_steps]
+        else:
+            verdict = check(
+                exercise,
+                EngineAnswer.from_raw(row.payload),
+                hints_used=row.hints_used,
+                subject=subject,
+                reveal_answer=reveal,
+            )
+            feedback = verdict.feedback
+            max_score = verdict.maxScore
+            correct_answer = verdict.correctAnswer
+            raw_steps = raw.get("solutionSteps", [])
+            if reveal and isinstance(raw_steps, list):
+                solution_steps = [str(step) for step in raw_steps]
     return AnswerResult(
         exercise_id=row.exercise_id,
         verdict=row.verdict,

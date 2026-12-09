@@ -32,6 +32,7 @@ class Answer(BaseModel):
     pairs: list[list[str]] | None = None
     numerator: int | None = None
     denominator: int | None = None
+    code: str | None = None
 
     @classmethod
     def from_raw(cls, raw: Any) -> "Answer":
