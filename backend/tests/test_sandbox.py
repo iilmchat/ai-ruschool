@@ -83,7 +83,12 @@ def _fake_runner(
     captured: dict[str, Any] = {}
 
     async def fake_post_run(
-        *, url: str, timeout_s: float, code: str, stdin: str | None
+        *,
+        url: str,
+        timeout_s: float,
+        code: str,
+        stdin: str | None,
+        run_timeout_s: float | None = None,
     ) -> httpx.Response:
         captured.update(
             url=url, timeout_s=timeout_s, code=code, stdin=stdin
@@ -308,7 +313,12 @@ async def test_sandbox_unavailable_returns_503(
 ) -> None:
     """Недоступность/таймаут runner → 503 sandbox_unavailable."""
     async def fail_post_run(
-        *, url: str, timeout_s: float, code: str, stdin: str | None
+        *,
+        url: str,
+        timeout_s: float,
+        code: str,
+        stdin: str | None,
+        run_timeout_s: float | None = None,
     ) -> httpx.Response:
         raise error
 
