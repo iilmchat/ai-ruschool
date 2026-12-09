@@ -313,12 +313,57 @@ function CoordinatePoints({ figure }: { figure: FigureSpec }) {
   );
 }
 
+interface NumberLineMark {
+  value: number;
+  label: string;
+}
+
+/**
+ * Отметка числового луча: число, `a/b` или `\frac{a}{b}` (в т.ч. в `$...$`).
+ * Для дробей подпись остаётся в виде «1/4», а не превращается в 0,25.
+ */
+function parseNumberLineMark(mark: string): NumberLineMark | null {
+  const text = mark.trim().replace(/^\$/, "").replace(/\$$/, "").trim();
+  const fraction = text.match(
+    /^(-?)(?:(\d+)\s*)?\\frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}$/,
+  );
+  if (fraction) {
+    const denominator = Number(fraction[4]);
+    if (!Number.isFinite(denominator) || denominator === 0) {
+      return null;
+    }
+    const whole = Number(fraction[2] ?? 0);
+    const numerator = Number(fraction[3]);
+    const sign = fraction[1] === "-" ? -1 : 1;
+    const value = sign * (whole + numerator / denominator);
+    const label = whole > 0
+      ? `${fraction[1]}${whole} ${numerator}/${denominator}`
+      : `${fraction[1]}${numerator}/${denominator}`;
+    return { value, label };
+  }
+  const slash = text.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if (slash) {
+    const denominator = Number(slash[2]);
+    if (!Number.isFinite(denominator) || denominator === 0) {
+      return null;
+    }
+    return {
+      value: Number(slash[1]) / denominator,
+      label: `${Number(slash[1])}/${denominator}`,
+    };
+  }
+  const numeric = Number(text.replace(",", "."));
+  return Number.isFinite(numeric)
+    ? { value: numeric, label: tickLabel(numeric) }
+    : null;
+}
+
 function NumberLine({ figure }: { figure: FigureSpec }) {
   const points = pointsOf(figure);
-  const numericMarks = (figure.marks ?? [])
-    .map((mark) => Number(mark.replace(",", ".")))
-    .filter((value) => Number.isFinite(value));
-  const values = [...points.map((point) => point.x), ...numericMarks];
+  const marks = (figure.marks ?? [])
+    .map(parseNumberLineMark)
+    .filter((mark): mark is NumberLineMark => mark !== null);
+  const values = [...points.map((point) => point.x), ...marks.map((mark) => mark.value)];
   const domain = finitePair(
     figure.domain,
     values.length > 0 ? [Math.min(...values) - 1, Math.max(...values) + 1] : [0, 10],
@@ -326,17 +371,31 @@ function NumberLine({ figure }: { figure: FigureSpec }) {
   const xScale = linearScale(domain, [PAD, WIDTH - PAD]);
   const y = HEIGHT / 2;
   const ticks =
-    numericMarks.length > 0
-      ? numericMarks
-      : Array.from({ length: 6 }, (_, index) => domain[0] + ((domain[1] - domain[0]) * index) / 5);
+    marks.length > 0
+      ? marks
+      : Array.from({ length: 6 }, (_, index) => {
+          const value = domain[0] + ((domain[1] - domain[0]) * index) / 5;
+          return { value, label: tickLabel(value) };
+        });
   return (
     <g>
       <line className="figure-axis" x1={PAD} y1={y} x2={WIDTH - PAD} y2={y} />
       {ticks.map((tick, index) => (
         <g key={`tick-${index}`}>
-          <line className="figure-axis" x1={xScale(tick)} y1={y - 7} x2={xScale(tick)} y2={y + 7} />
-          <text className="figure-text" x={xScale(tick)} y={y + 24} textAnchor="middle">
-            {tickLabel(tick)}
+          <line
+            className="figure-axis"
+            x1={xScale(tick.value)}
+            y1={y - 7}
+            x2={xScale(tick.value)}
+            y2={y + 7}
+          />
+          <text
+            className="figure-text"
+            x={xScale(tick.value)}
+            y={y + 24}
+            textAnchor="middle"
+          >
+            {tick.label}
           </text>
         </g>
       ))}

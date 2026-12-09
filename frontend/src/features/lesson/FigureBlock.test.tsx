@@ -119,6 +119,24 @@ describe("FigureBlock: 8 видов lesson.v1 v1.2", () => {
     });
   }
 
+  it("number_line: рисует дробные отметки 1/4, 1/2, 3/4", () => {
+    const { container } = render(
+      <FigureBlock
+        figure={{
+          kind: "number_line",
+          domain: [0, 1],
+          marks: ["0", "$\\frac{1}{4}$", "$\\frac{1}{2}$", "$\\frac{3}{4}$", "1"],
+          alt: "Дроби на числовом луче.",
+        }}
+      />,
+    );
+    const labels = [...container.querySelectorAll(".figure-text")].map(
+      (node) => node.textContent,
+    );
+    expect(labels).toEqual(["0", "1/4", "1/2", "3/4", "1"]);
+    expect(container.querySelectorAll(".figure-axis").length).toBe(6);
+  });
+
   it("строит график линейной функции из expr", () => {
     const { container } = render(
       <FigureBlock
