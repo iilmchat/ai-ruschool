@@ -251,6 +251,7 @@ Pydantic-модели в `backend/domains/content/models.py` обязаны со
 | 2026-12-04 | S-22b | PII-маскирование LLM-промптов (KI-011, в объёме промптов): `domains/llm/pii.py` `mask_text`/`mask_meta` — email→`[email]`, login→`[login]`, ФИО/displayName→`[name]`, телефон→`[phone]`, адрес→`[address]`, имя файла→`[file].png`; `ai/hint` маскирует вопрос/контекст, `ai/review-assist` — задание/историю и передаёт только `ext`+размер (без `original_name`); математика/ответы не меняются; FinOps: цены prompt/completion за 1K из `LlmProvider.extra` с fallback на env, `llm_usage.cost_rub` точно до 4 знаков, `GET /admin/quotas.costRub` — 2 знака, `budgetWarning` при >80 % бюджета без блокировки. Предложение Lead: перенести в § 7 |
 | 2026-12-07 | S-23b | Роль `auditor` (read-only): `USER_ROLES`/`ck_users_role` += `auditor`, миграция `s23_auditor_role` без изменения существующих ролей; identity staff (email, login NULL); JWT `role=auditor`, dependency `require_auditor_or_admin`; GET `/admin/audit`, `/admin/users`, `/admin/providers`, `/admin/quotas`, `/admin/classes` → 200, все POST/PUT/PATCH/DELETE → 403 `forbidden`; `/admin/users` для auditor — только служебные поля (email/login скрыты, displayName `[name]`, `q` без ПДн); RLS: только SELECT `class_members` для memberCount, попытки/решения/согласия недоступны; чтение auditor не аудируется (решение MVP). Предложение Lead: перенести роли/матрицу в § 7 |
 | 2026-12-08 | S-25 | Песочница Python (ADR-016): сервис `sandbox-runner` (`sandbox/`, non-root, read-only rootfs, tmpfs `/tmp`, `internal`-сеть без egress, без docker.sock); `POST /run {language:"python", code≤20 КБ, stdin?}` → `{stdout,stderr,exitCode,durationMs,truncated}`, RLIMIT_CPU 3 с/AS 256 МБ/NPROC 32, timeout 5 с, вывод ≤16 КБ; backend `POST /api/v1/sandbox/run` (student, владение attempt/assignment → 403) с rate-limit 10/мин, таймаутом 8 с, 503 `sandbox_unavailable`, аудитом `sandbox.run` без кода/вывода. Предложение Lead: перенести контракт/коды в § 7 |
+| 2026-12-09 | S-26 | `lesson.v1` аддитивно: `type: "code"`, `check.kind: "code"` `{language:"python", tests:[{stdin?,expectedStdout}], timeoutS?}`; 1–5 тестов, stdin/expectedStdout ≤2000; `answer {code≤20 КБ}` проверяется серверно через sandbox по stdout (CRLF→LF, trailing whitespace), только `correct`/`incorrect`, timeout → incorrect, недоступность → 503 `sandbox_unavailable`; rate-limit 10/мин, BOLA по attempt; код/вывод не в логах/аудите, expectedStdout — только после finish. Предложение Lead: перенести в § 7 / обновить ADR-016 |
 | 2026-12-01 | S-11b | security-hardening: API-заголовки (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`), CSP и HSTS на prod-edge; rate-limit/lockout параметризованы `RATELIMIT_*` (дефолты S-04 без изменений); код ошибки 429 в конверте — **`rate_limited`** (предложение Lead: добавить в § 1 рядом с остальными кодами) |
 
 ## § 7. ИИ-контур и админка (эскиз, S-27…S-30)
@@ -285,6 +286,18 @@ language, exitCode, durationMs, truncated). Runner — отдельный сер
 egress, без docker.sock): RLIMIT_CPU 3 с, RLIMIT_AS 256 МБ, RLIMIT_NPROC 32,
 timeout 5 с, вывод ≤16 КБ. Backend: rate-limit 10/мин, таймаут 8 с,
 недоступность runner → 503 `sandbox_unavailable`.
+
+**Code-задания S-26 (ADR-016):** `lesson.v1` аддитивно добавляет
+`type:"code"` и `check.kind:"code"`:
+`{language:"python", tests:[{stdin?,expectedStdout}], timeoutS?}`
+(1–5 тестов, stdin/expectedStdout ≤2000, timeoutS 1–5). Ответ ученика —
+`{code≤20 КБ}` в рамках попытки; сервер прогоняет код в sandbox по каждому
+тесту и сравнивает stdout после нормализации (CRLF→LF, trailing whitespace).
+Вердикт только `correct` (все тесты) или `incorrect`; timeout/truncated →
+`incorrect` с безопасным сообщением; недоступность sandbox → 503
+`sandbox_unavailable`. Код/stdout/stderr не логируются и не аудируются;
+`expectedStdout` раскрывается как `correctAnswer` только после finish.
+`/lessons/{id}/check` для code возвращает 422 — проверка только в попытке.
 
 **Предложение S-22b (PII/FinOps — перенести в § 7 и § 2):**
 - перед внешним LLM-вызовом промпт и метаданные проходят `mask_text`/`mask_meta`

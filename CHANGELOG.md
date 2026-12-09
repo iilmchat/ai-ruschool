@@ -19,6 +19,21 @@
 ## [Unreleased]
 
 ### Added
+- **Sprint S-26 (тип задания `code`, Python MVP; BackEnd):**
+  - `lesson.v1` аддитивно: `exercise.type:"code"`,
+    `check.kind:"code"` `{language:"python", tests:[{stdin?,expectedStdout}],
+    timeoutS?}`; 1–5 тестов, stdin/expectedStdout ≤2000, timeoutS 1–5;
+  - pydantic `ExerciseType`/`CheckKind`/`CheckSpec`/`CodeTest` + валидатор
+    контента (code-поля только для kind=code, type=code);
+  - attempts: ответ `{code≤20 КБ}` проверяется через sandbox по каждому
+    stdout-тесту; нормализация CRLF→LF/trailing whitespace; только
+    correct/incorrect, timeout/truncated → incorrect, недоступность → 503
+    `sandbox_unavailable`; rate-limit 10/мин;
+  - `expectedStdout` не раскрывается до finish (`correctAnswer` — список
+    ожидаемых stdout); код/stdout/stderr не в логах/аудите;
+    `/lessons/{id}/check` для code → 422 (проверка в попытке);
+  - runner принимает `timeoutS` (1–5); тесты на fake sandbox, SPEC §6/§7,
+    CHANGELOG, отчёт, TASK-S-26 ✅.
 - (пустая секция — изменения следующего релиза)
 
 ## [1.5.0] — 2026-12-09

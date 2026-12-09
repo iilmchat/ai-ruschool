@@ -47,6 +47,7 @@ class CheckRequest(BaseModel):
     pairs: list[list[str]] | None = None
     numerator: int | None = None
     denominator: int | None = None
+    code: str | None = Field(default=None, max_length=20_480)
     hintsUsed: int = Field(default=0, ge=0)
 
 
@@ -115,6 +116,9 @@ async def check_exercise(
         exercise = Exercise.model_validate(raw_exercise)
     except ValidationError as exc:
         raise unprocessable("Некорректная конфигурация задания в уроке") from exc
+
+    if exercise.check.kind == "code":
+        raise unprocessable("Код проверяется в рамках попытки")
 
     answer = Answer(
         value=payload.value,

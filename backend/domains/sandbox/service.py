@@ -31,14 +31,23 @@ class SandboxResult:
 
 
 async def _post_run(
-    *, url: str, timeout_s: float, code: str, stdin: str | None
+    *,
+    url: str,
+    timeout_s: float,
+    code: str,
+    stdin: str | None,
+    run_timeout_s: float | None = None,
 ) -> httpx.Response:
     """Один HTTP-вызов runner (вынесен для fake в тестах)."""
+    payload: dict[str, object] = {
+        "language": "python",
+        "code": code,
+        "stdin": stdin,
+    }
+    if run_timeout_s is not None:
+        payload["timeoutS"] = run_timeout_s
     async with httpx.AsyncClient(timeout=timeout_s) as client:
-        return await client.post(
-            f"{url.rstrip('/')}/run",
-            json={"language": "python", "code": code, "stdin": stdin},
-        )
+        return await client.post(f"{url.rstrip('/')}/run", json=payload)
 
 
 class SandboxClient:
@@ -48,7 +57,13 @@ class SandboxClient:
         self.base_url = base_url
         self.timeout_s = timeout_s
 
-    async def run(self, *, code: str, stdin: str | None) -> SandboxResult:
+    async def run(
+        self,
+        *,
+        code: str,
+        stdin: str | None,
+        timeout_s: float | None = None,
+    ) -> SandboxResult:
         """Выполнить код и провалидировать ответ runner."""
         try:
             response = await _post_run(
@@ -56,6 +71,7 @@ class SandboxClient:
                 timeout_s=self.timeout_s,
                 code=code,
                 stdin=stdin,
+                run_timeout_s=timeout_s,
             )
         except (httpx.TimeoutException, httpx.RequestError) as exc:
             logger.warning("sandbox runner unavailable: %s", type(exc).__name__)

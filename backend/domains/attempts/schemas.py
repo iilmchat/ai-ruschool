@@ -17,6 +17,7 @@ class AnswerItem(CamelModel):
     pairs: list[list[str]] | None = None
     numerator: int | None = None
     denominator: int | None = None
+    code: str | None = Field(default=None, max_length=20_480)
     hints_used: int = Field(default=0, ge=0)
 
 

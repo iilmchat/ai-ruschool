@@ -15,6 +15,7 @@ from app.ratelimit import enforce_rate_limit
 from app.schemas import Envelope
 from domains.auth.models import User
 from domains.sandbox import service as sandbox_svc
+from domains.sandbox.deps import SandboxDep
 
 router = APIRouter(prefix="/api/v1/sandbox", tags=["sandbox"])
 StudentOnly = Annotated[User, Depends(require_role("student"))]
@@ -40,16 +41,6 @@ class SandboxRunOut(CamelModel):
     exit_code: int
     duration_ms: int
     truncated: bool
-
-
-def get_sandbox_client() -> sandbox_svc.SandboxClient:
-    """Собрать клиент runner из настроек."""
-    return sandbox_svc.SandboxClient(
-        settings.sandbox_url, settings.sandbox_timeout_s
-    )
-
-
-SandboxDep = Annotated[sandbox_svc.SandboxClient, Depends(get_sandbox_client)]
 
 
 def _redis(request: Request) -> Redis:
