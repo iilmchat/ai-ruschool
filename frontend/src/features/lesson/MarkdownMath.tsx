@@ -70,15 +70,39 @@ const MATH_ATTRIBUTES = [
   "maxsize",
 ];
 
+/**
+ * KaTeX рисует радикалы, большие скобки и растяжимые стрелки SVG-путями.
+ * Без этих тегов rehype-sanitize вырезает знак корня, и `\sqrt{x}`
+ * визуально превращается в `x` (опасно для заданий с выбором ответа).
+ */
+const SVG_TAGS = ["svg", "path", "line", "g", "defs", "use", "rect", "circle"];
+
 const schema = {
   ...defaultSchema,
-  tagNames: [...(defaultSchema.tagNames ?? []), ...MATHML_TAGS],
+  tagNames: [
+    ...(defaultSchema.tagNames ?? []),
+    ...MATHML_TAGS,
+    ...SVG_TAGS,
+  ],
   attributes: {
     ...defaultSchema.attributes,
     // KaTeX HTML-слой: классы и inline-размеры.
     span: [...(defaultSchema.attributes?.span ?? []), "className", "style"],
     math: ["xmlns", "display", "className", "style"],
     annotation: ["encoding"],
+    svg: [
+      "xmlns",
+      "width",
+      "height",
+      "viewBox",
+      "preserveAspectRatio",
+      "className",
+      "style",
+      "aria-hidden",
+      "focusable",
+    ],
+    path: ["d", "style"],
+    line: ["x1", "y1", "x2", "y2", "style"],
     "*": [...(defaultSchema.attributes?.["*"] ?? []), ...MATH_ATTRIBUTES],
   },
 };

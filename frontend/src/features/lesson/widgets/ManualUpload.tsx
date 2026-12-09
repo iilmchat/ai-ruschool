@@ -20,7 +20,7 @@ interface ManualUploadProps {
 
 /**
  * Ручная работа: выбор файла с проверкой типа/размера и локальным превью.
- * Файл не отправляется — загрузка появится в S-06.
+ * Отправка в S3 и очередь ревью выполняется в LessonPlayer (S-06).
  */
 export function ManualUpload({ file, onChange, disabled }: ManualUploadProps) {
   const t = useT();

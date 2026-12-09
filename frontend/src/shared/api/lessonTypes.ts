@@ -72,6 +72,9 @@ export type ExerciseType =
   | "single_choice"
   | "multi_choice"
   | "numeric_input"
+  | "text_input"
+  | "expression"
+  | "fraction"
   | "ordering"
   | "matching"
   | "manual_review";
@@ -167,6 +170,13 @@ export type AnswerPayload =
   | (AnswerBase & { type: "single_choice"; selectedIndex: number })
   | (AnswerBase & { type: "multi_choice"; selectedIndexes: number[] })
   | (AnswerBase & { type: "numeric_input"; value: string })
+  | (AnswerBase & { type: "text_input"; value: string })
+  | (AnswerBase & { type: "expression"; value: string })
+  | (AnswerBase & {
+      type: "fraction";
+      numerator: number;
+      denominator: number;
+    })
   | (AnswerBase & { type: "ordering"; order: string[] })
   | (AnswerBase & { type: "matching"; pairs: Array<[string, string]> })
   | (AnswerBase & { type: "manual_review"; fileName?: string; file?: File });
@@ -180,6 +190,8 @@ export interface AnswerItem {
   selectedIndexes?: number[] | null;
   order?: string[] | null;
   pairs?: Array<[string, string]> | null;
+  numerator?: number | null;
+  denominator?: number | null;
   hintsUsed: number;
 }
 

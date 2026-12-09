@@ -16,6 +16,12 @@ describe("MarkdownMath (KaTeX)", () => {
     expect(container.querySelector("math")).not.toBeNull();
   });
 
+  it("не вырезает SVG-радикал у \\sqrt (иначе корень выглядит как x)", () => {
+    const { container } = render(<MarkdownMath text={"$\\sqrt{x}$"} inline />);
+    expect(container.querySelector(".katex svg")).not.toBeNull();
+    expect(container.querySelector(".katex svg path")).not.toBeNull();
+  });
+
   it("санитизирует HTML из markdown", () => {
     const { container } = render(
       <MarkdownMath text={"Безопасно <script>alert(1)</script> и <b>без тегов</b>"} />,

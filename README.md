@@ -111,7 +111,7 @@ docker compose -f docker-compose.dev.yml run --rm seed    # демо-аккау�
 | :--- | :--- |
 | Тесты backend | **238 passed** |
 | Полный pytest | **2:44** (932 урока; было 34:23, KI-029 Fixed) |
-| Тесты frontend | **206 passed** |
+| Тесты frontend | **209 passed** |
 | E2E Playwright (моки) | **22 passed** + axe 0 critical |
 | Alembic head | **s23_auditor_role** (13) |
 | Покрытие engine | **94,42 %** (гейт ≥ 90 %) |

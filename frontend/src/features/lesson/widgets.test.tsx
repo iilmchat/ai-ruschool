@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { MarkdownMath } from "./MarkdownMath";
 import { HintLadder } from "./HintLadder";
 import {
+  FractionAnswer,
   ManualUpload,
   MAX_UPLOAD_BYTES,
   Matching,
@@ -10,6 +11,7 @@ import {
   NumericAnswer,
   Ordering,
   SingleChoice,
+  TextAnswer,
 } from "./widgets";
 
 const previewUrl = "blob:preview";
@@ -85,6 +87,41 @@ describe("виджеты заданий", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Опустить «3» ниже" }));
     expect(onChange).toHaveBeenLastCalledWith(["8", "5", "3", "1"]);
+  });
+
+  it("text/expression: поле ввода и подсказка для формулы", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<TextAnswer value="" onChange={onChange} />);
+    fireEvent.change(screen.getByLabelText("Твой ответ"), {
+      target: { value: "точка пересечения с осью y" },
+    });
+    expect(onChange).toHaveBeenCalledWith("точка пересечения с осью y");
+
+    rerender(<TextAnswer value="" expression onChange={onChange} />);
+    expect(screen.getByText("Например: 2x или 2*x")).toBeDefined();
+    fireEvent.change(screen.getByLabelText("Твой ответ"), {
+      target: { value: "2x" },
+    });
+    expect(onChange).toHaveBeenLastCalledWith("2x");
+  });
+
+  it("fraction: вводит числитель и знаменатель", () => {
+    const onChange = vi.fn();
+    render(
+      <FractionAnswer
+        numerator=""
+        denominator=""
+        onChange={onChange}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Числитель"), {
+      target: { value: "3" },
+    });
+    expect(onChange).toHaveBeenLastCalledWith("3", "");
+    fireEvent.change(screen.getByLabelText("Знаменатель"), {
+      target: { value: "5" },
+    });
+    expect(onChange).toHaveBeenLastCalledWith("", "5");
   });
 
   it("matching: выбирает ответ для каждого примера", () => {

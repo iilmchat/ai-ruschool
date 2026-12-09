@@ -8,12 +8,14 @@ import { HintLadder } from "./HintLadder";
 import { MarkdownMath } from "./MarkdownMath";
 import { VERDICT_LABEL, VERDICT_VARIANT } from "./verdicts";
 import {
+  FractionAnswer,
   ManualUpload,
   Matching,
   MultiChoice,
   NumericAnswer,
   Ordering,
   SingleChoice,
+  TextAnswer,
 } from "./widgets";
 
 /** Не дублируем «Верно.» перед серверным «Верно! …». */
@@ -31,6 +33,9 @@ export type ExerciseAnswer =
   | { type: "single_choice"; selectedIndex: number }
   | { type: "multi_choice"; selectedIndexes: number[] }
   | { type: "numeric_input"; value: string }
+  | { type: "text_input"; value: string }
+  | { type: "expression"; value: string }
+  | { type: "fraction"; numerator: number; denominator: number }
   | { type: "ordering"; order: string[] }
   | { type: "matching"; pairs: Array<[string, string]> }
   | { type: "manual_review"; file: File | null };
@@ -63,6 +68,9 @@ export function ExerciseCard({
   const [single, setSingle] = useState<number | null>(null);
   const [multi, setMulti] = useState<number[]>([]);
   const [numeric, setNumeric] = useState("");
+  const [text, setText] = useState("");
+  const [numerator, setNumerator] = useState("");
+  const [denominator, setDenominator] = useState("");
   const [order, setOrder] = useState<string[]>(exercise.items ?? []);
   const [matching, setMatching] = useState<Record<string, string>>({});
   const [file, setFile] = useState<File | null>(null);
@@ -87,6 +95,25 @@ export function ExerciseCard({
         return numeric.trim().length === 0
           ? null
           : { type: "numeric_input", value: numeric.trim() };
+      case "text_input":
+        return text.trim().length === 0
+          ? null
+          : { type: "text_input", value: text.trim() };
+      case "expression":
+        return text.trim().length === 0
+          ? null
+          : { type: "expression", value: text.trim() };
+      case "fraction": {
+        const top = Number(numerator);
+        const bottom = Number(denominator);
+        return numerator.trim() === "" ||
+          denominator.trim() === "" ||
+          !Number.isInteger(top) ||
+          !Number.isInteger(bottom) ||
+          bottom === 0
+          ? null
+          : { type: "fraction", numerator: top, denominator: bottom };
+      }
       case "ordering":
         return order.length === 0 ? null : { type: "ordering", order };
       case "matching": {
@@ -158,6 +185,34 @@ export function ExerciseCard({
             value={numeric}
             onChange={(value) => {
               setNumeric(value);
+              changed();
+            }}
+            disabled={readOnly}
+          />
+        );
+      case "text_input":
+      case "expression":
+        return (
+          <TextAnswer
+            id={numericId}
+            value={text}
+            expression={exercise.type === "expression"}
+            onChange={(value) => {
+              setText(value);
+              changed();
+            }}
+            disabled={readOnly}
+          />
+        );
+      case "fraction":
+        return (
+          <FractionAnswer
+            id={numericId}
+            numerator={numerator}
+            denominator={denominator}
+            onChange={(nextNumerator, nextDenominator) => {
+              setNumerator(nextNumerator);
+              setDenominator(nextDenominator);
               changed();
             }}
             disabled={readOnly}

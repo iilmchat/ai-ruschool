@@ -142,7 +142,13 @@ function toAnswerItem(payload: AnswerPayload): AnswerItem {
       item.selectedIndexes = payload.selectedIndexes;
       break;
     case "numeric_input":
+    case "text_input":
+    case "expression":
       item.value = payload.value;
+      break;
+    case "fraction":
+      item.numerator = payload.numerator;
+      item.denominator = payload.denominator;
       break;
     case "ordering":
       item.order = payload.order;
