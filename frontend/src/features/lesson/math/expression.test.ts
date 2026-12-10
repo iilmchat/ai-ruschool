@@ -26,6 +26,10 @@ describe("безопасный парсер expr", () => {
     expect(evaluate("tan(0)")).toBe(0);
     expect(evaluate("sqrt(9)+abs(-2)")).toBe(5);
     expect(evaluate("e", 0)).toBeCloseTo(Math.E, 8);
+    expect(evaluate("ln(e)")).toBeCloseTo(1, 8);
+    expect(evaluate("log(e)")).toBeCloseTo(1, 8);
+    expect(evaluate("lg(100)")).toBeCloseTo(2, 8);
+    expect(evaluate("exp(0)")).toBeCloseTo(1, 8);
   });
 
   it("возвращает ошибку вместо исключения на мусоре", () => {
@@ -55,5 +59,7 @@ describe("безопасный парсер expr", () => {
   it("деление на ноль даёт NaN, а не падение", () => {
     expect(Number.isNaN(evaluate("1/0"))).toBe(true);
     expect(Number.isNaN(evaluate("sqrt(-1)"))).toBe(true);
+    expect(Number.isNaN(evaluate("log(0)"))).toBe(true);
+    expect(Number.isNaN(evaluate("lg(-1)"))).toBe(true);
   });
 });

@@ -2,12 +2,22 @@
  * Безопасный парсер выражений для function_plot (ADR-012).
  *
  * Tokenizer + shunting-yard → RPN → вычисление. Никакого eval/new Function.
- * Разрешено: + - * / ^ ( ), x, числа, sin cos tan sqrt abs, pi, e.
- * Функции — в радианах; лимит длины — 256 символов.
+ * Разрешено: + - * / ^ ( ), x, числа, sin cos tan sqrt abs log ln lg exp,
+ * pi, e. Тригонометрия — в радианах; лимит длины — 256 символов.
  */
 
 const MAX_EXPRESSION_LENGTH = 256;
-const FUNCTIONS = new Set(["sin", "cos", "tan", "sqrt", "abs"]);
+const FUNCTIONS = new Set([
+  "sin",
+  "cos",
+  "tan",
+  "sqrt",
+  "abs",
+  "log",
+  "ln",
+  "lg",
+  "exp",
+]);
 
 type Token =
   | { kind: "number"; value: number }
@@ -232,6 +242,13 @@ function applyFunction(name: string, value: number): number {
       return value < 0 ? Number.NaN : Math.sqrt(value);
     case "abs":
       return Math.abs(value);
+    case "log":
+    case "ln":
+      return value > 0 ? Math.log(value) : Number.NaN;
+    case "lg":
+      return value > 0 ? Math.log10(value) : Number.NaN;
+    case "exp":
+      return Math.exp(value);
     default:
       return Number.NaN;
   }
