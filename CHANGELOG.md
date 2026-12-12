@@ -34,6 +34,22 @@
     `/lessons/{id}/check` для code → 422 (проверка в попытке);
   - runner принимает `timeoutS` (1–5); тесты на fake sandbox, SPEC §6/§7,
     CHANGELOG, отчёт, TASK-S-26 ✅.
+- **ФООП/ФРП как источник истины (P0, контент-методист):**
+  - `lesson.v1` аддитивно: `programRefs[]` (`foop?`, `frp`, `section`, `topic?`,
+    `hours?`, `plannedResults?`), pydantic `ProgramRef`/`PlannedResults`;
+    932 урока валидны, пример — `math/grade-01/unit-01/lesson-01.json`;
+  - `content/program/frp-matrix.json` — годовые часы ФРП по 4 предметам
+    (36 классов), разделы только при `sectionsStatus: ok`, иначе `todo`;
+  - `docs/PROGRAM-MAPPING.md`, скрипты `scripts/program_mapping.py` и
+    `scripts/frp_coverage.py --check`.
+- **Визуальные названия как в учебнике (F-13, KI-030):**
+  - правило в `docs/CONTENT_MODEL.md` § 2.4 и `docs/METHODOLOGY.md` § 2 п. 5:
+    `title` урока и название юнита повторяют оглавление учебника, slug —
+    технический, уровень показывает UI;
+  - из advanced-названий юнитов убраны суффикс «(углублённо)», префикс
+    «Углублённая» и номер класса («Алгебра 10» → «Алгебра»);
+  - `scripts/naming_audit.py --check` (CI): fallback на английский slug,
+    отсутствие кириллицы, дубликаты названий; парафразы — отчёт для ревью.
 ### Changed
 - **dev-стенд:** `web` монтирует `content/` (mock-фикстуры уроков) и работает
   с реальным API (`VITE_API_MODE=real`), а не со встроенными mock-данными;

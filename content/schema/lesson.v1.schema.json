@@ -39,6 +39,30 @@
         }
       }
     },
+    "programRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frp", "section"],
+        "properties": {
+          "foop": { "type": "string" },
+          "frp": { "type": "string" },
+          "section": { "type": "string" },
+          "topic": { "type": "string" },
+          "hours": { "type": "integer", "minimum": 1 },
+          "plannedResults": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "personal": { "type": "array", "items": { "type": "string" } },
+              "meta": { "type": "array", "items": { "type": "string" } },
+              "subject": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
     "estimatedMinutes": { "type": "integer", "minimum": 1 },
     "blocks": {
       "type": "array",

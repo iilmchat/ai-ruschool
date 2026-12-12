@@ -15,7 +15,7 @@
 | **Тестировщик** | [qa/MANUAL_TESTING_GUIDE.md](qa/MANUAL_TESTING_GUIDE.md) · [qa/TESTING_STRATEGY.md](qa/TESTING_STRATEGY.md) |
 | **Разработчик** | [development/RULES.md](development/RULES.md) → [development/ARCHITECTURE.md](development/ARCHITECTURE.md) → [development/SPEC.md](development/SPEC.md) → [development/RELEASES.md](development/RELEASES.md) |
 | **Агент команды** | [agents/README.md](agents/README.md) — промпты и границы владения · [tasks/README.md](tasks/README.md) — текущие задачи (копируемые промпты) |
-| **Контент-методист** | [METHODOLOGY.md](METHODOLOGY.md) — линии ФПУ 2026/27 · [CONTENT_MODEL.md](CONTENT_MODEL.md) · [../content/schema/lesson.v1.schema.json](../content/schema/lesson.v1.schema.json) |
+| **Контент-методист** | [METHODOLOGY.md](METHODOLOGY.md) — ФГОС/ФООП/ФРП/ФПУ · [PROGRAM-MAPPING.md](PROGRAM-MAPPING.md) — матрица ФРП · [CONTENT_MODEL.md](CONTENT_MODEL.md) · [FOOP-COMPLIANCE.md](FOOP-COMPLIANCE.md) — сверка с ФООП/ФРП · [../content/schema/lesson.v1.schema.json](../content/schema/lesson.v1.schema.json) |
 | **Впервые в проекте** | [../README.md](../README.md) — обзор, стек, наследие |
 
 ---
@@ -27,7 +27,9 @@ docs/
 ├── README.md                  ← этот хаб
 ├── ROADMAP.md                 ← классы × предметы, версии
 ├── CONTENT_MODEL.md           ← учебник → урок, конвейер контента
-├── METHODOLOGY.md             ← линии ФПУ 2026/27, правила привязки контента
+├── METHODOLOGY.md             ← ФГОС → ФООП → ФРП → ФПУ, правила привязки контента
+├── PROGRAM-MAPPING.md         ← разделы и часы ФРП, покрытие контентом
+├── FOOP-COMPLIANCE.md         ← аудит соответствия ФООП/ФРП (2026-12-12)
 ├── KNOWN_ISSUES.md            ← реестр проблем (KI-XXX)
 ├── TODO_KI.md                 ← план устранения KI
 ├── TODO_DESIGN_SPRINTS.md     ← активный план спринтов (S-01…S-26)

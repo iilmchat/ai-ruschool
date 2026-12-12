@@ -251,6 +251,30 @@ class Exercise(_StrictModel):
     pairs: list[Pair] | None = None
 
 
+class PlannedResults(_StrictModel):
+    """Планируемые результаты ФРП: личностные, метапредметные, предметные."""
+
+    personal: list[str] = Field(default_factory=list)
+    meta: list[str] = Field(default_factory=list)
+    subject: list[str] = Field(default_factory=list)
+
+
+class ProgramRef(_StrictModel):
+    """Привязка урока к ФООП/ФРП: раздел, тема, часы, планируемые результаты.
+
+    Поля ``foop``/``frp`` — названия документов; ``section`` — раздел ФРП
+    (основной локатор, как ``textbookRefs[].sections`` для учебника);
+    ``hours`` — часы раздела по тематическому планированию ФРП.
+    """
+
+    foop: str | None = None
+    frp: str
+    section: str
+    topic: str | None = None
+    hours: Annotated[int, Field(ge=1)] | None = None
+    plannedResults: PlannedResults | None = None
+
+
 class Lesson(_StrictModel):
     """Урок lesson.v1: метаданные, блоки, классные и домашние задания."""
 
@@ -265,6 +289,7 @@ class Lesson(_StrictModel):
     exercises: list[Exercise] = Field(min_length=1)
     objectives: list[str] = Field(default_factory=list)
     textbookRefs: list[TextbookRef] = Field(default_factory=list)
+    programRefs: list[ProgramRef] = Field(default_factory=list)
     estimatedMinutes: int | None = Field(default=None, ge=1)
     homework: list[Exercise] = Field(default_factory=list)
 

@@ -6,7 +6,18 @@ from domains.content.models import (
     Exercise,
     Lesson,
     Pair,
+    PlannedResults,
+    ProgramRef,
     TextbookRef,
 )
 
-__all__ = ["Block", "CheckSpec", "Exercise", "Lesson", "Pair", "TextbookRef"]
+__all__ = [
+    "Block",
+    "CheckSpec",
+    "Exercise",
+    "Lesson",
+    "Pair",
+    "PlannedResults",
+    "ProgramRef",
+    "TextbookRef",
+]

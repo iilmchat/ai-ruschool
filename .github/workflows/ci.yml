@@ -66,6 +66,9 @@ jobs:
       - name: Doc-lint
         working-directory: ${{ github.workspace }}
         run: python scripts/doc_lint.py --tests-count auto
+      - name: Naming audit (визуальные названия)
+        working-directory: ${{ github.workspace }}
+        run: python scripts/naming_audit.py --check
 
   frontend:
     runs-on: ubuntu-latest
