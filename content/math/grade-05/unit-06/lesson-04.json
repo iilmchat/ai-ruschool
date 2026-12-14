@@ -43,19 +43,19 @@
         "kind": "bar_chart",
         "data": [
           {
-            "label": "10%",
+            "label": "10% от 80",
             "value": 8
           },
           {
-            "label": "25%",
+            "label": "25% от 80",
             "value": 20
           },
           {
-            "label": "50%",
+            "label": "50% от 80",
             "value": 40
           },
           {
-            "label": "100%",
+            "label": "100% от 80",
             "value": 80
           }
         ],
